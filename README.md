@@ -9,7 +9,7 @@ Standalone web app for **Netzwerk neu A2** (`Kapitel 1` & `Kapitel 11` complete,
 - `shared/app.css`, `shared/engine.js`, `shared/chapters_meta.js` — Shared styling, interactive engine & search index
 - `shared/cloud_config.js`, `shared/cloud_sync.js` — Supabase Authentication + Cross-Device Sync module
 - `assets/` — Chapter illustrations (60 images) & `assets/audio/` (21 Klett MP3 audio tracks)
-- `.github/workflows/pages.yml` + `.nojekyll` — Automatic GitHub Pages deployment
+- `.nojekyll` + `.gitignore` — Static GitHub Pages configuration (deploy directly from branch `main /`)
 
 ---
 
@@ -51,6 +51,6 @@ create policy "Users manage their own progress"
 Upload all files inside `Netzwerk Interactive/` as the root of a GitHub repository (branch `main`):
 
 1. On GitHub, create a new repository (e.g. `netzwerk-neu-a2`).
-2. Upload the contents of `Netzwerk Interactive/` (including `.github/`, `.nojekyll`, `index.html`, `Kapitel 1.html`, `Kapitel 11.html`, `shared/`, `assets/`).
-3. In your repository on GitHub, open **Settings -> Pages -> Build and deployment -> Source** and select **GitHub Actions** (or **Deploy from a branch -> main / (root)**).
+2. Upload the contents of `Netzwerk Interactive/` (including `.nojekyll`, `index.html`, `Kapitel 1.html`, `Kapitel 11.html`, `shared/`, `assets/`).
+3. In your repository on GitHub, open **Settings -> Pages -> Build and deployment -> Source** and select **Deploy from a branch -> main / (root)**.
 4. Open the generated `https://<username>.github.io/<repo>/` URL on your phone, tablet, or PC, click **Anmelden / Konto erstellen**, and your solved exercises, notes, flags, homework, SRS flashcards, and Can-Do checkboxes sync automatically across all devices.
