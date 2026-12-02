@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netzwerk neu A2 · Kapitel 1 — Interaktive Ausgabe</title>
+  <link rel="stylesheet" href="shared/app.css" />
+</head>
+<body>
+  <div class="app-shell-wrap">
+    <div class="rail-backdrop" id="railBackdrop"></div>
+    <aside class="app-rail" id="bookSidebar" aria-label="Kapitel-Navigation">
+      <div class="rail-head">
+        <div class="rail-head-top">
+          <a class="back-link" href="index.html"><span id="backLinkIcon"></span> Übersicht</a>
+          <button type="button" class="icon-btn rail-close-btn" id="railCloseBtn" aria-label="Menü schließen"></button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:2px;">
+          <span class="brand-badge">NETZWERK NEU A2</span>
+        </div>
+        <div class="rail-chapter-title">Kapitel 1 · Und was machst du?</div>
+        <div class="rail-chapter-sub">Kursbuch · Übungsbuch · Wortschatz</div>
+      </div>
+
+      <div>
+        <div class="sidebar-label">Arbeitsbereiche</div>
+        <nav class="rail-nav-list" aria-label="Bereiche">
+          <button type="button" class="rail-nav-btn active" data-view="book"><span id="navIcoBook"></span><span>Buch &amp; Übungen</span><span class="rail-nav-count">53</span></button>
+          <button type="button" class="rail-nav-btn" data-view="media"><span id="navIcoMedia"></span><span>Mediathek</span><span class="rail-nav-count">20</span></button>
+          <button type="button" class="rail-nav-btn" data-view="kk"><span id="navIcoKk"></span><span>Kurz &amp; Klar</span></button>
+          <button type="button" class="rail-nav-btn" data-view="vocab"><span id="navIcoVocab"></span><span>Wortschatz</span><span class="rail-nav-count">82</span></button>
+        </nav>
+      </div>
+
+      <div class="rail-book-section" id="railBookSection">
+        <div>
+          <div class="sidebar-label">Ansicht filtern</div>
+          <div class="filter-seg">
+            <button type="button" class="filter-btn active" data-source-filter="ALL">Alles</button>
+            <button type="button" class="filter-btn" data-source-filter="KB">Nur KB</button>
+            <button type="button" class="filter-btn" data-source-filter="ÜB">Nur ÜB</button>
+          </div>
+          <button type="button" class="flag-filter-btn" id="flagFilterBtn">
+            <span class="h-with-ico"><span id="flagFilterIco"></span> Nur Markierte (Flag)</span>
+            <span id="flagFilterCount">0</span>
+          </button>
+          <button type="button" class="hw-filter-btn" id="hwFilterBtn">
+            <span class="h-with-ico"><span id="hwFilterIco"></span> Nur Hausaufgaben</span>
+            <span id="hwFilterCount">0</span>
+          </button>
+        </div>
+
+        <div>
+          <div class="sidebar-label">Lernmodule (KB &amp; ÜB)</div>
+          <div class="mod-list" id="modNavList"></div>
+        </div>
+      </div>
+
+      <div class="quick-refs">
+        <div class="sidebar-label">Nachschlagewerk</div>
+        <button type="button" class="quick-ref-btn" data-open-drawer="grammar-all"><span class="h-with-ico"><span id="refIcoGrammar"></span> Alle Grammatik-Boxen</span><span>4</span></button>
+        <button type="button" class="quick-ref-btn" data-open-drawer="redemittel-all"><span class="h-with-ico"><span id="refIcoRedemittel"></span> Alle Redemittel</span><span>3</span></button>
+        <button type="button" class="quick-ref-btn" data-jump-view="kk"><span class="h-with-ico"><span id="refIcoCanDo"></span> Can-Do Rückblick (R1/R3)</span><span>→</span></button>
+      </div>
+    </aside>
+
+    <div class="workspace-main">
+      <header class="cmd-topbar">
+        <div class="cmd-left">
+          <button type="button" class="icon-btn mobile-sidebar-btn" id="mobileSidebarBtn" aria-label="Navigation öffnen"></button>
+          <button type="button" class="icon-btn focus-toggle-btn" id="focusToggleBtn" title="Fokus-Modus (Seitenleiste ein-/ausblenden)" aria-label="Fokus-Modus umschalten"></button>
+          <div class="cmd-breadcrumb" id="workspaceBreadcrumb">Kapitel 1 · Buch &amp; Übungen</div>
+        </div>
+
+        <div class="quick-search-wrap cmd-search-area">
+          <div class="cmd-search-box">
+            <span class="cmd-search-ico" id="searchLeadIcon"></span>
+            <input type="search" class="quick-search-input" id="taskQuickSearch" placeholder="Übung suchen ..." autocomplete="off" aria-label="Übung direkt suchen oder auswählen" />
+            <span class="cmd-kbd-hint">Ctrl+K</span>
+            <button type="button" class="picker-toggle-btn" id="pickerToggleBtn" title="Liste aller Übungen öffnen"><span id="pickerListIcon"></span> Alle</button>
+          </div>
+          <div class="quick-search-dropdown hidden" id="taskSearchDropdown"></div>
+        </div>
+
+        <div class="cmd-tools">
+          <button type="button" class="exam-toggle-btn" id="examModeBtn" title="Prüfungsmodus: Lösungen ausblenden &amp; Timer nutzen"><span id="examBtnIcon"></span> Prüfung</button>
+          <div class="progress-pill" title="Abgeschlossene Aufgaben in Kapitel 1">
+            <span id="progressText">0 / 53</span>
+            <div class="progress-mini"><div class="progress-mini-fill" id="progressBar"></div></div>
+          </div>
+          <button type="button" class="cloud-pill-btn" id="cloudAuthBtn"></button>
+          <button type="button" class="icon-btn" id="themeToggleBtn" title="Hell / Dunkel wechseln" aria-label="Design umschalten"></button>
+          <button type="button" class="icon-btn" id="settingsBtn" title="Fortschritt sichern / zurücksetzen" aria-label="Einstellungen"></button>
+        </div>
+      </header>
+
+      <main class="workspace-content">
+        <section id="view-book" class="book-layout-inner">
+          <div id="bookMainContent"></div>
+        </section>
+        <section id="view-media" class="hidden"></section>
+        <section id="view-kk" class="hidden"></section>
+        <section id="view-vocab" class="hidden"></section>
+      </main>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="refDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 id="drawerTitle">Referenz</h2>
+      <button type="button" class="icon-btn" id="drawerCloseBtn" aria-label="Schließen"></button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="margin:0;">Fortschritt &amp; Datensicherung</h3>
+        <button type="button" class="icon-btn" id="closeSettingsBtn" aria-label="Schließen"></button>
+      </div>
+      <p style="font-size:13px;color:var(--text-muted);margin-top:0;">
+        Ihr Lernstand (gelöste Übungen, eigene Texte, Lernkarten &amp; Can-Do-Liste) wird automatisch lokal im Browser gespeichert.
+      </p>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="btn-secondary" id="exportJsonBtn">Backup als JSON exportieren</button>
+        <label class="btn-secondary" style="text-align:center;cursor:pointer;">
+          JSON-Backup importieren
+          <input type="file" id="importJsonInput" accept="application/json" style="display:none;" />
+        </label>
+        <button type="button" class="btn-secondary" id="resetProgressBtn" style="color:var(--danger);border-color:var(--danger);">Kapitel 1 komplett zurücksetzen</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox-backdrop" id="imgLightbox" aria-hidden="true">
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="Vergrößerte Ansicht" />
+      <div class="lightbox-cap" id="lightboxCap"></div>
+    </div>
+  </div>
+  <script>
+window.CHAPTER_CONFIG = {
+  nr: 1,
+  title: "Und was machst du?",
+  storageKey: "netzwerk_interactive_kap1_v1",
+  backupName: "netzwerk_neu_a2_kapitel1_backup.json",
+  mediaSubtitle: "7 Kursbuch-Tracks, 10 Übungsbuch-Tracks (mit vollständigen Transkripten) & 3 Video-Szenen der Netzwerk-WG",
+  kbAudioTitle: "Kursbuch Audio-Tracks (KB 1.1 – 1.7)",
+  kbAudioSub: "Original Klett Audios direkt integriert · Klick auf Transkript-Zeile liest vor",
+  ubAudioTitle: "Übungsbuch Audio-Tracks (ÜB 1.1 – 1.10)",
+  ubAudioSub: "ÜB 1.1 nutzt automatische deutsche Sprachausgabe (MP3 ab ÜB 1.2 vorhanden)",
+  videoTitle: "🎬 Die Netzwerk-WG · Alle 3 Video-Szenen (KB S. 16)",
+  kkSub: "Alle Strukturen und Wendungen aus Kursbuch S. 17 & Übungsbuch R1/R3 auf einen Blick",
+  vocabSub: "Offizielle Wortliste (KB S. 17 / Kapitelwortschatz)",
+  canDoItems: [
+    { id: "c1", txt: "Ich kann mich und andere Personen ausführlich vorstellen (Name, Herkunft, Wohnort, Familie, Beruf, Freizeit)." },
+    { id: "c2", txt: "Ich kann über Vergangenes berichten und das Perfekt mit „haben“ und „sein“ (inkl. trennbarer/nicht trennbarer Verben) richtig bilden." },
+    { id: "c3", txt: "Ich kann Besitz und Zugehörigkeit mit dem Genitiv bei Namen („Julias Bruder“, „Max’ Hobby“) ausdrücken." },
+    { id: "c4", txt: "Ich kann Informationen und Gründe mit einem Nebensatz mit „weil“ (Verb am Ende) geben." },
+    { id: "c5", txt: "Ich kann mich telefonisch oder per SMS verabreden, Vorschläge annehmen oder freundlich absagen." },
+    { id: "c6", txt: "Ich kann einem Hörtext oder einer Restaurant-Homepage (z. B. „lichtlos“) wichtige Detailinformationen entnehmen." }
+  ]
+};
+// ============================================================================
+// NETZWERK NEU A2 · KAPITEL 1 — UNIFIED INTERACTIVE DATA STORE
+// Sources unified: KB + ÜB + Audios (KB/ÜB) + Videos + Transcripts + Keys + Vocab
+// ============================================================================
+
+const AUDIO_TRACKS = {
+  "kb_1_1": {
+    id: "kb_1_1", code: "KB 1.1", title: "Marie stellt sich vor (KB 2a)",
+    src: "assets/audio/NWn_A2_KB_Audio_1-001.mp3",
+    transcript: [
+      { sp: "", txt: "Hallo, ich heiße Marie. Also, meine Familie ist ziemlich groß. Ich habe drei Schwestern und einen Bruder. In meiner Freizeit will ich mich entspannen. Ich spiele Gitarre, das ist mein Hobby. Und ich liebe Bücher und lese sehr viel. Manchmal lese ich auch ein Buch auf Englisch. Ich habe auch Spanisch in der Schule gelernt, aber das habe ich alles vergessen. Ich spreche nur Deutsch und Englisch." }
+    ]
+  },
+  "kb_1_2": {
+    id: "kb_1_2", code: "KB 1.2", title: "Was hat Greta letztes Jahr gemacht? (KB 4c)",
+    src: "assets/audio/NWn_A2_KB_Audio_1-002.mp3",
+    transcript: [
+      { sp: "", txt: "Ach ja, es ist viel passiert. Letztes Jahr habe ich zum Beispiel meinen Freund kennengelernt. Eine Freundin von mir hatte Geburtstag und hat eine Party gefeiert. Da habe ich Jan zum ersten Mal getroffen. Wir haben den ganzen Abend geredet und getanzt. Na ja, und dann haben wir uns gleich am nächsten Tag wiedergesehen. Und seitdem treffen wir uns fast jeden Tag." },
+      { sp: "", txt: "Im Sommer sind wir zusammen für eine Woche in die Berge gefahren. Dort sind wir jeden Tag gewandert, das hat mir gut gefallen. Mein Job ist oft stressig und im Urlaub habe ich mich richtig ausgeruht." },
+      { sp: "", txt: "Hm, was noch ...? Ach ja, ich mache ja viel Sport. Ich gehe ins Fitness-Studio und jogge viel. Und letztes Jahr bin ich zum ersten Mal einen Marathon gelaufen. Ich hab' natürlich nicht gewonnen, aber das Mitmachen war toll." },
+      { sp: "", txt: "Und ich war letztes Jahr zum ersten Mal in Berlin! Ich bin mit einer Freundin gefahren und wir haben viele Sehenswürdigkeiten besichtigt. Geschlafen haben wir in einer Jugendherberge, so war es nicht so teuer. Mal sehen, welche Reisen ich dieses Jahr mache." }
+    ]
+  },
+  "kb_1_3": {
+    id: "kb_1_3", code: "KB 1.3", title: "Aussprache ch: wie ich vs. wie acht (KB 5a)",
+    src: "assets/audio/NWn_A2_KB_Audio_1-003.mp3",
+    transcript: [
+      { sp: "", txt: "1. Tochter · 2. machen · 3. echt · 4. möchten · 5. nach · 6. nicht · 7. Kirche · 8. besuchen" }
+    ]
+  },
+  "kb_1_4": {
+    id: "kb_1_4", code: "KB 1.4", title: "Aussprache ch: Kontrollübung (KB 5b)",
+    src: "assets/audio/NWn_A2_KB_Audio_1-004.mp3",
+    transcript: [
+      { sp: "ch wie ich", txt: "durch – sprechen – manchmal – vielleicht – Bücher" },
+      { sp: "ch wie acht", txt: "Wochenende – Sprache – Hochzeit – Buch – kochen" }
+    ]
+  },
+  "kb_1_5": {
+    id: "kb_1_5", code: "KB 1.5", title: "Gut gesagt: Kurzformen in Nachrichten (KB 6b)",
+    src: "assets/audio/NWn_A2_KB_Audio_1-005.mp3",
+    transcript: [
+      { sp: "", txt: "Das mache ich. → Mach ich." },
+      { sp: "", txt: "Ich komme gern. → Komme gern." },
+      { sp: "", txt: "Ich habe dich lang nicht gesehen. → Lang nicht gesehen." },
+      { sp: "", txt: "Es ist alles da. → Alles da." }
+    ]
+  },
+  "kb_1_6": {
+    id: "kb_1_6", code: "KB 1.6", title: "Leas Anruf bei Ben: Verabredung (KB 8a–b)",
+    src: "assets/audio/NWn_A2_KB_Audio_1-006.mp3",
+    transcript: [
+      { sp: "Lea", txt: "Hallo Lea!" },
+      { sp: "Ben", txt: "Hi Ben. Wie war dein Urlaub?" },
+      { sp: "Lea", txt: "Schön, aber viel zu kurz, leider. Und wie geht's deinem Vater?" },
+      { sp: "Ben", txt: "Er war richtig krank. Aber jetzt geht es ihm wieder ein bisschen besser." },
+      { sp: "Lea", txt: "Das ist gut. Und wie geht's dir?" },
+      { sp: "Ben", txt: "Alles okay. Du, ich möchte dich mal wieder sehen. Dann musst du mir von deinem Urlaub erzählen. Gehen wir zusammen essen? Vielleicht am Wochenende?" },
+      { sp: "Lea", txt: "Oh ja, gern." },
+      { sp: "Ben", txt: "Hast du am Samstagabend Zeit?" },
+      { sp: "Lea", txt: "Schade, da geht es leider nicht, weil ich zu einem Konzert gehe. Ich habe Tickets für Felix Jaehn in der „TonHalle“." },
+      { sp: "Ben", txt: "Cool! Und am Sonntag? Geht es da? Wir können zum Brunch gehen, ins „Central“ am Karlsplatz. Hast du Lust?" },
+      { sp: "Lea", txt: "Das ist eine gute Idee. Wann möchtest du dort sein?" },
+      { sp: "Ben", txt: "So um elf, geht das?" },
+      { sp: "Lea", txt: "Geht es auch ein bisschen später? Dann kann ich am Vormittag noch schwimmen." },
+      { sp: "Ben", txt: "Ist zwölf Uhr gut?" },
+      { sp: "Lea", txt: "Ja, das passt. Dann sehen wir uns am Sonntag im „Central“." },
+      { sp: "Ben", txt: "Ja, genau, am Sonntag um 12. Das ist doch super." },
+      { sp: "Lea", txt: "Ich freue mich. Ciao, Lea." },
+      { sp: "Ben", txt: "Ciao." }
+    ]
+  },
+  "kb_1_7": {
+    id: "kb_1_7", code: "KB 1.7", title: "Nele & Gloria über das Restaurant „lichtlos“ (KB 9a)",
+    src: "assets/audio/NWn_A2_KB_Audio_1-007.mp3",
+    transcript: [
+      { sp: "Nele", txt: "Hast du es auch schon gehört, Gloria? In der Vorstadt gibt es ein neues Lokal, das „lichtlos“. Man kann dort Kaffee trinken und auch essen, aber es ist total dunkel, ohne Licht, eben lichtlos." },
+      { sp: "Gloria", txt: "Warst du schon dort, Nele?" },
+      { sp: "Nele", txt: "Nein, aber ein paar Freunde von mir. Es hat ihnen super gefallen. Man isst und trinkt, aber man sieht nichts dabei, gar nichts. Ich möchte da auch gern mal hingehen. Kommst du mit?" },
+      { sp: "Gloria", txt: "Ich weiß nicht, ich finde das ziemlich komisch: Plötzlich ist das Licht aus." },
+      { sp: "Nele", txt: "Nein, nein, da ist es immer dunkel. Komm, das wird spannend!" },
+      { sp: "Gloria", txt: "Und wie findet man seinen Platz?" },
+      { sp: "Nele", txt: "Die Kellnerinnen und Kellner nehmen dich an der Hand und bringen dich zum Tisch." },
+      { sp: "Gloria", txt: "Und wie bestellt man? Man kann ja keine Speisekarte lesen." },
+      { sp: "Nele", txt: "Das macht man beim Eingang, an der Rezeption. Dort bezahlt man auch nach dem Essen." },
+      { sp: "Gloria", txt: "Aber Essen ohne Licht, das ist schon komisch. Da kann man das Essen auf dem Teller gar nicht finden. Das sieht bestimmt dumm aus." },
+      { sp: "Nele", txt: "Das macht doch nichts, du siehst nichts, aber alle anderen sehen auch nichts. Ich finde das interessant. Man muss da ganz anders aufpassen. Das möchte ich erleben." },
+      { sp: "Gloria", txt: "Wann willst du denn da hin?" },
+      { sp: "Nele", txt: "Vielleicht am Freitag in zwei Wochen. Hast du am 22. Zeit?" },
+      { sp: "Gloria", txt: "Moment, am Freitag ... am 22. ... Ja, das geht. Wir können auch Ole und Simon fragen. Vielleicht kommen sie auch mit." },
+      { sp: "Nele", txt: "Das ist eine gute Idee. Ich reserviere uns gleich mal einen Tisch ..." }
+    ]
+  },
+  "ub_1_1": {
+    id: "ub_1_1", code: "ÜB 1.1", title: "Gespräch 1: Im Kino gewesen (ÜB 4f A)",
+    src: "assets/audio/NWn_A2_UeB_Audio_1-001.mp3",
+    transcript: [
+      { sp: "A", txt: "Hey, wo wart ihr gestern?" },
+      { sp: "B", txt: "Wir waren im Kino. Meine Kollegin hat den Film empfohlen. Sie findet ihn so toll." },
+      { sp: "A", txt: "Und, hat euch der Film auch gefallen?" },
+      { sp: "C", txt: "Ja, er war ganz gut." },
+      { sp: "A", txt: "Und wo sind Maike und Leo?" },
+      { sp: "B", txt: "Ich weiß es nicht. Sie hat mir nichts von ihren Plänen erzählt." }
+    ]
+  },
+  "ub_1_2": {
+    id: "ub_1_2", code: "ÜB 1.2", title: "Gespräch 2: Marathon & Joggen (ÜB 4f B)",
+    src: "assets/audio/NWn_A2_UeB_Audio_1-002.mp3",
+    transcript: [
+      { sp: "A", txt: "Letztes Jahr habe ich am Marathon teilgenommen. Vielleicht mache ich das dieses Jahr wieder." },
+      { sp: "B", txt: "Echt? Vielleicht mache ich mit. Ich habe ja auch diesen Sommer mit dem Joggen angefangen. Aber heute bin ich zu müde. Lenny hat mich heute auch schon um 6 Uhr mit dem Auto abgeholt. Wir hatten einen Termin in Stuttgart." },
+      { sp: "A", txt: "Das ist wirklich früh." }
+    ]
+  },
+  "ub_1_3": {
+    id: "ub_1_3", code: "ÜB 1.3", title: "Satzmelodie & Position 1 im Hauptsatz (ÜB 5b)",
+    src: "assets/audio/NWn_A2_UeB_Audio_1-003.mp3",
+    transcript: [
+      { sp: "", txt: "1. Manchmal möchte ich am Wochenende nur ein Buch lesen." },
+      { sp: "", txt: "2. Vielleicht besuche ich im Sommer einen Sprachkurs." },
+      { sp: "", txt: "3. Letztes Jahr war ich auf acht Hochzeiten." },
+      { sp: "", txt: "4. Kochen wir am Mittwoch zusammen?" }
+    ]
+  },
+  "ub_1_4": {
+    id: "ub_1_4", code: "ÜB 1.4", title: "Gespräch 1: Warum kannst du nicht kommen? (ÜB 7a)",
+    src: "assets/audio/NWn_A2_UeB_Audio_1-004.mp3",
+    transcript: [
+      { sp: "A", txt: "Warum kannst du denn heute nicht kommen?" },
+      { sp: "B", txt: "Ich habe einen Termin vergessen, da muss ich jetzt noch hin." },
+      { sp: "A", txt: "Und danach?" },
+      { sp: "B", txt: "Das dauert bestimmt drei Stunden, leider. Das ist dann sicher zu spät fürs Kino." },
+      { sp: "A", txt: "Schade. Dann gehe ich mit Monika allein." },
+      { sp: "B", txt: "Gute Idee. Aber wir können uns ja am Samstag treffen, hast du da Zeit?" },
+      { sp: "A", txt: "Ja, gern, dann machen wir das." }
+    ]
+  },
+  "ub_1_5": {
+    id: "ub_1_5", code: "ÜB 1.5", title: "Gespräch 2: Mathe lernen mit Vera (ÜB 7a)",
+    src: "assets/audio/NWn_A2_UeB_Audio_1-005.mp3",
+    transcript: [
+      { sp: "Tina", txt: "Vera, kannst du mit mir zusammen Mathe lernen?" },
+      { sp: "Vera", txt: "Du bist doch so gut in Mathe, Tina! Was kann ich dir denn da helfen?" },
+      { sp: "Tina", txt: "Aber ich war doch krank." },
+      { sp: "Vera", txt: "Also, ich kann dir gern meine Sachen zeigen. Du kannst das bestimmt gleich." },
+      { sp: "Tina", txt: "Mal sehen. Wir können ja sonst auch Arno fragen." }
+    ]
+  },
+  "ub_1_6": {
+    id: "ub_1_6", code: "ÜB 1.6", title: "Gespräch 3: Keine Wanderschuhe (ÜB 7a)",
+    src: "assets/audio/NWn_A2_UeB_Audio_1-006.mp3",
+    transcript: [
+      { sp: "A", txt: "Kommst du morgen mit zum Wandern?" },
+      { sp: "B", txt: "Ich glaube, ich kann nicht." },
+      { sp: "A", txt: "Warum denn nicht, hast du keine Zeit?" },
+      { sp: "B", txt: "Doch, und Lust habe ich eigentlich auch." },
+      { sp: "A", txt: "Was ist denn das Problem?" },
+      { sp: "B", txt: "Ich habe keine Wanderschuhe." },
+      { sp: "A", txt: "Mhm. Welche Schuhgröße hast du denn? Vielleicht passen die dir ja ..." }
+    ]
+  },
+  "ub_1_7": {
+    id: "ub_1_7", code: "ÜB 1.7", title: "Warum-Fragen zum Anhören & Antworten (ÜB 7f)",
+    src: "assets/audio/NWn_A2_UeB_Audio_1-007.mp3",
+    transcript: [
+      { sp: "", txt: "Warum kommst du nicht zu dem Treffen?" },
+      { sp: "", txt: "Warum gehst du nicht mit uns ins Kino?" },
+      { sp: "", txt: "Warum hast du so viel Kuchen gekauft?" },
+      { sp: "", txt: "Warum bist du so müde?" },
+      { sp: "", txt: "Warum hast du heute keine Zeit?" }
+    ]
+  },
+  "ub_1_8": {
+    id: "ub_1_8", code: "ÜB 1.8", title: "Gespräch 1: Verabredung fürs Museum (ÜB 8a)",
+    src: "assets/audio/NWn_A2_UeB_Audio_1-008.mp3",
+    transcript: [
+      { sp: "A", txt: "Ich gehe morgen ins Museum. Kommst du mit?" },
+      { sp: "B", txt: "Schade, das geht leider nicht. Morgen bin ich bei meinen Eltern." },
+      { sp: "A", txt: "Wir können auch am Wochenende zusammen gehen." },
+      { sp: "B", txt: "Oh ja, gern. Und wann möchtest du gehen? Samstag oder Sonntag?" },
+      { sp: "A", txt: "Samstag ist super. Am Nachmittag, so um drei Uhr?" },
+      { sp: "B", txt: "Ja, das finde ich gut." }
+    ]
+  },
+  "ub_1_9": {
+    id: "ub_1_9", code: "ÜB 1.9", title: "Gespräch 2: Verabredung zur Radtour (ÜB 8a)",
+    src: "assets/audio/NWn_A2_UeB_Audio_1-009.mp3",
+    transcript: [
+      { sp: "A", txt: "Ich möchte am Freitag eine Radtour machen. Hast du auch Lust?" },
+      { sp: "B", txt: "Da kann ich leider nicht, weil ich arbeiten muss." },
+      { sp: "A", txt: "Und am Samstag? So um 11 Uhr?" },
+      { sp: "B", txt: "Geht es auch ein bisschen später? Vielleicht so um 14 Uhr?" },
+      { sp: "A", txt: "Ja, klar. Nachmittags geht auch." },
+      { sp: "B", txt: "Super, dann komm' ich gern mit." }
+    ]
+  },
+  "ub_1_10": {
+    id: "ub_1_10", code: "ÜB 1.10", title: "Rückblick: Ein Ausflug am Samstag (ÜB R2)",
+    src: "assets/audio/NWn_A2_UeB_Audio_1-010.mp3",
+    transcript: [
+      { sp: "A", txt: "Und dann habe ich am Samstag noch einen Ausflug gemacht." },
+      { sp: "B", txt: "Wer ist denn mitgefahren?" },
+      { sp: "A", txt: "Niemand, Maria hatte leider keine Zeit. Ich habe morgens den Zug genommen und bin in die Berge gefahren." },
+      { sp: "B", txt: "Und was hast du da gemacht?" },
+      { sp: "A", txt: "Erst bin ich ein bisschen gewandert und dann war ich am See. Dort habe ich mich ausgeruht. Das war echt schön. Um fünf Uhr bin ich dann zurückgefahren." },
+      { sp: "B", txt: "Ah, hattest du noch Pläne für den Abend?" },
+      { sp: "A", txt: "Ja, ich habe Maria getroffen. Wir sind zusammen essen gegangen und danach sogar noch tanzen." },
+      { sp: "B", txt: "Das klingt ja schön." },
+      { sp: "A", txt: "Ja, war es auch. Das nächste Mal kommst du einfach mit." }
+    ]
+  }
+};
+
+const VIDEO_SCENES = [
+  {
+    id: "vid_1", nr: "Szene 1", title: "Das sind wir.", ref: "KB 11",
+    lines: [
+      { sp: "Erzähler", txt: "Das ist die Netzwerk-WG. Anna, Bea, Luca und Max wohnen zusammen in München." },
+      { sp: "Bea", txt: "Bea kommt aus Berlin und arbeitet bei einer Produktionsfirma. Sie arbeitet hinter der Kamera. Bea klettert gern." },
+      { sp: "Max", txt: "Max studiert in München und hat viele Jobs. Er möchte Lehrer werden. Er hilft seinen Freunden gern, manchmal kommt er auch zu spät. Max geht gern wandern und spielt gern Computerspiele." },
+      { sp: "Luca", txt: "Luca kommt aus München und arbeitet als Krankenpfleger in einem Krankenhaus. Er muss auch nachts arbeiten und ist deshalb oft müde. In seiner Freizeit geht Luca gern schwimmen." },
+      { sp: "Anna", txt: "Anna kommt aus Hannover und ist neu in München. Sie macht ein Praktikum in einem Ingenieurbüro. Anna schwimmt auch gern und geht gern wandern." }
+    ]
+  },
+  {
+    id: "vid_2", nr: "Szene 2", title: "Wir haben etwas mitgebracht.", ref: "KB 12",
+    lines: [
+      { sp: "Max", txt: "So, Wurst. Mhm, Schinken. Käse ... und Brot." },
+      { sp: "Anna", txt: "Mmm! Der Käse sieht sehr lecker aus! Ach, in den Bergen war es so schön." },
+      { sp: "Max", txt: "Mir hat der Kaffee am Morgen vor der Hütte am besten gefallen ..." },
+      { sp: "Anna", txt: "Ja, und so viel Natur, einfach super!" },
+      { sp: "Max & Bea", txt: "Hey! — Hallo. — Hi!" },
+      { sp: "Anna", txt: "Hallo, Bea! Schön, dass du auch wieder da bist!" },
+      { sp: "Bea", txt: "Und, wie war es bei euch?" },
+      { sp: "Anna", txt: "Super, sehr gemütlich." },
+      { sp: "Max", txt: "Und bei dir in Bremen? Du hast ja tolle Fotos geschickt." },
+      { sp: "Bea", txt: "Es war herrlich. Ich kann euch nachher noch mehr Fotos zeigen. Ich hab' was mitgebracht." },
+      { sp: "Bea", txt: "Oh, wow, ihr habt ja auch einiges mitgebracht. Also, ich habe hier: Bremer Kluten, Tee, Bremer Knüppel. Ähm, das ist typisches Brot aus Bremen: Kaffeebrot. Und noch Knipp!" },
+      { sp: "Max", txt: "Was ist denn das??? Das sieht ja komisch aus." },
+      { sp: "Anna", txt: "Wow, so viel zu essen! Das schaffen wir ja gar nicht ..." },
+      { sp: "Bea", txt: "Wir können doch ein bayerisch-bremisches Spezialitäten-Essen machen!" },
+      { sp: "Anna", txt: "Ja, super Idee. Wir können auch noch ein paar Freunde einladen. Was haltet ihr davon?" },
+      { sp: "Max", txt: "Ja, cool! Machen wir am Samstag einen Brunch?" },
+      { sp: "Bea", txt: "Ja, gerne. Um 11 Uhr?" },
+      { sp: "Anna", txt: "Super! Komm, wir rufen Luca an!" }
+    ]
+  },
+  {
+    id: "vid_3", nr: "Szene 3", title: "Lecker!", ref: "KB 13",
+    lines: [
+      { sp: "Luca", txt: "Ich hab' noch einen Salat gekauft. Willst du den Salat waschen, bitte?" },
+      { sp: "Bea", txt: "Ja, klar, mach' ich." },
+      { sp: "Anna", txt: "Oh, Hilfe, so viele Sachen. Wo ... Wie sollen wir das hinstellen?" },
+      { sp: "Luca", txt: "Moment. Ich hab' eine Idee: Die süßen Sachen stellen wir erst mal hier hin. Also die Nachspeisen." },
+      { sp: "Anna", txt: "Kannst du noch Gläser auf den Tisch stellen?" },
+      { sp: "Luca", txt: "Ja, mach ich! Und könntest du das Besteck noch hinlegen?" },
+      { sp: "Freundin", txt: "Ich bin zu früh. Kann ich was helfen?" },
+      { sp: "Anna", txt: "Nein, danke, alles klar. Wir sind fast fertig." },
+      { sp: "Freundin", txt: "Das sieht ja lecker aus. Was ist das?" },
+      { sp: "Anna", txt: "Bremer Knipp." },
+      { sp: "Freundin", txt: "Hm, riecht nach Fleisch. Und was ist das?" },
+      { sp: "Anna", txt: "Probier doch mal." },
+      { sp: "Freundin", txt: "Mh, scharf!" },
+      { sp: "Max", txt: "Hallo! Schön, dass ihr da seid!" },
+      { sp: "Freundin", txt: "Das ist ja lecker. ... Mh, super süß!" }
+    ]
+  }
+];
+
+const GRAMMAR_CARDS = {
+  genitiv: {
+    id: "genitiv", title: "Genitiv: Name + s", subtitle: "Besitz / Zugehörigkeit bei Eigennamen (KB 3b, S. 17)",
+    headers: ["mit von", "Genitiv (Name + s vor dem Nomen)"],
+    rows: [
+      ["die Schwester von Julia", "Julias Schwester"],
+      ["die Freunde von Lilly", "Lillys Freunde"],
+      ["die Freundin von Jonas", "Jonas’ Freundin (Apostroph!)"],
+      ["die Kollegin von Frau Weiß", "Frau Weiß’ Kollegin"],
+      ["der Bruder von Max / Liz", "Max’ Bruder / Liz’ Freund"]
+    ],
+    notes: [
+      "Der Name im Genitiv steht <strong>ohne Artikel vor dem Nomen</strong>: <em>Julias Schwester</em>.",
+      "Endet der Name auf <strong>-s, -ß, -x oder -z</strong>, setzt man nur ein <strong>Apostroph (’)</strong>: <em>Jonas’ Freundin, Alex’ Freundin</em>."
+    ]
+  },
+  perfekt: {
+    id: "perfekt", title: "Perfekt: Satzklammer & Partizip II", subtitle: "Über Vergangenes berichten (KB 4a, S. 17)",
+    headers: ["Verbgruppe", "Regel für Partizip II", "Beispiele"],
+    rows: [
+      ["Regelmäßige Verben", "ge... (e)t", "er hat gelernt · sie hat geheiratet · er hat gewohnt"],
+      ["Verben auf -ieren", "...t (kein ge-!)", "hat studiert · hat organisiert · hat diskutiert · ist passiert"],
+      ["Unregelmäßige Verben", "ge...en", "hat gefunden · hat geschrieben · hat geholfen · hat getroffen"],
+      ["Trennbare Verben", "Präfix + ge...t/en", "hat weitergesucht · hat kennengelernt · ist umgezogen · hat teilgenommen"],
+      ["Nicht trennbare Verben", "Präfix + ...t/en (kein ge-!)", "hat beendet · hat besucht · hat gefallen · hat bekommen · hat verstanden"]
+    ],
+    notes: [
+      "<strong>Satzklammer:</strong> <em>haben / sein</em> (konjugiert) steht auf Position 2, das <strong>Partizip II</strong> steht ganz am Satzende.",
+      "<strong>Untrennbare Präfixe (kein ge-):</strong> <em>be-, emp-, ent-, er-, ge-, ver-, zer-</em>."
+    ]
+  },
+  perfekt_sein: {
+    id: "perfekt_sein", title: "Perfekt mit sein vs. haben", subtitle: "Bewegung / Zustandswechsel A → B (KB S. 17, ÜB 4d)",
+    headers: ["Hilfsverb", "Wann?", "Beispiele"],
+    rows: [
+      ["sein", "Bewegung (A → B) / Ortswechsel", "ist gereist · ist geflogen · ist gekommen · ist zurückgefahren · ist umgezogen"],
+      ["sein (Ausnahmen!)", "spezielle Zustandsverben", "ist geblieben (zu Hause geblieben) · ist passiert · ist gewesen"],
+      ["haben", "alle anderen Verben & reflexive Verben", "hat gelernt · hat sich ausgeruht · hat getroffen · hat gehabt"]
+    ],
+    notes: [
+      "Merksatz: <strong>bleiben</strong> und <strong>passieren</strong> drücken zwar keine Ortsveränderung aus, bilden das Perfekt aber immer mit <strong>sein</strong>!"
+    ]
+  },
+  weil: {
+    id: "weil", title: "Nebensatz mit weil vs. denn", subtitle: "Etwas begründen (KB 7a–b, S. 17, ÜB 7g)",
+    headers: ["Struktur", "Verb-Position", "Beispiel"],
+    rows: [
+      ["Nebensatz mit weil", "konjugiertes Verb steht ganz am ENDE", "Lea kann nicht kommen, weil sie ihren Vater besucht."],
+      ["weil + Modalverb/Perfekt", "konjugiertes Hilfsverb/Modalverb am ENDE", "Felix kommt gern, weil er Ben lang nicht gesehen hat."],
+      ["weil + trennbares Verb", "NICHT getrennt! Verb komplett am ENDE", "Ben ist glücklich, weil Marvin seinen Hund mitbringt."],
+      ["Hauptsatz mit denn", "Position 0 → konjugiertes Verb auf Pos. 2", "Ich möchte gern ins Kino, denn ich will den Film sehen."]
+    ],
+    notes: [
+      "Auf Fragen mit <strong>Warum?</strong> antwortet man im Gespräch oft direkt mit einem <em>weil</em>-Satz: <em>„Weil ich für die Uni lernen muss.“</em>"
+    ]
+  }
+};
+
+const REDEMITTEL_CARDS = {
+  vorstellen: {
+    id: "vorstellen", title: "Sich und andere vorstellen (KB S. 17)",
+    groups: [
+      { h: "Herkunft & Wohnort", list: ["Ich komme aus ... / Ich lebe jetzt in ...", "Auf dem Land leben / Im Stadtzentrum wohnen / in einem Apartment leben"] },
+      { h: "Familie & Beruf", list: ["Meine Eltern / Mein Bruder / Meine Schwester ...", "Ich bin verheiratet / geschieden / ledig. / Ich habe ... Kinder.", "Ich habe eine Ausbildung zum/zur ... gemacht. / Ich arbeite als ... / Ich studiere ..."] },
+      { h: "Freizeit & Sprachen", list: ["In der Freizeit mache / gehe / spiele ... ich ... / Ich ... gern.", "Ich spreche Deutsch / Englisch fließend. / Ich habe ... gelernt."] }
+    ]
+  },
+  verabreden: {
+    id: "verabreden", title: "Sich verabreden (KB 8b, S. 17)",
+    groups: [
+      { h: "Etwas vorschlagen", list: ["Gehen wir zusammen ...?", "Ich möchte ... Hast du auch Lust?", "Ich gehe ... Kommst du mit?", "Hast du am/um ... Zeit?"] },
+      { h: "Zusagen", list: ["Das ist eine gute Idee.", "Oh ja, gern.", "Einverstanden. / Ja, das passt."] },
+      { h: "Absagen", list: ["Ich möchte gern, aber ...", "Schade, da geht es leider nicht.", "Da kann ich leider nicht, weil ..."] },
+      { h: "Nachfragen", list: ["Wann möchtest du ...?", "Wann / Um wie viel Uhr geht es los?", "Geht es auch (ein bisschen) früher/später?", "Kann ich ... mitbringen?"] }
+    ]
+  },
+  kurzformen: {
+    id: "kurzformen", title: "Gut gesagt: Kurzformen in Nachrichten (KB 6b, S. 12)",
+    groups: [
+      { h: "Kurz & locker schreiben / sprechen", list: ["Das mache ich. → Mach ich.", "Ich komme gern. → Komme gern.", "Ich habe dich lang nicht gesehen. → Lang nicht gesehen.", "Es ist alles da. → Alles da."] }
+    ]
+  }
+};
+
+// ============================================================================
+// MODULES & INTERACTIVE TASKS (KURSBUCH + ÜBUNGSBUCH UNIFIED)
+// ============================================================================
+
+const MOD1 = {
+  id: "mod1",
+  short: "1. Sich vorstellen",
+  title: "Teil A · Los geht's! Sich vorstellen (KB S. 8–9 · ÜB S. 6–7)",
+  sub: "Porträts, Hörverstehen Marie & alle Übungsbuch-Aufgaben 1a–2 einzeln",
+  tasks: [
+    {
+      id: "kb_1b", source: "KB", badge: "KB 1a–b", title: "Fünf Porträts lesen & Themen zuordnen",
+      redemittelId: "vorstellen",
+      instruction: "Lesen Sie die fünf Porträts (A–E) und ordnen Sie die Themen 1–5 den passenden Personen zu.",
+      type: "book-two-col",
+      stimulusHtml: `
+        <div class="portrait-grid">
+          <div class="portrait-card"><img class="portrait-photo zoomable-img" src="assets/kap1/kb_1a_ben.jpg" alt="Ben" /><strong>A · Ben</strong><p>Eltern Rentner auf dem Land · Bruder &amp; Schwester · Bruder geschieden, hat eine süße Tochter · selbst noch keine Kinder, später gern.</p></div>
+          <div class="portrait-card"><img class="portrait-photo zoomable-img" src="assets/kap1/kb_1a_marie.jpg" alt="Marie" /><strong>B · Marie</strong><p>Nach der Schule Ausbildung gemacht · arbeitet als Bankkauffrau · nette Kollegen, Arbeit macht Spaß · vielleicht noch Studium an der Uni.</p></div>
+          <div class="portrait-card"><img class="portrait-photo zoomable-img" src="assets/kap1/kb_1a_matteo.jpg" alt="Matteo" /><strong>C · Matteo</strong><p>Mutter aus Österreich, Vater in Italien geboren · zwei Muttersprachen (Italienisch &amp; Deutsch fließend) · Englisch gelernt, Französisch ein bisschen.</p></div>
+          <div class="portrait-card"><img class="portrait-photo zoomable-img" src="assets/kap1/kb_1a_jonas.jpg" alt="Jonas" /><strong>D · Jonas</strong><p>Aus Basel, lebt jetzt in Zürich · Apartment im Stadtzentrum mit Freundin zusammen renoviert · klein, aber schön · manchmal laut und stressig.</p></div>
+          <div class="portrait-card"><img class="portrait-photo zoomable-img" src="assets/kap1/kb_1a_julia.jpg" alt="Julia" /><strong>E · Julia</strong><p>Trifft gern Freundinnen/Freunde (kochen, Restaurant) · Sport: Basketball &amp; reiten (Eltern haben ein Pferd) · am Wochenende auf dem Sofa ein Buch lesen.</p></div>
+        </div>`,
+      options: ["A", "B", "C", "D", "E"],
+      rightCol: [
+        { k: "A", txt: "Ben" },
+        { k: "B", txt: "Marie" },
+        { k: "C", txt: "Matteo" },
+        { k: "D", txt: "Jonas" },
+        { k: "E", txt: "Julia" }
+      ],
+      items: [
+        { q: "1. Sprachen", ans: "C" },
+        { q: "2. Beruf", ans: "B" },
+        { q: "3. Familie", ans: "A" },
+        { q: "4. Freizeit", ans: "E" },
+        { q: "5. Wohnen", ans: "D" }
+      ],
+      solutionText: "KB 1b: 1C (Matteo), 2B (Marie), 3A (Ben), 4E (Julia), 5D (Jonas)."
+    },
+    {
+      id: "kb_2a", source: "KB", badge: "KB 2a · 🎧 1.1", title: "Hören: Was sagt Marie über die Themen?",
+      audioId: "kb_1_1",
+      instruction: "Hören Sie Track 1.1 und wählen Sie aus, was Marie zu jedem Punkt sagt (oder wo sie keine Angabe macht).",
+      type: "choice",
+      items: [
+        { q: "Familie:", opts: ["ziemlich groß: 3 Schwestern und 1 Bruder", "Einzelkind", "keine Information"], ans: "ziemlich groß: 3 Schwestern und 1 Bruder" },
+        { q: "Wohnen:", opts: ["in einer WG in Hamburg", "auf dem Land", "keine Information"], ans: "keine Information" },
+        { q: "Beruf:", opts: ["Bankkauffrau", "Studentin", "keine Information"], ans: "keine Information" },
+        { q: "Freizeit:", opts: ["entspannen, Gitarre spielen und viel lesen", "Basketball und reiten", "keine Information"], ans: "entspannen, Gitarre spielen und viel lesen" },
+        { q: "Sprachen:", opts: ["Deutsch & Englisch (Spanisch vergessen)", "Deutsch, Englisch & Spanisch fließend", "keine Information"], ans: "Deutsch & Englisch (Spanisch vergessen)" }
+      ],
+      solutionText: "KB 2a: Familie (3 Schwestern, 1 Bruder) · Wohnen (–) · Beruf (–) · Freizeit (entspannen, Gitarre, lesen) · Sprachen (Deutsch & Englisch; Spanisch vergessen)."
+    },
+    {
+      id: "ub_1a", source: "ÜB", badge: "ÜB 1a", title: "Was passt zusammen? Ordnen Sie zu.",
+      images: [{ src: "assets/kap1/ub_1a_friends.jpg", caption: "ÜB 1a · Sich vorstellen", size: "sm" }],
+      instruction: "Ordnen Sie die Fragen 1–5 den passenden Antworten A–E zu.",
+      type: "book-two-col",
+      options: ["A", "B", "C", "D", "E"],
+      rightCol: [
+        { k: "A", txt: "Ich mache gern Sport und ich lese gern." },
+        { k: "B", txt: "Ich bin Ingenieurin." },
+        { k: "C", txt: "Ich lebe seit drei Jahren in Stuttgart." },
+        { k: "D", txt: "Ich heiße Valeria García Rodríguez." },
+        { k: "E", txt: "Aus Spanien." }
+      ],
+      items: [
+        { q: "1. Wie heißen Sie?", ans: "D" },
+        { q: "2. Woher kommen Sie?", ans: "E" },
+        { q: "3. Wo wohnen Sie?", ans: "C" },
+        { q: "4. Was machen Sie beruflich?", ans: "B" },
+        { q: "5. Was machen Sie in Ihrer Freizeit?", ans: "A" }
+      ],
+      solutionText: "ÜB 1a: 1D, 2E, 3C, 4B, 5A."
+    },
+    {
+      id: "ub_1b", source: "ÜB", badge: "ÜB 1b", title: "Gleiche oder ähnliche Bedeutung? Ordnen Sie zu.",
+      instruction: "Verbinden Sie die Ausdrücke 1–4 mit den synonymen Satzanfängen A–D.",
+      type: "book-two-col",
+      options: ["A", "B", "C", "D"],
+      rightCol: [
+        { k: "A", txt: "Von Beruf bin ich ..." },
+        { k: "B", txt: "Meine Hobbys sind ..." },
+        { k: "C", txt: "Mein Name ist ..." },
+        { k: "D", txt: "Ich lebe in ..." }
+      ],
+      items: [
+        { q: "1. Ich heiße ...", ans: "C" },
+        { q: "2. Ich wohne in ...", ans: "D" },
+        { q: "3. Ich arbeite als ...", ans: "A" },
+        { q: "4. In meiner Freizeit ... ich gern ...", ans: "B" }
+      ],
+      solutionText: "ÜB 1b: 1C, 2D, 3A, 4B."
+    },
+    {
+      id: "ub_1c", source: "ÜB", badge: "ÜB 1c", title: "Welches Verb passt wo? Notieren Sie.",
+      instruction: "Ergänzen Sie alle 8 Ausdrücke mit den Verben aus dem Wortkasten (mehrere Möglichkeiten erlaubt).",
+      type: "book-pair-2col",
+      wordBank: ["wohnen", "sprechen", "machen", "studieren", "treffen", "leben", "haben", "arbeiten"],
+      items: [
+        { pre: "1. an der Uni ", post: "", ans: "studieren", alt: ["arbeiten", "leben"] },
+        { pre: "2. auf dem Land ", post: "", ans: "leben", alt: ["wohnen", "arbeiten"] },
+        { pre: "3. Englisch ", post: "", ans: "sprechen", alt: ["studieren"] },
+        { pre: "4. Freunde ", post: "", ans: "treffen", alt: ["haben"] },
+        { pre: "5. in einem Büro ", post: "", ans: "arbeiten", alt: [] },
+        { pre: "6. in einem Apartment ", post: "", ans: "wohnen", alt: ["leben"] },
+        { pre: "7. eine Ausbildung ", post: "", ans: "machen", alt: ["haben"] },
+        { pre: "8. Kinder ", post: "", ans: "haben", alt: [] }
+      ],
+      solutionText: "ÜB 1c: 1. studieren/arbeiten · 2. leben/wohnen · 3. sprechen · 4. treffen/haben · 5. arbeiten · 6. wohnen/leben · 7. machen/haben · 8. haben."
+    },
+    {
+      id: "ub_1d", source: "ÜB", badge: "ÜB 1d", title: "Welches Wort passt nicht? + Oberbegriffe",
+      instruction: "Klicken Sie in jeder Reihe das unpassende Wort an (durchstreichen) und notieren Sie den Oberbegriff.",
+      type: "book-odd-one",
+      wordBank: ["die Sprache", "wohnen", "die Freizeit", "der Beruf"],
+      exampleRow: { num: "1.", words: ["die Eltern", "der Bruder", "die Tochter", "die Schwester", "der Freund"], odd: "der Freund", cat: "die Familie" },
+      items: [
+        { num: "2.", words: ["das Büro", "die Ausbildung", "die Wohnung", "arbeiten", "die Kollegen"], oddAns: "die Wohnung", catAns: "der Beruf" },
+        { num: "3.", words: ["die Muttersprache", "verheiratet", "lernen", "fließend", "die Fremdsprache"], oddAns: "verheiratet", catAns: "die Sprache" },
+        { num: "4.", words: ["die Arbeit", "das Wochenende", "das Hobby", "der Sport", "die Freunde"], oddAns: "die Arbeit", catAns: "die Freizeit" },
+        { num: "5.", words: ["das Apartment", "die Miete", "renovieren", "das Zentrum", "die Schule"], oddAns: "die Schule", catAns: "wohnen" }
+      ],
+      solutionText: "ÜB 1d: 2. die Wohnung → der Beruf · 3. verheiratet → die Sprache · 4. die Arbeit → die Freizeit · 5. die Schule → wohnen."
+    },
+    {
+      id: "ub_1e", source: "ÜB", badge: "ÜB 1e", title: "Ergänzen Sie Wörter aus 1d.",
+      instruction: "Lesen Sie den zusammenhängenden Text und füllen Sie die Lücken (1)–(7) direkt im Absatz aus.",
+      type: "book-flow",
+      wordBank: ["Ausbildung", "arbeite", "Beruf", "Kollegen", "Sport", "Freunde", "Freizeit"],
+      sideImg: { src: "assets/kap1/ub_1e_basketball.jpg", caption: "Basketball spielen in der Freizeit" },
+      flowParts: [
+        "Ich habe eine ", { blank: 0, num: "(1)" }, " zum Elektriker gemacht und ", { blank: 1, num: "(2)" },
+        " jetzt in einer Firma im Zentrum. Mein ", { blank: 2, num: "(3)" }, " macht mir Spaß und meine ",
+        { blank: 3, num: "(4)" }, " sind auch sehr nett. Nach der Arbeit mache ich gern ", { blank: 4, num: "(5)" },
+        ", zum Beispiel Basketball oder Fußball spielen. Im Sommer treffe ich auch gern meine ",
+        { blank: 5, num: "(6)" }, " am See. Wir haben viel Spaß in der ", { blank: 6, num: "(7)" }, "."
+      ],
+      items: [
+        { ans: "Ausbildung" },
+        { ans: "arbeite" },
+        { ans: "Beruf" },
+        { ans: "Kollegen" },
+        { ans: "Sport" },
+        { ans: "Freunde" },
+        { ans: "Freizeit" }
+      ],
+      solutionText: "ÜB 1e: 1. Ausbildung · 2. arbeite · 3. Beruf · 4. Kollegen · 5. Sport · 6. Freunde · 7. Freizeit."
+    },
+    {
+      id: "ub_2", source: "ÜB", badge: "ÜB 2", title: "Schreiben: Neue Kursteilnehmer vorstellen (Mail an Kadir)",
+      images: [{ src: "assets/kap1/ub_2_profiles.jpg", caption: "Lara Martinelli (18), Wayan Taslim (25) & Daria Jalowy (23)" }],
+      instruction: "Beschreiben Sie Kadir in einer Mail die drei neuen Teilnehmerinnen und Teilnehmer mithilfe der Steckbriefe.",
+      type: "writing",
+      promptText: "Lieber Kadir,\nich hoffe, es geht dir gut. Du bist ja jetzt nicht mehr im Sprachkurs, sehr schade! Es sind ein paar nette Leute gekommen, zum Beispiel Lara. Sie kommt aus ...",
+      solutionText: "Musterlösung (ÜB 2): ... zum Beispiel Lara. Sie kommt aus Italien, aus Rom. Sie studiert Politik in Bozen. Sie spricht Italienisch, Englisch und Deutsch. Ihr Hobby ist Basketball und sie geht gern ins Kino.\nWayan ist auch sehr nett. Er kommt aus Indonesien, aus Jakarta. Er hat eine Ausbildung zum Hotelfachmann gemacht und arbeitet jetzt im Hotel „Zur Rose“ in Berlin. Er spricht Indonesisch, Englisch und Deutsch und reist und kocht gern.\nDaria kommt aus Polen, aus Warschau. Sie ist Therapeutin von Beruf, spricht Polnisch, Englisch, Spanisch und Deutsch und liebt Bücher!"
+    }
+  ]
+};
+
+const MOD2 = {
+  id: "mod2",
+  short: "2. Vergangenes & Perfekt",
+  title: "Teil B · Und was hast du gemacht? (KB S. 10–11 · ÜB S. 7–11)",
+  sub: "Julia & Jonas, Genitiv (Name + s), Perfekt mit haben/sein & Aussprache ch",
+  tasks: [
+    {
+      id: "kb_3a", source: "KB", badge: "KB 3a", title: "Das letzte Jahr: Überschriften zu Julia & Jonas wählen",
+      grammarId: "genitiv",
+      instruction: "Lesen Sie beide Texte und wählen Sie die passende Überschrift (A–D). Zwei Überschriften passen nicht.",
+      type: "book-two-col",
+      options: ["A", "B", "C", "D"],
+      rightCol: [
+        { k: "A", txt: "Meine Hochzeit in Spanien" },
+        { k: "B", txt: "Leben und studieren in Zürich" },
+        { k: "C", txt: "Prüfung, Urlaub und ein Fest" },
+        { k: "D", txt: "Allein in der Stadt" }
+      ],
+      stimulusHtml: `
+        <div class="two-col-ref">
+          <div class="bk-clearfix">
+            <img class="bk-inline-portrait left zoomable-img" src="assets/kap1/kb_3a_julia.jpg" alt="Julia (KB 3a)" />
+            <strong>Julia:</strong> Ausbildung zur Augenoptikerin beendet · im Juni Prüfungen geschrieben &amp; gute Noten bekommen · mit Freundin Lilly nach Spanien geflogen (Auto gemietet, 3 Wochen gereist, Lillys Freunde in Madrid besucht) · im August Hochzeit der Schwester organisiert &amp; gefeiert.
+          </div>
+          <div class="bk-clearfix">
+            <img class="bk-inline-portrait right zoomable-img" src="assets/kap1/kb_3a_jonas.jpg" alt="Jonas (KB 3a)" />
+            <strong>Jonas:</strong> letztes Jahr umgezogen nach Zürich · Biologie-Studium im Herbst angefangen · Apartment im Zentrum gefunden · Freundin ist von Bern nach Zürich nachgekommen (studiert Mathe, wohnen jetzt zusammen) · neue Leute kennengelernt &amp; Tennis im Kurs angefangen.
+          </div>
+        </div>`,
+      items: [
+        { q: "1. Text Julia — Überschrift:", ans: "C" },
+        { q: "2. Text Jonas — Überschrift:", ans: "B" }
+      ],
+      solutionText: "KB 3a: Julia = C (Prüfung, Urlaub und ein Fest) · Jonas = B (Leben und studieren in Zürich)."
+    },
+    {
+      id: "kb_3c", source: "KB", badge: "KB 3c", title: "Wer hat was gemacht? Ergänzen Sie.",
+      grammarId: "genitiv",
+      instruction: "Notieren Sie die passenden Namen (mit Genitiv -s / Apostroph, wo nötig).",
+      type: "book-pair-2col",
+      items: [
+        { pre: "1. ", post: " hat sein Studium begonnen.", ans: "Jonas" },
+        { pre: "2. ", post: " ist durch Spanien gereist.", ans: "Julia" },
+        { pre: "3. ", post: " hat eine Wohnung gesucht.", ans: "Jonas" },
+        { pre: "4. ", post: " hat in Spanien gewohnt.", ans: "Lilly", alt: ["Julias Freundin"] },
+        { pre: "5. ", post: " hat ihre Ausbildung abgeschlossen.", ans: "Julia" },
+        { pre: "6. ", post: " ist von Bern nach Zürich gezogen.", ans: "Jonas' Freundin", alt: ["Jonas’ Freundin", "seine Freundin"] },
+        { pre: "7. ", post: " hat im Sommer geheiratet.", ans: "Julias Schwester" },
+        { pre: "8. ", post: " hat ein Hobby gefunden.", ans: "Jonas" }
+      ],
+      solutionText: "KB 3c: 1. Jonas · 2. Julia · 3. Jonas · 4. Lilly / Julias Freundin · 5. Julia · 6. Jonas' Freundin · 7. Julias Schwester · 8. Jonas."
+    },
+    {
+      id: "kb_4a", source: "KB", badge: "KB 4a", title: "Perfekt-Verben aus 3a/3c in die Tabelle eintragen",
+      grammarId: "perfekt",
+      instruction: "Ergänzen Sie die Beispiele aus Text 3a/3c im Perfekt (inkl. haben/sein) in den 6 Feldern.",
+      type: "book-pair-2col",
+      stimulusHtml: `
+        <div class="note-box">
+          <strong>Beispiele aus dem Buch:</strong> regelmäßig ohne Präfix: <em>passieren – ist passiert / lernen – hat gelernt</em> · nicht trennbar: <em>beenden – hat beendet</em> · unregelmäßig: <em>schreiben – hat geschrieben</em>
+        </div>`,
+      items: [
+        { pre: "regelmäßig (ohne Präfix): mieten → ", post: "", ans: "hat gemietet" },
+        { pre: "regelmäßig (trennbar): weitersuchen → ", post: "", ans: "hat weitergesucht" },
+        { pre: "regelmäßig (trennbar): kennenlernen → ", post: "", ans: "hat kennengelernt" },
+        { pre: "regelmäßig (nicht trennbar): besuchen → ", post: "", ans: "hat besucht" },
+        { pre: "unregelmäßig (ohne Präfix): schreiben → ", post: "", ans: "hat geschrieben" },
+        { pre: "unregelmäßig (ohne Präfix): fliegen → ", post: "", ans: "ist geflogen" },
+        { pre: "unregelmäßig (trennbar): umziehen → ", post: "", ans: "ist umgezogen" },
+        { pre: "unregelmäßig (trennbar): anfangen → ", post: "", ans: "hat angefangen" },
+        { pre: "unregelmäßig (nicht trennbar): bekommen → ", post: "", ans: "hat bekommen" },
+        { pre: "unregelmäßig (nicht trennbar): gefallen → ", post: "", ans: "hat gefallen" }
+      ],
+      solutionText: "KB 4a:\n• regelmäßig: gelernt, gelebt, gemietet, geheiratet, organisiert, gefeiert, gewohnt | weitergesucht, kennengelernt | besucht, beendet\n• unregelmäßig: geschrieben, geflogen, gefahren, gekommen, gefunden | umgezogen, angefangen, teilgenommen | bekommen, gefallen."
+    },
+    {
+      id: "kb_4c", source: "KB", badge: "KB 4c · 🎧 1.2", title: "Was hat Greta letztes Jahr gemacht?",
+      grammarId: "perfekt", audioId: "kb_1_2",
+      images: [{ src: "assets/kap1/kb_4c_bilder.jpg", caption: "KB 4c · Bilder A–D zu Gretas letztem Jahr" }],
+      instruction: "Hören Sie Track 1.2 und tragen Sie die Reihenfolge (1–4) unter den Bildern A–D ein.",
+      type: "book-horizontal",
+      options: ["1", "2", "3", "4"],
+      items: [
+        { label: "Bild A (Wandern)", ans: "2" },
+        { label: "Bild B (Berlin)", ans: "4" },
+        { label: "Bild C (Party / Jan)", ans: "1" },
+        { label: "Bild D (Marathon)", ans: "3" }
+      ],
+      solutionText: "KB 4c: A2 · B4 · C1 · D3."
+    },
+    {
+      id: "kb_5a", source: "KB", badge: "KB 5a · 🎧 1.3", title: "Aussprache ch: wie ich oder wie acht?",
+      audioId: "kb_1_3",
+      instruction: "Hören Sie Track 1.3 und kreuzen Sie für jedes Wort an: ch wie ich oder ch wie acht.",
+      type: "book-matrix",
+      rowsLabel: ["wie ich", "wie acht"],
+      cols: [
+        { label: "1. Tochter", ans: "wie acht" },
+        { label: "2. machen", ans: "wie acht" },
+        { label: "3. echt", ans: "wie ich" },
+        { label: "4. möchten", ans: "wie ich" },
+        { label: "5. nach", ans: "wie acht" },
+        { label: "6. nicht", ans: "wie ich" },
+        { label: "7. Kirche", ans: "wie ich" },
+        { label: "8. besuchen", ans: "wie acht" }
+      ],
+      items: [
+        { ans: "wie acht" }, { ans: "wie acht" }, { ans: "wie ich" }, { ans: "wie ich" },
+        { ans: "wie acht" }, { ans: "wie ich" }, { ans: "wie ich" }, { ans: "wie acht" }
+      ],
+      solutionText: "KB 5a: wie ich: 3. echt, 4. möchten, 6. nicht, 7. Kirche · wie acht: 1. Tochter, 2. machen, 5. nach, 8. besuchen."
+    },
+    {
+      id: "kb_5b", source: "KB", badge: "KB 5b · 🎧 1.4", title: "Wörter nach Aussprache (ch) sortieren",
+      audioId: "kb_1_4",
+      instruction: "Ordnen Sie alle 10 Wörter zu („wie ich“ oder „wie acht“) und hören Sie dann Track 1.4 zur Kontrolle.",
+      type: "book-matrix",
+      rowsLabel: ["wie ich", "wie acht"],
+      cols: [
+        { label: "durch", ans: "wie ich" },
+        { label: "Wochenende", ans: "wie acht" },
+        { label: "sprechen", ans: "wie ich" },
+        { label: "manchmal", ans: "wie acht" },
+        { label: "Sprache", ans: "wie acht" },
+        { label: "Hochzeit", ans: "wie acht" },
+        { label: "Buch", ans: "wie acht" },
+        { label: "vielleicht", ans: "wie ich" },
+        { label: "kochen", ans: "wie acht" },
+        { label: "Bücher", ans: "wie ich" }
+      ],
+      items: [
+        { ans: "wie ich" }, { ans: "wie acht" }, { ans: "wie ich" }, { ans: "wie acht" }, { ans: "wie acht" },
+        { ans: "wie acht" }, { ans: "wie acht" }, { ans: "wie ich" }, { ans: "wie acht" }, { ans: "wie ich" }
+      ],
+      solutionText: "KB 5b: Regel: nach a, o, u, au → wie acht (Wochenende, manchmal, Sprache, Hochzeit, Buch, kochen); sonst → wie ich (durch, sprechen, vielleicht, Bücher)."
+    },
+    {
+      id: "ub_3a", source: "ÜB", badge: "ÜB 3a", title: "Artikel und passendes Verb ergänzen",
+      instruction: "Ergänzen Sie den bestimmten Artikel (der/die/das) und ein passendes Verb im Infinitiv.",
+      type: "book-double-blank",
+      exampleLine: "1. die Prüfung : schreiben",
+      items: [
+        { num: "2.", mid: "Note :", ans1: "die", ans2: "bekommen", alt2: ["schreiben", "haben"] },
+        { num: "3.", mid: "Fest :", ans1: "das", ans2: "organisieren", alt2: ["feiern"] },
+        { num: "4.", mid: "Studium :", ans1: "das", ans2: "anfangen", alt2: ["beginnen", "abschließen", "beenden"] },
+        { num: "5.", mid: "Wohnung :", ans1: "die", ans2: "finden", alt2: ["suchen", "mieten"] },
+        { num: "6.", mid: "Leute :", ans1: "die", ans2: "kennenlernen", alt2: ["treffen"] }
+      ],
+      solutionText: "ÜB 3a: 2. die Note: bekommen · 3. das Fest: organisieren/feiern · 4. das Studium: anfangen · 5. die Wohnung: finden/suchen · 6. die Leute: kennenlernen."
+    },
+    {
+      id: "ub_3b", source: "ÜB", badge: "ÜB 3b", title: "Genitiv: Schreiben Sie wie im Beispiel.",
+      grammarId: "genitiv",
+      sideImg: { src: "assets/kap1/ub_3b_siblings.jpg", caption: "ÜB 3b · Mias Mutter" },
+      instruction: "Formen Sie den Genitiv mit -s bzw. Apostroph (’ nach -s, -ß, -x, -z).",
+      type: "book-pair-2col",
+      exampleLine: "1. die Mutter von Mia → Mias Mutter",
+      items: [
+        { pre: "2. der Beruf von Felix → ", post: "", ans: "Felix' Beruf", alt: ["Felix’ Beruf"] },
+        { pre: "3. die Kinder von Noah → ", post: "", ans: "Noahs Kinder" },
+        { pre: "4. das Auto von Frau Strauß → ", post: "", ans: "Frau Strauß' Auto", alt: ["Frau Strauß’ Auto"] },
+        { pre: "5. die Geschwister von Moritz → ", post: "", ans: "Moritz' Geschwister", alt: ["Moritz’ Geschwister"] },
+        { pre: "6. die Reise von Juri → ", post: "", ans: "Juris Reise" }
+      ],
+      solutionText: "ÜB 3b: 2. Felix' Beruf · 3. Noahs Kinder · 4. Frau Strauß' Auto · 5. Moritz' Geschwister · 6. Juris Reise."
+    },
+    {
+      id: "ub_3c", source: "ÜB", badge: "ÜB 3c", title: "Wer macht das? Ergänzen Sie die Sätze.",
+      grammarId: "genitiv",
+      instruction: "Lesen Sie die vier Sprechblasen (Agnes, Alex, Lorenz, Helene) und ergänzen Sie die Genitiv-Subjekte.",
+      type: "book-pair-2col",
+      stimulusHtml: `
+        <div class="portrait-grid">
+          <div class="portrait-card"><strong>Agnes</strong><p>„Mein Bruder ist nach Brasilien gezogen.“</p></div>
+          <div class="portrait-card"><strong>Alex</strong><p>„Meine Freundin hat eine Stelle in einem Restaurant gefunden.“</p></div>
+          <div class="portrait-card"><strong>Lorenz</strong><p>„Meine Schwester hat ihr Architektur-Studium in Berlin begonnen.“</p></div>
+          <div class="portrait-card"><strong>Helene</strong><p>„Mein Freund hat seine Ausbildung beendet.“</p></div>
+        </div>`,
+      items: [
+        { pre: "1. ", post: " arbeitet in einem Restaurant.", ans: "Alex' Freundin", alt: ["Alex’ Freundin"] },
+        { pre: "2. ", post: " ist mit der Ausbildung fertig.", ans: "Helenes Freund" },
+        { pre: "3. ", post: " wohnt jetzt in Brasilien.", ans: "Agnes' Bruder", alt: ["Agnes’ Bruder"] },
+        { pre: "4. ", post: " studiert Architektur in Berlin.", ans: "Lorenz' Schwester", alt: ["Lorenz’ Schwester"] }
+      ],
+      solutionText: "ÜB 3c: 1. Alex' Freundin · 2. Helenes Freund · 3. Agnes' Bruder · 4. Lorenz' Schwester."
+    },
+    {
+      id: "ub_4a", source: "ÜB", badge: "ÜB 4a", title: "Perfekt – regelmäßige Verben: Sätze schreiben",
+      grammarId: "perfekt",
+      instruction: "Bilden Sie ganze Sätze im Perfekt nach dem Beispiel.",
+      type: "cloze",
+      exampleLine: "1. Olivia / in einem Hotel / arbeiten → Olivia hat in einem Hotel gearbeitet.",
+      items: [
+        { pre: "2. Mein Nachbar / in Spanien / einen Sprachkurs / machen → ", post: "", ans: "Mein Nachbar hat in Spanien einen Sprachkurs gemacht." },
+        { pre: "3. Cem / eine neue Stelle / suchen → ", post: "", ans: "Cem hat eine neue Stelle gesucht." },
+        { pre: "4. Tarik / viel für die Uni / lernen → ", post: "", ans: "Tarik hat viel für die Uni gelernt." },
+        { pre: "5. Meine Schwester / einen Computer / kaufen → ", post: "", ans: "Meine Schwester hat einen Computer gekauft." },
+        { pre: "6. Pietro und Anna / im Sommer / heiraten → ", post: "", ans: "Pietro und Anna haben im Sommer geheiratet." }
+      ],
+      solutionText: "ÜB 4a: 2. Mein Nachbar hat in Spanien einen Sprachkurs gemacht. 3. Cem hat eine neue Stelle gesucht. 4. Tarik hat viel für die Uni gelernt. 5. Meine Schwester hat einen Computer gekauft. 6. Pietro und Anna haben im Sommer geheiratet."
+    },
+    {
+      id: "ub_4b", source: "ÜB", badge: "ÜB 4b", title: "Perfekt – Verben auf -ieren",
+      grammarId: "perfekt",
+      instruction: "Ergänzen Sie das Partizip II der Verben auf -ieren (ohne ge-).",
+      type: "cloze",
+      items: [
+        { pre: "1. studieren: Jakob und Rica haben in Innsbruck ", post: ".", ans: "studiert" },
+        { pre: "2. diskutieren: In den Uni-Kursen haben sie immer viel ", post: ".", ans: "diskutiert" },
+        { pre: "3. fotografieren: Sie haben oft die Stadt und die Berge ", post: ".", ans: "fotografiert" },
+        { pre: "4. organisieren: Zum Abschluss haben sie ein Fest ", post: ".", ans: "organisiert" }
+      ],
+      solutionText: "ÜB 4b: 1. studiert · 2. diskutiert · 3. fotografiert · 4. organisiert."
+    },
+    {
+      id: "ub_4c", source: "ÜB", badge: "ÜB 4c", title: "Perfekt – unregelmäßige Verben (Kolumbien)",
+      grammarId: "perfekt",
+      instruction: "Ergänzen Sie das Partizip II direkt im Fließtext (Wortkasten oben).",
+      type: "book-flow",
+      wordBank: ["schlafen", "helfen", "fahren", "sehen", "essen", "treffen", "sprechen", "finden"],
+      sideImg: { src: "assets/kap1/ub_4c_colombia.jpg", caption: "Praktikum in Kolumbien" },
+      flowParts: [
+        "Letztes Jahr habe ich für drei Monate ein Praktikum in Kolumbien gemacht. Ich habe viele nette Leute ",
+        { blank: 0, num: "(1)" }, ". Ich spreche nicht so gut Spanisch, also habe ich fast immer Englisch ",
+        { blank: 1, num: "(2)" }, ". Aber das war kein Problem. Nach dem Praktikum bin ich noch für zwei Wochen mit dem Bus und dem Zug durch das Land ",
+        { blank: 2, num: "(3)" }, ". So habe ich noch viele Orte ",
+        { blank: 3, num: "(4)" }, ". Manchmal war es chaotisch und ich habe den Bahnhof nicht ",
+        { blank: 4, num: "(5)" }, ". Aber dann haben mir immer Leute ",
+        { blank: 5, num: "(6)" }, ". Ich habe in Pensionen ",
+        { blank: 6, num: "(7)" }, ". Die waren nicht so teuer. Das Essen war auch sehr lecker. Ich habe so viel Obst ",
+        { blank: 7, num: "(8)" }, ". Das ist viel besser als bei uns. Es scheint ja auch mehr die Sonne."
+      ],
+      items: [
+        { ans: "getroffen" }, { ans: "gesprochen" }, { ans: "gefahren" }, { ans: "gesehen" },
+        { ans: "gefunden" }, { ans: "geholfen" }, { ans: "geschlafen" }, { ans: "gegessen" }
+      ],
+      solutionText: "ÜB 4c: 1. getroffen · 2. gesprochen · 3. gefahren · 4. gesehen · 5. gefunden · 6. geholfen · 7. geschlafen · 8. gegessen."
+    },
+    {
+      id: "ub_4d", source: "ÜB", badge: "ÜB 4d", title: "Perfekt mit haben oder sein? Kreuzen Sie an.",
+      grammarId: "perfekt_sein",
+      instruction: "Wählen Sie direkt im Gespräch die richtige Form von haben oder sein.",
+      type: "book-inline-choice",
+      sideImg: { src: "assets/kap1/ub_4d_friends.jpg", caption: "Treffen nach dem Asien-Urlaub" },
+      dialogueLines: [
+        { sp: "○", parts: ["Hey, wie geht’s? (1) Ich ", { pick: 0, opts: ["habe", "bin"] }, " dich ja lange nicht gesehen!"] },
+        { sp: "●", parts: ["Gut, danke! Und dir? (2) Was ", { pick: 1, opts: ["hast", "bist"] }, " du in den letzten Monaten gemacht? Ah, du warst in Asien, richtig?"] },
+        { sp: "○", parts: ["(3) Ja, genau, ich ", { pick: 2, opts: ["habe", "bin"] }, " mit Sophie nach Vietnam geflogen. (4) Dort ", { pick: 3, opts: ["haben", "sind"] }, " wir dann durch das ganze Land gefahren. Das war sehr interessant."] },
+        { sp: "●", parts: ["Klingt toll. (5) Und wie lange ", { pick: 4, opts: ["habt", "seid"] }, " ihr dort geblieben?"] },
+        { sp: "○", parts: ["Zwei Monate. (6) Vor vier Wochen ", { pick: 5, opts: ["haben", "sind"] }, " wir zurückgekommen. Und was war bei dir los?"] },
+        { sp: "●", parts: ["(7) Also, ich ", { pick: 6, opts: ["habe", "bin"] }, " ja lange eine neue Arbeit gesucht. (8) Vor einem Monat ", { pick: 7, opts: ["habe", "bin"] }, " ich dann auch endlich eine Stelle bei einer Firma im Zentrum gefunden."] },
+        { sp: "○", parts: ["Ah, gut! Und gefällt es dir dort?"] },
+        { sp: "●", parts: ["Ja, sehr. Ich muss jetzt mit dem Bus fahren. (9) Vorher ", { pick: 8, opts: ["habe", "bin"] }, " ich immer zu Fuß gegangen. Aber die Arbeit macht Spaß."] },
+        { sp: "○", parts: ["Cool. (10) Du, Emil ", { pick: 9, opts: ["hat", "ist"] }, " nach Hamburg gezogen. (11) ", { pick: 10, opts: ["Hast", "Bist"] }, " du das gewusst?"] },
+        { sp: "●", parts: ["Nein! Ah, da ist mein Bus. Also, tschüs!"] }
+      ],
+      items: [
+        { ans: "habe" }, { ans: "hast" }, { ans: "bin" }, { ans: "sind" }, { ans: "seid" },
+        { ans: "sind" }, { ans: "habe" }, { ans: "habe" }, { ans: "bin" }, { ans: "ist" }, { ans: "Hast" }
+      ],
+      solutionText: "ÜB 4d: 1. habe · 2. hast · 3. bin · 4. sind · 5. seid · 6. sind · 7. habe · 8. habe · 9. bin · 10. ist · 11. Hast."
+    },
+    {
+      id: "ub_4e", source: "ÜB", badge: "ÜB 4e", title: "Wortschlange: Trennbare vs. untrennbare Verben",
+      grammarId: "perfekt",
+      instruction: "Finden Sie alle Verben in der Wortschlange und ordnen Sie jedes Verb ein (Beispiel: besuchen = untrennbar).",
+      type: "book-matrix",
+      stimulusHtml: `<div class="note-box" style="font-family:monospace;letter-spacing:0.04em;word-break:break-all;">albesucheniworfgefallenmwefcteilnehmenpgsanfangenfewaferzählenmbveinkaufenükgverstehenmnvzurückfahrenineentdeckenneabholennadqempfehlenlhgfernsehen</div>`,
+      rowsLabel: ["trennbares Verb", "untrennbares Verb"],
+      cols: [
+        { label: "gefallen", ans: "untrennbares Verb" },
+        { label: "teilnehmen", ans: "trennbares Verb" },
+        { label: "anfangen", ans: "trennbares Verb" },
+        { label: "erzählen", ans: "untrennbares Verb" },
+        { label: "einkaufen", ans: "trennbares Verb" },
+        { label: "verstehen", ans: "untrennbares Verb" },
+        { label: "zurückfahren", ans: "trennbares Verb" },
+        { label: "entdecken", ans: "untrennbares Verb" },
+        { label: "abholen", ans: "trennbares Verb" },
+        { label: "empfehlen", ans: "untrennbares Verb" },
+        { label: "fernsehen", ans: "trennbares Verb" }
+      ],
+      items: [
+        { ans: "untrennbares Verb" }, { ans: "trennbares Verb" }, { ans: "trennbares Verb" },
+        { ans: "untrennbares Verb" }, { ans: "trennbares Verb" }, { ans: "untrennbares Verb" },
+        { ans: "trennbares Verb" }, { ans: "untrennbares Verb" }, { ans: "trennbares Verb" },
+        { ans: "untrennbares Verb" }, { ans: "trennbares Verb" }
+      ],
+      solutionText: "ÜB 4e: trennbar: teilnehmen, anfangen, einkaufen, zurückfahren, abholen, fernsehen · untrennbar (Beispiel: besuchen): gefallen, erzählen, verstehen, entdecken, empfehlen."
+    },
+    {
+      id: "ub_4f", source: "ÜB", badge: "ÜB 4f · 🎧 1.1–1.2", title: "Gespräche im Perfekt ergänzen & hören",
+      audioId: "ub_1_1", audioId2: "ub_1_2",
+      instruction: "Ergänzen Sie die Verben aus 4e im Perfekt/Präsens und vergleichen Sie mit den Hörtexten 1.1 (A) und 1.2 (B).",
+      type: "book-dialogue",
+      dialogueCols: [
+        {
+          heading: "A · Hören Sie und ergänzen Sie (Track 1.1)",
+          img: { src: "assets/kap1/ub_4f_friends1.jpg", caption: "Gespräch A (Track ÜB 1.1)" },
+          lines: [
+            { sp: "○", parts: ["Hey, wo wart ihr gestern?"] },
+            { sp: "●", parts: ["Wir waren im Kino. Meine Kollegin ", { blank: 0, num: "(1)", cls: "short" }, " den Film ", { blank: 1 }, ". Sie findet ihn so toll."] },
+            { sp: "○", parts: ["Und, ", { blank: 2, num: "(2)", cls: "short" }, " euch der Film auch ", { blank: 3 }, "?"] },
+            { sp: "△", parts: ["Ja, er war ganz gut."] },
+            { sp: "○", parts: ["Und wo sind Maike und Leo?"] },
+            { sp: "●", parts: ["Ich weiß es nicht. Sie ", { blank: 4, num: "(3)", cls: "short" }, " mir nichts von ihren Plänen ", { blank: 5 }, "."] }
+          ]
+        },
+        {
+          heading: "B · Verben aus 4e ergänzen & hören (Track 1.2)",
+          img: { src: "assets/kap1/ub_4f_friends2.jpg", caption: "Gespräch B (Track ÜB 1.2)" },
+          lines: [
+            { sp: "○", parts: ["Letztes Jahr ", { blank: 6, num: "(4)", cls: "short" }, " ich am Marathon ", { blank: 7 }, ". Vielleicht mache ich das dieses Jahr wieder."] },
+            { sp: "●", parts: ["Echt? Vielleicht mache ich mit. Ich ", { blank: 8, num: "(5)", cls: "short" }, " ja auch diesen Sommer mit dem Joggen ", { blank: 9, cls: "short" }, ". Aber heute bin ich zu müde. Lenny ", { blank: 10, num: "(6)", cls: "short" }, " mich heute auch schon um 6 Uhr mit dem Auto ", { blank: 11 }, ". Wir hatten einen Termin in Stuttgart."] },
+            { sp: "○", parts: ["Das ist wirklich früh."] }
+          ]
+        }
+      ],
+      items: [
+        { ans: "hat" }, { ans: "empfohlen" }, { ans: "hat" }, { ans: "gefallen" }, { ans: "haben" }, { ans: "erzählt" },
+        { ans: "habe" }, { ans: "teilgenommen" }, { ans: "fange", alt: ["habe"] }, { ans: "an", alt: ["angefangen"] }, { ans: "hat" }, { ans: "abgeholt" }
+      ],
+      solutionText: "ÜB 4f A: (1) hat ... empfohlen · (2) hat ... gefallen · (3) haben ... erzählt\nÜB 4f B: (4) habe ... teilgenommen · (5) fange ... an (oder: habe ... angefangen) · (6) hat ... abgeholt."
+    },
+    {
+      id: "ub_4g", source: "ÜB", badge: "ÜB 4g", title: "Perfektformen zu den restlichen Verben aus 4e",
+      grammarId: "perfekt",
+      instruction: "Notieren Sie die 3. Person Singular (er/sie + Hilfsverb + Partizip II) wie im Beispiel.",
+      type: "book-pair-2col",
+      exampleLine: "1. besuchen – er/sie hat besucht",
+      items: [
+        { pre: "2. zurückfahren – ", post: "", ans: "er/sie ist zurückgefahren", alt: ["ist zurückgefahren", "er ist zurückgefahren", "sie ist zurückgefahren"] },
+        { pre: "3. einkaufen – ", post: "", ans: "er/sie hat eingekauft", alt: ["hat eingekauft", "er hat eingekauft", "sie hat eingekauft"] },
+        { pre: "4. verstehen – ", post: "", ans: "er/sie hat verstanden", alt: ["hat verstanden", "er hat verstanden", "sie hat verstanden"] },
+        { pre: "5. entdecken – ", post: "", ans: "er/sie hat entdeckt", alt: ["hat entdeckt", "er hat entdeckt", "sie hat entdeckt"] },
+        { pre: "6. fernsehen – ", post: "", ans: "er/sie hat ferngesehen", alt: ["hat ferngesehen", "er hat ferngesehen", "sie hat ferngesehen"] }
+      ],
+      solutionText: "ÜB 4g: 2. er/sie ist zurückgefahren · 3. er/sie hat eingekauft · 4. er/sie hat verstanden · 5. er/sie hat entdeckt · 6. er/sie hat ferngesehen."
+    },
+    {
+      id: "ub_4h", source: "ÜB", badge: "ÜB 4h", title: "Schreiben: Nachricht an Toni über das Wochenende",
+      instruction: "Lesen Sie Tonis Nachricht und schreiben Sie eine kurze Antwort im Perfekt.",
+      type: "writing",
+      promptText: "Nachricht von Toni: „Hallo! Wie geht’s? Wie war dein Wochenende? Schreib doch mal, was du gemacht hast. Liebe Grüße, Toni“",
+      solutionText: "Musterantwort (ÜB 4h): Hallo Toni, danke, mir geht es gut! Am Wochenende war viel los. Am Samstag bin ich lange spazieren gegangen und habe Freunde im Café getroffen. Abends haben wir zusammen gekocht und einen tollen Film gesehen. Und wie war dein Wochenende? Liebe Grüße!"
+    },
+    {
+      id: "ub_5a", source: "ÜB", badge: "ÜB 5a · 🎧 1.3", title: "Aussprache ch in Sätzen markieren & sprechen",
+      audioId: "ub_1_3",
+      instruction: "Bestimmen Sie für die markierten ch-Wörter in den 4 Sätzen: wie ich oder wie acht?",
+      type: "book-matrix",
+      sideImg: { src: "assets/kap1/ub_5a_cooking.jpg", caption: "Satz 4: Kochen wir am Mittwoch zusammen?" },
+      stimulusHtml: `
+        <div class="note-box">
+          1. Manchmal möchte ich am Wochenende nur ein Buch lesen.<br>
+          2. Vielleicht besuche ich im Sommer einen Sprachkurs.<br>
+          3. Letztes Jahr war ich auf acht Hochzeiten.<br>
+          4. Kochen wir am Mittwoch zusammen?
+        </div>`,
+      rowsLabel: ["wie ich", "wie acht"],
+      cols: [
+        { label: "Manchmal (Satz 1)", ans: "wie acht" },
+        { label: "möchte (Satz 1)", ans: "wie ich" },
+        { label: "Buch (Satz 1)", ans: "wie acht" },
+        { label: "Vielleicht (Satz 2)", ans: "wie ich" },
+        { label: "besuche/ich (Satz 2)", ans: "wie ich" },
+        { label: "Sprachkurs (Satz 2)", ans: "wie acht" },
+        { label: "acht / Hochzeiten (Satz 3)", ans: "wie acht" },
+        { label: "Kochen / Mittwoch (Satz 4)", ans: "wie acht" }
+      ],
+      items: [
+        { ans: "wie acht" }, { ans: "wie ich" }, { ans: "wie acht" }, { ans: "wie ich" },
+        { ans: "wie ich" }, { ans: "wie acht" }, { ans: "wie acht" }, { ans: "wie acht" }
+      ],
+      solutionText: "ÜB 5a: wie ich: möchte, ich, vielleicht · wie acht: manchmal, Buch, Sprachkurs, acht, Hochzeiten, kochen, Mittwoch."
+    }
+  ]
+};
+
+const MOD3 = {
+  id: "mod3",
+  short: "3. Verabreden & weil",
+  title: "Teil C · Wollt ihr kommen? (KB S. 12–13 · ÜB S. 11–13)",
+  sub: "Chat-Nachrichten, Nebensatz mit weil vs. denn & Verabredungsgespräche",
+  tasks: [
+    {
+      id: "kb_6b", source: "KB", badge: "KB 6a–b · 🎧 1.5", title: "Bens Einladung & Kurzformen in Nachrichten",
+      audioId: "kb_1_5", redemittelId: "kurzformen",
+      images: [{ src: "assets/kap1/kb_6_oberstdorf.jpg", caption: "KB 6a · Bens Fotos aus Oberstdorf / Allgäu" }],
+      instruction: "Lesen Sie die Nachrichten A–C von Felix, Marvin und Lea und ordnen Sie Bens Antworten 1–3 zu.",
+      type: "book-two-col",
+      options: ["1", "2", "3"],
+      rightCol: [
+        { k: "1", txt: "Aber sicher. Kein Problem. Und bring Taiga mit! 🐶" },
+        { k: "2", txt: "Oh, das ist aber schade. Was ist denn los?" },
+        { k: "3", txt: "Nein. Alles da. Komm einfach." }
+      ],
+      items: [
+        { q: "A · Felix: „Lang nicht gesehen. Komme gern. Kann ich was mitbringen?“", ans: "3" },
+        { q: "B · Marvin: „Ich kann erst später, muss arbeiten. Überstunden! Ist das auch okay?“", ans: "1" },
+        { q: "C · Lea: „Danke für die Einladung. Ich kann leider nicht.“", ans: "2" }
+      ],
+      solutionText: "KB 6a: Ben ist im Allgäu (Oberstdorf) und kauft Spezialitäten (Käse) ein.\nKB 6b: A3 · B1 · C2."
+    },
+    {
+      id: "kb_7a", source: "KB", badge: "KB 7a", title: "Was passt zusammen? (Nebensatz mit weil)",
+      grammarId: "weil",
+      instruction: "Ordnen Sie die Hauptsätze 1–5 den Nebensätzen A–E zu.",
+      type: "book-two-col",
+      options: ["A", "B", "C", "D", "E"],
+      rightCol: [
+        { k: "A", txt: "weil sie ihren Vater besucht." },
+        { k: "B", txt: "weil Ben ihn gern mag." },
+        { k: "C", txt: "weil er arbeiten muss." },
+        { k: "D", txt: "weil er sie zum Essen einladen will." },
+        { k: "E", txt: "weil er Ben lang nicht gesehen hat." }
+      ],
+      items: [
+        { q: "1. Ben schreibt den Freunden, ...", ans: "D" },
+        { q: "2. Felix kommt gern, ...", ans: "E" },
+        { q: "3. Marvin kommt später, ...", ans: "C" },
+        { q: "4. Marvin bringt seinen Hund mit, ...", ans: "B" },
+        { q: "5. Lea kann nicht kommen, ...", ans: "A" }
+      ],
+      solutionText: "KB 7a: 1D · 2E · 3C · 4B · 5A."
+    },
+    {
+      id: "kb_7c", source: "KB", badge: "KB 7c", title: "Sätze zuordnen und mit weil verbinden",
+      grammarId: "weil",
+      instruction: "Verbinden Sie die Sätze 2–6 mit „weil ...“ (Satzende: konjugiertes Verb).",
+      type: "cloze",
+      exampleLine: "1E. Ben lädt seine Freunde ein, weil er wieder da ist.",
+      stimulusHtml: `
+        <div class="note-box">
+          <strong>Auswahl:</strong> A Ben findet ihn süß. · B Er muss lang im Büro bleiben. · C Ben hat genug Essen gekauft. · D Er möchte mit seinen Freunden essen. · F Ihr Vater ist krank.
+        </div>`,
+      items: [
+        { pre: "2. Ben hat viel eingekauft, ", post: ".", ans: "weil er mit seinen Freunden essen möchte" },
+        { pre: "3. Marvin nimmt den Hund mit, ", post: ".", ans: "weil Ben ihn süß findet" },
+        { pre: "4. Marvin kommt erst um acht, ", post: ".", ans: "weil er lang im Büro bleiben muss" },
+        { pre: "5. Lea kann leider nicht kommen, ", post: ".", ans: "weil ihr Vater krank ist" },
+        { pre: "6. Felix bringt nichts mit, ", post: ".", ans: "weil Ben genug Essen gekauft hat" }
+      ],
+      solutionText: "KB 7c: 2D weil er mit seinen Freunden essen möchte · 3A weil Ben ihn süß findet · 4B weil er lang im Büro bleiben muss · 5F weil ihr Vater krank ist · 6C weil Ben genug Essen gekauft hat."
+    },
+    {
+      id: "kb_8ab", source: "KB", badge: "KB 8a–b · 🎧 1.6", title: "Leas Anruf & Redemittel: Sich verabreden",
+      audioId: "kb_1_6", redemittelId: "verabreden",
+      instruction: "Hören Sie Track 1.6 (Lea & Ben) und beantworten Sie die Fragen zu Plan und Redemitteln.",
+      type: "choice",
+      items: [
+        { q: "8a · Was wollen Ben und Lea zusammen machen?", opts: ["Zum Brunch gehen (ins „Central“ am Karlsplatz)", "Auf ein Konzert gehen", "Im Park Fahrrad fahren"], ans: "Zum Brunch gehen (ins „Central“ am Karlsplatz)" },
+        { q: "8a · Wann treffen sie sich?", opts: ["Am Sonntag um 12 Uhr", "Am Samstagabend um 20 Uhr", "Am Montag um 10 Uhr"], ans: "Am Sonntag um 12 Uhr" },
+        { q: "8b · „Schade, da geht es leider nicht.“ — Kategorie?", opts: ["absagen", "zusagen", "etwas vorschlagen"], ans: "absagen" },
+        { q: "8b · „Geht es auch ein bisschen später?“ — Kategorie?", opts: ["nachfragen", "absagen", "zusagen"], ans: "nachfragen" },
+        { q: "8b · „Hast du am/um ... Zeit?“ — Kategorie?", opts: ["etwas vorschlagen", "zusagen", "absagen"], ans: "etwas vorschlagen" }
+      ],
+      solutionText: "KB 8a: Brunch im Central (Sonntag, 12 Uhr), weil sie sich lange nicht gesehen haben.\nKB 8b: vorschlagen · zusagen · absagen · nachfragen."
+    },
+    {
+      id: "ub_6", source: "ÜB", badge: "ÜB 6", title: "Welche Nachrichten passen zusammen? Ordnen Sie zu.",
+      instruction: "Verbinden Sie die Einladungen/Nachrichten 1–3 mit den Antworten A–C.",
+      type: "book-two-col",
+      options: ["A", "B", "C"],
+      rightCol: [
+        { k: "A", txt: "Ja, gerne! Ich bringe einen Salat mit!" },
+        { k: "B", txt: "Oh, das ist aber schade. Was ist denn los?" },
+        { k: "C", txt: "Ich kann heute leider nicht. Morgen Abend?" }
+      ],
+      items: [
+        { q: "1. „Heute Abend 18 Uhr im Stadtcafé?“", ans: "C" },
+        { q: "2. „Pizza essen am Samstag bei mir! Kommt ihr?“", ans: "A" },
+        { q: "3. „Ich kann am Freitag leider nicht.“", ans: "B" }
+      ],
+      solutionText: "ÜB 6: 1C · 2A · 3B."
+    },
+    {
+      id: "ub_7a", source: "ÜB", badge: "ÜB 7a · 🎧 1.4–1.6", title: "Hören Sie die Gespräche. Was ist richtig?",
+      audioId: "ub_1_4",
+      instruction: "Hören Sie die Gespräche ÜB 1.4, 1.5 und 1.6 (in der Mediathek / hier) und kreuzen Sie a, b oder c an.",
+      type: "choice",
+      items: [
+        { q: "1. Der Mann kommt nicht,", opts: ["a · weil er ins Kino geht.", "b · weil er einen Termin hat.", "c · weil er Monika trifft."], ans: "b · weil er einen Termin hat." },
+        { q: "2. Vera soll Tina helfen,", opts: ["a · weil Tina krank war.", "b · weil Vera gut Mathe kann.", "c · weil Arno keine Zeit hat."], ans: "a · weil Tina krank war." },
+        { q: "3. Die Frau geht nicht mit,", opts: ["a · weil sie keine Zeit hat.", "b · weil sie keine Lust hat.", "c · weil sie keine Schuhe hat."], ans: "c · weil sie keine Schuhe hat." }
+      ],
+      solutionText: "ÜB 7a: 1b · 2a · 3c."
+    },
+    {
+      id: "ub_7b", source: "ÜB", badge: "ÜB 7b", title: "Was passt zusammen? Ordnen Sie zu.",
+      instruction: "Ordnen Sie den Sätzen 1–6 die passenden Gründe A–F zu.",
+      type: "book-two-col",
+      options: ["A", "B", "C", "D", "E", "F"],
+      rightCol: [
+        { k: "A", txt: "Dort gibt es viel Platz." },
+        { k: "B", txt: "Sie sind nach Italien gefahren." },
+        { k: "C", txt: "Er muss arbeiten." },
+        { k: "D", txt: "Sein Auto ist kaputt." },
+        { k: "E", txt: "Sie liest gern." },
+        { k: "F", txt: "Sie hat Geburtstag." }
+      ],
+      items: [
+        { q: "1. Lisa lädt ihre Freunde ein.", ans: "F" },
+        { q: "2. Sie feiern im Garten.", ans: "A" },
+        { q: "3. Jan kommt mit dem Fahrrad.", ans: "D" },
+        { q: "4. Mona hat ein Buch gekauft.", ans: "E" },
+        { q: "5. Tarik kann nicht kommen.", ans: "C" },
+        { q: "6. Lisas Eltern sind nicht da.", ans: "B" }
+      ],
+      solutionText: "ÜB 7b: 1F · 2A · 3D · 4E · 5C · 6B."
+    },
+    {
+      id: "ub_7c", source: "ÜB", badge: "ÜB 7c", title: "Verbinden Sie die Sätze aus 7b mit weil.",
+      grammarId: "weil",
+      instruction: "Schreiben Sie zu den Nummern 2–6 den Nebensatz mit „weil ...“ (konjugiertes Verb am Ende!).",
+      type: "cloze",
+      exampleLine: "1. Lisa lädt ihre Freunde ein, weil sie Geburtstag hat.",
+      items: [
+        { pre: "2. Sie feiern im Garten, ", post: ".", ans: "weil es dort viel Platz gibt", alt: ["weil dort viel Platz ist"] },
+        { pre: "3. Jan kommt mit dem Fahrrad, ", post: ".", ans: "weil sein Auto kaputt ist" },
+        { pre: "4. Mona hat ein Buch gekauft, ", post: ".", ans: "weil sie gern liest" },
+        { pre: "5. Tarik kann nicht kommen, ", post: ".", ans: "weil er arbeiten muss" },
+        { pre: "6. Lisas Eltern sind nicht da, ", post: ".", ans: "weil sie nach Italien gefahren sind" }
+      ],
+      solutionText: "ÜB 7c: 2. weil es dort viel Platz gibt · 3. weil sein Auto kaputt ist · 4. weil sie gern liest · 5. weil er arbeiten muss · 6. weil sie nach Italien gefahren sind."
+    },
+    {
+      id: "ub_7d", source: "ÜB", badge: "ÜB 7d", title: "Korrigieren Sie die weil-Sätze.",
+      grammarId: "weil",
+      instruction: "Schreiben Sie den durchgestrichenen Nebensatz 2–6 mit der richtigen Wortstellung neu.",
+      type: "cloze",
+      exampleLine: "1. Ben hat seine Freunde lange nicht gesehen, weil (im Urlaub war er) → weil er im Urlaub war.",
+      items: [
+        { pre: "2. Er war im Allgäu, weil (seine Eltern wohnen dort) → ", post: ".", ans: "weil seine Eltern dort wohnen", alt: ["seine Eltern dort wohnen"] },
+        { pre: "3. Marvin muss arbeiten, weil (ist krank seine Kollegin) → ", post: ".", ans: "weil seine Kollegin krank ist", alt: ["seine Kollegin krank ist"] },
+        { pre: "4. Felix kommt zu spät, weil (ist sein Bus nicht gefahren) → ", post: ".", ans: "weil sein Bus nicht gefahren ist", alt: ["sein Bus nicht gefahren ist"] },
+        { pre: "5. Lea ist müde, weil (hat sie gelernt viel) → ", post: ".", ans: "weil sie viel gelernt hat", alt: ["sie viel gelernt hat"] },
+        { pre: "6. Lea fährt nach Ulm, weil (sie will besuchen ihren Vater) → ", post: ".", ans: "weil sie ihren Vater besuchen will", alt: ["sie ihren Vater besuchen will"] }
+      ],
+      solutionText: "ÜB 7d: 2. weil seine Eltern dort wohnen · 3. weil seine Kollegin krank ist · 4. weil sein Bus nicht gefahren ist · 5. weil sie viel gelernt hat · 6. weil sie ihren Vater besuchen will."
+    },
+    {
+      id: "ub_7ef", source: "ÜB", badge: "ÜB 7e–f · 🎧 1.7", title: "Antworten mit weil schreiben & hören",
+      audioId: "ub_1_7", grammarId: "weil",
+      instruction: "Antworten Sie auf die Warum-Fragen 2–5 mit „Weil ...“ (Stichwort rechts) und üben Sie mit Track 1.7.",
+      type: "cloze",
+      exampleLine: "1. ○ Warum kommst du nicht zu dem Treffen? — ● Weil ich für die Uni lernen muss. (für die Uni lernen müssen)",
+      items: [
+        { pre: "2. ○ Warum gehst du nicht mit uns ins Kino? — ● ", post: " (keine Lust haben)", ans: "Weil ich keine Lust habe.", alt: ["Weil ich keine Lust habe"] },
+        { pre: "3. ○ Warum hast du so viel Kuchen gekauft? — ● ", post: " (meine Freunde einladen wollen)", ans: "Weil ich meine Freunde einladen will.", alt: ["Weil ich meine Freunde einladen möchte.", "Weil ich meine Freunde einladen will", "Weil ich meine Freunde einladen möchte"] },
+        { pre: "4. ○ Warum bist du so müde? — ● ", post: " (nicht gut geschlafen haben)", ans: "Weil ich nicht gut geschlafen habe.", alt: ["Weil ich nicht gut geschlafen habe"] },
+        { pre: "5. ○ Warum hast du heute keine Zeit? — ● ", post: " (eine Präsentation vorbereiten müssen)", ans: "Weil ich eine Präsentation vorbereiten muss.", alt: ["Weil ich eine Präsentation vorbereiten muss"] }
+      ],
+      solutionText: "ÜB 7e: 2. Weil ich keine Lust habe. · 3. Weil ich meine Freunde einladen will. · 4. Weil ich nicht gut geschlafen habe. · 5. Weil ich eine Präsentation vorbereiten muss."
+    },
+    {
+      id: "ub_7g", source: "ÜB", badge: "ÜB 7g", title: "Was passt? Ergänzen Sie weil oder denn.",
+      grammarId: "weil",
+      instruction: "Achten Sie auf die Position des Verbs und wählen Sie direkt im Dialog zwischen weil und denn.",
+      type: "book-inline-choice",
+      sideImg: { src: "assets/kap1/ub_7g_lake.jpg", caption: "Schwimmen gehen oder an den See?" },
+      dialogueLines: [
+        { sp: "○", parts: ["Gehen wir heute schwimmen oder ins Kino?"] },
+        { sp: "●", parts: ["Ich möchte gern ins Kino, (1) ", { pick: 0, opts: ["weil", "denn"] }, " ich endlich den James-Bond-Film sehen will."] },
+        { sp: "○", parts: ["Dann machen wir das und danach gehen wir noch tanzen."] },
+        { sp: "●", parts: ["Ich kann nicht tanzen, (2) ", { pick: 1, opts: ["weil", "denn"] }, " mein Fuß tut total weh."] },
+        { sp: "○", parts: ["Na gut, dann gehen wir ins Café Blume, (3) ", { pick: 2, opts: ["weil", "denn"] }, " da ist der Kuchen gut."] },
+        { sp: "●", parts: ["Ich kann aber erst um sieben, (4) ", { pick: 3, opts: ["weil", "denn"] }, " ich muss bis halb sieben arbeiten."] },
+        { sp: "○", parts: ["Kein Problem. Der Film beginnt erst um zwanzig Uhr."] },
+        { sp: "●", parts: ["Oder gehen wir doch schwimmen, (5) ", { pick: 4, opts: ["weil", "denn"] }, " es heute so warm ist?"] },
+        { sp: "○", parts: ["Okay, dann fahren wir zum See, (6) ", { pick: 5, opts: ["weil", "denn"] }, " das Schwimmbad ist am Abend schon geschlossen."] }
+      ],
+      items: [
+        { ans: "weil" }, { ans: "denn" }, { ans: "denn" }, { ans: "denn" }, { ans: "weil" }, { ans: "denn" }
+      ],
+      solutionText: "ÜB 7g: 1. weil · 2. denn · 3. denn · 4. denn · 5. weil · 6. denn."
+    },
+    {
+      id: "ub_7h", source: "ÜB", badge: "ÜB 7h", title: "Bilder deuten & Begründungen mit weil schreiben",
+      grammarId: "weil",
+      images: [{ src: "assets/kap1/ub_7h_bilder.jpg", caption: "ÜB 7h · Bilder 1–4" }],
+      instruction: "Ordnen Sie die Ausdrücke den Bildern 1–4 zu und ergänzen Sie die weil-Sätze.",
+      type: "cloze",
+      wordBank: ["das Geschäft geschlossen ist", "es sehr regnet", "sie kein Geld hat", "sie keinen Ball haben"],
+      items: [
+        { pre: "1. Lisa kann nicht einkaufen, weil ", post: ".", ans: "das Geschäft geschlossen ist" },
+        { pre: "2. Ben will nicht joggen, weil ", post: ".", ans: "es sehr regnet" },
+        { pre: "3. Felicia kann nicht bezahlen, weil ", post: ".", ans: "sie kein Geld hat" },
+        { pre: "4. Die Freunde können nicht Fußball spielen, weil ", post: ".", ans: "sie keinen Ball haben" }
+      ],
+      solutionText: "ÜB 7h: 1. das Geschäft geschlossen ist · 2. es sehr regnet · 3. sie kein Geld hat · 4. sie keinen Ball haben."
+    },
+    {
+      id: "ub_8a", source: "ÜB", badge: "ÜB 8a · 🎧 1.8–1.9", title: "Gespräche 1 & 2 in die richtige Reihenfolge bringen",
+      audioId: "ub_1_8", redemittelId: "verabreden",
+      instruction: "Nummerieren Sie die Zeilen in Gespräch 1 und Gespräch 2 (1–6) und kontrollieren Sie mit Track 1.8 & 1.9.",
+      type: "book-order-dialog",
+      colsData: [
+        {
+          heading: "Gespräch 1 (Museum · Track 1.8)",
+          lines: [
+            { sp: "○", txt: "Oh ja, gern. Und wann möchtest du gehen? Samstag oder Sonntag?", ans: "4", itemIdx: 0 },
+            { sp: "○", txt: "Ja, das finde ich gut.", ans: "6", itemIdx: 1 },
+            { sp: "○", txt: "Schade, das geht leider nicht. Morgen bin ich bei meinen Eltern.", ans: "2", itemIdx: 2 },
+            { sp: "●", txt: "Samstag ist super. Am Nachmittag, so um drei Uhr?", ans: "5", itemIdx: 3 },
+            { sp: "●", txt: "Ich gehe morgen ins Museum. Kommst du mit?", fixedNum: "1" },
+            { sp: "●", txt: "Wir können auch am Wochenende zusammen gehen.", ans: "3", itemIdx: 4 }
+          ]
+        },
+        {
+          heading: "Gespräch 2 (Radtour · Track 1.9)",
+          lines: [
+            { sp: "●", txt: "Ja, klar. Nachmittags geht auch.", ans: "5", itemIdx: 5 },
+            { sp: "○", txt: "Da kann ich leider nicht, weil ich arbeiten muss.", ans: "2", itemIdx: 6 },
+            { sp: "○", txt: "Geht es auch ein bisschen später? Vielleicht so um 14 Uhr?", ans: "4", itemIdx: 7 },
+            { sp: "○", txt: "Super, dann komme ich gern mit.", ans: "6", itemIdx: 8 },
+            { sp: "●", txt: "Ich möchte am Freitag eine Radtour machen. Hast du auch Lust?", ans: "1", itemIdx: 9 },
+            { sp: "●", txt: "Und am Samstag? So um 11 Uhr?", ans: "3", itemIdx: 10 }
+          ]
+        }
+      ],
+      items: [
+        { ans: "4" }, { ans: "6" }, { ans: "2" }, { ans: "5" }, { ans: "3" },
+        { ans: "5" }, { ans: "2" }, { ans: "4" }, { ans: "6" }, { ans: "1" }, { ans: "3" }
+      ],
+      solutionText: "ÜB 8a Gespräch 1: 1 Ich gehe morgen... · 2 Schade... · 3 Wir können auch... · 4 Oh ja, gern... · 5 Samstag ist super... · 6 Ja, das finde ich gut.\nÜB 8a Gespräch 2: 1 Ich möchte am Freitag... · 2 Da kann ich leider nicht... · 3 Und am Samstag?... · 4 Geht es auch ein bisschen später?... · 5 Ja, klar... · 6 Super, dann komme ich gern mit."
+    },
+    {
+      id: "ub_8b", source: "ÜB", badge: "ÜB 8b", title: "Verabredungsgespräch ergänzen",
+      redemittelId: "verabreden",
+      instruction: "Ergänzen Sie den Dialog mit den Wörtern aus dem Kasten.",
+      type: "book-dialogue",
+      wordBank: ["Idee", "Schade", "mitbringen", "Lust", "Uhr"],
+      dialogueCols: [
+        {
+          lines: [
+            { sp: "○", parts: ["Ich gehe am Samstag mit Ben in den Park. Hast du auch ", { blank: 0, num: "(1)" }, "?"] },
+            { sp: "●", parts: [{ blank: 1, num: "(2)" }, ", da kann ich leider nicht. Ich bekomme am Samstag Besuch."] },
+            { sp: "○", parts: ["Kein Problem. Am Sonntag fahre ich mit Ben zum See. Willst du da mitkommen?"] },
+            { sp: "●", parts: ["Das ist eine gute ", { blank: 2, num: "(3)" }, ". Um wie viel ", { blank: 3, num: "(4)" }, " geht es los?"] },
+            { sp: "○", parts: ["Wir wollen um 10 Uhr mit dem Fahrrad losfahren und dann noch ein Picknick machen."] },
+            { sp: "●", parts: ["Okay, gut. Kann ich etwas ", { blank: 4, num: "(5)" }, "?"] },
+            { sp: "○", parts: ["Ja, vielleicht einen Salat."] },
+            { sp: "●", parts: ["Okay, dann bis Sonntag!"] }
+          ]
+        }
+      ],
+      items: [
+        { ans: "Lust" }, { ans: "Schade" }, { ans: "Idee" }, { ans: "Uhr" }, { ans: "mitbringen" }
+      ],
+      solutionText: "ÜB 8b: 1. Lust · 2. Schade · 3. Idee · 4. Uhr · 5. mitbringen."
+    }
+  ]
+};
+
+const MOD4 = {
+  id: "mod4",
+  short: "4. Essen ohne Licht",
+  title: "Teil D · Essen ohne Licht & Lernen mit Sinnen (KB S. 14–15 · ÜB S. 14)",
+  sub: "Restaurant „lichtlos“, Restaurant-Wortschatz, fünf Sinne & Geschmacksrichtungen",
+  tasks: [
+    {
+      id: "kb_9a", source: "KB", badge: "KB 9a · 🎧 1.7", title: "Hören: Restaurant „lichtlos“ — Richtig oder falsch?",
+      audioId: "kb_1_7",
+      instruction: "Hören Sie das Gespräch von Nele und Gloria (Track 1.7) und entscheiden Sie: richtig oder falsch?",
+      type: "tf",
+      items: [
+        { q: "1. Nele möchte gern das Restaurant „lichtlos“ besuchen.", ans: "richtig" },
+        { q: "2. Neles Freundin Gloria möchte dort Kaffee trinken.", ans: "falsch" },
+        { q: "3. Man geht mit Licht zum Platz, dann wird es dunkel.", ans: "falsch" },
+        { q: "4. Im „lichtlos“ bezahlt man nach dem Essen an der Rezeption.", ans: "richtig" },
+        { q: "5. Gloria und Nele wollen allein ins Restaurant gehen.", ans: "falsch" }
+      ],
+      solutionText: "KB 9a: Richtig sind Satz 1 und Satz 4. (2 falsch: Gloria findet die Idee komisch · 3 falsch: es ist immer dunkel · 5 falsch: sie wollen Ole und Simon fragen)."
+    },
+    {
+      id: "kb_9c", source: "KB", badge: "KB 9c–d", title: "Homepage FAQs: Fragen und Antworten zuordnen",
+      images: [{ src: "assets/kap1/kb_9c_lichtlos.jpg", caption: "KB 9c · Restaurant „lichtlos“ Homepage" }],
+      instruction: "Ordnen Sie den fünf Gästefragen (1–5) die passenden Antworten (A–E) zu.",
+      type: "book-two-col",
+      options: ["A", "B", "C", "D", "E"],
+      rightCol: [
+        { k: "A", txt: "Empfang am Eingang · Bestellung an der Rezeption · Rechnung nach dem Essen dort." },
+        { k: "B", txt: "Name des Kellners / der Kellnerin nennen — rufen, hilft sofort weiter." },
+        { k: "C", txt: "Plätze ca. 1 Woche vorher reservieren; Nachricht spätestens 3 Tage vor dem Termin." },
+        { k: "D", txt: "Eine andere Welt: nichts sehen, andere Sinne (Hören, Schmecken, Riechen, Fühlen) sehr aktiv." },
+        { k: "E", txt: "Fast alles mitbringen; Handys & Kameras aus, Fotografieren/Telefonieren/Rauchen verboten." }
+      ],
+      items: [
+        { q: "1. Was macht Essen in einem Restaurant ohne Licht so besonders?", ans: "D" },
+        { q: "2. Was darf man ins Restaurant mitnehmen?", ans: "E" },
+        { q: "3. Wie kann ich mein Essen auswählen? Wie bezahle ich?", ans: "A" },
+        { q: "4. Ich brauche etwas, suche das WC, mir ist schlecht. Was kann ich machen?", ans: "B" },
+        { q: "5. Wie bekomme ich einen Platz? Wann muss ich reservieren?", ans: "C" }
+      ],
+      solutionText: "KB 9c: 1D · 2E · 3A · 4B · 5C."
+    },
+    {
+      id: "kb_10", source: "KB", badge: "KB 10", title: "Lernen mit allen Sinnen (Stationen A–E)",
+      images: [{ src: "assets/kap1/kb_10_sinne.jpg", caption: "KB 10 · Stationen A–E im Kursraum", size: "lg" }],
+      instruction: "Betrachten Sie das Bild mit den Stationen A–E und ordnen Sie jeder Station den passenden Sinn zu.",
+      type: "book-two-col",
+      options: ["Sehen", "Fühlen", "Hören", "Riechen", "Schmecken"],
+      rightCol: [
+        { k: "A", txt: "„Ich sehe etwas. Das ist rot und klein.“" },
+        { k: "B", txt: "Gegenstand in einer Tasche ertasten." },
+        { k: "C", txt: "Augen schließen und zuhören, was die anderen tun." },
+        { k: "D", txt: "Mit geschlossenen Augen riechen („Das riecht wie ein Apfel.“)." },
+        { k: "E", txt: "Probieren („Das schmeckt süß.“)." }
+      ],
+      items: [
+        { q: "Station A:", ans: "Sehen" },
+        { q: "Station B:", ans: "Fühlen" },
+        { q: "Station C:", ans: "Hören" },
+        { q: "Station D:", ans: "Riechen" },
+        { q: "Station E:", ans: "Schmecken" }
+      ],
+      solutionText: "KB 10: A Sehen · B Fühlen · C Hören · D Riechen · E Schmecken."
+    },
+    {
+      id: "ub_9a", source: "ÜB", badge: "ÜB 9a", title: "Wie heißen die Wörter? Artikel, Plural & Lösungswort",
+      utensilImg: { src: "assets/kap1/ub_9a_utensils.jpg", caption: "ÜB 9a · 1–10" },
+      instruction: "Schreiben Sie links das Wort, rechts Artikel + Plural wie im Beispiel — der gelbe Buchstabe ergibt das Lösungswort!",
+      type: "book-ub9a",
+      exampleRow: { num: "1.", word: "Messer", full: "das Messer, die Messer", len: 6, keyPos: 6 },
+      rows: [
+        { num: "2.", wordAns: "Löffel", fullAns: "der Löffel, die Löffel", len: 6, keyPos: 5 },
+        { num: "3.", wordAns: "Glas", fullAns: "das Glas, die Gläser", len: 4, keyPos: 4 },
+        { num: "4.", wordAns: "Teller", fullAns: "der Teller, die Teller", len: 6, keyPos: 1 },
+        { num: "5.", wordAns: "Gabel", fullAns: "die Gabel, die Gabeln", len: 5, keyPos: 2 },
+        { num: "6.", wordAns: "Rechnung", fullAns: "die Rechnung, die Rechnungen", len: 8, keyPos: 6 },
+        { num: "7.", wordAns: "Serviette", fullAns: "die Serviette, die Servietten", len: 9, keyPos: 3 },
+        { num: "8.", wordAns: "Speisekarte", fullAns: "die Speisekarte, die Speisekarten", len: 11, keyPos: 7 },
+        { num: "9.", wordAns: "Kellner", fullAns: "der Kellner, die Kellner", len: 7, keyPos: 5 },
+        { num: "10.", wordAns: "Gast", fullAns: "der Gast, die Gäste", len: 4, keyPos: 4 }
+      ],
+      solutionWordAns: "Restaurant",
+      items: [
+        { ans: "Löffel" }, { ans: "der Löffel, die Löffel" },
+        { ans: "Glas" }, { ans: "das Glas, die Gläser" },
+        { ans: "Teller" }, { ans: "der Teller, die Teller" },
+        { ans: "Gabel" }, { ans: "die Gabel, die Gabeln" },
+        { ans: "Rechnung" }, { ans: "die Rechnung, die Rechnungen" },
+        { ans: "Serviette" }, { ans: "die Serviette, die Servietten" },
+        { ans: "Speisekarte" }, { ans: "die Speisekarte, die Speisekarten" },
+        { ans: "Kellner" }, { ans: "der Kellner, die Kellner" },
+        { ans: "Gast" }, { ans: "der Gast, die Gäste" },
+        { ans: "Restaurant" }
+      ],
+      solutionText: "ÜB 9a: 2. der Löffel, die Löffel · 3. das Glas, die Gläser · 4. der Teller, die Teller · 5. die Gabel, die Gabeln · 6. die Rechnung, die Rechnungen · 7. die Serviette, die Servietten · 8. die Speisekarte, die Speisekarten · 9. der Kellner, die Kellner · 10. der Gast, die Gäste.\nLösungswort: Restaurant."
+    },
+    {
+      id: "ub_9b", source: "ÜB", badge: "ÜB 9b", title: "Was passt zusammen? (Im Restaurant)",
+      sideImg: { src: "assets/kap1/ub_9b_kellner.jpg", caption: "ÜB 9b · Im Restaurant" },
+      instruction: "Verbinden Sie die Ausdrücke 1–4 mit den passenden Verben A–D.",
+      type: "book-two-col",
+      options: ["A", "B", "C", "D"],
+      rightCol: [
+        { k: "A", txt: "bestellen" },
+        { k: "B", txt: "bezahlen" },
+        { k: "C", txt: "reservieren" },
+        { k: "D", txt: "rufen" }
+      ],
+      items: [
+        { q: "1. einen Tisch ...", ans: "C" },
+        { q: "2. den Kellner ...", ans: "D" },
+        { q: "3. das Essen ...", ans: "A" },
+        { q: "4. die Rechnung ...", ans: "B" }
+      ],
+      solutionText: "ÜB 9b: 1C (reservieren) · 2D (rufen) · 3A (bestellen) · 4B (bezahlen)."
+    },
+    {
+      id: "ub_10", source: "ÜB", badge: "ÜB 10", title: "Wie schmeckt das? Wie riecht das?",
+      images: [{ src: "assets/kap1/ub_10_tastes.jpg", caption: "ÜB 10 · 1 Grapefruit · 2 Zitrone · 3 Salz · 4 Chili · 5 Zucker" }],
+      instruction: "Ordnen Sie den fünf Fotos 1–5 die passende Geschmacksrichtung aus dem Kasten zu.",
+      type: "book-horizontal",
+      wordBank: ["salzig", "süß", "bitter", "scharf", "sauer"],
+      options: ["bitter", "sauer", "salzig", "scharf", "süß"],
+      items: [
+        { label: "1. Grapefruit", ans: "bitter" },
+        { label: "2. Zitrone", ans: "sauer" },
+        { label: "3. Salz", ans: "salzig" },
+        { label: "4. Chili", ans: "scharf" },
+        { label: "5. Zucker", ans: "süß" }
+      ],
+      solutionText: "ÜB 10: 1. bitter · 2. sauer · 3. salzig · 4. scharf · 5. süß."
+    }
+  ]
+};
+
+const MOD5 = {
+  id: "mod5",
+  short: "5. Netzwerk-WG & Check",
+  title: "Teil E · Die Netzwerk-WG (Videos 1–3) & Rückblick R1–R3 (KB S. 16 · ÜB S. 15)",
+  sub: "Video-Szenen 1–3 einzeln, Bremer Knipp & Rückblick R1–R3",
+  tasks: [
+    {
+      id: "kb_11", source: "KB", badge: "KB 11 · 🎬 Szene 1", title: "Das sind wir — Steckbriefe der WG-Bewohner",
+      videoId: "vid_1",
+      images: [{ src: "assets/kap1/kb_11_wg_cast.jpg", caption: "KB 11 · Die vier Mitbewohner (Reihenfolge im Buch vertauscht!)" }],
+      instruction: "Sehen/lesen Sie Szene 1 und ordnen Sie den vier Steckbriefen 1–4 den richtigen Namen (Luca, Anna, Max, Bea) zu.",
+      type: "book-two-col",
+      options: ["Luca", "Anna", "Max", "Bea"],
+      rightCol: [
+        { k: "1", txt: "Krankenpfleger, oft müde (Nachtdienst), aus München, schwimmen" },
+        { k: "2", txt: "Praktikum im Ingenieurbüro, neu aus Hannover, mag Bremen, klettern/wandern" },
+        { k: "3", txt: "Student + viele Jobs, oft unpünktlich, fröhlich, wandern & Computerspiele" },
+        { k: "4", txt: "arbeitet bei Produktionsfirma für Filme, aus Berlin, klettern" }
+      ],
+      items: [
+        { q: "Steckbrief 1 (im Buch unter „Bea“) gehört eigentlich zu:", ans: "Luca" },
+        { q: "Steckbrief 2 (im Buch unter „Max“) gehört eigentlich zu:", ans: "Anna" },
+        { q: "Steckbrief 3 (im Buch unter „Luca“) gehört eigentlich zu:", ans: "Max" },
+        { q: "Steckbrief 4 (im Buch unter „Anna“) gehört eigentlich zu:", ans: "Bea" }
+      ],
+      solutionText: "KB 11 Reihenfolge: 1 Luca · 2 Anna · 3 Max · 4 Bea."
+    },
+    {
+      id: "kb_12", source: "KB", badge: "KB 12 · 🎬 Szene 2", title: "Wir haben etwas mitgebracht",
+      videoId: "vid_2",
+      sideImg: { src: "assets/kap1/kb_12_wg_table.jpg", caption: "KB 12 · Spezialitäten in der WG-Küche" },
+      instruction: "Was wissen Sie aus Szene 2 über die Personen? Ordnen Sie 1–6 zu A–F zu.",
+      type: "book-two-col",
+      options: ["A", "B", "C", "D", "E", "F"],
+      rightCol: [
+        { k: "A", txt: "aus Bremen mitgebracht." },
+        { k: "B", txt: "Natur." },
+        { k: "C", txt: "waren in den Bergen." },
+        { k: "D", txt: "Spezialitäten aus Bayern gekauft." },
+        { k: "E", txt: "Freunde zum Essen einladen." },
+        { k: "F", txt: "der Kaffee am Morgen gefallen." }
+      ],
+      items: [
+        { q: "1. Anna und Max ...", ans: "C" },
+        { q: "2. Max hat besonders ...", ans: "F" },
+        { q: "3. Anna liebt die ...", ans: "B" },
+        { q: "4. Bea hat Spezialitäten ...", ans: "A" },
+        { q: "5. Anna und Max haben ...", ans: "D" },
+        { q: "6. Zusammen wollen sie ...", ans: "E" }
+      ],
+      solutionText: "KB 12: 1C · 2F · 3B · 4A · 5D · 6E."
+    },
+    {
+      id: "kb_13a", source: "KB", badge: "KB 13a · 🎬 Szene 3", title: "Lecker! Wer macht was in Szene 3?",
+      videoId: "vid_3",
+      instruction: "Notieren Sie die passenden Namen (Luca, Bea, Anna, Max) in die Lücken 1–6.",
+      type: "book-pair-2col",
+      wordBank: ["Luca", "Bea", "Anna", "Max"],
+      items: [
+        { pre: "1. ", post: " hat Salat mitgebracht.", ans: "Luca" },
+        { pre: "2. ", post: " wäscht den Salat.", ans: "Bea" },
+        { pre: "3. ", post: " bringt Käse und Wurst.", ans: "Anna" },
+        { pre: "4. ", post: " holt Gläser.", ans: "Luca" },
+        { pre: "5. ", post: " fragt nach dem Besteck.", ans: "Luca" },
+        { pre: "6. ", post: " öffnet die Tür.", ans: "Anna", alt: ["Max", "Anna/Max", "Anna und Max"] }
+      ],
+      solutionText: "KB 13a: 1. Luca · 2. Bea · 3. Anna · 4. Luca · 5. Luca · 6. Anna / Max."
+    },
+    {
+      id: "kb_13b", source: "KB", badge: "KB 13b–c · 🎬 Szene 3", title: "Was sagt Annas Freundin? & Landeskunde Bremer Knipp",
+      videoId: "vid_3",
+      images: [{ src: "assets/kap1/kb_13b_reactions.jpg", caption: "KB 13b · 1 Hm, schmeckt scharf! · 2 Mhh, super süß! · 3 Riecht nach Fleisch. · 4 Das sieht ja lecker aus!" }],
+      instruction: "Ordnen Sie den Bildern A–D die Aussagen 1–4 zu.",
+      type: "book-horizontal",
+      options: ["1", "2", "3", "4"],
+      stimulusHtml: `<div class="note-box"><strong>Landeskunde · Bremer Knipp (KB 13c):</strong> Spezialität aus Bremen (Wurst aus Schweine- und Rindfleisch; man isst sie kalt/warm auf Brot oder gebraten mit Kartoffeln und Gurken/Apfelmus).</div>`,
+      items: [
+        { label: "Bild A", ans: "4" },
+        { label: "Bild B", ans: "3" },
+        { label: "Bild C", ans: "1" },
+        { label: "Bild D", ans: "2" }
+      ],
+      solutionText: "KB 13b: A4 (Das sieht ja lecker aus!) · B3 (Riecht nach Fleisch.) · C1 (Hm, schmeckt scharf!) · D2 (Mhh, super süß!)."
+    },
+    {
+      id: "ub_r1", source: "ÜB", badge: "ÜB R1", title: "Rückblick R1: Über Vergangenes berichten (Marina & Justus)",
+      grammarId: "perfekt",
+      instruction: "Schreiben Sie über Marina Meier (Karte A) oder Justus Jakobson (Karte B) ganze Sätze im Perfekt.",
+      type: "writing",
+      stimulusHtml: `
+        <div class="two-col-ref">
+          <div><strong>A · Marina Meier:</strong> ihr Studium beginnen · nach Berlin ziehen · mit Freunden in die Berge fahren · einen Sprachkurs machen</div>
+          <div><strong>B · Justus Jakobson:</strong> durch Europa reisen · seine Freundin kennenlernen · eine Wohnung finden · seine Ausbildung beenden</div>
+        </div>`,
+      promptText: "Marina Meier hat letztes Jahr ihr Studium begonnen. Sie ist ...",
+      solutionText: "ÜB R1 Muster:\n• Marina Meier hat ihr Studium begonnen. Sie ist nach Berlin gezogen. Sie ist mit Freunden in die Berge gefahren und hat einen Sprachkurs gemacht.\n• Justus Jakobson ist durch Europa gereist. Er hat seine Freundin kennengelernt, hat eine Wohnung gefunden und hat seine Ausbildung beendet."
+    },
+    {
+      id: "ub_r2", source: "ÜB", badge: "ÜB R2 · 🎧 1.10", title: "Rückblick R2: Ein Ausflug am Samstag",
+      audioId: "ub_1_10",
+      images: [{ src: "assets/kap1/ub_r2_bilder.jpg", caption: "ÜB R2 · Bilder A–D" }],
+      instruction: "Hören Sie Track ÜB 1.10 und tragen Sie unter jedem Bild die Reihenfolge (1–4) ein.",
+      type: "book-horizontal",
+      options: ["1", "2", "3", "4"],
+      items: [
+        { label: "Bild A (Essen)", ans: "3" },
+        { label: "Bild B (Tanzen)", ans: "4" },
+        { label: "Bild C (Am See)", ans: "2" },
+        { label: "Bild D (Im Zug)", ans: "1" }
+      ],
+      solutionText: "ÜB R2 (Offizieller Schlüssel: 1C, 2D, 3A, 4B — Ablauf im Hörtext: 1. D Zugfahrt in die Berge · 2. C Wandern & am See ausruhen · 3. A Im Restaurant essen · 4. B Tanzen gehen)."
+    },
+    {
+      id: "ub_r3", source: "ÜB", badge: "ÜB R3", title: "Rückblick R3: Etwas mit weil begründen",
+      grammarId: "weil",
+      instruction: "Antworten Sie auf die Warum-Fragen aus den Partnerkarten A und B mit eigenen „Weil ...“-Sätzen.",
+      type: "writing",
+      stimulusHtml: `
+        <div class="two-col-ref">
+          <div><strong>Karte A:</strong> Warum bist du so müde? · Warum gehst du nicht mit uns ins Kino? · Warum bist du zu spät gekommen?</div>
+          <div><strong>Karte B:</strong> Warum isst du nichts? · Warum bist du so glücklich? · Warum kommst du morgen nicht in den Kurs?</div>
+        </div>`,
+      promptText: "1. Weil ich gestern spät ins Bett gegangen bin. 2. Weil ...",
+      solutionText: "ÜB R3 Beispielantworten: Weil ich nicht gut geschlafen habe. · Weil ich für eine Prüfung lernen muss. · Weil mein Bus nicht gefahren ist. · Weil ich keinen Hunger habe. · Weil ich Urlaub habe. · Weil ich einen Arzttermin habe."
+    }
+  ]
+};
+
+const MODULES = [MOD1, MOD2, MOD3, MOD4, MOD5];
+const VOCAB_DATA = [
+  // 1b (16 words)
+  { id: "also", aufgabe: "1b", type: "other", de: "also", speak: "also", en: "so / therefore", ex: "Meine Mutter ist Italienerin, mein Vater ist Österreicher. Ich habe also zwei Muttersprachen." },
+  { id: "ausbildung", aufgabe: "1b", type: "noun", de: "die Ausbildung, -en", speak: "die Ausbildung, die Ausbildungen", en: "vocational training / apprenticeship", ex: "Nach der Schule habe ich eine Ausbildung gemacht." },
+  { id: "bankkauffrau", aufgabe: "1b", type: "noun", de: "die Bankkauffrau, -en", speak: "die Bankkauffrau, die Bankkauffrauen", en: "bank clerk (female)", ex: "Jetzt arbeite ich als Bankkauffrau." },
+  { id: "bankkaufmann", aufgabe: "1b", type: "noun", de: "der Bankkaufmann, \"-er", speak: "der Bankkaufmann, die Bankkaufmänner", en: "bank clerk (male)", ex: "Mein Bruder arbeitet als Bankkaufmann in Zürich." },
+  { id: "fliessend", aufgabe: "1b", type: "adj", de: "fließend", speak: "fließend", en: "fluent / fluently", ex: "Ich spreche Italienisch und Deutsch fließend." },
+  { id: "geboren", aufgabe: "1b", type: "adj", de: "geboren", speak: "geboren", en: "born", ex: "Mein Vater ist in Italien geboren." },
+  { id: "geschieden", aufgabe: "1b", type: "adj", de: "geschieden", speak: "geschieden", en: "divorced", ex: "Mein Bruder ist geschieden und hat eine Tochter." },
+  { id: "land", aufgabe: "1b", type: "noun", de: "das Land (Sg.)", speak: "das Land", en: "countryside (on the land)", ex: "Meine Eltern leben auf dem Land." },
+  { id: "liegen", aufgabe: "1b", type: "verb", de: "liegen, er liegt, hat gelegen", speak: "liegen, er liegt, hat gelegen", en: "to lie / recline", ex: "Er liegt am Wochenende gern auf dem Sofa." },
+  { id: "pferd", aufgabe: "1b", type: "noun", de: "das Pferd, -e", speak: "das Pferd, die Pferde", en: "horse", ex: "Meine Eltern haben ein Pferd." },
+  { id: "reiten", aufgabe: "1b", type: "verb", de: "reiten, er reitet, ist geritten", speak: "reiten, er reitet, ist geritten", en: "to ride (a horse)", ex: "Ich mache gern Sport: ich spiele Basketball und ich reite." },
+  { id: "renovieren", aufgabe: "1b", type: "verb", de: "renovieren", speak: "renovieren", en: "to renovate", ex: "Wir haben das Apartment zusammen renoviert." },
+  { id: "rentner", aufgabe: "1b", type: "noun", de: "der Rentner, -", speak: "der Rentner, die Rentner", en: "pensioner / retiree (male)", ex: "Meine Eltern sind schon Rentner." },
+  { id: "rentnerin", aufgabe: "1b", type: "noun", de: "die Rentnerin, -nen", speak: "die Rentnerin, die Rentnerinnen", en: "pensioner / retiree (female)", ex: "Meine Oma ist seit drei Jahren Rentnerin." },
+  { id: "sehen", aufgabe: "1b", type: "verb", de: "sehen, er sieht, hat gesehen", speak: "sehen, mal sehen", en: "to see (mal sehen = let's see)", ex: "Vielleicht studiere ich bald an der Uni, mal sehen." },
+  { id: "stadtzentrum", aufgabe: "1b", type: "noun", de: "das Stadtzentrum, Stadtzentren", speak: "das Stadtzentrum, die Stadtzentren", en: "city center / downtown", ex: "Wir haben ein Apartment im Stadtzentrum." },
+
+  // 3a, 3b, 3c (21 words)
+  { id: "anmelden", aufgabe: "3a", type: "verb", de: "an|melden", speak: "anmelden, sich anmelden", en: "to register / sign up", ex: "Vielleicht melde ich mich bald in einem Verein an." },
+  { id: "arbeit", aufgabe: "3a", type: "noun", de: "die Arbeit, -en", speak: "die Arbeit, die Arbeiten", en: "work / job", ex: "Das Fest organisieren war viel Arbeit, aber sehr schön." },
+  { id: "augenoptiker", aufgabe: "3a", type: "noun", de: "der Augenoptiker, -", speak: "der Augenoptiker, die Augenoptiker", en: "optician (male)", ex: "Mein Freund arbeitet als Augenoptiker." },
+  { id: "augenoptikerin", aufgabe: "3a", type: "noun", de: "die Augenoptikerin, -nen", speak: "die Augenoptikerin, die Augenoptikerinnen", en: "optician (female)", ex: "Ich habe meine Ausbildung zur Augenoptikerin beendet." },
+  { id: "beenden", aufgabe: "3a", type: "verb", de: "beenden", speak: "beenden", en: "to finish / end", ex: "Im Sommer habe ich meine Ausbildung beendet." },
+  { id: "biologie", aufgabe: "3a", type: "other", de: "Biologie (Sg. ohne Artikel)", speak: "Biologie", en: "biology", ex: "Ich wohne jetzt in Zürich und studiere Biologie." },
+  { id: "heiraten", aufgabe: "3a", type: "verb", de: "heiraten", speak: "heiraten", en: "to marry / get married", ex: "Im August hat meine Schwester geheiratet." },
+  { id: "hochzeit", aufgabe: "3a", type: "noun", de: "die Hochzeit, -en", speak: "die Hochzeit, die Hochzeiten", en: "wedding", ex: "Die Hochzeit war wirklich romantisch." },
+  { id: "mathematik", aufgabe: "3a", type: "other", de: "Mathematik (Sg. ohne Artikel)", speak: "Mathematik", en: "mathematics", ex: "Meine Freundin studiert Mathematik in Zürich." },
+  { id: "mieten", aufgabe: "3a", type: "verb", de: "mieten", speak: "mieten", en: "to rent", ex: "Wir haben in Spanien ein Auto gemietet." },
+  { id: "note", aufgabe: "3a", type: "noun", de: "die Note, -n", speak: "die Note, die Noten", en: "grade / mark", ex: "Zum Glück habe ich bei den Prüfungen gute Noten bekommen." },
+  { id: "organisieren", aufgabe: "3a", type: "verb", de: "organisieren", speak: "organisieren", en: "to organize", ex: "Ich habe zusammen mit meiner Schwester das Fest organisiert." },
+  { id: "romantisch", aufgabe: "3a", type: "adj", de: "romantisch", speak: "romantisch", en: "romantic", ex: "Die Hochzeit war total romantisch." },
+  { id: "spannend", aufgabe: "3a", type: "adj", de: "spannend", speak: "spannend", en: "exciting / thrilling", ex: "Das letzte Jahr war echt spannend!" },
+  { id: "teilnehmen", aufgabe: "3a", type: "verb", de: "teil|nehmen, er nimmt teil, hat teilgenommen", speak: "teilnehmen, er nimmt teil, hat teilgenommen", en: "to participate / take part", ex: "Ich habe an einem Tenniskurs teilgenommen." },
+  { id: "verein", aufgabe: "3a", type: "noun", de: "der Verein, -e", speak: "der Verein, die Vereine", en: "club / association", ex: "Ich möchte mich in einem Sportverein anmelden." },
+  { id: "weitersuchen", aufgabe: "3a", type: "verb", de: "weiter|suchen", speak: "weitersuchen", en: "to keep searching", ex: "Zuerst habe ich keine Wohnung gefunden, aber ich habe immer weitergesucht." },
+  { id: "zusammenleben", aufgabe: "3a", type: "verb", de: "zusammen|leben", speak: "zusammenleben", en: "to live together", ex: "Jetzt wohnen und leben wir zusammen in Zürich." },
+  { id: "genitiv", aufgabe: "3b", type: "noun", de: "der Genitiv, -e", speak: "der Genitiv, die Genitive", en: "genitive case", ex: "Julias Schwester ist ein Beispiel für den Genitiv." },
+  { id: "abschliessen", aufgabe: "3c", type: "verb", de: "ab|schließen, er schließt ab, hat abgeschlossen", speak: "abschließen, abgeschlossen", en: "to complete / graduate from", ex: "Sie hat ihre Ausbildung erfolgreich abgeschlossen." },
+  { id: "von_nach", aufgabe: "3c", type: "other", de: "von ... nach (+ D.)", speak: "von Bern nach Zürich", en: "from ... to (place/city)", ex: "Jonas' Freundin ist von Bern nach Zürich gezogen." },
+
+  // 6b, 7a, 7b, 8b, 8c (14 words)
+  { id: "grippe", aufgabe: "6b", type: "noun", de: "die Grippe, -n", speak: "die Grippe, die Grippen", en: "flu / influenza", ex: "Ich besuche meinen Vater. Er hat leider die Grippe." },
+  { id: "ueberstunde", aufgabe: "6b", type: "noun", de: "die Überstunde, -n", speak: "die Überstunde, die Überstunden", en: "overtime hour", ex: "Ich kann erst später kommen, ich muss Überstunden machen." },
+  { id: "was", aufgabe: "6b", type: "other", de: "was (= etwas)", speak: "was mitbringen", en: "something (colloquial for etwas)", ex: "Komme gern! Kann ich was mitbringen?" },
+  { id: "weil", aufgabe: "7a", type: "other", de: "weil", speak: "weil", en: "because (subordinating conjunction)", ex: "Lea kann nicht kommen, weil sie ihren Vater besucht." },
+  { id: "begruenden", aufgabe: "7b", type: "verb", de: "begründen", speak: "begründen", en: "to justify / give a reason", ex: "Mit einem weil-Satz kann man etwas begründen." },
+  { id: "hauptsatz", aufgabe: "7b", type: "noun", de: "der Hauptsatz, \"-e", speak: "der Hauptsatz, die Hauptsätze", en: "main clause", ex: "Im Hauptsatz steht das konjugierte Verb auf Position 2." },
+  { id: "nebensatz", aufgabe: "7b", type: "noun", de: "der Nebensatz, \"-e", speak: "der Nebensatz, die Nebensätze", en: "subordinate clause", ex: "Im Nebensatz mit weil steht das Verb am Satzende." },
+  { id: "absagen", aufgabe: "8b", type: "verb", de: "ab|sagen", speak: "absagen", en: "to decline / cancel", ex: "Wenn man keine Zeit hat, muss man eine Verabredung absagen." },
+  { id: "einverstanden", aufgabe: "8b", type: "adj", de: "einverstanden sein", speak: "einverstanden sein", en: "to agree / be fine with it", ex: "Sonntag um zwölf Uhr? — Einverstanden!" },
+  { id: "vorschlagen", aufgabe: "8b", type: "verb", de: "vor|schlagen, er schlägt vor, hat vorgeschlagen", speak: "vorschlagen, er schlägt vor, hat vorgeschlagen", en: "to suggest / propose", ex: "Ich möchte einen neuen Termin für das Treffen vorschlagen." },
+  { id: "zusagen", aufgabe: "8b", type: "verb", de: "zu|sagen", speak: "zusagen", en: "to accept (an invitation)", ex: "Er freut sich sehr über die Einladung und möchte sofort zusagen." },
+  { id: "aendern", aufgabe: "8c", type: "verb", de: "ändern", speak: "ändern", en: "to change / modify", ex: "Wollen wir den Vorschlag für Samstag ändern?" },
+  { id: "flohmarkt", aufgabe: "8c", type: "noun", de: "der Flohmarkt, \"-e", speak: "der Flohmarkt, die Flohmärkte", en: "flea market", ex: "Hast du Lust, am Sonntag zusammen auf den Flohmarkt zu gehen?" },
+  { id: "gemeinsam", aufgabe: "8c", type: "adj", de: "gemeinsam", speak: "gemeinsam", en: "together / jointly", ex: "Wir möchten am Wochenende gemeinsam lernen oder kochen." },
+
+  // 9a, 9c, 9d (20 words)
+  { id: "platz", aufgabe: "9a", type: "noun", de: "der Platz, \"-e", speak: "der Platz, die Plätze", en: "seat / table / place", ex: "Ein Kellner führt Sie im Restaurant zum Platz." },
+  { id: "angst", aufgabe: "9c", type: "noun", de: "die Angst, \"-e", speak: "die Angst, die Ängste", en: "fear / anxiety", ex: "Wenn man im Dunkeln Angst hat, hilft der Kellner sofort." },
+  { id: "aus_sein", aufgabe: "9c", type: "verb", de: "aus sein", speak: "aus sein", en: "to be turned off", ex: "Handys und Kameras müssen im Restaurant „lichtlos“ aus sein." },
+  { id: "auswaehlen", aufgabe: "9c", type: "verb", de: "aus|wählen", speak: "auswählen", en: "to choose / select", ex: "Das Essen wählt man vorher an der Rezeption aus der Speisekarte aus." },
+  { id: "dafuer", aufgabe: "9c", type: "other", de: "dafür", speak: "dafür", en: "instead / for that / in return", ex: "Man kann nichts sehen, dafür sind die anderen Sinne sehr aktiv." },
+  { id: "eingang", aufgabe: "9c", type: "noun", de: "der Eingang, \"-e", speak: "der Eingang, die Eingänge", en: "entrance", ex: "Wir empfangen Sie herzlich am Eingang." },
+  { id: "empfangen", aufgabe: "9c", type: "verb", de: "empfangen, er empfängt, hat empfangen", speak: "empfangen, er empfängt, hat empfangen", en: "to welcome / receive", ex: "Unsere Mitarbeiter empfangen die Gäste an der Tür." },
+  { id: "fast", aufgabe: "9c", type: "other", de: "fast", speak: "fast", en: "almost / nearly", ex: "Sie können fast alles ins Restaurant mitbringen." },
+  { id: "fuehlen", aufgabe: "9c", type: "verb", de: "fühlen", speak: "fühlen", en: "to feel / touch", ex: "Hören, Schmecken, Riechen und Fühlen werden im Dunkeln wichtig." },
+  { id: "handy", aufgabe: "9c", type: "noun", de: "das Handy, -s", speak: "das Handy, die Handys", en: "mobile phone / cell phone", ex: "Im Restaurant ohne Licht dürfen Sie kein Handy benutzen." },
+  { id: "informieren", aufgabe: "9c", type: "verb", de: "informieren (sich) (über + A.)", speak: "informieren", en: "to inform (oneself about)", ex: "Julia informiert auf der Homepage über das Restaurant." },
+  { id: "reservierung", aufgabe: "9c", type: "noun", de: "die Reservierung, -en", speak: "die Reservierung, die Reservierungen", en: "reservation", ex: "Bitte machen Sie ca. eine Woche vor dem Besuch eine Reservierung." },
+  { id: "rufen", aufgabe: "9c", type: "verb", de: "rufen, er ruft, hat gerufen", speak: "rufen, er ruft, hat gerufen", en: "to call (out)", ex: "Rufen Sie den Kellner, er kommt sofort zu Ihrem Tisch." },
+  { id: "sinn", aufgabe: "9c", type: "noun", de: "der Sinn, -e", speak: "der Sinn, die Sinne", en: "sense (sight, hearing, touch, etc.)", ex: "Ohne Licht arbeitet man mit allen anderen Sinnen." },
+  { id: "spaetestens", aufgabe: "9c", type: "other", de: "spätestens", speak: "spätestens", en: "at the latest", ex: "Sie bekommen spätestens drei Tage vor dem Termin eine Nachricht." },
+  { id: "wc", aufgabe: "9c", type: "noun", de: "das WC, -s", speak: "das WC", en: "restroom / toilet", ex: "Wenn Sie das WC suchen, begleitet Sie die Kellnerin." },
+  { id: "weiterhelfen", aufgabe: "9c", type: "verb", de: "weiter|helfen, er hilft weiter, hat weitergeholfen", speak: "weiterhelfen", en: "to help further / assist", ex: "Unser Team hilft Ihnen im Dunkeln sofort weiter." },
+  { id: "zigarette", aufgabe: "9c", type: "noun", de: "die Zigarette, -n", speak: "die Zigarette, die Zigaretten", en: "cigarette", ex: "Zigaretten rauchen ist im ganzen Restaurant verboten." },
+  { id: "aufenthalt", aufgabe: "9d", type: "noun", de: "der Aufenthalt, -e", speak: "der Aufenthalt, die Aufenthalte", en: "stay / visit", ex: "Hier lesen Sie die wichtigen Regeln für den Aufenthalt." },
+  { id: "folgend", aufgabe: "9d", type: "adj", de: "folgend", speak: "folgend", en: "following", ex: "Beantworten Sie die folgenden Fragen zum Text." },
+
+  // 10a, 10b, 10 ÜB, kurz und klar (11 words)
+  { id: "lernerfahrung", aufgabe: "10a", type: "noun", de: "die Lernerfahrung, -en", speak: "die Lernerfahrung, die Lernerfahrungen", en: "learning experience", ex: "Lernen mit allen Sinnen ist eine tolle Lernerfahrung." },
+  { id: "gegenstand", aufgabe: "10b", type: "noun", de: "der Gegenstand, \"-e", speak: "der Gegenstand, die Gegenstände", en: "object / item", ex: "In einer Tasche liegen zehn Gegenstände zum Fühlen." },
+  { id: "von_zu", aufgabe: "10b", type: "other", de: "von ... zu (+ D.)", speak: "von Station zu Station", en: "from ... to (step by step)", ex: "Spielen Sie in Gruppen und gehen Sie von Station zu Station." },
+  { id: "zuhoeren", aufgabe: "10b", type: "verb", de: "zu|hören", speak: "zuhören", en: "to listen carefully", ex: "A macht die Augen zu und hört den anderen gut zu." },
+  { id: "bitter", aufgabe: "10 ÜB", type: "adj", de: "bitter", speak: "bitter", en: "bitter", ex: "Mancher Kaffee oder Grapefruit schmeckt etwas bitter." },
+  { id: "salzig", aufgabe: "10 ÜB", type: "adj", de: "salzig", speak: "salzig", en: "salty", ex: "Die Suppe oder Chips sind ziemlich salzig." },
+  { id: "sauer", aufgabe: "10 ÜB", type: "adj", de: "sauer, saurer, am sauersten", speak: "sauer", en: "sour", ex: "Die Zitrone schmeckt sehr sauer." },
+  { id: "scharf", aufgabe: "10 ÜB", type: "adj", de: "scharf, schärfer, am schärfsten", speak: "scharf", en: "spicy / hot / sharp", ex: "Bremer Knipp oder Chili schmeckt manchmal scharf." },
+  { id: "folgen", aufgabe: "k&k", type: "verb", de: "folgen", speak: "folgen", en: "to follow", ex: "Der Nebensatz beginnt mit weil, dann folgt das Subjekt." },
+  { id: "ganz", aufgabe: "k&k", type: "other", de: "ganz", speak: "ganz am Ende", en: "all the way / completely", ex: "Das konjugierte Verb steht ganz am Ende." },
+  { id: "konjugiert", aufgabe: "k&k", type: "adj", de: "konjugiert", speak: "konjugiert", en: "conjugated", ex: "Im Hauptsatz steht das konjugierte Verb auf Position 2." }
+];
+
+  </script>
+  <script src="shared/cloud_config.js"></script>
+  <script src="shared/cloud_sync.js"></script>
+  <script src="shared/engine.js"></script>
+</body>
+</html>
