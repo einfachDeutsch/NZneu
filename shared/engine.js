@@ -25,6 +25,8 @@
     vocabSearch: "",
     vocabAufgabe: "ALL",
     vocabType: "ALL",
+    vocabThema: "ALL",
+    vocabGroupByThema: true,
     fcTrainerTab: "cards", // "cards" | "dict"
     fcMode: "all",
     fcIndex: 0,
@@ -1883,7 +1885,9 @@
 
   function getFlashcardDeck() {
     const now = Date.now();
+    const hasThemas = VOCAB_DATA.some(w => Boolean(w.thema));
     return VOCAB_DATA.filter(w => {
+      if (hasThemas && state.vocabThema && state.vocabThema !== "ALL" && w.thema !== state.vocabThema) return false;
       if (state.fcMode === "srs") {
         const entry = state.srs && state.srs[w.id];
         const box = getSrsBox(w.id);
@@ -1896,22 +1900,67 @@
     });
   }
 
+  function renderVocabRowsHtml(words, includeThemaBadge) {
+    return words.map(w => `
+      <tr>
+        <td><span class="task-badge">${escapeHtml(w.aufgabe)}</span></td>
+        <td><strong>${formatArticleDe(w.de)}</strong>${includeThemaBadge && w.thema ? `<br><span class="vocab-thema-badge">${escapeHtml(w.thema)}</span>` : ""}</td>
+        <td>${escapeHtml(w.en)}</td>
+        <td style="font-size:12.5px;color:var(--text-muted);">${escapeHtml(w.ex)}</td>
+        <td>
+          <div class="vocab-actions-cell">
+            <button type="button" class="audio-mini-btn" data-speak-word="${escapeHtml(getVocabSpeakText(w))}" title="Wort aussprechen">${svgIcon("volume", 13)}</button>
+            ${w.ex ? `<button type="button" class="audio-mini-btn" data-speak-word="${escapeHtml(w.ex)}" title="Beispielsatz aussprechen">${svgIcon("chat", 13)}</button>` : ""}
+            <button type="button" class="audio-mini-btn ${state.knownWords[w.id] ? "is-known" : ""}" data-toggle-known="${escapeHtml(w.id)}" title="Gewusst umschalten">${state.knownWords[w.id] ? svgIcon("check", 13) : "○"}</button>
+          </div>
+        </td>
+      </tr>`).join("");
+  }
+
+  function renderVocabTableHtml(words, includeThemaBadge) {
+    return `
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:72px;">Aufg.</th>
+              <th>Deutsch</th>
+              <th>Bedeutung (EN)</th>
+              <th>Beispielsatz</th>
+              <th style="width:142px;">Aktion</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${renderVocabRowsHtml(words, includeThemaBadge)}
+          </tbody>
+        </table>
+      </div>`;
+  }
+
   function renderVocabView() {
     const el = document.getElementById("view-vocab");
     const knownCount = VOCAB_DATA.filter(w => state.knownWords[w.id]).length;
     const dueCount = VOCAB_DATA.filter(w => getSrsBox(w.id) < 3).length;
+    const themas = Array.from(new Set(VOCAB_DATA.map(w => w.thema).filter(Boolean)));
+    const hasThemas = themas.length > 0;
+    if (!hasThemas || (state.vocabThema !== "ALL" && !themas.includes(state.vocabThema))) {
+      state.vocabThema = "ALL";
+    }
+    const groupByThema = hasThemas && state.vocabGroupByThema !== false;
+
     const deck = getFlashcardDeck();
     if (state.fcIndex >= deck.length) state.fcIndex = 0;
     if (state.dictIndex >= deck.length) state.dictIndex = 0;
     const curCard = deck[state.fcIndex];
-    const dictCard = deck[state.dictIndex] || VOCAB_DATA[0];
+    const dictCard = deck[state.dictIndex] || deck[0] || VOCAB_DATA[0];
 
     const aufgaben = ["ALL", ...Array.from(new Set(VOCAB_DATA.map(w => w.aufgabe)))];
     const searchLower = state.vocabSearch.trim().toLowerCase();
     const filteredList = VOCAB_DATA.filter(w => {
+      if (hasThemas && state.vocabThema !== "ALL" && w.thema !== state.vocabThema) return false;
       if (state.vocabAufgabe !== "ALL" && w.aufgabe !== state.vocabAufgabe) return false;
       if (state.vocabType !== "ALL" && w.type !== state.vocabType) return false;
-      if (searchLower && !(`${w.de} ${w.en} ${w.ex}`.toLowerCase().includes(searchLower))) return false;
+      if (searchLower && !(`${w.de} ${w.en} ${w.ex} ${w.thema || ""}`.toLowerCase().includes(searchLower))) return false;
       return true;
     });
 
@@ -1933,7 +1982,7 @@
         <div class="fc-stage fc-3d-scene" id="fcStage">
           <div class="fc-3d-card ${state.fcFlipped ? "is-flipped" : ""}" id="fcCard3d">
             <div class="fc-face fc-front">
-              <div class="fc-meta"><span>Aufgabe ${escapeHtml(curCard.aufgabe)} · ${escapeHtml(curCard.type.toUpperCase())}</span> ${srsBadge ? `· <span class="srs-tag">${srsBadge}</span>` : ""}</div>
+              <div class="fc-meta"><span>${curCard.thema ? `${escapeHtml(curCard.thema)} · ` : ""}Aufgabe ${escapeHtml(curCard.aufgabe)} · ${escapeHtml(curCard.type.toUpperCase())}</span> ${srsBadge ? `· <span class="srs-tag">${srsBadge}</span>` : ""}</div>
               <div class="fc-word">${formatArticleDe(curCard.de)}</div>
               <div class="fc-meta">Klicken zum Umdrehen (Leertaste)</div>
             </div>
@@ -2001,7 +2050,15 @@
             </div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <select class="ex-select" id="fcModeSelect" style="min-width:195px;">
+            ${hasThemas ? `
+            <select class="ex-select" id="fcThemaSelect" style="min-width:185px;">
+              <option value="ALL"${state.vocabThema === "ALL" ? " selected" : ""}>Alle Themen (${VOCAB_DATA.length})</option>
+              ${themas.map(t => {
+                const cnt = VOCAB_DATA.filter(w => w.thema === t).length;
+                return `<option value="${escapeHtml(t)}"${state.vocabThema === t ? " selected" : ""}>${escapeHtml(t)} (${cnt})</option>`;
+              }).join("")}
+            </select>` : ""}
+            <select class="ex-select" id="fcModeSelect" style="min-width:185px;">
               <option value="all"${state.fcMode === "all" ? " selected" : ""}>Alle (${VOCAB_DATA.length})</option>
               <option value="srs"${state.fcMode === "srs" ? " selected" : ""}>Schwierige &amp; fällige (${dueCount})</option>
               <option value="unknown"${state.fcMode === "unknown" ? " selected" : ""}>Nur noch nicht gewusst</option>
@@ -2016,6 +2073,11 @@
       <div class="panel-card">
         <div class="vocab-toolbar">
           <input type="search" class="search-input" id="vocabSearchInput" placeholder="Wort auf Deutsch oder Englisch suchen ..." value="${escapeHtml(state.vocabSearch)}" />
+          ${hasThemas ? `
+          <select class="ex-select" id="vocabThemaSel" style="min-width:165px;">
+            <option value="ALL"${state.vocabThema === "ALL" ? " selected" : ""}>Alle Themen</option>
+            ${themas.map(t => `<option value="${escapeHtml(t)}"${state.vocabThema === t ? " selected" : ""}>${escapeHtml(t)}</option>`).join("")}
+          </select>` : ""}
           <select class="ex-select" id="vocabAufgabeSel" style="min-width:130px;">
             ${aufgaben.map(a => `<option value="${escapeHtml(a)}"${state.vocabAufgabe === a ? " selected" : ""}>${a === "ALL" ? "Alle Aufgaben" : `Aufgabe ${a}`}</option>`).join("")}
           </select>
@@ -2026,38 +2088,44 @@
             <option value="adj"${state.vocabType === "adj" ? " selected" : ""}>Adjektive</option>
             <option value="other"${state.vocabType === "other" ? " selected" : ""}>Andere</option>
           </select>
+          ${hasThemas ? `
+          <div class="trainer-tabs" role="group" aria-label="Darstellung nach Thema oder Liste">
+            <button type="button" class="trainer-tab-btn ${groupByThema ? "active" : ""}" data-vocab-group="thema">${svgIcon("layers", 13)} Nach Thema</button>
+            <button type="button" class="trainer-tab-btn ${!groupByThema ? "active" : ""}" data-vocab-group="list">${svgIcon("list", 13)} Liste</button>
+          </div>` : ""}
           <span style="font-size:12.5px;font-weight:700;color:var(--text-muted);font-variant-numeric:tabular-nums;">${filteredList.length} Treffer</span>
         </div>
 
-        <div style="overflow-x:auto;">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th style="width:72px;">Aufg.</th>
-                <th>Deutsch</th>
-                <th>Bedeutung (EN)</th>
-                <th>Beispielsatz</th>
-                <th style="width:142px;">Aktion</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${filteredList.map(w => `
-                <tr>
-                  <td><span class="task-badge">${escapeHtml(w.aufgabe)}</span></td>
-                  <td><strong>${formatArticleDe(w.de)}</strong></td>
-                  <td>${escapeHtml(w.en)}</td>
-                  <td style="font-size:12.5px;color:var(--text-muted);">${escapeHtml(w.ex)}</td>
-                  <td>
-                    <div class="vocab-actions-cell">
-                      <button type="button" class="audio-mini-btn" data-speak-word="${escapeHtml(getVocabSpeakText(w))}" title="Wort aussprechen">${svgIcon("volume", 13)}</button>
-                      ${w.ex ? `<button type="button" class="audio-mini-btn" data-speak-word="${escapeHtml(w.ex)}" title="Beispielsatz aussprechen">${svgIcon("chat", 13)}</button>` : ""}
-                      <button type="button" class="audio-mini-btn ${state.knownWords[w.id] ? "is-known" : ""}" data-toggle-known="${escapeHtml(w.id)}" title="Gewusst umschalten">${state.knownWords[w.id] ? svgIcon("check", 13) : "○"}</button>
-                    </div>
-                  </td>
-                </tr>`).join("")}
-            </tbody>
-          </table>
-        </div>
+        ${hasThemas ? `
+        <div class="vocab-thema-pills" aria-label="Nach Thema filtern">
+          <button type="button" class="vocab-thema-pill ${state.vocabThema === "ALL" ? "active" : ""}" data-vocab-thema="ALL">Alle <span class="pill-cnt">${VOCAB_DATA.length}</span></button>
+          ${themas.map(t => {
+            const cnt = VOCAB_DATA.filter(w => w.thema === t).length;
+            return `<button type="button" class="vocab-thema-pill ${state.vocabThema === t ? "active" : ""}" data-vocab-thema="${escapeHtml(t)}">${escapeHtml(t)} <span class="pill-cnt">${cnt}</span></button>`;
+          }).join("")}
+        </div>` : ""}
+
+        ${filteredList.length === 0 ? `<div class="note-box">Keine Wörter für diesen Filter gefunden.</div>` : (
+          groupByThema ? `
+          <div class="vocab-thema-groups">
+            ${themas.map(t => {
+              const wordsInGroup = filteredList.filter(w => w.thema === t);
+              if (!wordsInGroup.length) return "";
+              const knownInGroup = wordsInGroup.filter(w => state.knownWords[w.id]).length;
+              return `
+                <details class="vocab-thema-card" open>
+                  <summary class="vocab-thema-head">
+                    <span class="vocab-thema-title-wrap"><span class="vocab-thema-chevron">▶</span> ${escapeHtml(t)}</span>
+                    <span class="vocab-thema-meta">
+                      <span class="vocab-thema-stat">${knownInGroup} / ${wordsInGroup.length} gelernt</span>
+                      <button type="button" class="audio-mini-btn" data-train-thema="${escapeHtml(t)}" title="Nur dieses Thema im Trainer üben">${svgIcon("cards", 13)} Üben</button>
+                    </span>
+                  </summary>
+                  ${renderVocabTableHtml(wordsInGroup, false)}
+                </details>`;
+            }).join("")}
+          </div>` : renderVocabTableHtml(filteredList, hasThemas)
+        )}
       </div>`;
 
     el.querySelectorAll("[data-trainer-tab]").forEach(b => {
@@ -2187,6 +2255,40 @@
       renderVocabView();
       const rein = document.getElementById("vocabSearchInput");
       if (rein) { rein.focus(); if (pos !== null) rein.setSelectionRange(pos, pos); }
+    });
+
+    const setThemaFilter = (val) => {
+      state.vocabThema = val || "ALL";
+      state.fcIndex = 0;
+      state.dictIndex = 0;
+      state.fcFlipped = false;
+      dictFeedback = null;
+      dictInputVal = "";
+      saveState();
+      renderVocabView();
+    };
+    const fcThemaSel = document.getElementById("fcThemaSelect");
+    if (fcThemaSel) fcThemaSel.addEventListener("change", (e) => setThemaFilter(e.target.value));
+    const vThemaSel = document.getElementById("vocabThemaSel");
+    if (vThemaSel) vThemaSel.addEventListener("change", (e) => setThemaFilter(e.target.value));
+    el.querySelectorAll("[data-vocab-thema]").forEach(b => {
+      b.addEventListener("click", () => setThemaFilter(b.getAttribute("data-vocab-thema")));
+    });
+    el.querySelectorAll("[data-vocab-group]").forEach(b => {
+      b.addEventListener("click", () => {
+        state.vocabGroupByThema = b.getAttribute("data-vocab-group") === "thema";
+        saveState();
+        renderVocabView();
+      });
+    });
+    el.querySelectorAll("[data-train-thema]").forEach(b => {
+      b.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setThemaFilter(b.getAttribute("data-train-thema"));
+        const fcWrap = el.querySelector(".flashcard-wrap");
+        if (fcWrap) fcWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
     });
 
     document.getElementById("vocabAufgabeSel").addEventListener("change", (e) => {
