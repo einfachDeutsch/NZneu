@@ -25,7 +25,7 @@
       <div>
         <div class="sidebar-label">Arbeitsbereiche</div>
         <nav class="rail-nav-list" aria-label="Bereiche">
-          <button type="button" class="rail-nav-btn active" data-view="book"><span id="navIcoBook"></span><span>Buch &amp; Übungen</span><span class="rail-nav-count">53</span></button>
+          <button type="button" class="rail-nav-btn active" data-view="book"><span id="navIcoBook"></span><span>Buch &amp; Übungen</span><span class="rail-nav-count">73</span></button>
           <button type="button" class="rail-nav-btn" data-view="media"><span id="navIcoMedia"></span><span>Mediathek</span><span class="rail-nav-count">20</span></button>
           <button type="button" class="rail-nav-btn" data-view="kk"><span id="navIcoKk"></span><span>Kurz &amp; Klar</span></button>
           <button type="button" class="rail-nav-btn" data-view="vocab"><span id="navIcoVocab"></span><span>Wortschatz</span><span class="rail-nav-count">82</span></button>
@@ -85,7 +85,7 @@
         <div class="cmd-tools">
           <button type="button" class="exam-toggle-btn" id="examModeBtn" title="Prüfungsmodus: Lösungen ausblenden &amp; Timer nutzen"><span id="examBtnIcon"></span> Prüfung</button>
           <div class="progress-pill" title="Abgeschlossene Aufgaben in Kapitel 1">
-            <span id="progressText">0 / 53</span>
+            <span id="progressText">0 / 73</span>
             <div class="progress-mini"><div class="progress-mini-fill" id="progressBar"></div></div>
           </div>
           <button type="button" class="cloud-pill-btn" id="cloudAuthBtn"></button>
@@ -527,7 +527,23 @@ const MOD1 = {
   sub: "Porträts, Hörverstehen Marie & alle Übungsbuch-Aufgaben 1a–2 einzeln",
   tasks: [
     {
-      id: "kb_1b", source: "KB", badge: "KB 1a–b", title: "Fünf Porträts lesen & Themen zuordnen",
+      id: "kb_1a", source: "KB", badge: "KB 1a", title: "Was machen die Personen auf den Fotos? Wo sind sie? Sprechen Sie zu zweit.",
+      redemittelId: "vorstellen",
+      instruction: "Betrachten Sie die Fotos A–E (Ben, Marie, Matteo, Jonas, Julia): Was machen die Personen und wo sind sie?",
+      type: "writing",
+      stimulusHtml: `
+        <div class="portrait-grid">
+          <div class="portrait-card"><img class="portrait-photo zoomable-img" src="assets/kap1/kb_1a_ben.jpg" alt="Ben" /><strong>A · Ben</strong></div>
+          <div class="portrait-card"><img class="portrait-photo zoomable-img" src="assets/kap1/kb_1a_marie.jpg" alt="Marie" /><strong>B · Marie</strong></div>
+          <div class="portrait-card"><img class="portrait-photo zoomable-img" src="assets/kap1/kb_1a_matteo.jpg" alt="Matteo" /><strong>C · Matteo</strong></div>
+          <div class="portrait-card"><img class="portrait-photo zoomable-img" src="assets/kap1/kb_1a_jonas.jpg" alt="Jonas" /><strong>D · Jonas</strong></div>
+          <div class="portrait-card"><img class="portrait-photo zoomable-img" src="assets/kap1/kb_1a_julia.jpg" alt="Julia" /><strong>E · Julia</strong></div>
+        </div>`,
+      promptText: "Foto A (Ben): ... Foto B (Marie): ... Foto C (Matteo): ...",
+      solutionText: "KB 1a Lösungsmuster:\n• A (Ben): spielt fröhlich mit einem kleinen Mädchen zu Hause.\n• B (Marie): spricht im Büro mit einem Kollegen.\n• C (Matteo): steht zusammen mit seinen Eltern vor der Kamera.\n• D (Jonas): sitzt draußen hoch über den Dächern der Stadt.\n• E (Julia): motiviert sich mit ihrem Basketball-Team in der Sporthalle."
+    },
+    {
+      id: "kb_1b", source: "KB", badge: "KB 1b", title: "Lesen Sie die Texte. Wer spricht über welches Thema? Ordnen Sie zu.",
       redemittelId: "vorstellen",
       instruction: "Lesen Sie die fünf Porträts (A–E) und ordnen Sie die Themen 1–5 den passenden Personen zu.",
       type: "book-two-col",
@@ -557,7 +573,15 @@ const MOD1 = {
       solutionText: "KB 1b: 1C (Matteo), 2B (Marie), 3A (Ben), 4E (Julia), 5D (Jonas)."
     },
     {
-      id: "kb_2a", source: "KB", badge: "KB 2a · 🎧 1.1", title: "Hören: Was sagt Marie über die Themen?",
+      id: "kb_1c", source: "KB", badge: "KB 1c", title: "Sammeln Sie zu den Themen in 1b Wörter aus den Texten und ergänzen Sie drei weitere.",
+      redemittelId: "vorstellen",
+      instruction: "Notieren Sie Wörter aus den Porträts (1b) zu jedem Thema und ergänzen Sie jeweils drei eigene Wörter.",
+      type: "writing",
+      promptText: "Sprachen (z. B. Muttersprache, lernen, fließend): ...\nBeruf: ...\nFamilie: ...\nFreizeit: ...\nWohnen: ...",
+      solutionText: "KB 1c (Schlüssel aus den Texten + Beispiele):\n• Sprachen: Italienisch, Deutsch, Englisch, Französisch, sprechen (+ Muttersprache, lernen, fließend)\n• Beruf: Rentner, Ausbildung, Bankkauffrau, Kollegen, Arbeit, studieren\n• Familie: Eltern, Bruder, Schwester, geschieden, Tochter, Kinder, Mutter, Vater\n• Freizeit: renovieren, Freunde treffen, zusammen kochen, ins Restaurant gehen, Sport machen, Basketball, reiten, auf dem Sofa liegen, lesen\n• Wohnen: auf dem Land leben, Apartment, Stadtzentrum, renovieren, laut, Sofa"
+    },
+    {
+      id: "kb_2a", source: "KB", badge: "KB 2a · 🎧 1.1", title: "Hören Sie. Welche Informationen bekommen Sie über Marie? Zu welchen Punkten sagt sie nichts?",
       audioId: "kb_1_1",
       instruction: "Hören Sie Track 1.1 und wählen Sie aus, was Marie zu jedem Punkt sagt (oder wo sie keine Angabe macht).",
       type: "choice",
@@ -569,6 +593,14 @@ const MOD1 = {
         { q: "Sprachen:", opts: ["Deutsch & Englisch (Spanisch vergessen)", "Deutsch, Englisch & Spanisch fließend", "keine Information"], ans: "Deutsch & Englisch (Spanisch vergessen)" }
       ],
       solutionText: "KB 2a: Familie (3 Schwestern, 1 Bruder) · Wohnen (–) · Beruf (–) · Freizeit (entspannen, Gitarre, lesen) · Sprachen (Deutsch & Englisch; Spanisch vergessen)."
+    },
+    {
+      id: "kb_2b", source: "KB", badge: "KB 2b", title: "Und Sie? Wählen Sie drei Themen aus 2a und stellen Sie sich mehreren Personen vor.",
+      redemittelId: "vorstellen",
+      instruction: "Wählen Sie drei Themen (Familie, Wohnen, Beruf, Freizeit, Sprachen) und schreiben oder üben Sie Ihre eigene Vorstellung.",
+      type: "writing",
+      promptText: "Ich heiße ... Ich bin ... Meine Freizeit verbringe ich ...",
+      solutionText: "KB 2b Beispiel:\nIch heiße Natascha. Ich bin verheiratet und habe einen Sohn. Er heißt Leo. Wir wohnen im Stadtzentrum und in meiner Freizeit lese ich gern."
     },
     {
       id: "ub_1a", source: "ÜB", badge: "ÜB 1a", title: "Was passt zusammen? Ordnen Sie zu.",
@@ -713,6 +745,14 @@ const MOD2 = {
       solutionText: "KB 3a: Julia = C (Prüfung, Urlaub und ein Fest) · Jonas = B (Leben und studieren in Zürich)."
     },
     {
+      id: "kb_3b", source: "KB", badge: "KB 3b", title: "Was haben Julia und Jonas letztes Jahr gemacht? Notieren und berichten.",
+      grammarId: "genitiv",
+      instruction: "Notieren Sie wichtige Informationen aus Text 3a zu Julia und Jonas und berichten Sie (z. B. mit Genitiv: Julias Freundin / Jonas’ Freundin).",
+      type: "writing",
+      promptText: "Julia hat ... / Julias Freundin Lilly ...\nJonas ist ... / Jonas’ Freundin ...",
+      solutionText: "KB 3b Beispielnotizen:\n• Julia: Ausbildung beendet, Prüfungen im Juni bestanden, mit Lilly nach Spanien geflogen (3 Wochen Reise, Freunde in Madrid), Hochzeit der Schwester im August organisiert.\n• Jonas: nach Zürich umgezogen, Biologie-Studium im Herbst begonnen, Apartment im Zentrum gefunden, Freundin aus Bern nachgezogen, viele Leute kennengelernt, Tenniskurs besucht."
+    },
+    {
       id: "kb_3c", source: "KB", badge: "KB 3c", title: "Wer hat was gemacht? Ergänzen Sie.",
       grammarId: "genitiv",
       instruction: "Notieren Sie die passenden Namen (mit Genitiv -s / Apostroph, wo nötig).",
@@ -753,6 +793,14 @@ const MOD2 = {
       solutionText: "KB 4a:\n• regelmäßig: gelernt, gelebt, gemietet, geheiratet, organisiert, gefeiert, gewohnt | weitergesucht, kennengelernt | besucht, beendet\n• unregelmäßig: geschrieben, geflogen, gefahren, gekommen, gefunden | umgezogen, angefangen, teilgenommen | bekommen, gefallen."
     },
     {
+      id: "kb_4b", source: "KB", badge: "KB 4b", title: "Wie bildet man das Perfekt in Ihrer Sprache? Vergleichen Sie.",
+      grammarId: "perfekt",
+      instruction: "Vergleichen Sie das deutsche Perfekt (haben/sein + Partizip II am Satzende) mit Ihrer Sprache oder anderen Sprachen.",
+      type: "writing",
+      promptText: "Im Deutschen bildet man das Perfekt mit haben/sein + Partizip II. In meiner Sprache ...",
+      solutionText: "KB 4b Vergleichshinweis:\nIm Deutschen bilden zwei Teile eine Satzklammer (Hilfsverb auf Position 2 + Partizip II am Satzende), z. B. „Ich habe viel gelernt.“ / „Ich bin nach Zürich gezogen.“"
+    },
+    {
       id: "kb_4c", source: "KB", badge: "KB 4c · 🎧 1.2", title: "Was hat Greta letztes Jahr gemacht?",
       grammarId: "perfekt", audioId: "kb_1_2",
       images: [{ src: "assets/kap1/kb_4c_bilder.jpg", caption: "KB 4c · Bilder A–D zu Gretas letztem Jahr" }],
@@ -766,6 +814,14 @@ const MOD2 = {
         { label: "Bild D (Marathon)", ans: "3" }
       ],
       solutionText: "KB 4c: A2 · B4 · C1 · D3."
+    },
+    {
+      id: "kb_4d", source: "KB", badge: "KB 4d", title: "Was haben Sie letztes Jahr gemacht? Schreiben Sie einen Text wie in 3a.",
+      grammarId: "perfekt",
+      instruction: "Schreiben Sie einen kurzen Text im Perfekt über Ihr letztes Jahr (oder über ein Fantasie-Jahr) wie die Texte in Aufgabe 3a.",
+      type: "writing",
+      promptText: "Mein letztes Jahr war echt spannend. Im Frühjahr habe ich ... Dann bin ich ...",
+      solutionText: "KB 4d Lösungsmuster:\nMein letztes Jahr war toll. Im Frühling habe ich einen Deutschkurs besucht und viele neue Freunde kennengelernt. Im Sommer bin ich ans Meer gefahren. Im Herbst habe ich eine neue Arbeit begonnen."
     },
     {
       id: "kb_5a", source: "KB", badge: "KB 5a · 🎧 1.3", title: "Aussprache ch: wie ich oder wie acht?",
@@ -1024,7 +1080,7 @@ const MOD2 = {
       solutionText: "Musterantwort (ÜB 4h): Hallo Toni, danke, mir geht es gut! Am Wochenende war viel los. Am Samstag bin ich lange spazieren gegangen und habe Freunde im Café getroffen. Abends haben wir zusammen gekocht und einen tollen Film gesehen. Und wie war dein Wochenende? Liebe Grüße!"
     },
     {
-      id: "ub_5a", source: "ÜB", badge: "ÜB 5a · 🎧 1.3", title: "Aussprache ch in Sätzen markieren & sprechen",
+      id: "ub_5a", source: "ÜB", badge: "ÜB 5a–b · 🎧 1.3", title: "Aussprache ch in Sätzen markieren & sprechen",
       audioId: "ub_1_3",
       instruction: "Bestimmen Sie für die markierten ch-Wörter in den 4 Sätzen: wie ich oder wie acht?",
       type: "book-matrix",
@@ -1063,10 +1119,20 @@ const MOD3 = {
   sub: "Chat-Nachrichten, Nebensatz mit weil vs. denn & Verabredungsgespräche",
   tasks: [
     {
-      id: "kb_6b", source: "KB", badge: "KB 6a–b · 🎧 1.5", title: "Bens Einladung & Kurzformen in Nachrichten",
+      id: "kb_6a", source: "KB", badge: "KB 6a", title: "Sehen Sie die Fotos an. Wo ist Ben? Was macht er? Sprechen Sie im Kurs.",
+      images: [{ src: "assets/kap1/kb_6_oberstdorf.jpg", caption: "KB 6a · Bens Fotos und Nachrichten aus Oberstdorf" }],
+      instruction: "Betrachten Sie Bens Fotos und Nachrichten: Wo ist Ben und was macht er dort?",
+      type: "choice",
+      items: [
+        { q: "1. Wo ist Ben?", opts: ["im Allgäu in Oberstdorf", "in Berlin-Mitte", "in Bremen an der Nordsee"], ans: "im Allgäu in Oberstdorf" },
+        { q: "2. Was macht er auf den Fotos?", opts: ["Er kauft Spezialitäten ein, zum Beispiel Käse.", "Er renoviert sein Apartment.", "Er fährt Marathon."], ans: "Er kauft Spezialitäten ein, zum Beispiel Käse." }
+      ],
+      solutionText: "KB 6a: Ben ist im Allgäu in Oberstdorf. Er kauft Spezialitäten ein, zum Beispiel Käse."
+    },
+    {
+      id: "kb_6b", source: "KB", badge: "KB 6b · 🎧 1.5", title: "Lesen Sie Bens und die anderen Nachrichten. Was passt zusammen? Ordnen Sie zu.",
       audioId: "kb_1_5", redemittelId: "kurzformen",
-      images: [{ src: "assets/kap1/kb_6_oberstdorf.jpg", caption: "KB 6a · Bens Fotos aus Oberstdorf / Allgäu" }],
-      instruction: "Lesen Sie die Nachrichten A–C von Felix, Marvin und Lea und ordnen Sie Bens Antworten 1–3 zu.",
+      instruction: "Lesen Sie die Nachrichten A–C von Felix, Marvin und Lea und ordnen Sie Bens Antworten 1–3 zu (Kurzformen beachten).",
       type: "book-two-col",
       options: ["1", "2", "3"],
       rightCol: [
@@ -1079,10 +1145,10 @@ const MOD3 = {
         { q: "B · Marvin: „Ich kann erst später, muss arbeiten. Überstunden! Ist das auch okay?“", ans: "1" },
         { q: "C · Lea: „Danke für die Einladung. Ich kann leider nicht.“", ans: "2" }
       ],
-      solutionText: "KB 6a: Ben ist im Allgäu (Oberstdorf) und kauft Spezialitäten (Käse) ein.\nKB 6b: A3 · B1 · C2."
+      solutionText: "KB 6b: A3 · B1 · C2."
     },
     {
-      id: "kb_7a", source: "KB", badge: "KB 7a", title: "Was passt zusammen? (Nebensatz mit weil)",
+      id: "kb_7a", source: "KB", badge: "KB 7a", title: "Was passt zusammen? Ordnen Sie zu. (Nebensatz mit weil)",
       grammarId: "weil",
       instruction: "Ordnen Sie die Hauptsätze 1–5 den Nebensätzen A–E zu.",
       type: "book-two-col",
@@ -1104,6 +1170,20 @@ const MOD3 = {
       solutionText: "KB 7a: 1D · 2E · 3C · 4B · 5A."
     },
     {
+      id: "kb_7b", source: "KB", badge: "KB 7b", title: "Markieren Sie die Verben in 7a, ergänzen Sie die weil-Sätze & bestimmen Sie die Verbposition.",
+      grammarId: "weil",
+      instruction: "Ergänzen Sie die Verben im Nebensatz mit weil (aus 7a) sowie die Regel zur Verbposition in Hauptsatz und Nebensatz.",
+      type: "cloze",
+      wordBank: ["einladen will", "gesehen hat", "Position 2", "Satzende"],
+      items: [
+        { pre: "1. Ben schreibt den Freunden, weil er sie ", post: ".", ans: "einladen will" },
+        { pre: "2. Felix kommt gern, weil er Ben lange nicht ", post: ".", ans: "gesehen hat" },
+        { pre: "3. Regel Hauptsatz: Das konjugierte Verb steht auf ", post: ".", ans: "Position 2", alt: ["2"] },
+        { pre: "4. Regel Nebensatz: Das konjugierte Verb steht ganz am ", post: ".", ans: "Satzende", alt: ["Ende"] }
+      ],
+      solutionText: "KB 7b:\n• …, weil er sie einladen will.\n• …, weil er Ben lange nicht gesehen hat.\n• Das Verb im Hauptsatz steht auf Position 2. Das Verb im Nebensatz steht am Satzende."
+    },
+    {
       id: "kb_7c", source: "KB", badge: "KB 7c", title: "Sätze zuordnen und mit weil verbinden",
       grammarId: "weil",
       instruction: "Verbinden Sie die Sätze 2–6 mit „weil ...“ (Satzende: konjugiertes Verb).",
@@ -1123,18 +1203,57 @@ const MOD3 = {
       solutionText: "KB 7c: 2D weil er mit seinen Freunden essen möchte · 3A weil Ben ihn süß findet · 4B weil er lang im Büro bleiben muss · 5F weil ihr Vater krank ist · 6C weil Ben genug Essen gekauft hat."
     },
     {
-      id: "kb_8ab", source: "KB", badge: "KB 8a–b · 🎧 1.6", title: "Leas Anruf & Redemittel: Sich verabreden",
-      audioId: "kb_1_6", redemittelId: "verabreden",
-      instruction: "Hören Sie Track 1.6 (Lea & Ben) und beantworten Sie die Fragen zu Plan und Redemitteln.",
+      id: "kb_7d", source: "KB", badge: "KB 7d", title: "Notieren Sie fünf Fragen mit Warum und beantworten Sie sie mit weil.",
+      grammarId: "weil",
+      instruction: "Notieren Sie fünf Fragen mit Warum, stellen Sie sie im Kurs (oder beantworten Sie sie selbst) und notieren Sie Antworten mit weil.",
+      type: "writing",
+      promptText: "1. Warum lernst du Deutsch? → Weil ich ...\n2. Warum ...",
+      solutionText: "KB 7d Beispiel:\n• Warum lernst du Deutsch? – Weil ich in Deutschland studieren/arbeiten möchte.\n• Warum bist du heute früh aufgestanden? – Weil mein Deutschkurs um 8 Uhr anfängt."
+    },
+    {
+      id: "kb_8a", source: "KB", badge: "KB 8a · 🎧 1.6", title: "Leas Anruf. Hören Sie und machen Sie Notizen: Was? Warum? Wann?",
+      audioId: "kb_1_6",
+      instruction: "Hören Sie Track 1.6 (Lea und Ben) und beantworten Sie die drei W-Fragen (Was? Warum? Wann?).",
       type: "choice",
       items: [
-        { q: "8a · Was wollen Ben und Lea zusammen machen?", opts: ["Zum Brunch gehen (ins „Central“ am Karlsplatz)", "Auf ein Konzert gehen", "Im Park Fahrrad fahren"], ans: "Zum Brunch gehen (ins „Central“ am Karlsplatz)" },
-        { q: "8a · Wann treffen sie sich?", opts: ["Am Sonntag um 12 Uhr", "Am Samstagabend um 20 Uhr", "Am Montag um 10 Uhr"], ans: "Am Sonntag um 12 Uhr" },
-        { q: "8b · „Schade, da geht es leider nicht.“ — Kategorie?", opts: ["absagen", "zusagen", "etwas vorschlagen"], ans: "absagen" },
-        { q: "8b · „Geht es auch ein bisschen später?“ — Kategorie?", opts: ["nachfragen", "absagen", "zusagen"], ans: "nachfragen" },
-        { q: "8b · „Hast du am/um ... Zeit?“ — Kategorie?", opts: ["etwas vorschlagen", "zusagen", "absagen"], ans: "etwas vorschlagen" }
+        { q: "1. Was möchten Lea und Ben zusammen machen?", opts: ["zusammen essen gehen (Brunch im „Central“)", "auf ein Konzert von Felix Jaehn gehen", "Tennis spielen"], ans: "zusammen essen gehen (Brunch im „Central“)" },
+        { q: "2. Warum möchten sie sich treffen?", opts: ["Sie haben sich lange nicht gesehen & Ben soll vom Urlaub erzählen.", "Sie müssen zusammen für eine Prüfung lernen.", "Leas Vater feiert Geburtstag."], ans: "Sie haben sich lange nicht gesehen & Ben soll vom Urlaub erzählen." },
+        { q: "3. Wann treffen sie sich?", opts: ["am Sonntag um 12 Uhr", "am Samstagabend um 20 Uhr", "am Sonntag um 11 Uhr"], ans: "am Sonntag um 12 Uhr" }
       ],
-      solutionText: "KB 8a: Brunch im Central (Sonntag, 12 Uhr), weil sie sich lange nicht gesehen haben.\nKB 8b: vorschlagen · zusagen · absagen · nachfragen."
+      solutionText: "KB 8a: Lea und Ben möchten zusammen essen gehen (Brunch), weil sie sich lange nicht gesehen haben und Ben von seinem Urlaub erzählen soll – am Sonntag um 12 Uhr."
+    },
+    {
+      id: "kb_8b", source: "KB", badge: "KB 8b · 🎧 1.6", title: "Hören Sie das Gespräch noch einmal. Was sagen Lea und Ben? Kreuzen Sie an.",
+      audioId: "kb_1_6", redemittelId: "verabreden",
+      instruction: "Hören Sie Track 1.6 noch einmal und kreuzen Sie an, welche Redemittel (laut offiziellem Lösungsschlüssel) Lea und Ben im Gespräch verwenden.",
+      type: "book-matrix",
+      rowQuestions: true,
+      colLabels: ["Lea/Ben sagen das", "nicht angekreuzt"],
+      rows: [
+        { label: "Vorschlagen · Gehen wir zusammen …?", ans: "Lea/Ben sagen das" },
+        { label: "Vorschlagen · Ich möchte … Hast du auch Lust?", ans: "Lea/Ben sagen das" },
+        { label: "Vorschlagen · Ich gehe … Kommst du mit?", ans: "nicht angekreuzt" },
+        { label: "Vorschlagen · Hast du am/um … Zeit?", ans: "Lea/Ben sagen das" },
+        { label: "Zusagen · Das ist eine gute Idee.", ans: "Lea/Ben sagen das" },
+        { label: "Zusagen · Oh ja, gern.", ans: "Lea/Ben sagen das" },
+        { label: "Zusagen · Einverstanden. / Ja, das passt.", ans: "nicht angekreuzt" },
+        { label: "Absagen · Ich möchte gern, aber …", ans: "nicht angekreuzt" },
+        { label: "Absagen · Schade, da geht es leider nicht.", ans: "Lea/Ben sagen das" },
+        { label: "Absagen · Da kann ich leider nicht, weil …", ans: "nicht angekreuzt" },
+        { label: "Nachfragen · Wann möchtest du …?", ans: "Lea/Ben sagen das" },
+        { label: "Nachfragen · Wann / Um wie viel Uhr geht es los?", ans: "nicht angekreuzt" },
+        { label: "Nachfragen · Geht es auch (ein bisschen) früher/später?", ans: "Lea/Ben sagen das" },
+        { label: "Nachfragen · Kann ich … mitbringen?", ans: "nicht angekreuzt" }
+      ],
+      solutionText: "KB 8b (Offizieller Schlüssel):\n• Vorschlagen: Gehen wir zusammen …? · Ich möchte … Hast du auch Lust? · Hast du am/um … Zeit?\n• Zusagen: Das ist eine gute Idee. · Oh ja, gern. (Hinweis: „Ja, das passt.“ sagt Lea ebenfalls am Ende.)\n• Absagen: Schade, da geht es leider nicht.\n• Nachfragen: Wann möchtest du …? · Geht es auch (ein bisschen) früher/später?"
+    },
+    {
+      id: "kb_8c", source: "KB", badge: "KB 8c", title: "Planen und spielen Sie drei Verabredungen mit drei verschiedenen Personen.",
+      redemittelId: "verabreden",
+      instruction: "Schreiben und üben Sie einen eigenen Verabredungsdialog (z. B. Flohmarkt, Café, Konzert) mit den Redemitteln aus 8b.",
+      type: "writing",
+      promptText: "A: Gehen wir am Samstag zusammen auf den Flohmarkt? Hast du um 11 Uhr Zeit?\nB: ...",
+      solutionText: "KB 8c Beispieldialog:\nA: Gehen wir am Sonntag auf den Flohmarkt? Hast du um 10 Uhr Zeit?\nB: Schade, da geht es leider nicht, weil ich ausschlafen möchte. Geht es auch ein bisschen später, so um 13 Uhr?\nA: Oh ja, gern. Dann bis Sonntag!"
     },
     {
       id: "ub_6", source: "ÜB", badge: "ÜB 6", title: "Welche Nachrichten passen zusammen? Ordnen Sie zu.",
@@ -1339,9 +1458,9 @@ const MOD4 = {
   sub: "Restaurant „lichtlos“, Restaurant-Wortschatz, fünf Sinne & Geschmacksrichtungen",
   tasks: [
     {
-      id: "kb_9a", source: "KB", badge: "KB 9a · 🎧 1.7", title: "Hören: Restaurant „lichtlos“ — Richtig oder falsch?",
+      id: "kb_9a", source: "KB", badge: "KB 9a · 🎧 1.7", title: "Hören Sie das Gespräch von Nele und Gloria. Welche Sätze sind richtig?",
       audioId: "kb_1_7",
-      instruction: "Hören Sie das Gespräch von Nele und Gloria (Track 1.7) und entscheiden Sie: richtig oder falsch?",
+      instruction: "Hören Sie Track 1.7 und kreuzen Sie für jeden Satz (1–5) an: richtig oder falsch?",
       type: "tf",
       items: [
         { q: "1. Nele möchte gern das Restaurant „lichtlos“ besuchen.", ans: "richtig" },
@@ -1353,9 +1472,17 @@ const MOD4 = {
       solutionText: "KB 9a: Richtig sind Satz 1 und Satz 4. (2 falsch: Gloria findet die Idee komisch · 3 falsch: es ist immer dunkel · 5 falsch: sie wollen Ole und Simon fragen)."
     },
     {
-      id: "kb_9c", source: "KB", badge: "KB 9c–d", title: "Homepage FAQs: Fragen und Antworten zuordnen",
-      images: [{ src: "assets/kap1/kb_9c_lichtlos.jpg", caption: "KB 9c · Restaurant „lichtlos“ Homepage" }],
-      instruction: "Ordnen Sie den fünf Gästefragen (1–5) die passenden Antworten (A–E) zu.",
+      id: "kb_9b", source: "KB", badge: "KB 9b", title: "Möchten Sie gern ein Restaurant wie das „lichtlos“ besuchen? Warum? Warum nicht?",
+      grammarId: "weil",
+      instruction: "Schreiben Sie Ihre eigene Meinung und begründen Sie sie mit weil oder denn.",
+      type: "writing",
+      promptText: "Ich möchte gern / nicht gern das Restaurant „lichtlos“ besuchen, weil ...",
+      solutionText: "KB 9b Beispielantworten:\n• Ja, ich möchte das „lichtlos“ gern besuchen, weil man dort ohne Sehen ganz intensiv riechen und schmecken kann.\n• Nein, ich möchte dort lieber nicht essen, weil ich sehen möchte, was auf meinem Teller liegt."
+    },
+    {
+      id: "kb_9c", source: "KB", badge: "KB 9c", title: "Julia informiert sich auf der Homepage. Ordnen Sie die Antworten den Fragen zu.",
+      images: [{ src: "assets/kap1/kb_9c_lichtlos.jpg", caption: "KB 9c · Restaurant „lichtlos“ Homepage (FAQs)" }],
+      instruction: "Ordnen Sie den fünf Gästefragen (1–5) die passenden Antworten (A–E) auf der Homepage zu.",
       type: "book-two-col",
       options: ["A", "B", "C", "D", "E"],
       rightCol: [
@@ -1369,15 +1496,44 @@ const MOD4 = {
         { q: "1. Was macht Essen in einem Restaurant ohne Licht so besonders?", ans: "D" },
         { q: "2. Was darf man ins Restaurant mitnehmen?", ans: "E" },
         { q: "3. Wie kann ich mein Essen auswählen? Wie bezahle ich?", ans: "A" },
-        { q: "4. Ich brauche etwas, suche das WC, mir ist schlecht. Was kann ich machen?", ans: "B" },
+        { q: "4. Ich brauche etwas, ich suche das WC, mir ist schlecht, ich habe Angst. Was kann ich machen?", ans: "B" },
         { q: "5. Wie bekomme ich einen Platz? Wann muss ich reservieren?", ans: "C" }
       ],
       solutionText: "KB 9c: 1D · 2E · 3A · 4B · 5C."
     },
     {
-      id: "kb_10", source: "KB", badge: "KB 10", title: "Lernen mit allen Sinnen (Stationen A–E)",
+      id: "kb_9d", source: "KB", badge: "KB 9d", title: "Welche Informationen finden Sie zu den folgenden Punkten im Text? Notieren Sie.",
+      images: [{ src: "assets/kap1/kb_9d_homepage.jpg", caption: "KB 9d · Homepage „lichtlos“ FAQs (Gesamtansicht)" }],
+      instruction: "Notieren Sie zu den drei Punkten aus dem Buch die wichtigen Informationen aus dem Homepage-Text (9c).",
+      type: "writing",
+      stimulusHtml: `
+        <div class="note-box">
+          <strong>Punkte aus KB 9d:</strong><br>
+          1. Warum ein Restaurant ohne Licht?<br>
+          2. Vor und nach dem Essen<br>
+          3. Regeln für den Aufenthalt
+        </div>`,
+      promptText: "1. Warum ein Restaurant ohne Licht? ...\n2. Vor und nach dem Essen: ...\n3. Regeln für den Aufenthalt: ...",
+      solutionText: "KB 9d Notizen:\n• Warum ein Restaurant ohne Licht? Man lernt eine andere Welt kennen; man sieht nichts, dafür werden Hören, Schmecken, Riechen und Fühlen sehr aktiv (D).\n• Vor und nach dem Essen: Ca. 1 Woche vorher reservieren (Nachricht spätestens 3 Tage vorher) · Empfang am Eingang · Speisekarte an der Rezeption auswählen · Rechnung nach dem Essen an der Rezeption bezahlen (C, A).\n• Regeln für den Aufenthalt: Fast alles darf mitgenommen werden, aber Handys/Kameras müssen aus sein; Fotografieren, Telefonieren und Rauchen sind verboten. Bei Bedarf den Namen des Kellners / der Kellnerin rufen (E, B)."
+    },
+    {
+      id: "kb_9e", source: "KB", badge: "KB 9e", title: "Schreiben Sie einem Freund / einer Freundin eine kurze Nachricht mit den Informationen aus 9d.",
+      instruction: "Sie möchten mit einem Freund / einer Freundin aus Ihrem Land in ein Restaurant wie das „lichtlos“ gehen. Schreiben Sie eine kurze Nachricht (in Ihrer Sprache oder auf Deutsch) mit den Infos aus 9d.",
+      type: "writing",
+      promptText: "Hallo! Wollen wir zusammen ins Restaurant „lichtlos“ gehen? Dort ...",
+      solutionText: "KB 9e Beispielnachricht:\nHallo! Hast du Lust, nächste Woche ins Dunkelrestaurant „lichtlos“ zu gehen? Dort sieht man gar nichts, sodass Schmecken, Riechen und Hören viel intensiver werden. Man bestellt vorher und bezahlt nachher an der Rezeption. Handys müssen aus sein, und wir müssen ungefähr eine Woche vorher reservieren. Kommst du mit?"
+    },
+    {
+      id: "kb_9f", source: "KB", badge: "KB 9f", title: "Recherchieren Sie: Welche besonderen Restaurants gibt es bei Ihnen? Im Kurs vorstellen.",
+      instruction: "Recherchieren Sie besondere Restaurants in Ihrem Land oder Ihrer Stadt (z. B. Dunkelrestaurant, Schiffsrestaurant, Erlebnisgastronomie) und notieren Sie Ihre Kurzpräsentation.",
+      type: "writing",
+      promptText: "Restaurantname: ... · Stadt/Ort: ... · Was ist besonders? ...",
+      solutionText: "KB 9f Präsentationshilfe:\n1. Name und Ort des Restaurants.\n2. Das besondere Konzept (z. B. Essen im Dunkeln, unter Wasser, auf dem Fernsehturm).\n3. Speisen, Preise und Tipps zur Reservierung."
+    },
+    {
+      id: "kb_10", source: "KB", badge: "KB 10a–b", title: "Lernen mit allen Sinnen: Stationen A–E vorbereiten & spielen",
       images: [{ src: "assets/kap1/kb_10_sinne.jpg", caption: "KB 10 · Stationen A–E im Kursraum", size: "lg" }],
-      instruction: "Betrachten Sie das Bild mit den Stationen A–E und ordnen Sie jeder Station den passenden Sinn zu.",
+      instruction: "Bereiten Sie die Stationen A–E vor / betrachten Sie das Bild und ordnen Sie jeder Station den passenden Sinn zu.",
       type: "book-two-col",
       options: ["Sehen", "Fühlen", "Hören", "Riechen", "Schmecken"],
       rightCol: [
@@ -1394,7 +1550,21 @@ const MOD4 = {
         { q: "Station D:", ans: "Riechen" },
         { q: "Station E:", ans: "Schmecken" }
       ],
-      solutionText: "KB 10: A Sehen · B Fühlen · C Hören · D Riechen · E Schmecken."
+      solutionText: "KB 10a–b: A Sehen · B Fühlen · C Hören · D Riechen · E Schmecken."
+    },
+    {
+      id: "kb_10c", source: "KB", badge: "KB 10c", title: "Notieren Sie. Welche Wörter haben Sie neu gelernt? Welche Wörter haben Sie wiederholt?",
+      instruction: "Sammeln Sie nach den Stationen A–E: Welche Wörter haben Sie neu gelernt und welche Wörter wiederholt?",
+      type: "writing",
+      promptText: "Neu gelernt: ...\nWiederholt: ...",
+      solutionText: "KB 10c Beispielnotizen:\n• Neu gelernt: der Gegenstand, fühlen, riechen, schmecken, bitter, salzig, sauer, scharf.\n• Wiederholt: der Apfel, der Stift, die Tasche, das Buch, rot, süß."
+    },
+    {
+      id: "kb_10d", source: "KB", badge: "KB 10d", title: "Eine Woche später: Welche Wörter wissen Sie noch? (mit welchem Sinn gelernt)",
+      instruction: "Überprüfen Sie eine Woche später: Welche Wörter wissen Sie noch und mit welchem Sinn (gesehen, gefühlt, gehört, geschmeckt, gerochen) haben Sie sie gelernt?",
+      type: "writing",
+      promptText: "Gesehen: ... · Gefühlt: ... · Gehört: ... · Gerochen: ... · Geschmeckt: ...",
+      solutionText: "KB 10d Lernstrategie:\nWörter, die man selbst fühlt, riecht, hört oder schmeckt (Lernen mit allen Sinnen), bleiben besonders lange im Gedächtnis!"
     },
     {
       id: "ub_9a", source: "ÜB", badge: "ÜB 9a", title: "Wie heißen die Wörter? Artikel, Plural & Lösungswort",
@@ -1536,13 +1706,12 @@ const MOD5 = {
       solutionText: "KB 13a: 1. Luca · 2. Bea · 3. Anna · 4. Luca · 5. Luca · 6. Anna / Max."
     },
     {
-      id: "kb_13b", source: "KB", badge: "KB 13b–c · 🎬 Szene 3", title: "Was sagt Annas Freundin? & Landeskunde Bremer Knipp",
+      id: "kb_13b", source: "KB", badge: "KB 13b · 🎬 Szene 3", title: "Sehen Sie die Szene noch einmal. Was sagt Annas Freundin? Ordnen Sie zu.",
       videoId: "vid_3",
       images: [{ src: "assets/kap1/kb_13b_reactions.jpg", caption: "KB 13b · 1 Hm, schmeckt scharf! · 2 Mhh, super süß! · 3 Riecht nach Fleisch. · 4 Das sieht ja lecker aus!" }],
       instruction: "Ordnen Sie den Bildern A–D die Aussagen 1–4 zu.",
       type: "book-horizontal",
       options: ["1", "2", "3", "4"],
-      stimulusHtml: `<div class="note-box"><strong>Landeskunde · Bremer Knipp (KB 13c):</strong> Spezialität aus Bremen (Wurst aus Schweine- und Rindfleisch; man isst sie kalt/warm auf Brot oder gebraten mit Kartoffeln und Gurken/Apfelmus).</div>`,
       items: [
         { label: "Bild A", ans: "4" },
         { label: "Bild B", ans: "3" },
@@ -1550,6 +1719,14 @@ const MOD5 = {
         { label: "Bild D", ans: "2" }
       ],
       solutionText: "KB 13b: A4 (Das sieht ja lecker aus!) · B3 (Riecht nach Fleisch.) · C1 (Hm, schmeckt scharf!) · D2 (Mhh, super süß!)."
+    },
+    {
+      id: "kb_13c", source: "KB", badge: "KB 13c", title: "Lesen Sie die Beschreibung. Was ist Knipp? & Typische Spezialität aus Ihrem Land vorstellen",
+      instruction: "Lesen Sie die Beschreibung über Bremer Knipp. Möchten Sie es probieren? Stellen Sie dann eine typische Spezialität aus Ihrem Land / Ihrer Stadt vor.",
+      type: "writing",
+      stimulusHtml: `<div class="note-box"><strong>Bremer Knipp:</strong> Spezialität aus Bremen – eine Art Wurst aus Schweine- und Rindfleisch; man isst sie kalt oder warm auf Brot oder gebraten aus der Pfanne mit Kartoffeln und Gurken oder Apfelmus.</div>`,
+      promptText: "Knipp ist ... Ich möchte es (nicht) probieren, weil ...\nEine typische Spezialität aus meinem Land/meiner Stadt heißt ...",
+      solutionText: "KB 13c:\n• Knipp ist eine traditionelle Spezialität aus Bremen (aus Schweine- und Rindfleisch; auf Brot oder gebraten mit Kartoffeln, Gurken/Apfelmus).\n• Für Ihre Vorstellung: Beschreiben Sie Name, Herkunft, Hauptzutaten und Beilagen Ihrer Spezialität."
     },
     {
       id: "ub_r1", source: "ÜB", badge: "ÜB R1", title: "Rückblick R1: Über Vergangenes berichten (Marina & Justus)",
@@ -1591,6 +1768,39 @@ const MOD5 = {
         </div>`,
       promptText: "1. Weil ich gestern spät ins Bett gegangen bin. 2. Weil ...",
       solutionText: "ÜB R3 Beispielantworten: Weil ich nicht gut geschlafen habe. · Weil ich für eine Prüfung lernen muss. · Weil mein Bus nicht gefahren ist. · Weil ich keinen Hunger habe. · Weil ich Urlaub habe. · Weil ich einen Arzttermin habe."
+    },
+    {
+      id: "ub_lws1", source: "ÜB", badge: "ÜB LWS 1", title: "Lernwortschatz (ÜB S. 17): Sätze ergänzen",
+      instruction: "Ergänzen Sie die sieben Wörter aus dem Lernwortschatz in den vier Sätzen (Buchstabenhinweise in Klammern).",
+      type: "book-flow",
+      wordBank: ["Stadtzentrum", "lebe", "zusammen", "Haus", "Land", "gemietet", "renoviert"],
+      flowParts: [
+        "1. Früher habe ich im ", { blank: 0, num: "(_ta_t_entru_) " }, " gewohnt.\n\n",
+        "2. Jetzt ", { blank: 1, num: "(l__be) " }, " ich mit meinem Freund ", { blank: 2, num: "(z_s__m_en) " }, ".\n\n",
+        "3. Wir haben ein ", { blank: 3, num: "(H__us) " }, " auf dem ", { blank: 4, num: "(L___d) " }, " ", { blank: 5, num: "(ge_ie__et) " }, ".\n\n",
+        "4. Es ist sehr alt und wir haben es lange ", { blank: 6, num: "(_e__o_iert) " }, "."
+      ],
+      items: [
+        { ans: "Stadtzentrum" },
+        { ans: "lebe" },
+        { ans: "zusammen" },
+        { ans: "Haus" },
+        { ans: "Land" },
+        { ans: "gemietet" },
+        { ans: "renoviert" }
+      ],
+      solutionText: "ÜB LWS 1: 1. Stadtzentrum · 2. lebe … zusammen · 3. Haus … Land … gemietet · 4. renoviert."
+    },
+    {
+      id: "ub_lws2", source: "ÜB", badge: "ÜB LWS 2", title: "Lernwortschatz (ÜB S. 17): Je drei passende Wörter ergänzen",
+      instruction: "Ergänzen Sie zu jedem der fünf Themen (Familie, Beruf, wohnen, Freizeit, Restaurant) drei passende Wörter (inkl. Artikel bei Nomen).",
+      type: "writing",
+      stimulusHtml: `
+        <div class="note-box">
+          <strong>Beispiele im Buch:</strong> Familie: <em>der Bruder</em> · Beruf: <em>die Kollegen</em> · wohnen: <em>das Apartment</em> · Freizeit: <em>joggen</em> · Restaurant: <em>die Speisekarte</em>
+        </div>`,
+      promptText: "Familie: der Bruder, ...\nBeruf: die Kollegen, ...\nwohnen: das Apartment, ...\nFreizeit: joggen, ...\nRestaurant: die Speisekarte, ...",
+      solutionText: "ÜB LWS 2 Beispiel:\n• Familie: der Bruder, die Schwester, die Eltern, geschieden, heiraten\n• Beruf: die Kollegen, die Ausbildung, die Arbeit, studieren, der Bankkaufmann\n• wohnen: das Apartment, das Stadtzentrum, auf dem Land leben, mieten, renovieren\n• Freizeit: joggen, reiten, das Pferd, der Verein, auf dem Sofa liegen\n• Restaurant: die Speisekarte, der Kellner, der Gast, reservieren, die Rechnung"
     }
   ]
 };
