@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netzwerk neu A2 · Kapitel 2 — Interaktive Ausgabe</title>
+  <link rel="stylesheet" href="shared/app.css" />
+</head>
+<body>
+  <div class="app-shell-wrap">
+    <div class="rail-backdrop" id="railBackdrop"></div>
+    <aside class="app-rail" id="bookSidebar" aria-label="Kapitel-Navigation">
+      <div class="rail-head">
+        <div class="rail-head-top">
+          <a class="back-link" href="index.html"><span id="backLinkIcon"></span> Übersicht</a>
+          <button type="button" class="icon-btn rail-close-btn" id="railCloseBtn" aria-label="Menü schließen"></button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:2px;">
+          <span class="brand-badge">NETZWERK NEU A2</span>
+        </div>
+        <div class="rail-chapter-title">Kapitel 2 · Nach der Schulzeit</div>
+        <div class="rail-chapter-sub">Kursbuch · Übungsbuch · Wortschatz</div>
+      </div>
+
+      <div>
+        <div class="sidebar-label">Arbeitsbereiche</div>
+        <nav class="rail-nav-list" aria-label="Bereiche">
+          <button type="button" class="rail-nav-btn active" data-view="book"><span id="navIcoBook"></span><span>Buch &amp; Übungen</span><span class="rail-nav-count">68</span></button>
+          <button type="button" class="rail-nav-btn" data-view="media"><span id="navIcoMedia"></span><span>Mediathek</span><span class="rail-nav-count">18</span></button>
+          <button type="button" class="rail-nav-btn" data-view="kk"><span id="navIcoKk"></span><span>Kurz &amp; Klar</span></button>
+          <button type="button" class="rail-nav-btn" data-view="vocab"><span id="navIcoVocab"></span><span>Wortschatz</span><span class="rail-nav-count">126</span></button>
+        </nav>
+      </div>
+
+      <div class="rail-book-section" id="railBookSection">
+        <div>
+          <div class="sidebar-label">Ansicht filtern</div>
+          <div class="filter-seg">
+            <button type="button" class="filter-btn active" data-source-filter="ALL">Alles</button>
+            <button type="button" class="filter-btn" data-source-filter="KB">Nur KB</button>
+            <button type="button" class="filter-btn" data-source-filter="ÜB">Nur ÜB</button>
+          </div>
+          <button type="button" class="flag-filter-btn" id="flagFilterBtn">
+            <span class="h-with-ico"><span id="flagFilterIco"></span> Nur Markierte (Flag)</span>
+            <span id="flagFilterCount">0</span>
+          </button>
+          <button type="button" class="hw-filter-btn" id="hwFilterBtn">
+            <span class="h-with-ico"><span id="hwFilterIco"></span> Nur Hausaufgaben</span>
+            <span id="hwFilterCount">0</span>
+          </button>
+        </div>
+
+        <div>
+          <div class="sidebar-label">Lernmodule (KB &amp; ÜB)</div>
+          <div class="mod-list" id="modNavList"></div>
+        </div>
+      </div>
+
+      <div class="quick-refs">
+        <div class="sidebar-label">Nachschlagewerk</div>
+        <button type="button" class="quick-ref-btn" data-open-drawer="grammar-all"><span class="h-with-ico"><span id="refIcoGrammar"></span> Alle Grammatik-Boxen</span><span>4</span></button>
+        <button type="button" class="quick-ref-btn" data-open-drawer="redemittel-all"><span class="h-with-ico"><span id="refIcoRedemittel"></span> Alle Redemittel</span><span>3</span></button>
+        <button type="button" class="quick-ref-btn" data-jump-view="kk"><span class="h-with-ico"><span id="refIcoCanDo"></span> Can-Do Rückblick (R1/R3)</span><span>→</span></button>
+      </div>
+    </aside>
+
+    <div class="workspace-main">
+      <header class="cmd-topbar">
+        <div class="cmd-left">
+          <button type="button" class="icon-btn mobile-sidebar-btn" id="mobileSidebarBtn" aria-label="Navigation öffnen"></button>
+          <button type="button" class="icon-btn focus-toggle-btn" id="focusToggleBtn" title="Fokus-Modus (Seitenleiste ein-/ausblenden)" aria-label="Fokus-Modus umschalten"></button>
+          <div class="cmd-breadcrumb" id="workspaceBreadcrumb">Kapitel 2 · Buch &amp; Übungen</div>
+        </div>
+
+        <div class="quick-search-wrap cmd-search-area">
+          <div class="cmd-search-box">
+            <span class="cmd-search-ico" id="searchLeadIcon"></span>
+            <input type="search" class="quick-search-input" id="taskQuickSearch" placeholder="Übung suchen ..." autocomplete="off" aria-label="Übung direkt suchen oder auswählen" />
+            <span class="cmd-kbd-hint">Ctrl+K</span>
+            <button type="button" class="picker-toggle-btn" id="pickerToggleBtn" title="Liste aller Übungen öffnen"><span id="pickerListIcon"></span> Alle</button>
+          </div>
+          <div class="quick-search-dropdown hidden" id="taskSearchDropdown"></div>
+        </div>
+
+        <div class="cmd-tools">
+          <button type="button" class="exam-toggle-btn" id="examModeBtn" title="Prüfungsmodus: Lösungen ausblenden &amp; Timer nutzen"><span id="examBtnIcon"></span> Prüfung</button>
+          <div class="progress-pill" title="Abgeschlossene Aufgaben in Kapitel 2">
+            <span id="progressText">0 / 68</span>
+            <div class="progress-mini"><div class="progress-mini-fill" id="progressBar"></div></div>
+          </div>
+          <button type="button" class="cloud-pill-btn" id="cloudAuthBtn"></button>
+          <button type="button" class="icon-btn" id="themeToggleBtn" title="Hell / Dunkel wechseln" aria-label="Design umschalten"></button>
+          <button type="button" class="icon-btn" id="settingsBtn" title="Fortschritt sichern / zurücksetzen" aria-label="Einstellungen"></button>
+        </div>
+      </header>
+
+      <main class="workspace-content">
+        <section id="view-book" class="book-layout-inner">
+          <div id="bookMainContent"></div>
+        </section>
+        <section id="view-media" class="hidden"></section>
+        <section id="view-kk" class="hidden"></section>
+        <section id="view-vocab" class="hidden"></section>
+      </main>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="refDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 id="drawerTitle">Referenz</h2>
+      <button type="button" class="icon-btn" id="drawerCloseBtn" aria-label="Schließen"></button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="margin:0;">Fortschritt &amp; Datensicherung</h3>
+        <button type="button" class="icon-btn" id="closeSettingsBtn" aria-label="Schließen"></button>
+      </div>
+      <p style="font-size:13px;color:var(--text-muted);margin-top:0;">
+        Ihr Lernstand (gelöste Übungen, eigene Texte, Lernkarten &amp; Can-Do-Liste) wird automatisch lokal im Browser gespeichert.
+      </p>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="btn-secondary" id="exportJsonBtn">Backup als JSON exportieren</button>
+        <label class="btn-secondary" style="text-align:center;cursor:pointer;">
+          JSON-Backup importieren
+          <input type="file" id="importJsonInput" accept="application/json" style="display:none;" />
+        </label>
+        <button type="button" class="btn-secondary" id="resetProgressBtn" style="color:var(--danger);border-color:var(--danger);">Kapitel 2 komplett zurücksetzen</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox-backdrop" id="imgLightbox" aria-hidden="true">
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="Vergrößerte Ansicht" />
+      <div class="lightbox-cap" id="lightboxCap"></div>
+    </div>
+  </div>
+  <script>
+window.CHAPTER_CONFIG = {
+  nr: 2,
+  title: "Nach der Schulzeit",
+  storageKey: "netzwerk_interactive_kap2_v1",
+  backupName: "netzwerk_neu_a2_kapitel2_backup.json",
+  mediaSubtitle: "10 Kursbuch-Tracks, 6 Übungsbuch-Tracks (mit vollständigen Transkripten) & 2 Video-Szenen der Netzwerk-WG",
+  kbAudioTitle: "Kursbuch Audio-Tracks (KB 1.8 – 1.17)",
+  kbAudioSub: "Original Klett Audios direkt integriert · Klick auf Transkript-Zeile liest vor",
+  ubAudioTitle: "Übungsbuch Audio-Tracks (ÜB 1.11 – 1.16)",
+  ubAudioSub: "Original Klett Audios direkt integriert · Klick auf Transkript-Zeile liest vor",
+  videoTitle: "🎬 Die Netzwerk-WG · Video-Szenen 4 & 5 (KB S. 26)",
+  kkSub: "Alle Strukturen und Wendungen aus Kursbuch S. 27 & Übungsbuch S. 27 (R1/R3) auf einen Blick",
+  vocabSub: "Offizielle Wortliste (ÜB Lernwortschatz S. 28–29 & Kapitelwortschatz)",
+  canDoItems: [
+    { id: "c1", txt: "Ich kann Berichte über Schule, Ausbildung und Studium verstehen (KB 1, 3; ÜB 1b, 2–3, 7b, 11b, 12)." },
+    { id: "c2", txt: "Ich kann über die Schulzeit und die Zeit danach berichten und Modalverben im Präteritum richtig bilden (KB 2, 4–5; ÜB 1c, 3–5, 11c)." },
+    { id: "c3", txt: "Ich kann eine Radiosendung über Berufswahl und ein Gespräch über Pläne verstehen (KB 7b–c, 8b–c)." },
+    { id: "c4", txt: "Ich kann Artikelformen im Nominativ, Akkusativ und Dativ sowie Possessivartikel im Dativ sicher anwenden (KB 7d–e; ÜB 7c–f)." },
+    { id: "c5", txt: "Ich kann meine eigene Meinung sagen, zustimmen, ablehnen und eine Universität oder Ausbildung präsentieren (KB 8c, 9, 10; ÜB 8, 10)." },
+    { id: "c6", txt: "Ich kann Informationen über das deutsche Schulsystem verstehen, mit meinem Land vergleichen und über meine Traumschule berichten (KB 11–12; ÜB 11)." }
+  ]
+};
+// ============================================================================
+// NETZWERK NEU A2 · KAPITEL 2 — UNIFIED INTERACTIVE DATA STORE
+// Sources unified: KB + ÜB + Audios (KB/ÜB) + Videos + Transcripts + Keys + Vocab
+// ============================================================================
+
+const AUDIO_TRACKS = {
+  "kb_1_8": {
+    id: "kb_1_8", code: "KB 1.8", title: "1. Ayla Kaya (KB 1c)",
+    src: "assets/audio/NWn_A2_KB_Audio_1-008.mp3",
+    transcript: [
+      { sp: "○", txt: "Hallo Ayla, wie geht's?" },
+      { sp: "●", txt: "Ganz gut. Und dir?" },
+      { sp: "○", txt: "Auch gut. Schön so ein Klassentreffen. Jetzt sind es schon fünf Jahre, dass wir Abitur gemacht haben. Sag mal, was hast du denn nach der Schule gemacht? Du wolltest doch Kunst studieren, oder?" },
+      { sp: "●", txt: "Genau, ich wollte etwas Kreatives machen. Zuerst habe ich ein Praktikum bei einer Werbeagentur gemacht, also in der Grafik-Abteilung." },
+      { sp: "○", txt: "Ach, wirklich? Und, hat dir das Spaß gemacht?" },
+      { sp: "●", txt: "Ja, das hat mir sehr gut gefallen, und deshalb habe ich dann in Augsburg Grafik studiert." },
+      { sp: "○", txt: "Ah, gut. Und was machst du jetzt?" },
+      { sp: "●", txt: "Jetzt arbeite ich seit einem Jahr als Grafikerin bei einer Zeitschrift. Das ist toll. Und du?" },
+      { sp: "○", txt: "Also, ich habe nach der Schule ..." }
+    ]
+  },
+  "kb_1_9": {
+    id: "kb_1_9", code: "KB 1.9", title: "2. Luis Mürrle (KB 1c)",
+    src: "assets/audio/NWn_A2_KB_Audio_1-009.mp3",
+    transcript: [
+      { sp: "○", txt: "Du, Luis, was hast du eigentlich nach der Schule gemacht? Hast du gleich eine Ausbildung angefangen?" },
+      { sp: "●", txt: "Nee, nach der Schule habe ich erst mal überhaupt nicht gewusst, was ich machen soll: eine Ausbildung oder studieren? Ich hatte keine Ahnung. Dann bin ich ein Jahr durch Südamerika gereist." },
+      { sp: "○", txt: "Echt? Klingt ja interessant. Wie war das?" },
+      { sp: "●", txt: "Echt cool. Ich habe viel gesehen und viele Leute aus der ganzen Welt kennengelernt." },
+      { sp: "○", txt: "Und was machst du jetzt?" },
+      { sp: "●", txt: "Na ja, ich bin zurückgekommen und habe erst noch zwei Jahre auf Messen gejobbt. Und jetzt mache ich eine Ausbildung zum Altenpfleger. Das gefällt mir total gut. Und sag mal, was machst du denn jetzt?" },
+      { sp: "○", txt: "Ich bin seit ein paar Jahren ..." }
+    ]
+  },
+  "kb_1_10": {
+    id: "kb_1_10", code: "KB 1.10", title: "3. Simone Kowalski (KB 1c)",
+    src: "assets/audio/NWn_A2_KB_Audio_1-010.mp3",
+    transcript: [
+      { sp: "○", txt: "Hey Simone, was machst du denn jetzt? Hast du nicht eine Ausbildung gemacht? Was war das noch mal?" },
+      { sp: "●", txt: "Nee. Nach der Schule war ich erst mal ein Jahr als Au-pair in England." },
+      { sp: "○", txt: "Ach, Au-pair in England. Interessant." },
+      { sp: "●", txt: "Ja, ich studiere Informatik und ohne Englisch geht da gar nichts. Und in der Schule war ich ja nicht so gut in Englisch." },
+      { sp: "○", txt: "Wo studierst du denn?" },
+      { sp: "●", txt: "In Dresden. Sag mal, hast du eigentlich mal Leo getroffen?" },
+      { sp: "○", txt: "Ja, letzte Woche erst ..." }
+    ]
+  },
+  "kb_1_11": {
+    id: "kb_1_11", code: "KB 1.11", title: "4. Pablo Esposito (KB 1c)",
+    src: "assets/audio/NWn_A2_KB_Audio_1-011.mp3",
+    transcript: [
+      { sp: "○", txt: "Na, was hast du denn nach der Schule gemacht, Pablo?" },
+      { sp: "●", txt: "Na ja, ich wollte schnell Geld verdienen. Deshalb habe ich als Verkäufer in einem großen Sportgeschäft gearbeitet." },
+      { sp: "○", txt: "Und bist du da immer noch?" },
+      { sp: "●", txt: "Nee, nach drei Jahren wollte ich doch etwas anderes tun." },
+      { sp: "○", txt: "Und was?" },
+      { sp: "●", txt: "Ich mache jetzt eine Ausbildung zum Hotelkaufmann. Das ist klasse! Und ich reise ja selbst auch gern." },
+      { sp: "○", txt: "In welchem Hotel denn? Hier in der Stadt?" },
+      { sp: "●", txt: "Ja, im Hotel am Marktplatz. Kennst du ...?" }
+    ]
+  },
+  "kb_1_12": {
+    id: "kb_1_12", code: "KB 1.12", title: "5. Frida Müller (KB 1c)",
+    src: "assets/audio/NWn_A2_KB_Audio_1-012.mp3",
+    transcript: [
+      { sp: "○", txt: "Ach, Frida, wir haben uns ja lange nicht gesehen." },
+      { sp: "●", txt: "Ja, das stimmt." },
+      { sp: "○", txt: "Wolltest du nicht Medizin studieren?" },
+      { sp: "●", txt: "Doch. Ich wollte gleich nach der Schule an die Uni, aber ich habe ja keinen Studienplatz bekommen." },
+      { sp: "○", txt: "Echt? Wie schade!" },
+      { sp: "●", txt: "Ja, aber dann habe ich einfach erst mal eine Ausbildung zur Krankenschwester gemacht." },
+      { sp: "○", txt: "Und, hat dir das Spaß gemacht?" },
+      { sp: "●", txt: "Ja, das war gut und hat mir noch mal gezeigt, dass Medizin das Richtige für mich ist. Und nach drei Jahren Ausbildung habe ich endlich einen Studienplatz für Medizin bekommen. In Ulm. Also, jetzt studiere ich doch noch." },
+      { sp: "○", txt: "Ach, das ist ja super." },
+      { sp: "●", txt: "Und du?" },
+      { sp: "○", txt: "Also, ich habe erst einmal ..." }
+    ]
+  },
+  "kb_1_13": {
+    id: "kb_1_13", code: "KB 1.13", title: "Gut gesagt: Sie sind überrascht (KB 4c)",
+    src: "assets/audio/NWn_A2_KB_Audio_1-013.mp3",
+    transcript: [
+      { sp: "○", txt: "Physik und Musik waren meine Lieblingsfächer." },
+      { sp: "●", txt: "Ach, nee!" },
+      { sp: "○", txt: "Wir hatten jeden Tag Sportunterricht." },
+      { sp: "●", txt: "Echt?" },
+      { sp: "○", txt: "Wir sind erst um 9 Uhr zur Schule gegangen." },
+      { sp: "●", txt: "Ehrlich?" },
+      { sp: "○", txt: "Wir hatten nie Hausaufgaben!" },
+      { sp: "●", txt: "Ach, komm!" }
+    ]
+  },
+  "kb_1_14": {
+    id: "kb_1_14", code: "KB 1.14", title: "Aussprache e: Wörter 1–12 (KB 6a)",
+    src: "assets/audio/NWn_A2_KB_Audio_1-014.mp3",
+    transcript: [
+      { sp: "", txt: "1. Schule · 2. heute · 3. Medizin · 4. Weg · 5. Hausaufgabe · 6. sehr · 7. Geschichte · 8. Note · 9. Idee · 10. Beruf · 11. Gespräch · 12. wollte" }
+    ]
+  },
+  "kb_1_15": {
+    id: "kb_1_15", code: "KB 1.15", title: "Aussprache e: Sätze 1–3 (KB 6b)",
+    src: "assets/audio/NWn_A2_KB_Audio_1-015.mp3",
+    transcript: [
+      { sp: "", txt: "1. Nach der Schule durfte ich meine Freunde besuchen." },
+      { sp: "", txt: "2. Ich habe am Nachmittag viele Kurse gemacht." },
+      { sp: "", txt: "3. Ich musste auch am Wochenende lernen." }
+    ]
+  },
+  "kb_1_16": {
+    id: "kb_1_16", code: "KB 1.16", title: "Radiosendung: Schule aus – und nun? (KB 7b–c)",
+    src: "assets/audio/NWn_A2_KB_Audio_1-016.mp3",
+    transcript: [
+      { sp: "Moderation", txt: "Hallo zu unserer Sendung zum Thema „Schule aus – und nun?“. Letzte Woche haben wir Ihnen Schülerinnen und Schüler präsentiert, die erst einmal ein Jahr Pause gemacht haben. Diese Woche erzählen Maike, Vida und Sara von ihrer Entscheidung. Alle drei haben gleich mit einer Arbeit oder einem Studium begonnen. Maike, du hast eine Ausbildung angefangen, oder?" },
+      { sp: "Maike", txt: "Genau, ich mache jetzt seit einem Jahr eine Ausbildung als Gärtnerin. Die dauert insgesamt drei Jahre." },
+      { sp: "Moderation", txt: "Warum hast du dich dafür entschieden?" },
+      { sp: "Maike", txt: "Das hat mehrere Gründe: Erstens wollte ich gern gleich nach der Schule Geld verdienen und allein wohnen. Und zweitens liebe ich die Natur und Blumen und bin gern draußen. Ich muss auch lernen und am Ende eine Prüfung machen, aber das ist schon okay." },
+      { sp: "Moderation", txt: "Was gefällt dir besonders gut?" },
+      { sp: "Maike", txt: "Die Ausbildung ist sehr praktisch, das ist perfekt für mich." },
+      { sp: "Moderation", txt: "Und du, Sara? Im FSJ, also dem Freiwilligen Sozialen Jahr, bekommst du auch schon etwas Geld, oder?" },
+      { sp: "Sara", txt: "Ja, aber nur ein bisschen und das war nicht der Grund für meine Entscheidung. Ich wollte einfach nicht gleich nach der Schule wieder lernen. Später mache ich dann wahrscheinlich eine Ausbildung oder vielleicht studiere ich. Ich weiß es noch nicht. Ich habe ja jetzt noch ein Jahr Zeit für die Entscheidung." },
+      { sp: "Moderation", txt: "Erzähl uns doch mal kurz, was du so machst." },
+      { sp: "Sara", txt: "Also, ich mache ein Soziales Jahr. Ich betreue Tatjana, sie ist 12 und sitzt im Rollstuhl. Sie ist witzig und wir verstehen uns gut. Ich bringe sie zur Schule und helfe ihr in der Freizeit. Ihre Eltern arbeiten beide und haben noch einen fünf Jahre alten Sohn. Für mich ist die soziale Arbeit eine tolle Erfahrung." },
+      { sp: "Moderation", txt: "Danke, Sara. Darüber sprechen wir gleich noch länger. Aber jetzt erst mal zu Vida. Vida, du hast direkt nach der Schule dein Studium begonnen. Jetzt bist du schon seit zwei Jahren an der Uni. Wolltest du keine Pause nach der Schule?" },
+      { sp: "Vida", txt: "Nein, ich habe gleich mit dem Studium angefangen. Also, ein paar Monate hatte ich schon Pause, da war ich mit Freunden in Kroatien. Aber dann bin ich von München nach Leipzig gezogen, da war für mich alles neu. Nächstes Jahr mache ich ein Auslandssemester in den Niederlanden. Also, langweilig ist mir nicht." },
+      { sp: "Moderation", txt: "Das glaube ich. Und was studierst du?" },
+      { sp: "Vida", txt: "Internationales Recht, also Jura. Das klingt für andere vielleicht anstrengend und ich muss wirklich viel lernen, aber für mich ist es perfekt. Meine Eltern unterstützen mich und finanzieren die Wohnung, denn für einen Job habe ich eigentlich keine Zeit." },
+      { sp: "Moderation", txt: "Ihr seid alle drei glücklich mit eurer Wahl. Habt ihr denn Tipps für die Schülerinnen und Schüler, die ...?" }
+    ]
+  },
+  "kb_1_17": {
+    id: "kb_1_17", code: "KB 1.17", title: "Gespräch: Vida, Alex und Fabian (KB 8b–c)",
+    src: "assets/audio/NWn_A2_KB_Audio_1-017.mp3",
+    transcript: [
+      { sp: "Alex", txt: "Na, Vida, wie ist es denn eigentlich an der Universität?" },
+      { sp: "Vida", txt: "Ach, eigentlich ist alles gut. Ich finde das Studentenleben in Leipzig toll! Ich habe viele neue Freunde gefunden und meine Kurse sind spannend. Warum fragst du denn, Alex?" },
+      { sp: "Alex", txt: "Ach, Fabian und ich überlegen gerade, was wir nach der Schule machen." },
+      { sp: "Vida", txt: "Ach ja, ihr seid ja in zwei Monaten mit der Schule fertig." },
+      { sp: "Fabian", txt: "Das stimmt und ich möchte eigentlich bald eine Ausbildung anfangen. Alex findet das nicht gut." },
+      { sp: "Alex", txt: "Genau! Nach dem Schulstress braucht man doch eine Pause, zum Beispiel kann man eine Reise machen." },
+      { sp: "Fabian", txt: "Das sehe ich anders. Man macht doch nach der Schule sowieso etwas ganz anderes. Deshalb braucht man keine Pause. Wie war das bei dir, Vida? Du hast doch auch gleich studiert." },
+      { sp: "Vida", txt: "Also, ich habe schon acht Wochen Urlaub gemacht, danach etwas gejobbt und im Herbst dann gleich studiert. Das war für mich richtig, denke ich. Was willst du denn machen, Alex?" },
+      { sp: "Alex", txt: "Also, ich weiß noch gar nicht, was ich machen will. Studieren? Ausbildung? Urlaub?" },
+      { sp: "Fabian", txt: "So einfach ist das nicht. Man verliert Zeit und alle Freunde haben später schon eine Arbeit und nur du, Alex, bist noch nicht fertig. Dann bist du traurig und unzufrieden." },
+      { sp: "Alex", txt: "Das stört mich nicht. Studieren und arbeiten – das kommt früh genug. Das ist meine Meinung. Du kannst das ja anders machen." },
+      { sp: "Vida", txt: "Ich habe eine Idee. Ihr könnt mich ja in Leipzig besuchen und ich zeige euch mein Studentenleben dort." },
+      { sp: "Alex", txt: "Das ist eine super Idee. Fabian, hast du auch Zeit?" }
+    ]
+  },
+  "ub_1_11": {
+    id: "ub_1_11", code: "ÜB 1.11", title: "Radiosendung: Christian aus Freiburg (ÜB 3c)",
+    src: "assets/audio/NWn_A2_UeB_Audio_1-011.mp3",
+    transcript: [
+      { sp: "○", txt: "Ja, ja, die Schulzeit. Sie erinnern sich doch bestimmt. Wie war das bei Ihnen? Rufen Sie uns an. Ja, hallo, wen haben wir denn hier?" },
+      { sp: "Christian", txt: "Hallo, ich bin der Christian aus Freiburg und ich wollte auch was zu meiner Schulzeit erzählen. Also, ich bin immer gern in die Schule gegangen. Ich hatte einfach Spaß mit meinen Freunden! Es war so lustig! Wir haben uns immer in den Pausen getroffen – und die Schulausflüge waren toll." },
+      { sp: "○", txt: "Und die Schulfächer?" },
+      { sp: "Christian", txt: "Ich konnte mir die Vokabeln in den Sprachen nicht merken. Ich musste immer Englisch und Französisch lernen. Die Grammatik habe ich auch nie verstanden." },
+      { sp: "○", txt: "Und die anderen Fächer?" },
+      { sp: "Christian", txt: "Na ja, die waren okay. Aber die vielen Hausaufgaben waren schrecklich. Und das Essen in der Schulkantine hat mir meist nicht besonders geschmeckt." },
+      { sp: "○", txt: "Und was war das Beste an der Schule?" },
+      { sp: "Christian", txt: "Die Ferien natürlich." },
+      { sp: "○", txt: "Klar. Also, dann noch einen schönen Tag und viel Spaß ..." }
+    ]
+  },
+  "ub_1_12": {
+    id: "ub_1_12", code: "ÜB 1.12", title: "Radiosendung: Sandra aus Münster (ÜB 3d)",
+    src: "assets/audio/NWn_A2_UeB_Audio_1-012.mp3",
+    transcript: [
+      { sp: "○", txt: "Ja, da habe ich schon wieder jemand in der Leitung. Hallo, wer ist denn da?" },
+      { sp: "Sandra", txt: "Hallo, ich bin Sandra aus Münster." },
+      { sp: "○", txt: "Hallo Sandra. Und, wie war denn deine Schulzeit so?" },
+      { sp: "Sandra", txt: "Eigentlich war ich gern in der Schule. Meine Klasse war sehr nett und wir hatten gute Lehrer. Aber natürlich war nicht alles gut in der Schule. In Englisch zum Beispiel war ich gar nicht gut. Ich hatte Probleme mit der Aussprache und immer viel zu große Angst vor Fehlern. Und in Chemie hatte ich auch oft Probleme. Aber da hat mir ein Freund geholfen. Lustig war es vor allem in den Pausen und auf dem Schulweg. Wir sind immer mit dem Fahrrad in die Schule gefahren. Da waren wir immer zu viert oder zu fünft und das war sehr schön." },
+      { sp: "○", txt: "Ach ja, der Weg in die Schule, das war bei mir auch das Beste an der Schule! Danke für deinen Anruf und einen schönen Tag!" }
+    ]
+  },
+  "ub_1_13": {
+    id: "ub_1_13", code: "ÜB 1.13", title: "Aussprache e: Sätze 1–6 (ÜB 6)",
+    src: "assets/audio/NWn_A2_UeB_Audio_1-013.mp3",
+    transcript: [
+      { sp: "", txt: "1. Malte wollte heute Morgen nicht in die Schule gehen." },
+      { sp: "", txt: "2. Letzte Woche hatten wir eine Prüfung." },
+      { sp: "", txt: "3. Welche Fremdsprache hast du in der Schule gelernt?" },
+      { sp: "", txt: "4. Hast du immer gute Noten bekommen?" },
+      { sp: "", txt: "5. Meine Klasse war sehr nett." },
+      { sp: "", txt: "6. Mein Lieblingsfach war Geschichte." }
+    ]
+  },
+  "ub_1_14": {
+    id: "ub_1_14", code: "ÜB 1.14", title: "Meinung sagen: 5 Aussagen (ÜB 8b)",
+    src: "assets/audio/NWn_A2_UeB_Audio_1-014.mp3",
+    transcript: [
+      { sp: "1.", txt: "Die Universitäten sind kostenlos, das ist toll." },
+      { sp: "2.", txt: "Drei Jahre eine Ausbildung machen, das finde ich zu lang." },
+      { sp: "3.", txt: "Schulabschluss mit 19 Jahren, das ist zu spät!" },
+      { sp: "4.", txt: "Ein Freiwilliges Soziales Jahr soll jeder machen." },
+      { sp: "5.", txt: "Ein Jahr Pause nach der Schule ist schlecht für das Berufsleben." }
+    ]
+  },
+  "ub_1_15": {
+    id: "ub_1_15", code: "ÜB 1.15", title: "Der letzte Schultag: Marcel & Julia (ÜB 11b)",
+    src: "assets/audio/NWn_A2_UeB_Audio_1-015.mp3",
+    transcript: [
+      { sp: "Moderation", txt: "Das Schuljahr geht zu Ende, die Ferien beginnen. Viele Schülerinnen und Schüler verlassen jetzt aber auch die Schule. Sie beginnen einen neuen Abschnitt in ihrem Leben. Wie geht es ihnen dabei? Wir haben mit zwei Schülern gesprochen, Marcel Schneider und Julia Schmidt. Morgen bekommen sie das letzte Schulzeugnis. Marcel, morgen gehst du zum letzten Mal in die Schule. Wie geht es dir?" },
+      { sp: "Marcel", txt: "Gut! Ich bin froh, weil ich nicht gern in die Schule gegangen bin." },
+      { sp: "Moderation", txt: "Musstest du so viel lernen?" },
+      { sp: "Marcel", txt: "Nein, eigentlich nicht. Die Noten waren nicht so schlecht. Aber ich hatte wirklich Probleme mit ein paar Lehrern." },
+      { sp: "Moderation", txt: "Was hast du gern gemacht?" },
+      { sp: "Marcel", txt: "Die Praktika waren gut, die habe ich gern gemacht. Und auch Deutsch und Englisch waren gut, die Lehrerinnen haben mit uns Projekte gemacht und die Stunden waren nicht langweilig." },
+      { sp: "Moderation", txt: "Was machst du jetzt?" },
+      { sp: "Marcel", txt: "Zuerst einmal drei Wochen Urlaub! Und dann beginne ich eine Ausbildung in einer Bank. Ich möchte Bankkaufmann werden und ich habe auch schon eine Stelle." },
+      { sp: "Moderation", txt: "War das Zeugnis wichtig?" },
+      { sp: "Marcel", txt: "Na ja, ich habe nicht nur gute Noten. Aber zum Glück habe ich bei der Bank schon ein Praktikum gemacht. Das heißt, die Leute bei der Bank kennen mich und ich glaube, das war wichtig." },
+      { sp: "Moderation", txt: "Vielen Dank und einen guten Start, Marcel." },
+      { sp: "Marcel", txt: "Danke." },
+      { sp: "Moderation", txt: "Und wie geht es dir am letzten Schultag, Julia?" },
+      { sp: "Julia", txt: "Gut, sehr, sehr gut. Ich bekomme mein Abiturzeugnis und habe jetzt mal drei Monate frei. Das ist prima." },
+      { sp: "Moderation", txt: "Und dann?" },
+      { sp: "Julia", txt: "Dann gehe ich nach Brasilien, wir haben dort Bekannte. Und ich kann in ihrer Firma arbeiten. Ich möchte ein Jahr dort bleiben." },
+      { sp: "Moderation", txt: "Kannst du Portugiesisch?" },
+      { sp: "Julia", txt: "Ja, ein bisschen kann ich schon. Aber ich lerne das bestimmt ganz schnell, wenn ich in Brasilien bin. Da höre ich die Sprache ja jeden Tag und muss sprechen. Das geht schon." },
+      { sp: "Moderation", txt: "Was möchtest du danach machen?" },
+      { sp: "Julia", txt: "Ich weiß noch nicht. Vielleicht studiere ich dann Biologie." },
+      { sp: "Moderation", txt: "Was hat dir in der Schule Spaß gemacht?" },
+      { sp: "Julia", txt: "Ich hatte ein paar gute Freundinnen und Freunde in der Schule, das war gut. Aber ich musste ziemlich viel lernen, in Englisch und in Mathematik besonders. Aber das ist jetzt vorbei." },
+      { sp: "Moderation", txt: "Dann wünsche ich dir einen schönen Sommer und alles Gute für Brasilien!" },
+      { sp: "Julia", txt: "Danke!" }
+    ]
+  },
+  "ub_1_16": {
+    id: "ub_1_16", code: "ÜB 1.16", title: "Rückblick R1: Michael Halber & Nina Wenzel (ÜB R1)",
+    src: "assets/audio/NWn_A2_UeB_Audio_1-016.mp3",
+    transcript: [
+      { sp: "Nina", txt: "Hi Michael, dich hab' ich ja lange nicht gesehen." },
+      { sp: "Michael", txt: "Ja, stimmt. Wie geht's dir, Nina?" },
+      { sp: "Nina", txt: "Gut, und dir?" },
+      { sp: "Michael", txt: "Auch gut, danke." },
+      { sp: "Nina", txt: "Was machst du denn jetzt?" },
+      { sp: "Michael", txt: "Ich wollte nach der Schule ja weg, nichts wie weg, und ich bin nach Italien gegangen, ich hab' in Genua einen Job in einem Hotel gefunden." },
+      { sp: "Nina", txt: "Ach, stimmt, du warst doch in der Schule immer so gut in Italienisch." },
+      { sp: "Michael", txt: "Ja, das hat mir am besten gefallen, und unsere Lehrerin, Frau Wimmer, war auch super." },
+      { sp: "Nina", txt: "Bist du in Genua geblieben?" },
+      { sp: "Michael", txt: "Nein, da war ich nur zwei Jahre. Ich habe dann eine Tourismus-Akademie besucht und eine richtige Ausbildung zum Hotelmanager gemacht." },
+      { sp: "Nina", txt: "Und wo arbeitest du denn jetzt?" },
+      { sp: "Michael", txt: "Im Hotel Zentral in Hamburg. Da bin ich Hotelchef und es gefällt mir wirklich gut. Und du, was machst du?" },
+      { sp: "Nina", txt: "Ich habe zuerst in unserem Geschäft angefangen." },
+      { sp: "Michael", txt: "Ach ja, deine Eltern hatten ja das Kleidergeschäft in der Stadt." },
+      { sp: "Nina", txt: "Ja, genau. Ich habe gleich die Ausbildung zur Kauffrau gemacht. Und mein Vater wollte, dass ich auch dort im Geschäft arbeite. Aber das war nichts für mich. Wir haben das Geschäft verkauft." },
+      { sp: "Michael", txt: "Und was machst du jetzt? Du hast doch so gut gezeichnet und gemalt. Du warst super in Kunst." },
+      { sp: "Nina", txt: "Stimmt, aber ich habe beruflich nichts mit Kunst gemacht. Ich habe studiert und bin Lehrerin geworden. Jetzt habe ich eine Familie, zwei Kinder und bin Lehrerin an der Grundschule hier. Also, mir geht es richtig gut so. Sollen wir ...?" }
+    ]
+  }
+};
+
+const VIDEO_SCENES = [
+  {
+    id: "vid_4", nr: "Szene 4", title: "Das Schulprojekt", ref: "KB 13",
+    lines: [
+      { sp: "Max", txt: "So, Sonnenblume, Kresse und Handschuhe!" },
+      { sp: "Luca", txt: "He, was hast du vor? Willst du im Garten arbeiten?" },
+      { sp: "Max", txt: "Nein, ich bin morgen früh in der Schule. Im Schulpraktikum machen wir ein kleines Projekt mit den 7. Klassen." },
+      { sp: "Luca", txt: "Wir haben damals in der Schule auch ein Projekt mit Studenten gemacht, das war echt cool. Was macht ihr genau?" },
+      { sp: "Max", txt: "Ich mache mit den Schülern einen Mini-Garten. Das macht sicher Spaß. Hoffentlich nicht nur mir." },
+      { sp: "Luca", txt: "Ciao." },
+      { sp: "Max", txt: "Tschüs." },
+      { sp: "Max", txt: "Hey Luca, du bist schon hier?" },
+      { sp: "Luca", txt: "Warum? Ich komme immer um kurz vor sieben von der Nachtschicht aus dem Krankenhaus." },
+      { sp: "Max", txt: "Was? Schon so spät! Ich komme zu spät. Ah, so ein Mist! Ich muss um Viertel nach in der Schule sein." },
+      { sp: "Luca", txt: "Ach, nimm doch mein Fahrrad. Mach dich fertig und ich pack' schon mal die Sachen für dich ein." },
+      { sp: "Max", txt: "Boah! Danke, Luca! Echt super von dir." },
+      { sp: "Luca", txt: "Viel Spaß in der Schule!" },
+      { sp: "Max", txt: "Tschüs." }
+    ]
+  },
+  {
+    id: "vid_5", nr: "Szene 5", title: "In der Schule", ref: "KB 14",
+    lines: [
+      { sp: "Max", txt: "Nimm nicht zu viele Samen, nur wenige." },
+      { sp: "Schüler", txt: "Mach ich doch." },
+      { sp: "Max", txt: "Und jetzt Erde darüber." },
+      { sp: "Max", txt: "So machen wir das. Machst du fertig?" },
+      { sp: "Schüler", txt: "Ich werd' sicher nicht Gärtner. Das ist so wääh!" },
+      { sp: "Max", txt: "Was willst du denn werden?" },
+      { sp: "Schüler", txt: "Pilot!" },
+      { sp: "Max", txt: "So, und die brauchen jetzt Wasser." },
+      { sp: "Max", txt: "Ja, das machst du gut! Jetzt kann der Salat wachsen." },
+      { sp: "Schülerin", txt: "Warum bist du nicht unser Biolehrer?" },
+      { sp: "Max", txt: "Ich bin noch gar kein Lehrer, ich studiere noch." },
+      { sp: "Schülerin", txt: "Wolltest du schon immer Lehrer werden?" },
+      { sp: "Max", txt: "Nein. Aber dann hab' ich ein Freiwilliges Soziales Jahr in einem Hort gemacht. Und ich habe gerne dort gearbeitet und mit den Kindern gelernt und gespielt. Und du? Was möchtest du werden?" },
+      { sp: "Schülerin", txt: "Keine Ahnung. Ich weiß es noch nicht. Vielleicht Pilotin." }
+    ]
+  }
+];
+
+const GRAMMAR_CARDS = {
+  modal_praet: {
+    id: "modal_praet", title: "Modalverben im Präteritum (+ haben / sein)", subtitle: "Über die Schulzeit berichten (KB 3c, S. 20 & 27 · ÜB 3f)",
+    headers: ["Person", "müssen", "können", "wollen", "dürfen", "sollen"],
+    rows: [
+      ["ich", "musste", "konnte", "wollte", "durfte", "sollte"],
+      ["du", "musstest", "konntest", "wolltest", "durftest", "solltest"],
+      ["er / es / sie", "musste", "konnte", "wollte", "durfte", "sollte"],
+      ["wir", "mussten", "konnten", "wollen → wollten", "durften", "sollten"],
+      ["ihr", "musstet", "konntet", "wolltet", "durftet", "solltet"],
+      ["sie / Sie", "mussten", "konnten", "wollten", "durften", "sollten"]
+    ],
+    notes: [
+      "Merke: Im Präteritum haben die Modalverben <strong>keinen Umlaut</strong> (<em>musste, konnte, durfte</em>) und die 1. und 3. Person Singular sind gleich (<em>ich musste = er/sie musste</em>).",
+      "Endungen: <strong>-te, -test, -te, -ten, -tet, -ten</strong>. Auch <em>sein → war/waren</em> und <em>haben → hatte/hatten</em> verwendet man meist im Präteritum."
+    ]
+  },
+  artikel_kasus: {
+    id: "artikel_kasus", title: "Bestimmter, unbestimmter & Negationsartikel", subtitle: "Nominativ, Akkusativ und Dativ (KB 7d, S. 22 & 27 · ÜB 7d–e)",
+    headers: ["Genus", "Nominativ", "Akkusativ", "Dativ"],
+    rows: [
+      ["der (mask.)", "der / ein / kein / mein Job", "den / einen / keinen / meinen Job", "dem / einem / keinem / meinem Job"],
+      ["das (neutr.)", "das / ein / kein / mein Jahr", "das / ein / kein / mein Jahr", "dem / einem / keinem / meinem Jahr"],
+      ["die (fem.)", "die / eine / keine / meine Schule", "die / eine / keine / meine Schule", "der / einer / keiner / meiner Schule"],
+      ["die (Plural)", "die / – / keine / meine Eltern", "die / – / keine / meine Eltern", "den / – / keinen / meinen Eltern"]
+    ],
+    notes: [
+      "Im <strong>Dativ Plural</strong> erhalten Artikel und fast alle Nomen ein <strong>-n</strong>: <em>mit meinen Freund<strong>en</strong>, den Eltern</em>.",
+      "Präpositionen mit festem Dativ: <strong>aus, bei, mit, nach, seit, von, zu</strong>."
+    ]
+  },
+  poss_dativ: {
+    id: "poss_dativ", title: "Possessivartikel im Dativ & Kurzformen", subtitle: "Besitz / Zugehörigkeit nach Präpositionen (KB S. 27 · ÜB 7c, 7f)",
+    headers: ["Genus", "Beispiel mit Präposition", "Satzbeispiel"],
+    rows: [
+      ["der Job", "mit ihrem Job", "Sie ist mit ihrem Job zufrieden."],
+      ["das Praktikum", "nach seinem Praktikum", "Er ist nach seinem Praktikum nach Indien gereist."],
+      ["die Schule", "in deiner Schule", "Kann man in deiner Schule Abitur machen?"],
+      ["die Freunde (Pl.)", "mit euren Freunden", "Im Sommer fahrt ihr mit euren Freunden nach Berlin."]
+    ],
+    notes: [
+      "<strong>Häufige Kurzformen (ÜB 7c):</strong> <em>an + dem → <strong>am</strong> · bei + dem → <strong>beim</strong> · in + dem → <strong>im</strong> · von + dem → <strong>vom</strong> · zu + dem → <strong>zum</strong> · zu + der → <strong>zur</strong></em>."
+    ]
+  },
+  kasus_praep: {
+    id: "kasus_praep", title: "Wechselpräpositionen & Zeitangaben", subtitle: "Wo? (Dativ) vs. Wohin? (Akkusativ) im Kontext Schule & Freizeit (ÜB 7d–f)",
+    headers: ["Frage / Struktur", "Kasus", "Beispiele aus Kapitel 2"],
+    rows: [
+      ["Wo? / Wann? (Ort / Zeit)", "Dativ", "an einer Berufsfachschule · in einem Kindergarten · am Wochenende · im Urlaub"],
+      ["Wohin? (Richtung / Ziel)", "Akkusativ", "in die Bibliothek gehen · in ein Hotel fahren · ins Schwimmbad gehen"],
+      ["feste Dativ-Präpositionen", "Dativ", "nach der Arbeit · mit seiner Familie · seit einem Monat · aus dem Studium"]
+    ],
+    notes: [
+      "Merke: <em>in + das → <strong>ins</strong></em> (Akkusativ: <em>ins Schwimmbad gehen</em>) vs. <em>in + dem → <strong>im</strong></em> (Dativ: <em>im Hotel bleiben</em>)."
+    ]
+  }
+};
+
+const REDEMITTEL_CARDS = {
+  schulzeit: {
+    id: "schulzeit", title: "Über die Schulzeit sprechen & Kommentare (KB S. 21 & 27)",
+    groups: [
+      { h: "Fragen & Antworten zur Schulzeit", list: [
+        "Wie lange musstest du Hausaufgaben machen? – Zwei Stunden am Tag.",
+        "Konntest du am Wochenende Sport machen? – Ja, da hatte ich Zeit.",
+        "Durftest du am Abend Freunde treffen? – Nein, nur am Wochenende.",
+        "Musstest du eine Schuluniform tragen? – Nein, ich konnte meine Kleidung selbst wählen."
+      ]},
+      { h: "Gut gesagt: Sie sind überrascht (KB 4c)", list: [
+        "Ach, nee!",
+        "Echt?",
+        "Ehrlich?",
+        "Ach, komm!"
+      ]},
+      { h: "Kommentare schreiben (KB 5b)", list: [
+        "Das kann ich gut verstehen. Ich habe auch ...",
+        "Das war bei mir auch so / nicht so.",
+        "Das ist ja lustig / schrecklich / ...!",
+        "Das kenne ich auch / gut.",
+        "Das ist interessant, denn ich ...",
+        "Das überrascht mich, weil ..."
+      ]}
+    ]
+  },
+  meinung: {
+    id: "meinung", title: "Die eigene Meinung sagen (KB 8c, S. 27 · ÜB 8)",
+    groups: [
+      { h: "seine Meinung sagen", list: [
+        "Ich finde ... (nicht) gut / schlecht / toll.",
+        "Das ist meine Meinung.",
+        "..., denke / finde ich."
+      ]},
+      { h: "zustimmen", list: [
+        "Das stimmt.",
+        "Das ist richtig.",
+        "Genau.",
+        "Das ist eine super Idee."
+      ]},
+      { h: "ablehnen", list: [
+        "Das stimmt nicht.",
+        "So einfach ist das nicht.",
+        "Das sehe ich anders.",
+        "Ich denke, das geht nicht."
+      ]}
+    ]
+  },
+  praesentation: {
+    id: "praesentation", title: "Eine Universität oder Ausbildung präsentieren (KB 10a, S. 27)",
+    groups: [
+      { h: "Universität vorstellen", list: [
+        "Die Universität in ... gibt es seit ...",
+        "Sie hat ... Studenten.",
+        "Man kann dort zum Beispiel ... studieren.",
+        "Sie ist bekannt für ..."
+      ]},
+      { h: "Ausbildung vorstellen", list: [
+        "Die Ausbildung zum/zur ... dauert ...",
+        "Man macht die Ausbildung in einem Büro / einer Werkstatt / ...",
+        "In der Ausbildung lernt man ..."
+      ]}
+    ]
+  }
+};
+
+// ============================================================================
+// MODULES & INTERACTIVE TASKS (KURSBUCH + ÜBUNGSBUCH UNIFIED)
+// ============================================================================
+
+const MOD1 = {
+  id: "mod1",
+  short: "1. Nach der Schulzeit",
+  title: "Teil A · Nach der Schulzeit: Klassentreffen & Berufswege (KB S. 18–19 · ÜB S. 18–19)",
+  sub: "5 Jahre Abitur, fünf Biografien (1a–2) & Übungsbuch 1a–2",
+  tasks: [
+    {
+      id: "kb_1a", source: "KB", badge: "KB 1a", title: "Sehen Sie das Bild an. Was machen die Leute? Beschreiben Sie.",
+      instruction: "Betrachten Sie das große Klassentreffen-Bild (KB S. 18–19) und beschreiben Sie, was die Personen gerade tun.",
+      type: "writing",
+      images: [
+        { src: "assets/kap2/kb_1a_party_left.jpg", caption: "KB 1a · Klassentreffen „5 Jahre Abi“ (linke Seite)", size: "lg" },
+        { src: "assets/kap2/kb_1a_party_right.jpg", caption: "KB 1a · Klassentreffen (rechte Seite)", size: "lg" }
+      ],
+      promptText: "Ein paar Leute tanzen. Eine Frau telefoniert. Am Buffet ...",
+      solutionText: "KB 1a Beispiele:\n• Die Leute sprechen in Gruppen oder zu zweit.\n• Sie holen Essen am Buffet und trinken etwas.\n• Ein Mann zeigt Fotos auf dem Smartphone.\n• Eine Frau langweilt sich; eine Frau hebt heruntergefallenes Essen auf.\n• Ein paar Leute tanzen; an einer Tafel hängen viele Zettel."
+    },
+    {
+      id: "kb_1b", source: "KB", badge: "KB 1b", title: "Was feiern die Leute? Worüber sprechen sie? Vermuten Sie.",
+      instruction: "Schauen Sie auf das Plakat im Bild und vermuten Sie, was gefeiert wird und worüber die Gäste sprechen.",
+      type: "writing",
+      promptText: "Die Leute feiern ... Wahrscheinlich sprechen sie über ...",
+      solutionText: "KB 1b Lösung:\nDie Leute feiern ihr 5-jähriges Abitur und haben ein Klassentreffen. Sie sprechen über die Zeit nach der Schule sowie über ihre Ausbildung, ihr Studium und ihre Berufe."
+    },
+    {
+      id: "kb_1c", source: "KB", badge: "KB 1c · 🎧 1.8–1.12", title: "Hören Sie die fünf Gespräche und ergänzen Sie die Steckbriefe.",
+      audioId: "kb_1_8", audioId2: "kb_1_9",
+      instruction: "Hören Sie KB 1.8–1.12 (alle 5 Gespräche inkl. Transkript auch in der Mediathek) und ergänzen Sie die Steckbriefe 1–5 mit den Ausdrücken aus dem Wortkasten.",
+      type: "book-flow",
+      stimulusHtml: `<div class="note-box"><strong>Hinweis:</strong> Tracks <strong>KB 1.8 (Ayla)</strong> und <strong>KB 1.9 (Luis)</strong> sind direkt oben eingebunden; die Gespräche <strong>KB 1.10 (Simone)</strong>, <strong>KB 1.11 (Pablo)</strong> und <strong>KB 1.12 (Frida)</strong> finden Sie komplett in der <strong>Mediathek</strong>.</div>`,
+      wordBank: [
+        "Grafik studieren", "Grafikerin bei einer Zeitschrift",
+        "durch Südamerika reisen", "auf Messen jobben", "Altenpfleger",
+        "Au-pair in England", "Informatik studieren",
+        "als Verkäufer arbeiten", "Hotelkaufmann",
+        "Krankenschwester", "Medizin studieren"
+      ],
+      flowParts: [
+        "1. Ayla Kaya\nnach der Schule: Praktikum bei einer Werbeagentur, ", { blank: 0, num: "(a) " }, "\njetzt: ", { blank: 1, num: "(b) " }, "\n\n",
+        "2. Luis Mürrle\nnach der Schule: ", { blank: 2, num: "(a) " }, ", dann ", { blank: 3, num: "(b) " }, "\njetzt: Ausbildung zum ", { blank: 4, num: "(c) " }, "\n\n",
+        "3. Simone Kowalski\nnach der Schule: ", { blank: 5, num: "(a) " }, "\nspäter/jetzt: ", { blank: 6, num: "(b) " }, "\n\n",
+        "4. Pablo Esposito\nnach der Schule: ", { blank: 7, num: "(a) " }, "\njetzt: Ausbildung zum ", { blank: 8, num: "(b) " }, "\n\n",
+        "5. Frida Müller\nnach der Schule: Ausbildung zur ", { blank: 9, num: "(a) " }, "\njetzt: ", { blank: 10, num: "(b) " }
+      ],
+      items: [
+        { ans: "Grafik studieren" },
+        { ans: "Grafikerin bei einer Zeitschrift" },
+        { ans: "durch Südamerika reisen", alt: ["durch Südamerika gereist"] },
+        { ans: "auf Messen jobben", alt: ["2 Jahre auf Messen gejobbt", "zwei Jahre gejobbt"] },
+        { ans: "Altenpfleger" },
+        { ans: "Au-pair in England" },
+        { ans: "Informatik studieren" },
+        { ans: "als Verkäufer arbeiten", alt: ["als Verkäufer in einem Sportgeschäft arbeiten"] },
+        { ans: "Hotelkaufmann" },
+        { ans: "Krankenschwester" },
+        { ans: "Medizin studieren" }
+      ],
+      solutionText: "KB 1c:\n1 Ayla Kaya: Praktikum bei einer Werbeagentur, Grafik studieren · jetzt: Grafikerin bei einer Zeitschrift\n2 Luis Mürrle: durch Südamerika reisen, auf Messen jobben · jetzt: Altenpfleger\n3 Simone Kowalski: Au-pair in England · jetzt: Informatik studieren\n4 Pablo Esposito: als Verkäufer arbeiten · jetzt: Hotelkaufmann\n5 Frida Müller: Krankenschwester · jetzt: Medizin studieren"
+    },
+    {
+      id: "kb_1d", source: "KB", badge: "KB 1d", title: "Vergleichen Sie Ihre Notizen zu zweit (Sätze im Perfekt).",
+      instruction: "Formulieren Sie zu den fünf Steckbriefen aus 1c ganze Sätze darüber, was die Personen nach der Schule gemacht haben und was sie jetzt tun.",
+      type: "writing",
+      promptText: "Ayla Kaya hat nach der Schule ein Praktikum bei einer Werbeagentur gemacht. Dann hat sie ...",
+      solutionText: "KB 1d Beispiel:\n• Ayla hat ein Praktikum gemacht, dann Grafik studiert und arbeitet jetzt als Grafikerin.\n• Luis ist durch Südamerika gereist, hat auf Messen gejobbt und macht jetzt eine Ausbildung zum Altenpfleger.\n• Simone war ein Jahr Au-pair in England und studiert jetzt Informatik in Dresden.\n• Pablo hat als Verkäufer im Sportgeschäft gearbeitet und macht jetzt eine Ausbildung zum Hotelkaufmann.\n• Frida hat eine Ausbildung zur Krankenschwester gemacht und studiert jetzt Medizin in Ulm."
+    },
+    {
+      id: "kb_2", source: "KB", badge: "KB 2", title: "Interview: Fragen zur Schulzeit & zum Weg danach",
+      instruction: "Bereiten Sie die vier Interviewfragen aus KB 2 mit eigenen Antworten (oder für einen Partner / eine Partnerin) vor und berichten Sie kurz.",
+      type: "writing",
+      stimulusHtml: `
+        <div class="note-box">
+          <strong>Leitfragen (KB S. 19):</strong><br>
+          1. Wo bist du zur Schule gegangen?<br>
+          2. Wann hast du die Schule abgeschlossen?<br>
+          3. Was hast du nach der Schule gemacht (Studium, Ausbildung, Reise ...)?<br>
+          4. Was machst du jetzt?
+        </div>`,
+      promptText: "Ich bin in ... zur Schule gegangen. Ich habe die Schule im Jahr ... abgeschlossen. Danach habe ich ...",
+      solutionText: "KB 2 Beispielbericht:\nMaria ist in Kraków zur Schule gegangen und hat 2019 ihr Abitur gemacht. Danach hat sie ein Jahr gejobbt und Informatik studiert. Jetzt arbeitet sie als Softwareentwicklerin."
+    },
+    {
+      id: "ub_1a", source: "ÜB", badge: "ÜB 1a", title: "Was passt wo? Ordnen Sie die Wörter zu (Schule, Studium, Ausbildung/Beruf).",
+      instruction: "Ordnen Sie jedes Wort einem passenden Bereich zu (bei manchen Wörtern wie „die Note“ oder „das Zeugnis“ gelten mehrere Bereiche als richtig!).",
+      type: "matching",
+      images: [
+        { src: "assets/kap2/ub_1a_schule.jpg", caption: "Schule", size: "sm" },
+        { src: "assets/kap2/ub_1a_studium.jpg", caption: "Studium", size: "sm" },
+        { src: "assets/kap2/ub_1a_beruf.jpg", caption: "Ausbildung/Beruf", size: "sm" }
+      ],
+      exampleLine: "der Lehrer / die Lehrerin → Schule",
+      options: ["Schule", "Studium", "Ausbildung/Beruf"],
+      items: [
+        { q: "1. das Fach", ans: "Schule", alt: ["Studium"] },
+        { q: "2. die Note", ans: "Schule", alt: ["Studium", "Ausbildung/Beruf"] },
+        { q: "3. ein Praktikum machen", ans: "Ausbildung/Beruf" },
+        { q: "4. der Student / die Studentin", ans: "Studium" },
+        { q: "5. der/die Auszubildende", ans: "Ausbildung/Beruf" },
+        { q: "6. studieren", ans: "Studium" },
+        { q: "7. der Mitarbeiter / die Mitarbeiterin", ans: "Ausbildung/Beruf" },
+        { q: "8. das Zeugnis", ans: "Schule", alt: ["Studium", "Ausbildung/Beruf"] },
+        { q: "9. die Universität", ans: "Studium" },
+        { q: "10. die Klasse", ans: "Schule" },
+        { q: "11. der Professor / die Professorin", ans: "Studium" },
+        { q: "12. die Vorlesung", ans: "Studium" },
+        { q: "13. die Lehre", ans: "Ausbildung/Beruf" },
+        { q: "14. die Berufsschule", ans: "Ausbildung/Beruf", alt: ["Schule"] },
+        { q: "15. der Schüler / die Schülerin", ans: "Schule", alt: ["Ausbildung/Beruf"] },
+        { q: "16. der Unterricht", ans: "Schule", alt: ["Ausbildung/Beruf"] },
+        { q: "17. das Abitur", ans: "Schule" }
+      ],
+      solutionText: "ÜB 1a (Offizieller Schlüssel):\n• Schule: das Fach, die Note, das Zeugnis, die Klasse, die Berufsschule, der Schüler / die Schülerin, der Unterricht, das Abitur\n• Ausbildung/Beruf: die Note, ein Praktikum machen, der/die Auszubildende, der Mitarbeiter / die Mitarbeiterin, das Zeugnis, die Lehre, die Berufsschule, der Schüler / die Schülerin, der Unterricht\n• Studium: das Fach, die Note, der Student / die Studentin, studieren, das Zeugnis, die Universität, der Professor / die Professorin, die Vorlesung"
+    },
+    {
+      id: "ub_1b", source: "ÜB", badge: "ÜB 1b", title: "Schule – und dann? Ordnen Sie Lucas Text zu.",
+      sideImg: { src: "assets/kap2/ub_1b_luca.jpg", caption: "ÜB 1b · Luca Baltini" },
+      instruction: "Verbinden Sie die Satzanfänge 2–7 mit den passenden Enden A–G.",
+      type: "book-two-col",
+      exampleLine: "1. Nach der Schule habe ich → E (in einem Café als Kellner gejobbt.)",
+      options: ["A", "B", "C", "D", "F", "G"],
+      rightCol: [
+        { k: "A", txt: "eine Ausbildung angefangen." },
+        { k: "B", txt: "bei der Firma bleiben." },
+        { k: "C", txt: "bin ich fertig." },
+        { k: "D", txt: "drei Jahre." },
+        { k: "E", txt: "in einem Café als Kellner gejobbt. (Beispiel 1)" },
+        { k: "F", txt: "zum Techniker." },
+        { k: "G", txt: "weil ich viel lerne und die Kollegen nett sind." }
+      ],
+      items: [
+        { q: "2. Aber dann habe ich ...", ans: "A" },
+        { q: "3. Ich mache eine Ausbildung ...", ans: "F" },
+        { q: "4. Das gefällt mir gut, ...", ans: "G" },
+        { q: "5. Die Ausbildung dauert ...", ans: "D" },
+        { q: "6. In einem halben Jahr ...", ans: "C" },
+        { q: "7. Hoffentlich kann ich dann ...", ans: "B" }
+      ],
+      solutionText: "ÜB 1b: 1E (Beispiel) · 2A · 3F · 4G · 5D · 6C · 7B."
+    },
+    {
+      id: "ub_1c", source: "ÜB", badge: "ÜB 1c", title: "Was haben Sie nach der Schule gemacht? Schreiben Sie einen kurzen Text.",
+      instruction: "Schreiben Sie nach dem Vorbild von 1b einen kurzen Text über Ihren eigenen Weg nach der Schule.",
+      type: "writing",
+      promptText: "Nach der Schule habe ich ... Dann habe ich ... Jetzt ...",
+      solutionText: "ÜB 1c Beispiel:\nNach der Schule habe ich zuerst einen Sprachkurs gemacht. Dann habe ich Informatik studiert. Das Studium dauert vier Jahre. Jetzt arbeite ich als Programmierer und das gefällt mir sehr gut."
+    },
+    {
+      id: "ub_2", source: "ÜB", badge: "ÜB 2", title: "Lesen Sie das Interview mit Marie Kellermann. Formulieren Sie die passenden Fragen.",
+      images: [{ src: "assets/kap2/ub_2_marie.jpg", caption: "ÜB 2 · Marie Kellermann", size: "sm" }],
+      instruction: "Ergänzen Sie die passenden Interviewfragen 1–4 zu Maries Antworten.",
+      type: "cloze",
+      items: [
+        { pre: "1. ", post: " → „Zuerst in Brandenburg. Dann sind wir nach Berlin gezogen. Dort bin ich dann ins Gymnasium gegangen.“", ans: "Wo sind Sie zur Schule gegangen?", alt: ["Wo bist du zur Schule gegangen?", "Wo sind Sie zur Schule gegangen", "Wo bist du zur Schule gegangen"] },
+        { pre: "2. ", post: " → „Ich habe 2007 Abitur gemacht.“", ans: "Wann haben Sie Abitur gemacht?", alt: ["Wann haben Sie die Schule abgeschlossen?", "Wann hast du Abitur gemacht?", "Wann haben Sie das Abitur gemacht?", "Wann haben Sie Abitur gemacht"] },
+        { pre: "3. ", post: " → „Ich bin ein Jahr als Au-pair nach Paris gegangen. ... Dann habe ich Französisch und Italienisch studiert.“", ans: "Was haben Sie nach der Schule gemacht?", alt: ["Was haben Sie dann gemacht?", "Was hast du nach der Schule gemacht?", "Was haben Sie nach dem Abitur gemacht?", "Was haben Sie nach der Schule gemacht"] },
+        { pre: "4. ", post: " → „Jetzt arbeite ich als Lehrerin für Französisch und Italienisch und manchmal übersetze ich Texte für eine Zeitschrift.“", ans: "Was machen Sie jetzt?", alt: ["Was arbeiten Sie jetzt?", "Was machst du jetzt?", "Was machen Sie jetzt"] }
+      ],
+      solutionText: "ÜB 2 (Offizieller Schlüssel):\n1. Wo sind Sie zur Schule gegangen?\n2. Wann haben Sie die Schule abgeschlossen? / Wann haben Sie Abitur gemacht?\n3. Was haben Sie nach der Schule gemacht? / Was haben Sie dann gemacht?\n4. Was machen Sie jetzt? / Was arbeiten Sie jetzt?"
+    }
+  ]
+};
+
+const MOD2 = {
+  id: "mod2",
+  short: "2. Schulzeit & Modalverben",
+  title: "Teil B · Schule – eine schöne Zeit? (KB S. 20–21 · ÜB S. 19–21)",
+  sub: "Schulplattform, Modalverben im Präteritum, Kommentare & Aussprache e",
+  tasks: [
+    {
+      id: "kb_3a", source: "KB", badge: "KB 3a", title: "Erinnerungen an die Schule: Je zwei Einträge auf der Schulplattform passen zusammen.",
+      images: [{ src: "assets/kap2/kb_3a_plattform.jpg", caption: "KB 3a · Schulplattform (Einträge 1–4 & A–D)", size: "lg" }],
+      instruction: "Lesen Sie die Einträge 1–4 und A–D auf der Schulplattform (im Bild oben) und ordnen Sie jedem Eintrag 1–4 die passende Antwort A–D zu.",
+      type: "book-two-col",
+      options: ["A", "B", "C", "D"],
+      rightCol: [
+        { k: "A", txt: "Kati Grubens: „Ja, Frau Lindner war sehr streng. Aber ich denke gern an die Schule ...“" },
+        { k: "B", txt: "Anna Keindl: „Ich musste erst um Viertel nach sieben aufstehen, immer noch früh ...“" },
+        { k: "C", txt: "Liam Davis: „Oh ja, die Freunde waren auch für mich immer wichtig. ...“" },
+        { k: "D", txt: "Emin Özer: „Ja, das kenne ich gut. Jetzt arbeite ich im Reisebüro ... ausschlafen!“" }
+      ],
+      items: [
+        { q: "1. Ole Jansen (Schulzeit: viel Freizeit, Sommerferien, ins Schwimmbad fahren)", ans: "D" },
+        { q: "2. Sorin Popa (mit 14 nach Deutschland, am Anfang schwer, bald viele Freunde)", ans: "C" },
+        { q: "3. Sybille Michel (Englischlehrerin Frau Lindner, Vokabeltests, Direktor nett)", ans: "A" },
+        { q: "4. Nael Sanchez (um sechs Uhr aufstehen, auf dem Land gewohnt, Bus um sieben)", ans: "B" }
+      ],
+      solutionText: "KB 3a: 1D (Ole & Emin) · 2C (Sorin & Liam) · 3A (Sybille & Kati) · 4B (Nael & Anna)."
+    },
+    {
+      id: "kb_3b", source: "KB", badge: "KB 3b", title: "Markieren/finden Sie in 3a die Modalverben im Präteritum.",
+      grammarId: "modal_praet",
+      instruction: "Ergänzen Sie die sieben Modalverben im Präteritum aus den Einträgen in 3a.",
+      type: "cloze",
+      wordBank: ["wollte", "musste", "konnte", "konnten", "sollten", "mussten", "durfte"],
+      items: [
+        { pre: "1. Ole: „Ich ", post: " immer erwachsen sein. Da musste man nichts machen ...“", ans: "wollte" },
+        { pre: "2. Sorin: „... ich ", post: " ja die Sprache nicht richtig sprechen. Hauptsache, wir konnten uns jeden Tag sehen.“", ans: "konnte" },
+        { pre: "3. Sybille: „Wir ", post: " jeden Tag 30 Wörter lernen und mussten ...“", ans: "sollten" },
+        { pre: "4. Sybille: „Man ", post: " keinen Fehler machen, sie war sofort wütend.“", ans: "durfte" },
+        { pre: "5. Nael: „Ich ", post: " jeden Tag schon um sechs Uhr aufstehen.“", ans: "musste" },
+        { pre: "6. Emin: „In der Schulzeit ", post: " ich nachmittags meine Freunde treffen ...“", ans: "konnte" }
+      ],
+      solutionText: "KB 3b: 1 wollte · 2 konnte · 3 sollten · 4 durfte · 5 musste · 6 konnte (und außerdem: musste, konnte, konnten, mussten)."
+    },
+    {
+      id: "kb_3c", source: "KB", badge: "KB 3c", title: "Tabelle für die Modalverben können, wollen, dürfen, sollen im Präteritum",
+      grammarId: "modal_praet",
+      instruction: "Ergänzen Sie die Formen von können, wollen, dürfen und sollen im Präteritum (Kontrolle: Kurz und klar / Grammatik-Box).",
+      type: "book-pair-2col",
+      items: [
+        { pre: "können: ich ", post: " (du konntest)", ans: "konnte" },
+        { pre: "können: wir ", post: " (ihr konntet)", ans: "konnten" },
+        { pre: "wollen: ich ", post: " (du wolltest)", ans: "wollte" },
+        { pre: "wollen: wir ", post: " (ihr wolltet)", ans: "wollten" },
+        { pre: "dürfen: ich ", post: " (du durftest)", ans: "durfte" },
+        { pre: "dürfen: wir ", post: " (ihr durftet)", ans: "durften" },
+        { pre: "sollen: ich ", post: " (du solltest)", ans: "sollte" },
+        { pre: "sollen: wir ", post: " (ihr solltet)", ans: "sollten" }
+      ],
+      solutionText: "KB 3c:\n• können: konnte, konntest, konnte, konnten, konntet, konnten\n• wollen: wollte, wolltest, wollte, wollten, wolltet, wollten\n• dürfen: durfte, durftest, durfte, durften, durftet, durften\n• sollen: sollte, solltest, sollte, sollten, solltet, sollten"
+    },
+    {
+      id: "kb_4a", source: "KB", badge: "KB 4a", title: "Ihre Schulzeit: Schreiben Sie fünf Fragen mit Modalverben im Präteritum.",
+      grammarId: "modal_praet",
+      instruction: "Formulieren Sie fünf Fragen über die Schulzeit mit Modalverben im Präteritum (z. B. Wann konntest ...? / Durftest du ...? / Musstest du ...?).",
+      type: "writing",
+      stimulusHtml: `
+        <div class="note-box">
+          <strong>Bausteine (KB 4a):</strong> Was ...? · Wann ...? · Wie lange ...? · Konntest du ...? · Durftest du ...? · Musstest du ...? · Wolltest du ...?<br>
+          <em>viele Hausaufgaben machen · eine Schuluniform tragen · am Nachmittag in der Schule sein · Freunde treffen · am Computer lernen · das Handy benutzen</em>
+        </div>`,
+      promptText: "1. Musstest du viele Hausaufgaben machen?\n2. Wann konntest du ...\n3. ...",
+      solutionText: "KB 4a Lösungsvorschlag:\n2. Wann konntest du Freunde treffen?\n3. Wie lange musstest du am Nachmittag in der Schule sein?\n4. Durftest du am Computer lernen?\n5. Was wolltest du in der Schule essen?"
+    },
+    {
+      id: "kb_4b_c", source: "KB", badge: "KB 4b–c · 🎧 1.13", title: "Umfrage im Kurs & Gut gesagt: Sie sind überrascht",
+      audioId: "kb_1_13", redemittelId: "schulzeit",
+      images: [{ src: "assets/kap2/kb_4b_cartoon.jpg", caption: "KB 4b–c · Über die Schulzeit berichten", size: "sm" }],
+      instruction: "Hören Sie KB 1.13 (Reaktionen der Überraschung) und notieren Sie zwei bis drei überraschende Ergebnisse über die Schulzeit Ihrer Mitschüler oder Ihrer eigenen Schulzeit.",
+      type: "writing",
+      promptText: "Ayaka musste nicht viele Hausaufgaben machen. – Echt? / Ach, nee! / Ehrlich? / Ach, komm!",
+      solutionText: "KB 4b–c Redemittel (Überraschung zeigen):\n• Ach, nee!\n• Echt?\n• Ehrlich?\n• Ach, komm!\nBeispielbericht: Lukas durfte sein Handy im Unterricht benutzen. – Echt?"
+    },
+    {
+      id: "kb_5a", source: "KB", badge: "KB 5a", title: "Und Ihre Schulzeit? Schreiben Sie einen Beitrag wie in 3a.",
+      instruction: "Wählen Sie ein Thema (Hausaufgaben, Schulkleidung, Fächer, AGs, Schulweg, Prüfungen, Sport, Freunde, Lehrer, Noten, Klassenfahrten, Projekte) und schreiben Sie Ihren Beitrag.",
+      type: "writing",
+      promptText: "Ich war in der Theatergruppe. Das war super. Dort habe ich ...",
+      solutionText: "KB 5a Beispielbeitrag:\nIch war in meiner Schulzeit in der Basketball-AG. Zweimal pro Woche hatten wir Training und manchmal am Wochenende Spiele. Das war toll, weil wir ein super Team waren. Nur vor den Prüfungen musste ich immer viel für Mathe lernen."
+    },
+    {
+      id: "kb_5b", source: "KB", badge: "KB 5b", title: "Lesen Sie einen Beitrag und schreiben Sie einen Kommentar.",
+      redemittelId: "schulzeit",
+      instruction: "Schreiben Sie mit den Redemitteln aus KB 5b einen passenden Kommentar (z. B. zu einem Beitrag aus 3a oder 5a).",
+      type: "writing",
+      stimulusHtml: `
+        <div class="note-box">
+          <strong>Redemittel:</strong> Das kann ich gut verstehen. Ich habe auch ... · Das war bei mir auch so / nicht so. · Das ist ja lustig/schrecklich/...! · Das kenne ich auch/gut. · Das ist interessant, denn ich ... · Das überrascht mich, weil ...
+        </div>`,
+      promptText: "Das kann ich gut verstehen! Bei mir war es auch so, dass ...",
+      solutionText: "KB 5b Beispielkommentar:\nDas kann ich gut verstehen! Ich habe auch auf dem Land gewohnt und musste jeden Morgen um halb sieben mit dem Bus fahren. Das war manchmal wirklich schrecklich."
+    },
+    {
+      id: "kb_6a", source: "KB", badge: "KB 6a · 🎧 1.14", title: "Aussprache e: Wo klingt e wie in See, wo wie in danke?",
+      audioId: "kb_1_14",
+      instruction: "Hören Sie KB 1.14 und kreuzen Sie für die Wörter 1–12 an: langes/betontes e wie in „See“ oder kurzes/unbetontes e wie in „danke“ (am Wortende oder in den Präfixen be-, ge-).",
+      type: "book-matrix",
+      rowQuestions: true,
+      colLabels: ["e wie in See", "e wie in danke"],
+      rows: [
+        { label: "1. Schule", ans: "e wie in danke" },
+        { label: "2. heute", ans: "e wie in danke" },
+        { label: "3. Medizin", ans: "e wie in See" },
+        { label: "4. Weg", ans: "e wie in See" },
+        { label: "5. Hausaufgabe", ans: "e wie in danke" },
+        { label: "6. sehr", ans: "e wie in See" },
+        { label: "7. Geschichte", ans: "e wie in danke" },
+        { label: "8. Note", ans: "e wie in danke" },
+        { label: "9. Idee", ans: "e wie in See" },
+        { label: "10. Beruf", ans: "e wie in danke" },
+        { label: "11. Gespräch", ans: "e wie in danke" },
+        { label: "12. wollte", ans: "e wie in danke" }
+      ],
+      solutionText: "KB 6a:\n• e wie in See: 3 (Medizin), 4 (Weg), 6 (sehr), 9 (Idee)\n• e wie in danke: 1 (Schule), 2 (heute), 5 (Hausaufgabe), 7 (Geschichte), 8 (Note), 10 (Beruf), 11 (Gespräch), 12 (wollte)"
+    },
+    {
+      id: "kb_6b", source: "KB", badge: "KB 6b · 🎧 1.15", title: "Aussprache: Lesen Sie die Sätze laut und hören Sie zur Kontrolle.",
+      audioId: "kb_1_15",
+      instruction: "Lesen Sie die Sätze 1–3 laut, achten Sie auf das unbetonte e (Wortende, be-, ge-) und prüfen Sie im kurzen Test, welche Wörter ein unbetontes e haben.",
+      type: "choice",
+      items: [
+        { q: "1. „Nach der Schule durfte ich meine Freunde besuchen.“ – Wo spricht man ein unbetontes e (wie in danke)?", opts: ["Schule, durfte, meine, Freunde, besuchen (be- & -e)", "nur in Nach und der", "gar nicht"], ans: "Schule, durfte, meine, Freunde, besuchen (be- & -e)" },
+        { q: "2. „Ich habe am Nachmittag viele Kurse gemacht.“ – Welche Wörter enthalten unbetontes e?", opts: ["habe, viele, Kurse, gemacht (ge- & -e)", "nur Nachmittag", "nur Ich und am"], ans: "habe, viele, Kurse, gemacht (ge- & -e)" },
+        { q: "3. „Ich musste auch am Wochenende lernen.“ – Welche Endungen/Wörter haben unbetontes e?", opts: ["musste, Wochenende (-e), lernen (-en)", "nur auch und am", "gar keine"], ans: "musste, Wochenende (-e), lernen (-en)" }
+      ],
+      solutionText: "KB 6b: Unbetontes e steht am Wortende (-e/-en) und in den Präfixen be- und ge-: Schule, durfte, meine, Freunde, besuchen; habe, viele, Kurse, gemacht; musste, Wochenende, lernen."
+    },
+    {
+      id: "ub_3a_b", source: "ÜB", badge: "ÜB 3a–b", title: "Erinnerungen an die Schule: Tabelle aus KB 3a erstellen",
+      instruction: "Notieren Sie zu den Personen aus KB 3a (Sorin, Sybille, Nael, Kati, Anna, Liam, Emin), was in der Schule gut (😊) und was nicht gut (☹️) war.",
+      type: "writing",
+      stimulusHtml: `<div class="note-box"><strong>Beispiel (ÜB 3a):</strong> Ole Jansen · 😊 viel Freizeit, 6 Wochen Sommerferien · ☹️ —</div>`,
+      promptText: "Sorin Popa: 😊 ... / ☹️ ...\nSybille Michel: 😊 ... / ☹️ ...\nNael Sanchez: ...",
+      solutionText: "ÜB 3a Lösungsmuster:\n• Sorin Popa: 😊 viele Freunde, Riesenspaß · ☹️ am Anfang Sprache nicht richtig sprechen\n• Sybille Michel: 😊 Lehrer toll, Direktor nett · ☹️ Englischlehrerin, 30 Wörter/Tag, 3× Vokabeltest/Woche, keine Fehler dürfen\n• Nael Sanchez: ☹️ jeden Tag um 6 Uhr aufstehen, mit dem Bus fahren\n• Kati Grubens: 😊 gute Lehrer, Unterricht meistens Spaß, Kontakt mit Freunden · ☹️ Frau Lindner streng\n• Anna Keindl: ☹️ früh aufstehen (7:15)\n• Liam Davis: 😊 Freunde, lustige Erinnerungen, Partys · ☹️ Essen in der Cafeteria\n• Emin Özer: 😊 nachmittags Freunde treffen, alle paar Wochen Ferien, ausschlafen"
+    },
+    {
+      id: "ub_3c", source: "ÜB", badge: "ÜB 3c · 🎧 1.11", title: "Radiosendung: Was hat Christian gefallen, was nicht? (3 Ausdrücke bleiben übrig)",
+      audioId: "ub_1_11",
+      instruction: "Hören Sie ÜB 1.11 und ordnen Sie alle neun Ausdrücke zu: Was hat Christian gefallen (😊), was nicht (☹️), und welche drei kommen nicht vor?",
+      type: "book-matrix",
+      rowQuestions: true,
+      colLabels: ["Gefallen (😊)", "Nicht gefallen (☹️)", "Übrig (nicht erwähnt)"],
+      rows: [
+        { label: "Freunde in der Schule", ans: "Gefallen (😊)" },
+        { label: "Pausen", ans: "Gefallen (😊)" },
+        { label: "Lehrer/Lehrerinnen", ans: "Übrig (nicht erwähnt)" },
+        { label: "Hausaufgaben", ans: "Nicht gefallen (☹️)" },
+        { label: "Schulausflüge", ans: "Gefallen (😊)" },
+        { label: "Sprachen", ans: "Nicht gefallen (☹️)" },
+        { label: "Essen in der Schulkantine", ans: "Nicht gefallen (☹️)" },
+        { label: "Biologieunterricht", ans: "Übrig (nicht erwähnt)" },
+        { label: "Ferien", ans: "Gefallen (😊)" },
+        { label: "Sport", ans: "Übrig (nicht erwähnt)" }
+      ],
+      solutionText: "ÜB 3c:\n• 😊 Gefallen: Freunde in der Schule, Pausen, Schulausflüge, Ferien\n• ☹️ Nicht gefallen: Sprachen, Hausaufgaben, Essen in der Schulkantine\n• Übrig: Lehrer/Lehrerinnen, Biologieunterricht, Sport"
+    },
+    {
+      id: "ub_3d", source: "ÜB", badge: "ÜB 3d · 🎧 1.12", title: "Die nächste Anruferin erzählt: haben oder sein im Präteritum",
+      audioId: "ub_1_12",
+      instruction: "Ergänzen Sie Sandras Bericht (1–10) mit war / waren oder hatte / hatten und hören Sie dann ÜB 1.12 zur Kontrolle.",
+      type: "book-flow",
+      wordBank: ["war", "waren", "hatte", "hatten"],
+      flowParts: [
+        "Eigentlich ", { blank: 0, num: "(1) " }, " ich gern in der Schule. Meine Klasse ", { blank: 1, num: "(2) " }, " sehr nett und wir ", { blank: 2, num: "(3) " }, " gute Lehrer. Aber natürlich ", { blank: 3, num: "(4) " }, " nicht alles gut in der Schule. In Englisch zum Beispiel ", { blank: 4, num: "(5) " }, " ich gar nicht gut. Ich ", { blank: 5, num: "(6) " }, " Probleme mit der Aussprache und immer viel zu große Angst vor Fehlern. Und in Chemie ", { blank: 6, num: "(7) " }, " ich auch oft Probleme. Aber da hat mir ein Freund geholfen. Lustig ", { blank: 7, num: "(8) " }, " es vor allem in den Pausen und auf dem Schulweg. Wir sind immer mit dem Fahrrad in die Schule gefahren. Da ", { blank: 8, num: "(9) " }, " wir immer zu viert oder zu fünft und das ", { blank: 9, num: "(10) " }, " sehr schön."
+      ],
+      items: [
+        { ans: "war" }, { ans: "war" }, { ans: "hatten" }, { ans: "war" }, { ans: "war" },
+        { ans: "hatte" }, { ans: "hatte" }, { ans: "war" }, { ans: "waren" }, { ans: "war" }
+      ],
+      solutionText: "ÜB 3d: 1 war · 2 war · 3 hatten · 4 war · 5 war · 6 hatte · 7 hatte · 8 war · 9 waren · 10 war."
+    },
+    {
+      id: "ub_3e", source: "ÜB", badge: "ÜB 3e", title: "Schule früher – und heute? Sätze mit Modalverben im Präsens schreiben",
+      grammarId: "modal_praet",
+      images: [
+        { src: "assets/kap2/ub_3e_kind.jpg", caption: "Früher", size: "sm" },
+        { src: "assets/kap2/ub_3e_frau.jpg", caption: "Heute", size: "sm" }
+      ],
+      instruction: "Lesen Sie die Aussagen aus der Schulzeit früher und formulieren Sie passende Sätze über die Schule heute mit Modalverben im Präsens.",
+      type: "cloze",
+      exampleLine: "1. Früher musste ich sehr weit zu Fuß gehen. → Heute können die Schüler meistens mit dem Bus fahren.",
+      items: [
+        { pre: "2. Früher konnten die Schülerinnen und Schüler nicht am Computer oder Tablet lernen. → ", post: "", ans: "Heute können die Schüler am Computer oder Tablet lernen.", alt: ["Heute können die Schülerinnen und Schüler am Computer oder Tablet lernen", "Heute können die Schüler am Computer lernen"] },
+        { pre: "3. Früher durften wir schon mittags nach Hause gehen. → ", post: "", ans: "Heute müssen die Schüler oft am Nachmittag in der Schule bleiben.", alt: ["Heute dürfen die Schüler auch oft mittags nach Hause gehen", "Heute müssen die Schüler oft bis zum Nachmittag in der Schule bleiben"] },
+        { pre: "4. Früher mussten wir samstags in die Schule kommen. → ", post: "", ans: "Heute müssen die Schüler samstags nicht in die Schule kommen.", alt: ["Heute können die Schüler am Samstag zu Hause bleiben", "Heute müssen die Schüler am Samstag nicht in die Schule gehen"] },
+        { pre: "5. Früher musste man zu Hause wenig Hausaufgaben machen. → ", post: "", ans: "Heute müssen die Schüler zu Hause viele Hausaufgaben machen.", alt: ["Heute muss man zu Hause viele Hausaufgaben machen", "Heute müssen die Schüler viele Hausaufgaben machen"] }
+      ],
+      solutionText: "ÜB 3e Lösungsmuster:\n2. Heute können die Schüler am Computer oder Tablet lernen.\n3. Heute müssen die Schüler oft am Nachmittag in der Schule bleiben. / Heute dürfen die Schüler auch oft mittags nach Hause gehen.\n4. Heute müssen die Schüler samstags nicht in die Schule kommen. / Heute können die Schüler am Samstag zu Hause bleiben.\n5. Heute müssen die Schüler zu Hause viele Hausaufgaben machen."
+    },
+    {
+      id: "ub_3f", source: "ÜB", badge: "ÜB 3f", title: "Ergänzen Sie die Präteritum-Formen und die Endungen in der Tabelle.",
+      grammarId: "modal_praet",
+      instruction: "Vervollständigen Sie die fehlenden Verbformen (wollen, müssen, können, dürfen, sollen) und Endungen im Präteritum.",
+      type: "book-pair-2col",
+      items: [
+        { pre: "ich · müssen: ", post: "", ans: "musste" },
+        { pre: "ich · können: ", post: "", ans: "konnte" },
+        { pre: "du · sollen: ", post: "", ans: "solltest" },
+        { pre: "du · Endung: ", post: "", ans: "-test", alt: ["test"] },
+        { pre: "er/es/sie · wollen: ", post: "", ans: "wollte" },
+        { pre: "er/es/sie · können: ", post: "", ans: "konnte" },
+        { pre: "er/es/sie · dürfen: ", post: "", ans: "durfte" },
+        { pre: "er/es/sie · Endung: ", post: "", ans: "-te", alt: ["te"] },
+        { pre: "wir · müssen: ", post: "", ans: "mussten" },
+        { pre: "wir · sollen: ", post: "", ans: "sollten" },
+        { pre: "wir · Endung: ", post: "", ans: "-ten", alt: ["ten"] },
+        { pre: "ihr · wollen: ", post: "", ans: "wolltet" },
+        { pre: "ihr · müssen: ", post: "", ans: "musstet" },
+        { pre: "ihr · können: ", post: "", ans: "konntet" },
+        { pre: "ihr · Endung: ", post: "", ans: "-tet", alt: ["tet"] },
+        { pre: "sie/Sie · müssen: ", post: "", ans: "mussten" },
+        { pre: "sie/Sie · dürfen: ", post: "", ans: "durften" },
+        { pre: "sie/Sie · Endung: ", post: "", ans: "-ten", alt: ["ten"] }
+      ],
+      solutionText: "ÜB 3f: ich musste / konnte (-te) · du solltest (-test) · er/es/sie wollte / konnte / durfte (-te) · wir mussten / sollten (-ten) · ihr wolltet / musstet / konntet (-tet) · sie/Sie mussten / durften (-ten)."
+    },
+    {
+      id: "ub_4a", source: "ÜB", badge: "ÜB 4a", title: "Welche Form ist richtig? Kreuzen Sie an.",
+      grammarId: "modal_praet",
+      instruction: "Wählen Sie in den Gesprächen 1–5 die jeweils richtige Modalverbform im Präteritum aus.",
+      type: "book-inline-choice",
+      dialogueLines: [
+        { sp: "1. ○", parts: [{ pick: 0, opts: ["Musstet", "Musste"] }, " ihr am Nachmittag in der Schule bleiben?"] },
+        { sp: "●", parts: ["Ja, wir hatten bis 17 Uhr Unterricht und dann ", { pick: 1, opts: ["konntest", "konnten"] }, " wir nach Hause gehen."] },
+        { sp: "2. ○", parts: [{ pick: 2, opts: ["Durftet", "Durftest"] }, " du in der Schule das Handy benutzen? — ● Nein, das war verboten."] },
+        { sp: "3. ○", parts: ["Ich ", { pick: 3, opts: ["konnte", "konnten"] }, " zu Fuß zur Schule gehen. Und du?"] },
+        { sp: "●", parts: ["Ich ", { pick: 4, opts: ["wolltest", "wollte"] }, " mit dem Fahrrad fahren, aber ich ", { pick: 5, opts: ["durfte", "durften"] }, " nicht. Ich ", { pick: 6, opts: ["musstet", "musste"] }, " mit dem Bus fahren."] },
+        { sp: "4. ○", parts: [{ pick: 7, opts: ["Musstest", "Musste"] }, " du eine Schuluniform tragen? — ● Ja, du auch?"] },
+        { sp: "5. ○", parts: [{ pick: 8, opts: ["Konntest", "Konntet"] }, " ihr in der Schule viel am Computer lernen?"] },
+        { sp: "●", parts: ["Wir haben oft mit dem Tablet gearbeitet. Da ", { pick: 9, opts: ["konntet", "konnte"] }, " man viele Übungen machen."] }
+      ],
+      items: [
+        { ans: "Musstet" }, { ans: "konnten" },
+        { ans: "Durftest" },
+        { ans: "konnte" }, { ans: "wollte" }, { ans: "durfte" }, { ans: "musste" },
+        { ans: "Musstest" },
+        { ans: "Konntet" }, { ans: "konnte" }
+      ],
+      solutionText: "ÜB 4a: 1. Musstet; konnten · 2. Durftest · 3. konnte; wollte; durfte; musste · 4. Musstest · 5. Konntet; konnte."
+    },
+    {
+      id: "ub_4b", source: "ÜB", badge: "ÜB 4b", title: "Präsens oder Präteritum? Ergänzen Sie die Modalverben.",
+      grammarId: "modal_praet",
+      instruction: "Lesen Sie die drei Schulszenen und ergänzen Sie das Modalverb in Klammern in der richtigen Zeitform (Präsens oder Präteritum) und Personalform.",
+      type: "book-dialogue",
+      dialogueCols: [
+        {
+          heading: "Szene 1 · Hausaufgaben & Schwimmbad",
+          img: { src: "assets/kap2/ub_4b_comic1.jpg", caption: "Szene 1" },
+          lines: [
+            { sp: "○", parts: [{ blank: 0, num: "1. " }, " (müssen) ihr noch Hausaufgaben machen?"] },
+            { sp: "●", parts: ["Nein, wir sind fertig. ", { blank: 1, num: "2. " }, " (dürfen) wir jetzt schwimmen gehen?"] }
+          ]
+        },
+        {
+          heading: "Szene 2 · Gestern Abend",
+          img: { src: "assets/kap2/ub_4b_comic2.jpg", caption: "Szene 2" },
+          lines: [
+            { sp: "○", parts: ["Warum ", { blank: 2, num: "3. " }, " (können) du gestern nicht lernen?"] },
+            { sp: "●", parts: ["Ich ", { blank: 3, num: "4. " }, " (wollen) lernen, aber ich war so müde."] }
+          ]
+        },
+        {
+          heading: "Szene 3 · Beim Arzt",
+          img: { src: "assets/kap2/ub_4b_comic3.jpg", caption: "Szene 3" },
+          lines: [
+            { sp: "○", parts: ["Warum waren Sie gestern nicht im Unterricht?"] },
+            { sp: "●", parts: ["Entschuldigung, ich ", { blank: 4, num: "5. " }, " (können) nicht kommen. Ich ", { blank: 5, num: "6. " }, " (müssen) zum Arzt gehen. Er hat gesagt, ich ", { blank: 6, num: "7. " }, " (soll) zu Hause bleiben."] }
+          ]
+        }
+      ],
+      items: [
+        { ans: "Müsst" }, { ans: "Dürfen" },
+        { ans: "konntest" }, { ans: "wollte" },
+        { ans: "konnte" }, { ans: "musste" }, { ans: "soll" }
+      ],
+      solutionText: "ÜB 4b: 1. Müsst; Dürfen · 2. konntest; wollte · 3. konnte; musste; soll."
+    },
+    {
+      id: "ub_4c", source: "ÜB", badge: "ÜB 4c", title: "Ergänzen Sie die Modalverben im Präteritum.",
+      grammarId: "modal_praet",
+      instruction: "Setzen Sie die angegebenen Modalverben in den Dialogen 1–3 im Präteritum richtig ein.",
+      type: "book-dialogue",
+      dialogueCols: [
+        {
+          heading: "1. können | wollen | wollen",
+          lines: [
+            { sp: "○", parts: [{ blank: 0, num: "1. " }, " du nicht nach dem Abitur Medizin studieren?"] },
+            { sp: "●", parts: ["Nein, ich ", { blank: 1, num: "2. " }, " Sport studieren. Aber dann hatte ich eine Knie-Verletzung und ", { blank: 2, num: "3. " }, " keinen Sport mehr machen."] }
+          ]
+        },
+        {
+          heading: "2. dürfen | müssen",
+          lines: [
+            { sp: "○", parts: ["Wir ", { blank: 3, num: "4. " }, " am Abend immer bis 22 Uhr Hausaufgaben machen."] },
+            { sp: "●", parts: ["Wirklich? Ich ", { blank: 4, num: "5. " }, " am Abend einen Film sehen oder am Computer spielen."] }
+          ]
+        },
+        {
+          heading: "3. wollen | können | sollen",
+          lines: [
+            { sp: "○", parts: ["Ich ", { blank: 5, num: "6. " }, " immer Sport machen, aber ich ", { blank: 6, num: "7. " }, " lieber lesen. Ich mag Sport nicht."] },
+            { sp: "●", parts: ["Das ist interessant. Ich ", { blank: 7, num: "8. " }, " nur in der Schule Sport machen. Danach hatte ich keine Zeit, immer lernen, lernen, lernen."] }
+          ]
+        }
+      ],
+      items: [
+        { ans: "Wolltest" }, { ans: "wollte" }, { ans: "konnte" },
+        { ans: "mussten" }, { ans: "durfte" },
+        { ans: "sollte" }, { ans: "wollte" }, { ans: "konnte" }
+      ],
+      solutionText: "ÜB 4c: 1. Wolltest; wollte; konnte · 2. mussten; durfte · 3. sollte; wollte; konnte."
+    },
+    {
+      id: "ub_5", source: "ÜB", badge: "ÜB 5", title: "Wie war das bei Ihnen? Schreiben Sie mindestens fünf Sätze im Präteritum.",
+      grammarId: "modal_praet",
+      instruction: "Wählen Sie ein Thema (am ersten Arbeitstag, am letzten Schultag, zum ersten Mal allein in die Schule gehen, zum ersten Mal mit einem Freund / einer Freundin in Urlaub fahren, die erste Präsentation machen) und schreiben Sie 5+ Sätze mit Modalverben im Präteritum.",
+      type: "writing",
+      promptText: "Mit 16 Jahren durfte ich zum ersten Mal mit einem Freund in Urlaub fahren. Ich musste ...",
+      solutionText: "ÜB 5 Beispiel:\nMit 16 Jahren durfte ich zum ersten Mal mit einer Freundin in Urlaub fahren. Wir mussten selbst die Zugtickets kaufen, aber wir konnten ganz frei entscheiden, wann wir aufstehen wollten. Abends wollten wir lange am Strand bleiben, aber um 23 Uhr sollten wir zurück im Hostel sein."
+    },
+    {
+      id: "ub_6", source: "ÜB", badge: "ÜB 6 · 🎧 1.13", title: "Aussprache e: Hören Sie und sprechen Sie nach.",
+      audioId: "ub_1_13",
+      instruction: "Hören Sie ÜB 1.13, sprechen Sie die sechs Sätze laut nach und markieren Sie die Wörter mit langem betonten e (wie in See).",
+      type: "choice",
+      items: [
+        { q: "1. In „Malte wollte heute Morgen nicht in die Schule gehen“ klingt das erste e wie in „See“ bei:", opts: ["gehen (erste Silbe)", "Malte und heute", "Schule"], ans: "gehen (erste Silbe)" },
+        { q: "2. In „Welche Fremdsprache hast du in der Schule gelernt?“ hat „gelernt“:", opts: ["ein unbetontes e im Präfix ge-", "ein langes e wie in See", "kein e"], ans: "ein unbetontes e im Präfix ge-" },
+        { q: "3. In „Hast du immer gute Noten bekommen?“ sind unbetont:", opts: ["gute (-e), Noten (-en), bekommen (be- & -en)", "nur du", "gar keine Silben"], ans: "gute (-e), Noten (-en), bekommen (be- & -en)" }
+      ],
+      solutionText: "ÜB 6: Achten Sie auf die Reduktion von unbetontem e am Wortende (-e, -en) und in den Vorsilben be-, ge- (wie in danke) vs. betontem e in gehen, sehr, Weg."
+    }
+  ]
+};
+
+const MOD3 = {
+  id: "mod3",
+  short: "3. Nach dem Abschluss",
+  title: "Teil C · Nach dem Schulabschluss: Wege, Artikel & Meinung (KB S. 22–23 · ÜB S. 22–24)",
+  sub: "Radiosendung (FSJ, Ausbildung, Studium), Dativ/Akkusativ, Meinung sagen & Präsentation",
+  tasks: [
+    {
+      id: "kb_7a", source: "KB", badge: "KB 7a", title: "Sehen Sie die Fotos an und ordnen Sie die Wörter zu.",
+      instruction: "Ordnen Sie alle acht Ausdrücke dem passenden Foto A (FSJ), B (Gärtnerin) oder C (Studium) zu.",
+      type: "book-horizontal",
+      images: [
+        { src: "assets/kap2/kb_7a_a.jpg", caption: "Foto A · 19, macht ein FSJ", size: "sm" },
+        { src: "assets/kap2/kb_7a_b.jpg", caption: "Foto B · 17, Ausbildung zur Gärtnerin", size: "sm" },
+        { src: "assets/kap2/kb_7a_c.jpg", caption: "Foto C · 21, studiert Jura", size: "sm" }
+      ],
+      exampleLine: "einen Beruf / ein Handwerk lernen → B",
+      options: ["A", "B", "C"],
+      items: [
+        { label: "1. sozial aktiv sein", ans: "A" },
+        { label: "2. an der Universität studieren", ans: "C" },
+        { label: "3. Menschen mit Behinderung betreuen", ans: "A" },
+        { label: "4. eine Ausbildung / eine Lehre machen", ans: "B" },
+        { label: "5. in der Bibliothek lernen", ans: "C" },
+        { label: "6. im Rollstuhl sitzen", ans: "A" },
+        { label: "7. Geld verdienen", ans: "B" },
+        { label: "8. jemandem helfen", ans: "A" },
+        { label: "9. Vorlesungen besuchen", ans: "C" }
+      ],
+      solutionText: "KB 7a:\n• A: sozial aktiv sein, Menschen mit Behinderung betreuen, im Rollstuhl sitzen, jemandem helfen\n• B: einen Beruf / ein Handwerk lernen, eine Ausbildung / eine Lehre machen, Geld verdienen\n• C: an der Universität studieren, in der Bibliothek lernen, Vorlesungen besuchen"
+    },
+    {
+      id: "kb_7b", source: "KB", badge: "KB 7b · 🎧 1.16", title: "Radiosendung „Schule aus – und nun?“: Ergänzen Sie die Namen.",
+      audioId: "kb_1_16",
+      instruction: "Hören Sie KB 1.16 und ordnen Sie Maike, Vida und Sara den Fotos A, B und C aus 7a zu.",
+      type: "book-horizontal",
+      options: ["Maike", "Sara", "Vida"],
+      items: [
+        { label: "Foto A (19, macht ein FSJ)", ans: "Sara" },
+        { label: "Foto B (17, Ausbildung zur Gärtnerin)", ans: "Maike" },
+        { label: "Foto C (21, studiert Jura)", ans: "Vida" }
+      ],
+      solutionText: "KB 7b: Maike → Foto B · Sara → Foto A · Vida → Foto C."
+    },
+    {
+      id: "kb_7c", source: "KB", badge: "KB 7c · 🎧 1.16", title: "Hören Sie noch einmal und kreuzen Sie an: richtig oder falsch?",
+      audioId: "kb_1_16",
+      instruction: "Entscheiden Sie anhand von Track KB 1.16 für jeden Satz (1–6): richtig oder falsch?",
+      type: "tf",
+      items: [
+        { q: "1. Maike: Seit einem Jahr bin ich mit der Schule fertig.", ans: "richtig" },
+        { q: "2. Maike: Nach der Schule wollte ich weiter bei meinen Eltern wohnen.", ans: "falsch" },
+        { q: "3. Sara: Ich wollte eine Pause vom Lernen haben.", ans: "richtig" },
+        { q: "4. Sara: Ich helfe einer Familie mit einem Kind.", ans: "falsch" },
+        { q: "5. Vida: Vor zwei Jahren habe ich mit meinem Job angefangen.", ans: "falsch" },
+        { q: "6. Vida: Meine Eltern zahlen meine Miete.", ans: "richtig" }
+      ],
+      solutionText: "KB 7c: 1r · 2f (sie wollte allein wohnen) · 3r · 4f (zwei Kinder: Tatjana 12 und ein 5 Jahre alter Sohn) · 5f (mit dem Studium angefangen) · 6r."
+    },
+    {
+      id: "kb_7d", source: "KB", badge: "KB 7d", title: "Ordnen Sie die Artikelformen in die Tabelle ein (Nominativ, Akkusativ, Dativ).",
+      grammarId: "artikel_kasus",
+      instruction: "Ergänzen Sie die sechs Lücken in der Grammatik-Tabelle auf KB S. 22 (bestimmter, unbestimmter, Negations- & Possessivartikel).",
+      type: "book-pair-2col",
+      items: [
+        { pre: "Nominativ Pl. (Eltern): die / – / ", post: " Eltern", ans: "meine", alt: ["keine", "meine / keine"] },
+        { pre: "Akkusativ fem. (Schule): die / ", post: " / meine Schule (unbest. Art.)", ans: "eine" },
+        { pre: "Akkusativ fem. (Schule): die / eine / ", post: " Schule (Possessiv)", ans: "meine" },
+        { pre: "Dativ mask. (Job): dem / einem / ", post: " Job", ans: "meinem" },
+        { pre: "Dativ neutr. (Jahr): dem / ", post: " / meinem Jahr", ans: "einem" },
+        { pre: "Dativ fem. (Schule): ", post: " / einer / meiner Schule (best. Art.)", ans: "der" },
+        { pre: "Dativ fem. (Schule): der / ", post: " / meiner Schule (unbest. Art.)", ans: "einer" },
+        { pre: "Dativ Pl. (Eltern): den / – / ", post: " Eltern", ans: "meinen" }
+      ],
+      solutionText: "KB 7d:\n• der: der/ein/mein Job | den/einen/meinen Job | dem/einem/meinem Job\n• das: das/ein/mein Jahr | das/ein/mein Jahr | dem/einem/meinem Jahr\n• die (Sg.): die/eine/meine Schule | die/eine/meine Schule | der/einer/meiner Schule\n• die (Pl.): die/–/meine Eltern | die/–/meine Eltern | den/–/meinen Eltern"
+    },
+    {
+      id: "kb_7e", source: "KB", badge: "KB 7e", title: "Mit wem machen Sie das? Fragen und Antworten mit „mit“ (+ Dativ)",
+      grammarId: "poss_dativ",
+      images: [{ src: "assets/kap2/kb_7e_kartenspiel.jpg", caption: "KB 7e · Kartenspiel mit „mit“ + Dativ", size: "md" }],
+      instruction: "Schreiben Sie zwei eigene Fragen mit „mit wem“ und beantworten Sie diese im Dativ (mit mein-/dein-/sein-/ihr-).",
+      type: "writing",
+      promptText: "Mit wem gehst du ins Kino? – Mit meiner Freundin. / Mit wem geht er? – Mit seiner Freundin.",
+      solutionText: "KB 7e Beispiele:\n• Mit wem lernst du für die Prüfung? – Mit meinem Freund / meiner Lerngruppe.\n• Mit wem fährt sie in den Urlaub? – Mit ihren Eltern / mit ihrem Bruder."
+    },
+    {
+      id: "kb_8a", source: "KB", badge: "KB 8a", title: "Was kann man nach dem Schulabschluss machen? Sammeln Sie Ideen.",
+      instruction: "Sammeln Sie verschiedene Möglichkeiten für die Zeit direkt nach dem Schulabschluss.",
+      type: "writing",
+      promptText: "Man kann eine Reise machen. Man kann ...",
+      solutionText: "KB 8a Lösungsvorschlag:\nMan kann ein FSJ (Freiwilliges Soziales Jahr) machen. Man kann studieren. Man kann eine Ausbildung beginnen. Man kann einen Sprachkurs machen oder als Au-pair ins Ausland gehen."
+    },
+    {
+      id: "kb_8b", source: "KB", badge: "KB 8b · 🎧 1.17", title: "Hören Sie das Gespräch von Vida, Alex und Fabian und beantworten Sie die Fragen 1–6.",
+      audioId: "kb_1_17",
+      instruction: "Hören Sie Track KB 1.17 und wählen Sie zu den sechs Fragen (1–6) die jeweils passende Antwort aus.",
+      type: "choice",
+      items: [
+        { q: "1. Wie gefällt Vida das Studium in Leipzig?", opts: ["Alles gut: Studentenleben toll, viele neue Freunde, Kurse spannend.", "Sie findet es langweilig und zu schwer.", "Sie möchte abbrechen."], ans: "Alles gut: Studentenleben toll, viele neue Freunde, Kurse spannend." },
+        { q: "2. Wann machen Alex und Fabian den Schulabschluss?", opts: ["in zwei Monaten", "nächstes Jahr", "sie sind schon fertig"], ans: "in zwei Monaten" },
+        { q: "3. Warum möchte Alex nicht gleich mit dem Studium anfangen?", opts: ["Nach dem Schulstress braucht man eine Pause (z. B. reisen).", "Er hat keinen Studienplatz.", "Er muss sofort Geld verdienen."], ans: "Nach dem Schulstress braucht man eine Pause (z. B. reisen)." },
+        { q: "4. Was schlägt Vida Alex für die Zeit nach der Schule vor?", opts: ["Erst etwas Urlaub machen und jobben, dann im Herbst studieren.", "Sofort ohne Pause anfangen.", "Zehn Jahre pausieren."], ans: "Erst etwas Urlaub machen und jobben, dann im Herbst studieren." },
+        { q: "5. Warum findet Fabian eine Pause nicht gut?", opts: ["Man verliert Zeit und alle Freunde arbeiten schon, nur man selbst ist noch nicht fertig.", "Eine Reise ist immer zu anstrengend.", "Er mag keinen Urlaub."], ans: "Man verliert Zeit und alle Freunde arbeiten schon, nur man selbst ist noch nicht fertig." },
+        { q: "6. Was möchte Vida mit Alex und Fabian in Leipzig machen?", opts: ["Sie einladen und ihnen das Studentenleben dort zeigen.", "Mit ihnen ein Geschäft eröffnen.", "Zusammen nach Kroatien fahren."], ans: "Sie einladen und ihnen das Studentenleben dort zeigen." }
+      ],
+      solutionText: "KB 8b:\n1. eigentlich alles gut, Studentenleben toll, viele neue Freunde, Kurse spannend\n2. in zwei Monaten\n3. man braucht eine Pause\n4. Jobben und Reisen / Urlaub und dann im Herbst studieren\n5. Zeit verlieren, alle arbeiten schon\n6. das Studentenleben zeigen"
+    },
+    {
+      id: "kb_8c", source: "KB", badge: "KB 8c · 🎧 1.17", title: "Hören Sie noch einmal. Welche Redemittel hören Sie im Gespräch?",
+      audioId: "kb_1_17", redemittelId: "meinung",
+      instruction: "Hören Sie KB 1.17 noch einmal genau und kreuzen Sie an, welche der 12 Redemittel in diesem Gespräch vorkommen.",
+      type: "book-matrix",
+      rowQuestions: true,
+      colLabels: ["gehört ✓", "nicht gehört ✗"],
+      rows: [
+        { label: "Ich finde ... (nicht) gut/schlecht/toll.", ans: "gehört ✓" },
+        { label: "Das ist meine Meinung.", ans: "gehört ✓" },
+        { label: "..., denke/finde ich.", ans: "gehört ✓" },
+        { label: "Das stimmt.", ans: "gehört ✓" },
+        { label: "Das ist richtig.", ans: "nicht gehört ✗" },
+        { label: "Genau.", ans: "gehört ✓" },
+        { label: "Das ist eine super Idee.", ans: "gehört ✓" },
+        { label: "Das stimmt nicht.", ans: "nicht gehört ✗" },
+        { label: "So einfach ist das nicht.", ans: "gehört ✓" },
+        { label: "Das sehe ich anders.", ans: "gehört ✓" },
+        { label: "Ich denke, das geht nicht.", ans: "nicht gehört ✗" }
+      ],
+      solutionText: "KB 8c (Gehört im Gespräch):\n• Meinung sagen: Ich finde ... (nicht) gut/schlecht/toll. · Das ist meine Meinung. · ..., denke/finde ich.\n• zustimmen: Das stimmt. · Genau. · Das ist eine super Idee.\n• ablehnen: So einfach ist das nicht. · Das sehe ich anders."
+    },
+    {
+      id: "kb_9a_b", source: "KB", badge: "KB 9a–b", title: "Nach dem Abschluss: Gespräch zu A (Sprachkurs), B (Weltreise) oder C (Ausbildung)",
+      redemittelId: "meinung",
+      instruction: "Wählen Sie eine Position (A, B oder C) aus den Stichpunkten und schreiben Sie einen kurzen Dialog oder ein Statement mit den Redemitteln aus 8c.",
+      type: "writing",
+      stimulusHtml: `
+        <div class="two-col-ref">
+          <div><strong>A · Sprachkurs machen:</strong> Spanisch lernen, Spaß haben, neue Freunde finden · 😊 für den Beruf später nützlich · ☹️ wieder lernen, keine Pause</div>
+          <div><strong>B · Weltreise (1 Jahr):</strong> andere Länder kennenlernen, Erfahrungen sammeln, Stress vergessen · 😊 Pause und Erholung · ☹️ teuer, viel allein</div>
+          <div><strong>C · Ausbildung anfangen:</strong> Berufserfahrung bekommen, Geld verdienen, von Eltern unabhängig sein · 😊 keine Zeit verlieren · ☹️ keine Pause</div>
+        </div>`,
+      promptText: "Ich möchte nach der Schule eine Weltreise machen, weil ... – Das sehe ich anders, denn ...",
+      solutionText: "KB 9a–b Beispieldialog:\n• A: Ich möchte nach der Schule einen Sprachkurs machen. Spanisch ist für den Beruf später nützlich.\n• B: Das sehe ich anders. Ich möchte lieber eine Weltreise machen. Nach dem Schulstress braucht man Pause und Erholung.\n• C: So einfach ist das nicht. Eine Weltreise ist teuer. Ich finde eine Ausbildung besser, weil man Geld verdient und unabhängig ist."
+    },
+    {
+      id: "kb_10a_b", source: "KB", badge: "KB 10a–b", title: "Recherchieren und präsentieren Sie eine Universität oder eine Ausbildung.",
+      redemittelId: "praesentation",
+      instruction: "Stellen Sie mithilfe der Redemittel eine Universität oder eine Ausbildung vor und fassen Sie die wichtigsten Informationen (wie für einen Freund / eine Freundin in 10b) zusammen.",
+      type: "writing",
+      stimulusHtml: `
+        <div class="two-col-ref">
+          <div><strong>Universität:</strong> Die Universität in ... gibt es seit ... · Sie hat ... Studenten. · Man kann dort zum Beispiel ... studieren. · Sie ist bekannt für ...</div>
+          <div><strong>Ausbildung:</strong> Die Ausbildung zum/zur ... dauert ... · Man macht die Ausbildung in einem Büro / einer Werkstatt / ... · In der Ausbildung lernt man ...</div>
+        </div>`,
+      promptText: "Die Universität in ... gibt es seit ... / Die Ausbildung zum/zur ... dauert ...",
+      solutionText: "KB 10a–b Beispielpräsentation:\nDie Universität Leipzig gibt es seit 1409. Sie hat über 30.000 Studierende. Man kann dort zum Beispiel Jura, Medizin oder Informatik studieren. Sie ist bekannt für ihre große Bibliothek und das lebendige Studentenleben."
+    },
+    {
+      id: "ub_7a", source: "ÜB", badge: "ÜB 7a", title: "Ordnen Sie die Verben den Ausdrücken 1–8 zu.",
+      instruction: "Wählen Sie für jeden Ausdruck das passende Verb aus dem Wortkasten (bei Nr. 2 und 7 sind auch alternative Verben sinnvoll).",
+      type: "book-pair-2col",
+      wordBank: ["besuchen", "betreuen", "helfen", "lernen", "machen", "sein", "sitzen", "verdienen"],
+      items: [
+        { pre: "1. ein Handwerk ", post: "", ans: "lernen" },
+        { pre: "2. Menschen mit Behinderung ", post: "", ans: "betreuen", alt: ["helfen"] },
+        { pre: "3. eine Lehre ", post: "", ans: "machen" },
+        { pre: "4. Geld ", post: "", ans: "verdienen" },
+        { pre: "5. Vorlesungen ", post: "", ans: "besuchen" },
+        { pre: "6. im Rollstuhl ", post: "", ans: "sitzen", alt: ["sein"] },
+        { pre: "7. anderen Menschen ", post: "", ans: "helfen" },
+        { pre: "8. sozial aktiv ", post: "", ans: "sein" }
+      ],
+      solutionText: "ÜB 7a: 1. lernen · 2. betreuen / helfen · 3. machen · 4. verdienen · 5. besuchen · 6. sitzen / sein · 7. helfen · 8. sein."
+    },
+    {
+      id: "ub_7b", source: "ÜB", badge: "ÜB 7b", title: "Karim erzählt von seiner Ausbildung. Lesen Sie die Mail und korrigieren Sie die Sätze.",
+      instruction: "Lesen Sie Karims E-Mail an Chiara und ersetzen Sie die fehlerhaften Teile in den Sätzen 1–5 durch die richtigen Angaben aus dem Text.",
+      type: "cloze",
+      stimulusHtml: `
+        <div class="note-box">
+          <strong>E-Mail von Karim an Chiara (Zusammenfassung):</strong><br>
+          Karim ist bald mit seiner <strong>Ausbildung zum Erzieher</strong> fertig: erst zwei Jahre Berufsfachschule, seit einem Monat Berufspraktikum <strong>in einem Kindergarten</strong>. Er versteht sich sehr gut <strong>mit den Kolleginnen und Kollegen</strong> und den Kindern. <strong>Am Nachmittag</strong> hat er keine Zeit mehr für Hobbys (nur am Wochenende Basketball mit Freunden). Er wohnt <strong>noch zu Hause</strong>, weil er wenig verdient und noch keine Miete zahlen kann.
+        </div>`,
+      items: [
+        { pre: "1. Karim hat nach dem Schulabschluss (ein Studium) begonnen → ", post: "", ans: "eine Ausbildung", alt: ["eine Ausbildung zum Erzieher"] },
+        { pre: "2. Er macht das Praktikum (in einer Schule) → ", post: "", ans: "in einem Kindergarten" },
+        { pre: "3. Karim versteht sich gut mit (dem Chef) → ", post: "", ans: "den Kollegen und Kolleginnen", alt: ["den Kolleginnen und Kollegen"] },
+        { pre: "4. (Am Wochenende) hat er keine Freizeit → ", post: "", ans: "Am Nachmittag" },
+        { pre: "5. Karim wohnt (mit Freunden zusammen) → ", post: "", ans: "noch zu Hause", alt: ["zu Hause"] }
+      ],
+      solutionText: "ÜB 7b: 1. eine Ausbildung · 2. in einem Kindergarten · 3. den Kollegen und Kolleginnen · 4. Am Nachmittag · 5. (noch) zu Hause."
+    },
+    {
+      id: "ub_7c", source: "ÜB", badge: "ÜB 7c", title: "Artikelwörter und Nomen im Dativ aus Karims Mail einordnen",
+      grammarId: "poss_dativ",
+      instruction: "Ordnen Sie die Dativ-Ausdrücke aus Karims E-Mail der richtigen Spalte zu: der (mask.), das (neutr.), die (fem.) oder die (Plural).",
+      type: "matching",
+      exampleLine: "meiner Ausbildung → die (fem.)",
+      options: ["der (mask.)", "das (neutr.)", "die (fem.)", "die (Plural)"],
+      items: [
+        { q: "1. zum Erzieher", ans: "der (mask.)" },
+        { q: "2. einem Monat", ans: "der (mask.)" },
+        { q: "3. einem Kindergarten", ans: "der (mask.)" },
+        { q: "4. am Nachmittag", ans: "der (mask.)" },
+        { q: "5. dem Abitur", ans: "das (neutr.)" },
+        { q: "6. am Wochenende", ans: "das (neutr.)" },
+        { q: "7. unserem Lieblingsteam", ans: "das (neutr.)" },
+        { q: "8. an einer Berufsfachschule", ans: "die (fem.)" },
+        { q: "9. meiner Gruppe", ans: "die (fem.)" },
+        { q: "10. den Kollegen und Kolleginnen", ans: "die (Plural)" },
+        { q: "11. meinen Freunden", ans: "die (Plural)" }
+      ],
+      solutionText: "ÜB 7c:\n• der (mask.): zum Erzieher, einem Monat, einem Kindergarten, am Nachmittag\n• das (neutr.): dem Abitur, am Wochenende, unserem Lieblingsteam\n• die (fem.): meiner Ausbildung, an einer Berufsfachschule, meiner Gruppe\n• die (Pl.): den Kollegen und Kolleginnen, meinen Freunden"
+    },
+    {
+      id: "ub_7d", source: "ÜB", badge: "ÜB 7d", title: "Akkusativ oder Dativ? Ergänzen Sie die Endungen.",
+      grammarId: "artikel_kasus",
+      sideImg: { src: "assets/kap2/ub_7d_bib.jpg", caption: "ÜB 7d · In der Bibliothek" },
+      instruction: "Ergänzen Sie die vollständigen Artikelwörter (oder Endungen) in Tommys Geschichte 1–5.",
+      type: "book-flow",
+      flowParts: [
+        "1. Nach ", { blank: 0, num: "(d__) " }, " Schule hat Tommy ", { blank: 1, num: "(sein__) " }, " Studium begonnen.\n\n",
+        "2. Er lebt jetzt in ", { blank: 2, num: "(ein__) " }, " Stadt ", { blank: 3, num: "(i__) " }, " Norden von Deutschland.\n\n",
+        "3. In ", { blank: 4, num: "(d__) " }, " Universität hat er ", { blank: 5, num: "(a__) " }, " Freitag ", { blank: 6, num: "(kein__) " }, " Seminar.\n\n",
+        "4. Tommy geht dann mit ", { blank: 7, num: "(sein__) " }, " Freunden in ", { blank: 8, num: "(d__) " }, " Bibliothek.\n\n",
+        "5. ", { blank: 9, num: "(A__) " }, " Wochenende fährt er manchmal zu ", { blank: 10, num: "(sein__) " }, " Familie oder er macht ", { blank: 11, num: "(ein__) " }, " Ausflug."
+      ],
+      items: [
+        { ans: "der", alt: ["er"] },
+        { ans: "sein", alt: ["-"] },
+        { ans: "einer", alt: ["er"] },
+        { ans: "im", alt: ["m"] },
+        { ans: "der", alt: ["er"] },
+        { ans: "am", alt: ["m"] },
+        { ans: "kein", alt: ["-"] },
+        { ans: "seinen", alt: ["en"] },
+        { ans: "die", alt: ["ie"] },
+        { ans: "Am", alt: ["am", "m"] },
+        { ans: "seiner", alt: ["er"] },
+        { ans: "einen", alt: ["en"] }
+      ],
+      solutionText: "ÜB 7d: 1. der; sein · 2. einer; im · 3. der; am; kein · 4. seinen; die · 5. Am; seiner; einen."
+    },
+    {
+      id: "ub_7e", source: "ÜB", badge: "ÜB 7e", title: "Nominativ, Akkusativ oder Dativ? Kreuzen Sie den richtigen Artikel an.",
+      grammarId: "artikel_kasus",
+      instruction: "Klicken Sie in allen sechs Sätzen jeweils den grammatisch richtigen Artikel an.",
+      type: "book-inline-choice",
+      dialogueLines: [
+        { sp: "1.", parts: [{ pick: 0, opts: ["Meine", "Meinen"] }, " Freunde und ich müssen nach ", { pick: 1, opts: ["die", "der"] }, " Schule ", { pick: 2, opts: ["eine", "einer"] }, " Ausbildung machen oder ", { pick: 3, opts: ["ein", "einem"] }, " Studium anfangen."] },
+        { sp: "2.", parts: ["Natürlich können wir auch ", { pick: 4, opts: ["eine", "einer"] }, " Reise mit ", { pick: 5, opts: ["einem", "einen"] }, " Freund oder ", { pick: 6, opts: ["eine", "einer"] }, " Freundin machen, aber die meisten haben ", { pick: 7, opts: ["kein", "keinem"] }, " Geld dafür."] },
+        { sp: "3.", parts: ["Sollen wir also zuerst ", { pick: 8, opts: ["einem", "einen"] }, " Job suchen, dann mit ", { pick: 9, opts: ["dem", "den"] }, " Zug durch Europa reisen und erst danach mit ", { pick: 10, opts: ["eine", "einer"] }, " Ausbildung anfangen?"] },
+        { sp: "4.", parts: ["Später hat man ", { pick: 11, opts: ["keine", "keiner"] }, " Zeit mehr für ", { pick: 12, opts: ["eine", "einer"] }, " Pause und Spaß mit ", { pick: 13, opts: ["die", "den"] }, " Freunden."] },
+        { sp: "5.", parts: ["Dann sucht man ", { pick: 14, opts: ["eine", "einer"] }, " Arbeit oder muss für ", { pick: 15, opts: ["das", "dem"] }, " Studium und ", { pick: 16, opts: ["den", "die"] }, " Prüfungen lernen."] },
+        { sp: "6.", parts: ["Und dann möchte man ", { pick: 17, opts: ["eine", "einer"] }, " Familie und ", { pick: 18, opts: ["eine", "einer"] }, " Wohnung, vielleicht auch noch ", { pick: 19, opts: ["ein", "einen"] }, " Hund oder ", { pick: 20, opts: ["eine", "einer"] }, " Katze. Das ist ", { pick: 21, opts: ["meinen", "mein"] }, " Traum!"] }
+      ],
+      items: [
+        { ans: "Meine" }, { ans: "der" }, { ans: "eine" }, { ans: "ein" },
+        { ans: "eine" }, { ans: "einem" }, { ans: "einer" }, { ans: "kein" },
+        { ans: "einen" }, { ans: "dem" }, { ans: "einer" },
+        { ans: "keine" }, { ans: "eine" }, { ans: "den" },
+        { ans: "eine" }, { ans: "das" }, { ans: "die" },
+        { ans: "eine" }, { ans: "eine" }, { ans: "einen" }, { ans: "eine" }, { ans: "mein" }
+      ],
+      solutionText: "ÜB 7e:\n1. Meine; der; eine; ein\n2. eine; einem; einer; kein\n3. einen; dem; einer\n4. keine; eine; den\n5. eine; das; die\n6. eine; eine; einen; eine; mein"
+    },
+    {
+      id: "ub_7f", source: "ÜB", badge: "ÜB 7f", title: "Schreiben Sie die Sätze mit den richtigen Artikelformen (Beginn mit markierten Wörtern).",
+      grammarId: "kasus_praep",
+      instruction: "Bilden Sie aus den Wortgruppen 2–4 korrekte Sätze und achten Sie auf Dativ/Akkusativ sowie Kurzformen (am, im, ins).",
+      type: "cloze",
+      exampleLine: "1. mit – unsere Freunde / an – das Wochenende / machen / ein Ausflug / wir → Am Wochenende machen wir einen Ausflug mit unseren Freunden.",
+      items: [
+        { pre: "2. nach – die Arbeit / ich / treffen / meine Freunde / in – die Stadt → ", post: "", ans: "Nach der Arbeit treffe ich meine Freunde in der Stadt.", alt: ["Nach der Arbeit treffe ich meine Freunde in der Stadt"] },
+        { pre: "3. in – der Urlaub / fahren / er / mit – seine Familie / in – ein Hotel → ", post: "", ans: "Im Urlaub fährt er mit seiner Familie in ein Hotel.", alt: ["Im Urlaub fährt er mit seiner Familie in ein Hotel"] },
+        { pre: "4. du / in – das Hotel / können / gehen / in – das Schwimmbad → ", post: "", ans: "Du kannst im Hotel ins Schwimmbad gehen.", alt: ["Du kannst ins Schwimmbad im Hotel gehen.", "Du kannst im Hotel ins Schwimmbad gehen", "Du kannst ins Schwimmbad im Hotel gehen"] }
+      ],
+      solutionText: "ÜB 7f:\n1. Am Wochenende machen wir einen Ausflug mit unseren Freunden.\n2. Nach der Arbeit treffe ich meine Freunde in der Stadt.\n3. Im Urlaub fährt er mit seiner Familie in ein Hotel.\n4. Du kannst im Hotel ins Schwimmbad gehen."
+    },
+    {
+      id: "ub_8a", source: "ÜB", badge: "ÜB 8a", title: "Meinung sagen: Wie heißen die Redemittel? Ordnen Sie die Wörter.",
+      redemittelId: "meinung",
+      instruction: "Bringen Sie die Wörter 1–5 in die richtige Satzreihenfolge.",
+      type: "cloze",
+      items: [
+        { pre: "1. Meinung / meine / Das / ist / . → ", post: "", ans: "Das ist meine Meinung.", alt: ["Das ist meine Meinung"] },
+        { pre: "2. anders / ich / Das / sehe / . → ", post: "", ans: "Das sehe ich anders.", alt: ["Das sehe ich anders"] },
+        { pre: "3. finde / das / Ich / toll / nicht / . → ", post: "", ans: "Ich finde das nicht toll.", alt: ["Ich finde das nicht toll"] },
+        { pre: "4. richtig / ist / Das / . → ", post: "", ans: "Das ist richtig.", alt: ["Das ist richtig"] },
+        { pre: "5. nicht / das / ist / So / einfach / . → ", post: "", ans: "So einfach ist das nicht.", alt: ["So einfach ist das nicht"] }
+      ],
+      solutionText: "ÜB 8a: 1. Das ist meine Meinung. · 2. Das sehe ich anders. · 3. Ich finde das nicht toll. · 4. Das ist richtig. · 5. So einfach ist das nicht."
+    },
+    {
+      id: "ub_8b", source: "ÜB", badge: "ÜB 8b · 🎧 1.14", title: "Lesen Sie die fünf Aussagen, hören Sie zu und reagieren Sie mit einem Satz aus 8a.",
+      audioId: "ub_1_14", redemittelId: "meinung",
+      sideImg: { src: "assets/kap2/ub_8b_telefon.jpg", caption: "ÜB 8b · Reagieren" },
+      instruction: "Hören Sie Track ÜB 1.14 und formulieren Sie zu mindestens zwei Aussagen Ihre eigene Reaktion mit Redemitteln aus 8a.",
+      type: "writing",
+      stimulusHtml: `
+        <div class="note-box">
+          <strong>Aussagen (ÜB 8b):</strong><br>
+          1. Die Universitäten sind kostenlos, das ist toll.<br>
+          2. Drei Jahre eine Ausbildung machen, das finde ich zu lang.<br>
+          3. Schulabschluss mit 19 Jahren, das ist zu spät!<br>
+          4. Ein Freiwilliges Soziales Jahr soll jeder machen.<br>
+          5. Ein Jahr Pause nach der Schule ist schlecht für das Berufsleben.
+        </div>`,
+      promptText: "1. Das ist richtig, kostenlose Universitäten finde ich super.\n2. Das sehe ich anders, denn ...",
+      solutionText: "ÜB 8b Beispielreaktionen:\n1. Das stimmt, das ist super!\n2. Das sehe ich anders. In drei Jahren lernt man viel.\n3. So einfach ist das nicht. Mit 19 hat man viel gelernt.\n4. Das ist eine gute Idee, aber nicht für alle.\n5. Ich finde das nicht richtig. Eine Pause gibt neue Energie."
+    },
+    {
+      id: "ub_9", source: "ÜB", badge: "ÜB 9", title: "Welche Wörter passen zusammen? Verbinden Sie und schreiben Sie einen Satz.",
+      instruction: "Bilden Sie die fünf fehlenden Wortverbindungen aus dem Kasten (Beispiel 1: neue Freunde finden) und schreiben Sie dazu eigene Sätze.",
+      type: "book-two-col",
+      exampleLine: "1. neue Freunde finden → Im Urlaub finde ich oft neue Freunde.",
+      options: ["A", "B", "C", "D", "E"],
+      rightCol: [
+        { k: "A", txt: "machen" },
+        { k: "B", txt: "nützlich sein" },
+        { k: "C", txt: "kennenlernen" },
+        { k: "D", txt: "unabhängig sein" },
+        { k: "E", txt: "verdienen" },
+        { k: "F", txt: "vergessen" }
+      ],
+      items: [
+        { q: "1. Geld ...", ans: "E" },
+        { q: "2. für den Beruf ...", ans: "B" },
+        { q: "3. den Stress ...", ans: "F" },
+        { q: "4. andere Länder ...", ans: "C" },
+        { q: "5. eine Pause ...", ans: "A" },
+        { q: "6. von den Eltern ...", ans: "D" }
+      ],
+      solutionText: "ÜB 9:\n• Geld verdienen (E): Im Moment verdiene ich noch kein Geld.\n• für den Beruf nützlich sein (B): Sprachkenntnisse sind für den Beruf nützlich.\n• den Stress vergessen (F): Am Wochenende vergesse ich den Stress sofort.\n• andere Länder kennenlernen (C): Im Urlaub möchte ich andere Länder kennenlernen.\n• eine Pause machen (A): Mittags mache ich immer eine Pause.\n• von den Eltern unabhängig sein (D): Nach dem Studium kann ich von meinen Eltern unabhängig sein."
+    },
+    {
+      id: "ub_10", source: "ÜB", badge: "ÜB 10", title: "Lesen Sie Text A (Universität Bonn) und Text B (Hotelausbildung) und ergänzen Sie 1–10.",
+      instruction: "Ergänzen Sie beide Texte (A und B) mit den zehn Wörtern aus dem Kasten.",
+      type: "book-flow",
+      images: [
+        { src: "assets/kap2/ub_10_uni.jpg", caption: "Text A · Universität Bonn", size: "sm" },
+        { src: "assets/kap2/ub_10_hotel.jpg", caption: "Text B · Ausbildung im Hotel", size: "sm" }
+      ],
+      wordBank: ["Deutschland", "Jahren", "bekannt", "studieren", "Studenten", "dauert", "Prüfungen", "Mitarbeiter", "beliebt", "mir"],
+      flowParts: [
+        "Text A · Universität Bonn:\nIch studiere in Bonn, im Westen von ", { blank: 0, num: "(1) " }, ". Die Universität gibt es seit über 200 ", { blank: 1, num: "(2) " }, ". Sie liegt im Zentrum und ist sehr schön. Sie ist auch ", { blank: 2, num: "(3) " }, " für ihre Bibliothek. Man kann hier circa 200 verschiedene Fächer ", { blank: 3, num: "(4) " }, ", zum Beispiel Wirtschaft und Geschichte. Die Universität hat circa 38.000 ", { blank: 4, num: "(5) " }, " und 6.500 Mitarbeiter.\n\n",
+        "Text B · Hotelausbildung:\nIch mache eine Ausbildung in einem Hotel. Die Ausbildung ", { blank: 5, num: "(6) " }, " drei Jahre. Am Ende hat man ", { blank: 6, num: "(7) " }, " – die sind ziemlich schwer. Zweimal in der Woche geht man in die Berufsschule. Im Hotel arbeiten 40 ", { blank: 7, num: "(8) " }, " und es hat 210 Zimmer. Es liegt im Zentrum von Bonn und ist bei Touristen sehr ", { blank: 8, num: "(9) " }, ". Meine Ausbildung gefällt ", { blank: 9, num: "(10) " }, ", weil ich gern Kontakt zu Menschen habe."
+      ],
+      items: [
+        { ans: "Deutschland" }, { ans: "Jahren" }, { ans: "bekannt" }, { ans: "studieren" }, { ans: "Studenten" },
+        { ans: "dauert" }, { ans: "Prüfungen" }, { ans: "Mitarbeiter" }, { ans: "beliebt" }, { ans: "mir" }
+      ],
+      solutionText: "ÜB 10: 1. Deutschland · 2. Jahren · 3. bekannt · 4. studieren · 5. Studenten · 6. dauert · 7. Prüfungen · 8. Mitarbeiter · 9. beliebt · 10. mir."
+    }
+  ]
+};
+
+const MOD4 = {
+  id: "mod4",
+  short: "4. Schultypen & Schule",
+  title: "Teil D · Schultypen in Deutschland & Schulwege (KB S. 24–25 · ÜB S. 25–26)",
+  sub: "Schulsystem Hessen, 4 Schülerberichte, Traumschule & „Von Schule zu Schule“",
+  tasks: [
+    {
+      id: "kb_11a", source: "KB", badge: "KB 11a", title: "Das Schulsystem in Hessen: Welche Schultypen gibt es? Wie lange dauern sie? Welchen Abschluss macht man?",
+      images: [{ src: "assets/kap2/kb_11a_schulgrafik.jpg", caption: "KB 11a · Das Schulsystem in Hessen", size: "lg" }],
+      instruction: "Betrachten Sie die Grafik „Das Schulsystem in Hessen“ und beantworten Sie die vier Kontrollfragen.",
+      type: "choice",
+      items: [
+        { q: "1. Wie lange dauert die Grundschule in Hessen?", opts: ["4 Jahre (Klassen 1–4)", "5 Jahre", "6 Jahre"], ans: "4 Jahre (Klassen 1–4)" },
+        { q: "2. Welchen Abschluss macht man nach 5 Jahren an der Hauptschule (bis Klasse 9)?", opts: ["Hauptschulabschluss", "Realschulabschluss", "Abitur"], ans: "Hauptschulabschluss" },
+        { q: "3. Wie lange dauert die Realschule (Klassen 5–10) und welchen Abschluss macht man dort?", opts: ["6 Jahre · Realschulabschluss", "8 Jahre · Abitur", "4 Jahre · Hauptschulabschluss"], ans: "6 Jahre · Realschulabschluss" },
+        { q: "4. Was ist besonders an der Gesamtschule?", opts: ["Man kann bis zu 9 Jahre bleiben und alle drei Abschlüsse machen.", "Man macht dort kein Abitur.", "Sie dauert nur 2 Jahre."], ans: "Man kann bis zu 9 Jahre bleiben und alle drei Abschlüsse machen." }
+      ],
+      solutionText: "KB 11a: Grundschule 4 Jahre · Hauptschule 5 Jahre (Hauptschulabschluss) · Realschule 6 Jahre (Realschulabschluss) · Gymnasium 8 oder 9 Jahre (Abitur) · Gesamtschule bis zu 9 Jahre (alle drei Abschlüsse möglich)."
+    },
+    {
+      id: "kb_11b_c", source: "KB", badge: "KB 11b–c", title: "Porträts lesen & Tabelle ergänzen: Sebastian, Vanessa, Defne & Darian",
+      instruction: "Lesen Sie die Steckbriefe der vier jungen Leute und ergänzen Sie die passenden Angaben in den Lücken.",
+      type: "book-pair-2col",
+      images: [
+        { src: "assets/kap2/kb_11_sebastian.jpg", caption: "Sebastian Lamm", size: "sm" },
+        { src: "assets/kap2/kb_11_vanessa.jpg", caption: "Vanessa Freytag", size: "sm" },
+        { src: "assets/kap2/kb_11_defne.jpg", caption: "Defne Yilmaz", size: "sm" },
+        { src: "assets/kap2/kb_11_darian.jpg", caption: "Darian Kulprin", size: "sm" }
+      ],
+      stimulusHtml: `
+        <div class="two-col-ref">
+          <div><strong>Sebastian Lamm:</strong> Realschule (6 Jahre), hatte auch Praktika, Realschulabschluss geschafft. Mathe war ziemlich schwer. Jetzt Ausbildung zum Physiotherapeuten.</div>
+          <div><strong>Vanessa Freytag:</strong> Hauptschule (5 Jahre), nicht so viele Fächer, nur eine Fremdsprache (schade); Deutsch, Mathe & Projekte zur Vorbereitung auf die Arbeitswelt (super). Seit Hauptschulabschluss Azubi in Arztpraxis.</div>
+          <div><strong>Defne Yilmaz:</strong> Gymnasium (8 Jahre), Abitur gemacht; Lieblingsfächer Physik, Chemie, Biologie; 2 Sprachen (Englisch, Spanisch); fast jeden Tag Unterricht am Nachmittag (oft stressig). Jetzt erst Praktikum.</div>
+          <div><strong>Darian Kulprin:</strong> Gesamtschule (6 Jahre nach Grundschule), alle Abschlüsse möglich (muss nicht mit 10 wählen); Realschulabschluss gemacht; musste manchmal zu viel lernen. Jetzt Lehre als Bankkaufmann.</div>
+        </div>`,
+      items: [
+        { pre: "Sebastian · Schultyp: ", post: " (6 Jahre)", ans: "Realschule" },
+        { pre: "Sebastian · Schulabschluss: ", post: "", ans: "Realschulabschluss" },
+        { pre: "Vanessa · Schultyp: ", post: " (5 Jahre)", ans: "Hauptschule" },
+        { pre: "Vanessa · gut: ", post: " · nicht so gut: nur eine Fremdsprache", ans: "Projekte", alt: ["Projekte zur Vorbereitung auf die Arbeitswelt"] },
+        { pre: "Defne · Schultyp: ", post: " (8 Jahre)", ans: "Gymnasium" },
+        { pre: "Defne · Schulabschluss: ", post: "", ans: "Abitur" },
+        { pre: "Darian · Schultyp: ", post: " (6 Jahre)", ans: "Gesamtschule" },
+        { pre: "Darian · Schulabschluss: ", post: "", ans: "Realschulabschluss" }
+      ],
+      solutionText: "KB 11b–c:\n• Sebastian Lamm: Realschule · 6 Jahre · Realschulabschluss · 😊 Praktika · ☹️ Mathe\n• Vanessa Freytag: Hauptschule · 5 Jahre · Hauptschulabschluss · 😊 Projekte · ☹️ nur eine Fremdsprache\n• Defne Yilmaz: Gymnasium · 8 Jahre · Physik, Chemie, Biologie, Englisch, Spanisch · Abitur · 😊 Naturwissenschaften · ☹️ Nachmittagsunterricht / stressig\n• Darian Kulprin: Gesamtschule · 6 Jahre · Realschulabschluss · 😊 alle Abschlüsse möglich · ☹️ zu viel lernen"
+    },
+    {
+      id: "kb_11d", source: "KB", badge: "KB 11d", title: "Welche Unterschiede und Gemeinsamkeiten gibt es zum Schulsystem in Ihrem Land?",
+      instruction: "Vergleichen Sie das deutsche Schulsystem (11a) mit dem Schulsystem in Ihrem Heimatland.",
+      type: "writing",
+      promptText: "Bei uns dauert die Schule ... Jahre. Die Grundschule dauert ... Es gibt auch ...",
+      solutionText: "KB 11d Beispiel:\nBei uns dauert die Grundschule sechs Jahre. Danach gehen alle zusammen auf die Mittelschule und später auf die Oberschule. Gemeinsam mit Deutschland ist, dass man am Ende eine große Abschlussprüfung für die Universität macht."
+    },
+    {
+      id: "kb_12a_b", source: "KB", badge: "KB 12a–b", title: "Ihre Traumschule: Ideen sammeln und präsentieren",
+      instruction: "Notieren und präsentieren Sie Ihre Traumschule zu den Punkten Unterrichtszeiten, Ferien, Fächer, Lehrer, Klassenzimmer, Pausen, Stundenplan und Medien.",
+      type: "writing",
+      promptText: "In unserer Traumschule kann man die Fächer frei wählen. Der Unterricht beginnt um ...",
+      solutionText: "KB 12a–b Beispielpräsentation:\nIn unserer Traumschule beginnt der Unterricht erst um 9:30 Uhr. Man kann alle Fächer frei wählen und arbeitet viel mit Tablets und Projekten. Zwischen den Stunden gibt es lange Pausen im Schulgarten."
+    },
+    {
+      id: "ub_11a", source: "ÜB", badge: "ÜB 11a", title: "Schulfächer: Wie heißen die Schulfächer in Ihrer oder einer anderen Sprache?",
+      instruction: "Übertragen Sie die 16 deutschen Schulfächer in Ihre Sprache (und/oder ins Englische) und markieren Sie Ihre Lieblingsfächer.",
+      type: "writing",
+      stimulusHtml: `
+        <div class="two-col-ref">
+          <div><strong>Links:</strong> Mathe(matik) · Physik · Chemie · Biologie · Geografie · Informatik · Sozialkunde · Kunst(erziehung)</div>
+          <div><strong>Rechts:</strong> Deutsch · Englisch · Geschichte · Latein · Musik · Wirtschaft · Religion · Sport</div>
+        </div>`,
+      promptText: "Mathe = mathematics · Physik = physics · Mein Lieblingsfach war ...",
+      solutionText: "ÜB 11a (Englische Entsprechungen als Orientierung):\nMathe(matik) (mathematics), Physik (physics), Chemie (chemistry), Biologie (biology), Geografie (geography), Informatik (computer science), Sozialkunde (social studies), Kunst(erziehung) (art), Deutsch (German), Englisch (English), Geschichte (history), Latein (Latin), Musik (music), Wirtschaft (economics), Religion (religious studies), Sport (PE / sports)."
+    },
+    {
+      id: "ub_11b", source: "ÜB", badge: "ÜB 11b · 🎧 1.15", title: "Der letzte Schultag: Was sagen Marcel Schneider und Julia Schmidt? (richtig/falsch)",
+      audioId: "ub_1_15",
+      images: [
+        { src: "assets/kap2/ub_11b_marcel.jpg", caption: "Marcel Schneider", size: "sm" },
+        { src: "assets/kap2/ub_11b_julia.jpg", caption: "Julia Schmidt", size: "sm" }
+      ],
+      instruction: "Hören Sie ÜB 1.15 und kreuzen Sie für alle zehn Aussagen an: richtig oder falsch?",
+      type: "tf",
+      items: [
+        { q: "1. Marcel Schneider hat morgen seinen letzten Schultag.", ans: "richtig" },
+        { q: "2. Marcel hatte keine guten Noten in der Schule.", ans: "falsch" },
+        { q: "3. Deutsch und Englisch haben ihm gefallen.", ans: "richtig" },
+        { q: "4. Marcel muss jetzt eine Stelle für eine Ausbildung suchen.", ans: "falsch" },
+        { q: "5. Er arbeitet in ein paar Wochen in einer Bank.", ans: "richtig" },
+        { q: "6. Julia arbeitet bald in einer Firma in Brasilien.", ans: "richtig" },
+        { q: "7. Julia spricht schon sehr gut Portugiesisch.", ans: "falsch" },
+        { q: "8. Nach ihrer Zeit in Brasilien will sie vielleicht an die Uni gehen.", ans: "richtig" },
+        { q: "9. Julia hat sich an der Schule ganz allein gefühlt.", ans: "falsch" },
+        { q: "10. Julia musste nie viel für die Schule lernen.", ans: "falsch" }
+      ],
+      solutionText: "ÜB 11b: 1r · 2f (Noten waren nicht schlecht / ganz gut) · 3r · 4f (er hat schon eine Stelle) · 5r · 6r · 7f (sie spricht nur ein bisschen Portugiesisch) · 8r · 9f (sie hatte gute Freundinnen und Freunde) · 10f (sie musste viel lernen, besonders für Englisch und Mathe)."
+    },
+    {
+      id: "ub_11c", source: "ÜB", badge: "ÜB 11c", title: "Eine Freundin schreibt Ihnen eine Mail. Antworten Sie Sophie über Ihre Schulzeit.",
+      instruction: "Lesen Sie Sophies Mail (Fragen: Wie war deine Schulzeit? Welche Fächer haben dir gefallen? Wie waren deine Lehrer?) und schreiben Sie eine persönliche Antwort.",
+      type: "writing",
+      stimulusHtml: `<div class="note-box"><strong>Sophies Mail:</strong> „Hallo, ich hatte heute ein Klassentreffen und habe viel über die Schule gesprochen. Wie war eigentlich deine Schulzeit? Welche Fächer haben dir gefallen? Und wie waren deine Lehrer und Lehrerinnen? Ich freue mich auf deine Antwort! Viele Grüße, Sophie“</div>`,
+      promptText: "Liebe Sophie,\ndanke für deine Mail. Meine Schulzeit? ...",
+      solutionText: "ÜB 11c Beispielantwort:\nLiebe Sophie,\ndanke für deine Mail. Meine Schulzeit war meistens schön, weil ich viele gute Freunde hatte. Meine Lieblingsfächer waren Geschichte und Biologie. Die meisten Lehrer waren sehr nett, nur unser Mathelehrer war ziemlich streng. Schreib mir bald von deinem Klassentreffen!\nViele Grüße"
+    },
+    {
+      id: "ub_11d", source: "ÜB", badge: "ÜB 11d", title: "Schüler und ihre Schulzeit: Welches Verb passt nicht?",
+      images: [{ src: "assets/kap2/ub_11d_schueler.jpg", caption: "ÜB 11d · Schüler und ihre Schulzeit", size: "md" }],
+      instruction: "Wählen Sie in jedem Satz (2–7) das eine Verb aus, das hier NICHT passt.",
+      type: "choice",
+      exampleLine: "1. Theresa hat in der Schule meistens gute Noten (bekommen – gehabt – studiert) → studiert passt nicht!",
+      items: [
+        { q: "2. Nach dem Abitur möchte sie ein Studium ...", opts: ["anfangen", "lernen", "beginnen"], ans: "lernen" },
+        { q: "3. Thomas hat in der Grundschule viel ...", opts: ["studiert", "gelernt", "gelesen"], ans: "studiert" },
+        { q: "4. Dann ist er in die Hauptschule ...", opts: ["gegangen", "besucht", "gekommen"], ans: "besucht" },
+        { q: "5. Anne hat in diesem Jahr den Realschulabschluss ...", opts: ["gemacht", "geschafft", "gefunden"], ans: "gefunden" },
+        { q: "6. In den Sommerferien hat sie ...", opts: ["gejobbt", "gearbeitet", "gemacht"], ans: "gemacht" },
+        { q: "7. Jetzt möchte sie eine Ausbildung zur Krankenschwester ...", opts: ["machen", "beginnen", "lernen"], ans: "lernen" }
+      ],
+      solutionText: "ÜB 11d (unpassende Verben):\n1. studiert (Beispiel) · 2. lernen · 3. studiert · 4. besucht (denn „besuchen“ bildet das Perfekt mit „haben“!) · 5. gefunden · 6. gemacht · 7. lernen."
+    },
+    {
+      id: "ub_12a", source: "ÜB", badge: "ÜB 12a", title: "„Von Schule zu Schule“ (Lena Richter): Ordnen Sie die Abschnitte A–E in die richtige Reihenfolge.",
+      sideImg: { src: "assets/kap2/ub_12a_aerztin.jpg", caption: "ÜB 12a · Ärztin Lena Richter" },
+      instruction: "Bringen Sie die fünf Textabschnitte (A–E) der Reportage über Lena Richters Schulzeit in die richtige Lesereihenfolge (1–5).",
+      type: "book-two-col",
+      options: ["1", "2", "3", "4", "5"],
+      rightCol: [
+        { k: "A", txt: "Umzug nach München, deutsches Gymnasium, Abitur-Stress, kaum Freizeit – aber geschafft." },
+        { k: "B", txt: "Einleitung: Ärztin Lena Richter besuchte 5 Schulen in Deutschland, Frankreich und Österreich." },
+        { k: "C", txt: "Mit 12 nach Wien (Lycée Français, 4 Jahre), kleine Klassen, Lehrer haben gut betreut." },
+        { k: "D", txt: "Zuerst Grundschule in Deutschland, dann Umzug nach Nizza (2 Jahre, Französisch lernen, streng)." },
+        { k: "E", txt: "Fortsetzung Wien: denkt gern daran zurück, Mittagessen in der Schule, danach Zeit für Freundinnen & Musik." }
+      ],
+      items: [
+        { q: "Abschnitt A (München / Abitur)", ans: "5" },
+        { q: "Abschnitt B (Einleitung: 5 Schulen in 3 Ländern)", ans: "1" },
+        { q: "Abschnitt C (Mit 12 nach Wien / Lycée Français)", ans: "3" },
+        { q: "Abschnitt D (Grundschule D / Nizza)", ans: "2" },
+        { q: "Abschnitt E (Wien: Freizeit & Lächeln)", ans: "4" }
+      ],
+      solutionText: "ÜB 12a Reihenfolge: 1B · 2D · 3C · 4E · 5A (also A=5, B=1, C=3, D=2, E=4)."
+    },
+    {
+      id: "ub_12b", source: "ÜB", badge: "ÜB 12b", title: "Lesen Sie den Text noch einmal und ordnen Sie die Überschriften a–e den Abschnitten A–E zu.",
+      instruction: "Ordnen Sie jeder Überschrift (a–e) den passenden Abschnitt (A–E) aus „Von Schule zu Schule“ zu.",
+      type: "book-two-col",
+      options: ["A", "B", "C", "D", "E"],
+      rightCol: [
+        { k: "A", txt: "München / deutsches Gymnasium / Abitur-Stress" },
+        { k: "B", txt: "Einleitung: 5 Schulen in Deutschland, Frankreich, Österreich" },
+        { k: "C", txt: "Wien (Lycée Français): kleine Klassen, gute Betreuung" },
+        { k: "D", txt: "Nizza: neue Schule, Französisch lernen, schwer" },
+        { k: "E", txt: "Wien: gern zurückdenken, Freizeit für Freundinnen & Musik" }
+      ],
+      items: [
+        { q: "a · Endlich Schule UND Spaß", ans: "E" },
+        { q: "b · Neue Schule, neue Sprache", ans: "D" },
+        { q: "c · Schulzeit in drei verschiedenen Ländern", ans: "B" },
+        { q: "d · Schulabschluss ist Stress", ans: "A" },
+        { q: "e · Lehrer helfen Schülern", ans: "C" }
+      ],
+      solutionText: "ÜB 12b: a→E · b→D · c→B · d→A · e→C."
+    }
+  ]
+};
+
+const MOD5 = {
+  id: "mod5",
+  short: "5. Netzwerk-WG & Check",
+  title: "Teil E · Die Netzwerk-WG (Szenen 4–5), Rückblick R1–R3 & Lernwortschatz (KB S. 26 · ÜB S. 27–29)",
+  sub: "Video-Szenen 4 & 5, Rückblick R1–R3 und Lernwortschatz-Rätsel",
+  tasks: [
+    {
+      id: "kb_13a", source: "KB", badge: "KB 13a · 🎬 Szene 4", title: "Das Schulprojekt: Ordnen Sie die Sätze den Fotos A–E zu.",
+      videoId: "vid_4",
+      images: [{ src: "assets/kap2/kb_13a_fotos.jpg", caption: "KB 13a · Fotos A–E aus Video-Szene 4", size: "lg" }],
+      instruction: "Betrachten Sie die fünf Standbilder A–E aus Szene 4 und ordnen Sie jedem Satz den passenden Buchstaben zu.",
+      type: "book-two-col",
+      options: ["A", "B", "C", "D", "E"],
+      rightCol: [
+        { k: "A", txt: "Foto A (Max steht am Tisch mit Samen & Kresse)" },
+        { k: "B", txt: "Foto B (Luca kommt in Jacke & Schal mit Tasse)" },
+        { k: "C", txt: "Foto C (Max sitzt verschlafen mit Decke und Kresse am Tisch)" },
+        { k: "D", txt: "Foto D (Luca steht morgens am Tisch vor Max)" },
+        { k: "E", txt: "Foto E (Luca packt den Rucksack)" }
+      ],
+      items: [
+        { q: "1. Luca fragt: Was hast du vor?", ans: "B" },
+        { q: "2. Max muss früh am Morgen in die Schule fahren.", ans: "C" },
+        { q: "3. Max hat Samen und Pflanzen gekauft.", ans: "A" },
+        { q: "4. Luca hilft Max und packt die Sachen ein.", ans: "E" },
+        { q: "5. Luca kommt von der Arbeit zurück.", ans: "D" }
+      ],
+      solutionText: "KB 13a: 1B · 2C · 3A · 4E · 5D."
+    },
+    {
+      id: "kb_13b", source: "KB", badge: "KB 13b · 🎬 Szene 4", title: "Sehen Sie Szene 4. Wie kommt Max in die Schule?",
+      videoId: "vid_4",
+      instruction: "Kontrollieren Sie Ihre Lösung aus 13a anhand von Szene 4 (Mediathek/Video-Transkript) und beantworten Sie: Wie kommt Max rechtzeitig in die Schule?",
+      type: "choice",
+      items: [
+        { q: "Wie kommt Max in die Schule?", opts: ["Er nimmt Lucas Fahrrad.", "Er fährt mit der U-Bahn.", "Luca fährt ihn mit dem Auto."], ans: "Er nimmt Lucas Fahrrad." }
+      ],
+      solutionText: "KB 13b: Max fährt mit dem Fahrrad von Luca zur Schule („Ach, nimm doch mein Fahrrad.“)."
+    },
+    {
+      id: "kb_13c", source: "KB", badge: "KB 13c · 🎬 Szene 4", title: "Zu wem passen die Aussagen 1–10? M (Max) oder L (Luca)?",
+      videoId: "vid_4",
+      instruction: "Ordnen Sie alle zehn Aussagen aus Szene 4 dem richtigen Mitbewohner zu: M für Max oder L für Luca.",
+      type: "book-matrix",
+      rowQuestions: true,
+      colLabels: ["M (Max)", "L (Luca)"],
+      rows: [
+        { label: "1. Willst du im Garten arbeiten?", ans: "L (Luca)" },
+        { label: "2. Ich bin morgen früh in der Schule.", ans: "M (Max)" },
+        { label: "3. Wir haben in der Schule auch ein Projekt gemacht.", ans: "L (Luca)" },
+        { label: "4. Hoffentlich macht das nicht nur mir Spaß.", ans: "M (Max)" },
+        { label: "5. Du bist schon hier?", ans: "M (Max)" },
+        { label: "6. Was? Schon so spät? Ich komme zu spät.", ans: "M (Max)" },
+        { label: "7. Du kannst mein Fahrrad nehmen.", ans: "L (Luca)" },
+        { label: "8. Ich packe die Sachen für dich ein.", ans: "L (Luca)" },
+        { label: "9. Das ist echt super von dir.", ans: "M (Max)" },
+        { label: "10. Viel Spaß in der Schule.", ans: "L (Luca)" }
+      ],
+      solutionText: "KB 13c:\n• L (Luca): 1, 3, 7, 8, 10\n• M (Max): 2, 4, 5, 6, 9"
+    },
+    {
+      id: "kb_14a", source: "KB", badge: "KB 14a · 🎬 Szene 5", title: "In der Schule: Warum wollte Max Lehrer werden? Was wollen die Schüler werden?",
+      videoId: "vid_5",
+      instruction: "Lesen/sehen Sie Szene 5 und beantworten Sie die beiden Fragen zum Gespräch im Schulprojekt.",
+      type: "choice",
+      items: [
+        { q: "1. Warum wollte Max Lehrer werden?", opts: ["Er hat ein Freiwilliges Soziales Jahr (FSJ) in einem Hort gemacht und gern mit den Kindern gelernt und gespielt.", "Sein Vater war Biolehrer.", "Er wollte Gärtner werden."], ans: "Er hat ein Freiwilliges Soziales Jahr (FSJ) in einem Hort gemacht und gern mit den Kindern gelernt und gespielt." },
+        { q: "2. Was wollen die beiden Schüler werden?", opts: ["Der Junge will Pilot werden; das Mädchen weiß es noch nicht genau – vielleicht Pilotin.", "Beide wollen Gärtner werden.", "Beide wollen Lehrer werden."], ans: "Der Junge will Pilot werden; das Mädchen weiß es noch nicht genau – vielleicht Pilotin." }
+      ],
+      solutionText: "KB 14a: Max wollte Lehrer werden, weil er ein FSJ in einem Hort gemacht und dort gern mit den Kindern gelernt und gespielt hat. Der Schüler will Pilot werden, die Schülerin vielleicht Pilotin."
+    },
+    {
+      id: "kb_14b", source: "KB", badge: "KB 14b · 🎬 Szene 5", title: "Ordnen Sie die Gespräche A und B aus Szene 5 in die richtige Reihenfolge (1–5).",
+      videoId: "vid_5",
+      images: [
+        { src: "assets/kap2/kb_14b_junge.jpg", caption: "KB 14b · Gespräch A (Schüler)", size: "sm" },
+        { src: "assets/kap2/kb_14b_maedchen.jpg", caption: "KB 14b · Gespräch B (Schülerin)", size: "sm" }
+      ],
+      instruction: "Nummerieren Sie in Gespräch A und Gespräch B alle fünf Sätze von 1 bis 5.",
+      type: "book-order-dialog",
+      colsData: [
+        {
+          heading: "Gespräch A (mit dem Schüler)",
+          lines: [
+            { itemIdx: 0, sp: "Schüler", txt: "Ich werde sicher nicht Gärtner. Das ist so wääh!", ans: "4" },
+            { itemIdx: 1, sp: "Max", txt: "Nimm nicht zu viele Samen, nur wenige.", ans: "1" },
+            { itemIdx: 2, sp: "Max", txt: "Was willst du denn werden?", ans: "5" },
+            { itemIdx: 3, sp: "Max", txt: "Und jetzt Erde darüber. So machen wir das. Machst du fertig?", ans: "3" },
+            { itemIdx: 4, sp: "Schüler", txt: "Mach ich doch.", ans: "2" }
+          ]
+        },
+        {
+          heading: "Gespräch B (mit der Schülerin)",
+          lines: [
+            { itemIdx: 5, sp: "Max", txt: "Ich bin noch gar kein Lehrer, ich studiere noch.", ans: "3" },
+            { itemIdx: 6, sp: "Max", txt: "Das machst du gut. Jetzt kann der Salat wachsen.", ans: "1" },
+            { itemIdx: 7, sp: "Max", txt: "Nein. Aber dann habe ich ein Freiwilliges Soziales Jahr gemacht.", ans: "5" },
+            { itemIdx: 8, sp: "Schülerin", txt: "Warum bist du nicht unser Biolehrer?", ans: "2" },
+            { itemIdx: 9, sp: "Schülerin", txt: "Wolltest du schon immer Lehrer werden?", ans: "4" }
+          ]
+        }
+      ],
+      items: [
+        { ans: "4" }, { ans: "1" }, { ans: "5" }, { ans: "3" }, { ans: "2" },
+        { ans: "3" }, { ans: "1" }, { ans: "5" }, { ans: "2" }, { ans: "4" }
+      ],
+      solutionText: "KB 14b:\n• Gespräch A: 4, 1, 5, 3, 2\n• Gespräch B: 3, 1, 5, 2, 4"
+    },
+    {
+      id: "kb_14c", source: "KB", badge: "KB 14c", title: "Und Sie? Was hat Ihnen in der Schule Spaß gemacht, was nicht? Projekte?",
+      instruction: "Notieren Sie Ihre eigenen Erfahrungen: Was hat Ihnen in der Schule Spaß gemacht, was nicht, und welche Projekte haben Sie gemacht?",
+      type: "writing",
+      promptText: "In der Schule hat mir besonders ... Spaß gemacht. Ein tolles Projekt war ...",
+      solutionText: "KB 14c Beispiel:\nIn der Schule haben mir die Theater- und Sportprojekte am meisten Spaß gemacht. Nicht so schön fand ich die vielen Tests vor den Ferien. In der 9. Klasse haben wir einen Schulgarten angelegt – das war super."
+    },
+    {
+      id: "ub_r1", source: "ÜB", badge: "ÜB R1 · 🎧 1.16", title: "Rückblick R1: Hören Sie das Gespräch von Michael Halber und Nina Wenzel.",
+      audioId: "ub_1_16",
+      instruction: "Hören Sie ÜB 1.16 und ergänzen Sie die Steckbriefe von Michael Halber und Nina Wenzel.",
+      type: "book-pair-2col",
+      items: [
+        { pre: "Michael · Lieblingsfach: ", post: "", ans: "Italienisch" },
+        { pre: "Michael · nach der Schule: nach Italien gegangen, Job in einem ", post: "", ans: "Hotel" },
+        { pre: "Michael · dann: Ausbildung zum ", post: "", ans: "Hotelmanager" },
+        { pre: "Michael · jetzt: Hotelchef im Hotel Zentral in ", post: "", ans: "Hamburg" },
+        { pre: "Nina · Lieblingsfach: ", post: "", ans: "Kunst" },
+        { pre: "Nina · nach der Schule: Ausbildung zur Kauffrau im ", post: " der Eltern", ans: "Geschäft", alt: ["Kleidergeschäft"] },
+        { pre: "Nina · dann: studiert, ", post: " geworden", ans: "Lehrerin" },
+        { pre: "Nina · jetzt: Lehrerin an der ", post: "", ans: "Grundschule" }
+      ],
+      solutionText: "ÜB R1:\n• Michael Halber: Lieblingsfach: Italienisch · nach der Schule: nach Italien gegangen, Job in einem Hotel · dann: Ausbildung zum Hotelmanager · jetzt: arbeitet im Hotel Zentral in Hamburg\n• Nina Wenzel: Lieblingsfach: Kunst · nach der Schule: im Geschäft der Eltern angefangen, Ausbildung als Kauffrau · dann: studiert, Lehrerin · jetzt: Lehrerin an der Grundschule"
+    },
+    {
+      id: "ub_r2", source: "ÜB", badge: "ÜB R2", title: "Rückblick R2: Berichten Sie über Ihre Schulzeit.",
+      grammarId: "modal_praet",
+      instruction: "Bilden Sie ganze Sätze aus den vier Vorgaben (1–4) über Ihre eigene Schulzeit.",
+      type: "writing",
+      stimulusHtml: `
+        <div class="two-col-ref">
+          <div>1. (nicht) gern / in die Schule / gehen<br>2. (nicht) sehr früh / aufstehen / müssen</div>
+          <div>3. in ... (keine) Probleme / haben<br>4. viel/wenig Zeit / für ... haben</div>
+        </div>`,
+      promptText: "1. Ich bin gern in die Schule gegangen.\n2. Ich musste ...\n3. ...\n4. ...",
+      solutionText: "ÜB R2 (Offizieller Schlüssel):\n1. Ich bin (nicht) gern in die Schule gegangen.\n2. Ich musste (nicht) sehr früh aufstehen.\n3. Ich hatte in Physik/Mathe/... (keine) Probleme.\n4. Ich hatte viel/wenig Zeit für mich/Sport/Musik/..."
+    },
+    {
+      id: "ub_r3", source: "ÜB", badge: "ÜB R3", title: "Rückblick R3: Was ist Ihre Meinung? (4 Aussagen)",
+      redemittelId: "meinung",
+      instruction: "Lesen Sie die vier Aussagen (1–4) und schreiben Sie zu jeder Aussage Ihre Meinung (zustimmen / ablehnen / begründen).",
+      type: "writing",
+      stimulusHtml: `
+        <div class="note-box">
+          1. Nach der Schule soll man eine Pause machen.<br>
+          2. Geld verdienen ist nicht so wichtig. Die Arbeit muss Spaß machen.<br>
+          3. Die Erfahrungen auf Reisen kann man später brauchen.<br>
+          4. Ein Sprachkurs im Ausland ist zu teuer.
+        </div>`,
+      promptText: "1. Das stimmt, nach dem Schulstress ... / Das sehe ich anders, denn ...",
+      solutionText: "ÜB R3 Beispielantworten:\n1. Das stimmt, eine Pause hilft bei der Orientierung.\n2. So einfach ist das nicht: Geld ist wichtig, aber der Beruf soll auch Spaß machen.\n3. Genau, auf Reisen lernt man Sprachen und wird selbstständig.\n4. Das stimmt oft, aber es gibt auch Stipendien und günstige Kurse."
+    },
+    {
+      id: "ub_lws", source: "ÜB", badge: "ÜB LWS", title: "Lernwortschatz (ÜB S. 29): Wörter zu SCHULE, BERUFE & ARBEIT ergänzen",
+      instruction: "Ergänzen Sie zu jedem Buchstaben der drei Wörter SCHULE, BERUFE und ARBEIT passende Wörter aus dem Lernwortschatz (ÜB S. 28–29).",
+      type: "writing",
+      stimulusHtml: `
+        <div class="two-col-ref">
+          <div><strong>S-C-H-U-L-E</strong> (Beispiel C: <em>Chemie</em>)</div>
+          <div><strong>B-E-R-U-F-E</strong> (Beispiel U: <em>Hotelkaufmann</em>)</div>
+          <div><strong>A-R-B-E-I-T</strong></div>
+        </div>`,
+      promptText: "S: ...\nC: Chemie\nH: ...\nU: ...\nL: ...\nE: ...\n\nB: ...\nE: ...\nR: ...\nU: Hotelkaufmann\nF: ...\nE: ...\n\nA: ...\nR: ...\nB: ...\nE: ...\nI: ...\nT: ...",
+      solutionText: "ÜB LWS (ÜB S. 29) Beispielwörter:\n• SCHULE: Schulabschluss · Chemie · Hauptschule · Unterrichtszeit · Latein · Englischlehrer\n• BERUFE: Berufsschule · Erzieher · Realschule · Hotelkaufmann · Fachoberschule · Erfahrung\n• ARBEIT: Arbeitswelt · Rollstuhl · Berufserfahrung · Erinnerung · Informatik · Theatergruppe"
+    }
+  ]
+};
+
+const MODULES = [MOD1, MOD2, MOD3, MOD4, MOD5];
+
+const VOCAB_DATA = [
+  // Thema: Schule (29 Wörter)
+  { id: "abschluss", thema: "Schule", aufgabe: "9a", type: "noun", de: "der Abschluss, \"-e", speak: "der Abschluss, die Abschlüsse", en: "graduation / qualification / degree", ex: "Nach dem Abschluss möchte sie eine Weltreise machen." },
+  { id: "schulabschluss", thema: "Schule", aufgabe: "7a", type: "noun", de: "der Schulabschluss, \"-e", speak: "der Schulabschluss, die Schulabschlüsse", en: "school-leaving qualification", ex: "Was kann man nach dem Schulabschluss machen?" },
+  { id: "abitur", thema: "Schule", aufgabe: "1a ÜB", type: "noun", de: "das Abitur (Sg.)", speak: "das Abitur", en: "Abitur / high school diploma", ex: "Ich habe 2019 mein Abitur gemacht." },
+  { id: "zeugnis", thema: "Schule", aufgabe: "1a ÜB", type: "noun", de: "das Zeugnis, -se", speak: "das Zeugnis, die Zeugnisse", en: "report card / certificate", ex: "Morgen bekommen die Schüler ihr letztes Schulzeugnis." },
+  { id: "direktor", thema: "Schule", aufgabe: "3a", type: "noun", de: "der Direktor, -en", speak: "der Direktor, die Direktoren", en: "principal / headmaster (male)", ex: "Zum Glück war unser Direktor sehr nett." },
+  { id: "direktorin", thema: "Schule", aufgabe: "3a", type: "noun", de: "die Direktorin, -nen", speak: "die Direktorin, die Direktorinnen", en: "principal / headmistress (female)", ex: "Die Direktorin begrüßt die neuen Klassen." },
+  { id: "schueler", thema: "Schule", aufgabe: "1a ÜB", type: "noun", de: "der Schüler, -", speak: "der Schüler, die Schüler", en: "schoolboy / student", ex: "Heute dürfen die Schüler am Computer lernen." },
+  { id: "schuelerin", thema: "Schule", aufgabe: "1a ÜB", type: "noun", de: "die Schülerin, -nen", speak: "die Schülerin, die Schülerinnen", en: "schoolgirl / female student", ex: "Die Schülerin möchte vielleicht Pilotin werden." },
+  { id: "klasse", thema: "Schule", aufgabe: "1a ÜB", type: "noun", de: "die Klasse, -n", speak: "die Klasse, die Klassen", en: "class / grade", ex: "Die Lehrerin steht vor der Klasse." },
+  { id: "klassenzimmer", thema: "Schule", aufgabe: "12a", type: "noun", de: "das Klassenzimmer, -", speak: "das Klassenzimmer, die Klassenzimmer", en: "classroom", ex: "In unserer Traumschule sind die Klassenzimmer groß und hell." },
+  { id: "dauer", thema: "Schule", aufgabe: "11b", type: "noun", de: "die Dauer (Sg.)", speak: "die Dauer", en: "duration / length", ex: "Die Dauer der Realschule beträgt sechs Jahre." },
+  { id: "unterrichtszeit", thema: "Schule", aufgabe: "12a", type: "noun", de: "die Unterrichtszeit, -en", speak: "die Unterrichtszeit, die Unterrichtszeiten", en: "lesson time / school hours", ex: "In unserer Traumschule beginnen die Unterrichtszeiten später." },
+  { id: "stundenplan", thema: "Schule", aufgabe: "12a", type: "noun", de: "der Stundenplan, \"-e", speak: "der Stundenplan, die Stundenpläne", en: "timetable / schedule", ex: "Auf meinem Stundenplan steht montags Biologie." },
+  { id: "fremdsprache", thema: "Schule", aufgabe: "11b", type: "noun", de: "die Fremdsprache, -n", speak: "die Fremdsprache, die Fremdsprachen", en: "foreign language", ex: "Welche Fremdsprache hast du in der Schule gelernt?" },
+  { id: "cafeteria", thema: "Schule", aufgabe: "3a", type: "noun", de: "die Cafeteria, Cafeterien", speak: "die Cafeteria, die Cafeterien", en: "cafeteria", ex: "Das Essen in der Cafeteria war furchtbar." },
+  { id: "schulweg", thema: "Schule", aufgabe: "5a", type: "noun", de: "der Schulweg, -e", speak: "der Schulweg, die Schulwege", en: "way to school", ex: "Auf dem Schulweg sind wir immer mit dem Fahrrad gefahren." },
+  { id: "klassenfahrt", thema: "Schule", aufgabe: "5a", type: "noun", de: "die Klassenfahrt, -en", speak: "die Klassenfahrt, die Klassenfahrten", en: "class trip / school excursion", ex: "Die Klassenfahrt nach Berlin hat viel Spaß gemacht." },
+  { id: "ferien", thema: "Schule", aufgabe: "3a", type: "noun", de: "die Ferien (Pl.)", speak: "die Ferien", en: "school holidays / vacation", ex: "Alle paar Wochen waren Ferien." },
+  { id: "sommerferien", thema: "Schule", aufgabe: "3a", type: "noun", de: "die Sommerferien (Pl.)", speak: "die Sommerferien", en: "summer holidays", ex: "Wir hatten sechs Wochen Sommerferien!" },
+  { id: "schuluniform", thema: "Schule", aufgabe: "4a", type: "noun", de: "die Schuluniform, -en", speak: "die Schuluniform, die Schuluniformen", en: "school uniform", ex: "Musstest du eine Schuluniform tragen?" },
+  { id: "schulkleidung", thema: "Schule", aufgabe: "5a", type: "noun", de: "die Schulkleidung (Sg.)", speak: "die Schulkleidung", en: "school clothing / dress code", ex: "Ich konnte meine Schulkleidung selbst wählen." },
+  { id: "streng", thema: "Schule", aufgabe: "3a", type: "adj", de: "streng", speak: "streng", en: "strict", ex: "Unsere Englischlehrerin war sehr streng." },
+  { id: "vorbereitung", thema: "Schule", aufgabe: "11b", type: "noun", de: "die Vorbereitung, -en", speak: "die Vorbereitung, die Vorbereitungen", en: "preparation", ex: "Projekte sind eine gute Vorbereitung auf die Arbeitswelt." },
+  { id: "ueben", thema: "Schule", aufgabe: "9b", type: "verb", de: "üben", speak: "üben", en: "to practice", ex: "Wir üben heute die Aussprache." },
+  { id: "vokabeltest", thema: "Schule", aufgabe: "3a", type: "noun", de: "der Vokabeltest, -s", speak: "der Vokabeltest, die Vokabeltests", en: "vocabulary test", ex: "Wir mussten dreimal pro Woche einen Vokabeltest schreiben." },
+  { id: "ag", thema: "Schule", aufgabe: "5a", type: "noun", de: "die AG, -s", speak: "die AG, die AGs", en: "school club / extracurricular group", ex: "Ich war nachmittags in der Theater-AG." },
+  { id: "schulplattform", thema: "Schule", aufgabe: "3a", type: "noun", de: "die Schulplattform, -en", speak: "die Schulplattform, die Schulplattformen", en: "school online platform", ex: "Lesen Sie die Erinnerungen auf der Schulplattform." },
+  { id: "theatergruppe", thema: "Schule", aufgabe: "5a", type: "noun", de: "die Theatergruppe, -n", speak: "die Theatergruppe, die Theatergruppen", en: "drama club / theater group", ex: "Ich war in der Theatergruppe, das war super." },
+  { id: "schulzeit", thema: "Schule", aufgabe: "1a", type: "noun", de: "die Schulzeit (Sg.)", speak: "die Schulzeit", en: "school days / time at school", ex: "In der Schulzeit konnte ich nachmittags meine Freunde treffen." },
+
+  // Thema: Schulfächer (12 Wörter)
+  { id: "fach", thema: "Schulfächer", aufgabe: "1a ÜB", type: "noun", de: "das Fach, \"-er", speak: "das Fach, die Fächer", en: "school subject", ex: "In der Hauptschule hatten wir nicht so viele Fächer." },
+  { id: "schulfach", thema: "Schulfächer", aufgabe: "11a ÜB", type: "noun", de: "das Schulfach, \"-er", speak: "das Schulfach, die Schulfächer", en: "school subject", ex: "Welches Schulfach hat dir am besten gefallen?" },
+  { id: "lieblings", thema: "Schulfächer", aufgabe: "11b", type: "other", de: "Lieblings-", speak: "mein Lieblingsfach", en: "favorite (prefix)", ex: "Mein Lieblingsfach in der Schule war Geschichte." },
+  { id: "chemie", thema: "Schulfächer", aufgabe: "11a ÜB", type: "other", de: "Chemie (Sg. ohne Artikel)", speak: "Chemie", en: "chemistry", ex: "Physik, Chemie und Biologie waren meine Lieblingsfächer." },
+  { id: "geografie", thema: "Schulfächer", aufgabe: "11a ÜB", type: "other", de: "Geografie (Sg. ohne Artikel)", speak: "Geografie", en: "geography", ex: "In Geografie lernen wir viel über andere Länder." },
+  { id: "geschichte", thema: "Schulfächer", aufgabe: "11a ÜB", type: "other", de: "Geschichte (Sg. ohne Artikel)", speak: "Geschichte", en: "history", ex: "Mein Lieblingsfach in der Schule war Geschichte." },
+  { id: "informatik", thema: "Schulfächer", aufgabe: "1c", type: "other", de: "Informatik (Sg. ohne Artikel)", speak: "Informatik", en: "computer science / IT", ex: "Simone studiert Informatik in Dresden." },
+  { id: "latein", thema: "Schulfächer", aufgabe: "11a ÜB", type: "other", de: "Latein (Sg. ohne Artikel)", speak: "Latein", en: "Latin", ex: "In meiner Schule konnte man Latein wählen." },
+  { id: "kunst", thema: "Schulfächer", aufgabe: "11a ÜB", type: "other", de: "Kunsterziehung / Kunst (Sg. ohne Artikel)", speak: "Kunsterziehung, Kunst", en: "art (subject)", ex: "Nina war in der Schule super in Kunst." },
+  { id: "mathe", thema: "Schulfächer", aufgabe: "11a ÜB", type: "other", de: "Mathematik / Mathe (Sg. ohne Artikel)", speak: "Mathematik, Mathe", en: "mathematics / math", ex: "Mathe war für Sebastian ziemlich schwer." },
+  { id: "physik", thema: "Schulfächer", aufgabe: "11a ÜB", type: "other", de: "Physik (Sg. ohne Artikel)", speak: "Physik", en: "physics", ex: "Physik und Musik waren meine Lieblingsfächer." },
+  { id: "sozialkunde", thema: "Schulfächer", aufgabe: "11a ÜB", type: "other", de: "Sozialkunde (Sg. ohne Artikel)", speak: "Sozialkunde", en: "social studies / civics", ex: "In Sozialkunde diskutieren wir über Politik." },
+  { id: "wirtschaft", thema: "Schulfächer", aufgabe: "11a ÜB", type: "other", de: "Wirtschaft (Sg. ohne Artikel)", speak: "Wirtschaft", en: "economics / business", ex: "Man kann an der Uni Wirtschaft und Geschichte studieren." },
+
+  // Thema: Schultypen (12 Wörter)
+  { id: "grundschule", thema: "Schultypen", aufgabe: "11a", type: "noun", de: "die Grundschule, -n", speak: "die Grundschule, die Grundschulen", en: "elementary / primary school", ex: "Die Grundschule dauert vier Jahre." },
+  { id: "hauptschule", thema: "Schultypen", aufgabe: "11a", type: "noun", de: "die Hauptschule, -n", speak: "die Hauptschule, die Hauptschulen", en: "lower secondary school (grades 5–9)", ex: "Vanessa war fünf Jahre in der Hauptschule." },
+  { id: "realschule", thema: "Schultypen", aufgabe: "11a", type: "noun", de: "die Realschule, -n", speak: "die Realschule, die Realschulen", en: "intermediate secondary school (grades 5–10)", ex: "Sebastian war sechs Jahre in der Realschule." },
+  { id: "gymnasium", thema: "Schultypen", aufgabe: "11a", type: "noun", de: "das Gymnasium, Gymnasien", speak: "das Gymnasium, die Gymnasien", en: "academic secondary school (Abitur track)", ex: "Defne war acht Jahre im Gymnasium." },
+  { id: "gesamtschule", thema: "Schultypen", aufgabe: "11a", type: "noun", de: "die Gesamtschule, -n", speak: "die Gesamtschule, die Gesamtschulen", en: "comprehensive school", ex: "An der Gesamtschule kann man alle Abschlüsse machen." },
+  { id: "berufsschule", thema: "Schultypen", aufgabe: "1a ÜB", type: "noun", de: "die Berufsschule, -n", speak: "die Berufsschule, die Berufsschulen", en: "vocational school", ex: "Zweimal in der Woche geht man in die Berufsschule." },
+  { id: "fachoberschule", thema: "Schultypen", aufgabe: "11a", type: "noun", de: "die Fachoberschule, -n", speak: "die Fachoberschule, die Fachoberschulen", en: "technical/vocational upper secondary school", ex: "Mit dem Realschulabschluss kann man die Fachoberschule besuchen." },
+  { id: "hauptschulabschluss", thema: "Schultypen", aufgabe: "11a", type: "noun", de: "der Hauptschulabschluss, \"-e", speak: "der Hauptschulabschluss", en: "Hauptschule leaving certificate", ex: "An der Hauptschule macht man den Hauptschulabschluss." },
+  { id: "realschulabschluss", thema: "Schultypen", aufgabe: "11a", type: "noun", de: "der Realschulabschluss, \"-e", speak: "der Realschulabschluss", en: "Realschule leaving certificate", ex: "Für meine Lehre war der Realschulabschluss perfekt." },
+  { id: "schulsystem", thema: "Schultypen", aufgabe: "11a", type: "noun", de: "das Schulsystem, -e", speak: "das Schulsystem, die Schulsysteme", en: "school system", ex: "In Deutschland ist das Schulsystem in jedem Bundesland etwas anders." },
+  { id: "schultyp", thema: "Schultypen", aufgabe: "11a", type: "noun", de: "der Schultyp, -en", speak: "der Schultyp, die Schultypen", en: "school type", ex: "Welche Schultypen gibt es in Hessen?" },
+  { id: "bundesland", thema: "Schultypen", aufgabe: "11a", type: "noun", de: "das Bundesland, \"-er", speak: "das Bundesland, die Bundesländer", en: "federal state", ex: "Hessen ist ein Bundesland in Deutschland." },
+
+  // Thema: Berufe (14 Wörter)
+  { id: "altenpfleger", thema: "Berufe", aufgabe: "1c", type: "noun", de: "der Altenpfleger, -", speak: "der Altenpfleger, die Altenpfleger", en: "geriatric nurse / elderly caregiver (male)", ex: "Luis macht eine Ausbildung zum Altenpfleger." },
+  { id: "altenpflegerin", thema: "Berufe", aufgabe: "1c", type: "noun", de: "die Altenpflegerin, -nen", speak: "die Altenpflegerin, die Altenpflegerinnen", en: "geriatric nurse / elderly caregiver (female)", ex: "Meine Tante arbeitet als Altenpflegerin." },
+  { id: "arzthelferin", thema: "Berufe", aufgabe: "11b", type: "noun", de: "die Arzthelferin, -nen", speak: "die Arzthelferin, die Arzthelferinnen", en: "medical assistant (female)", ex: "Vanessa kann bald als Arzthelferin bleiben." },
+  { id: "arzthelfer", thema: "Berufe", aufgabe: "11b", type: "noun", de: "der Arzthelfer, -", speak: "der Arzthelfer, die Arzthelfer", en: "medical assistant (male)", ex: "Der Arzthelfer arbeitet in einer großen Praxis." },
+  { id: "au_pair", thema: "Berufe", aufgabe: "1c", type: "noun", de: "das Au-pair, -s", speak: "das Au-pair, die Au-pairs", en: "au pair", ex: "Nach der Schule war Simone ein Jahr als Au-pair in England." },
+  { id: "englischlehrer", thema: "Berufe", aufgabe: "3a", type: "noun", de: "der Englischlehrer, -", speak: "der Englischlehrer, die Englischlehrer", en: "English teacher (male)", ex: "Mein Englischlehrer hat mit uns Projekte gemacht." },
+  { id: "englischlehrerin", thema: "Berufe", aufgabe: "3a", type: "noun", de: "die Englischlehrerin, -nen", speak: "die Englischlehrerin, die Englischlehrerinnen", en: "English teacher (female)", ex: "Die Englischlehrerin Frau Lindner war sehr streng." },
+  { id: "gaertnerin", thema: "Berufe", aufgabe: "7a", type: "noun", de: "die Gärtnerin, -nen", speak: "die Gärtnerin, die Gärtnerinnen", en: "gardener (female)", ex: "Maike macht eine Ausbildung zur Gärtnerin." },
+  { id: "gaertner", thema: "Berufe", aufgabe: "7a", type: "noun", de: "der Gärtner, -", speak: "der Gärtner, die Gärtner", en: "gardener (male)", ex: "Ich werde sicher nicht Gärtner!" },
+  { id: "grafiker", thema: "Berufe", aufgabe: "1c", type: "noun", de: "der Grafiker, -", speak: "der Grafiker, die Grafiker", en: "graphic designer (male)", ex: "Er arbeitet als Grafiker in Augsburg." },
+  { id: "grafikerin", thema: "Berufe", aufgabe: "1c", type: "noun", de: "die Grafikerin, -nen", speak: "die Grafikerin, die Grafikerinnen", en: "graphic designer (female)", ex: "Ayla arbeitet jetzt als Grafikerin bei einer Zeitschrift." },
+  { id: "hotelkaufmann", thema: "Berufe", aufgabe: "1c", type: "noun", de: "der Hotelkaufmann, \"-er", speak: "der Hotelkaufmann, die Hotelkaufmänner", en: "hotel management specialist (male)", ex: "Pablo macht jetzt eine Ausbildung zum Hotelkaufmann." },
+  { id: "hotelkauffrau", thema: "Berufe", aufgabe: "1c", type: "noun", de: "die Hotelkauffrau, -en", speak: "die Hotelkauffrau, die Hotelkauffrauen", en: "hotel management specialist (female)", ex: "Die Ausbildung zur Hotelkauffrau dauert drei Jahre." },
+  { id: "krankenschwester", thema: "Berufe", aufgabe: "1c", type: "noun", de: "die Krankenschwester, -n", speak: "die Krankenschwester, die Krankenschwestern", en: "nurse (female)", ex: "Frida hat eine Ausbildung zur Krankenschwester gemacht." },
+  { id: "krankenpfleger", thema: "Berufe", aufgabe: "1c", type: "noun", de: "der Krankenpfleger, -", speak: "der Krankenpfleger, die Krankenpfleger", en: "nurse (male)", ex: "Luca arbeitet als Krankenpfleger im Krankenhaus." },
+
+  // Thema: Arbeit und Beruf (13 Wörter)
+  { id: "arbeitswelt", thema: "Arbeit und Beruf", aufgabe: "11b", type: "noun", de: "die Arbeitswelt (Sg.)", speak: "die Arbeitswelt", en: "world of work", ex: "In der Hauptschule war die Vorbereitung auf die Arbeitswelt wichtig." },
+  { id: "auszubildende", thema: "Arbeit und Beruf", aufgabe: "1a ÜB", type: "noun", de: "der/die Auszubildende, -n", speak: "der Auszubildende, die Auszubildende", en: "trainee / apprentice", ex: "Die Auszubildenden lernen im Betrieb und in der Berufsschule." },
+  { id: "azubi", thema: "Arbeit und Beruf", aufgabe: "11b", type: "noun", de: "der Azubi, -s", speak: "der Azubi, die Azubis", en: "apprentice / trainee (colloq.)", ex: "Seit dem Hauptschulabschluss bin ich Azubi in einer Arztpraxis." },
+  { id: "lehre", thema: "Arbeit und Beruf", aufgabe: "1a ÜB", type: "noun", de: "die Lehre, -n", speak: "die Lehre, die Lehren", en: "apprenticeship", ex: "Darian hat eine Lehre als Bankkaufmann angefangen." },
+  { id: "berufserfahrung", thema: "Arbeit und Beruf", aufgabe: "9a", type: "noun", de: "die Berufserfahrung (Sg.)", speak: "die Berufserfahrung", en: "work experience", ex: "Bei einer Ausbildung bekommt man schnell Berufserfahrung." },
+  { id: "erfahrung", thema: "Arbeit und Beruf", aufgabe: "9a", type: "noun", de: "die Erfahrung, -en", speak: "die Erfahrung, die Erfahrungen", en: "experience", ex: "Für Sara ist die soziale Arbeit eine tolle Erfahrung." },
+  { id: "berufsleben", thema: "Arbeit und Beruf", aufgabe: "11b", type: "noun", de: "das Berufsleben (Sg.)", speak: "das Berufsleben", en: "professional life / working life", ex: "Defne möchte nach dem Abitur erst mal das Berufsleben kennenlernen." },
+  { id: "handwerk", thema: "Arbeit und Beruf", aufgabe: "7a", type: "noun", de: "das Handwerk, -e", speak: "das Handwerk", en: "craft / trade", ex: "Bei einer Lehre lernt man ein Handwerk." },
+  { id: "jobben", thema: "Arbeit und Beruf", aufgabe: "1c", type: "verb", de: "jobben", speak: "jobben", en: "to do odd/part-time jobs", ex: "Nach der Reise hat Luis zwei Jahre auf Messen gejobbt." },
+  { id: "messe", thema: "Arbeit und Beruf", aufgabe: "1c", type: "noun", de: "die Messe, -n", speak: "die Messe, die Messen", en: "trade fair / expo", ex: "Ich habe zwei Jahre auf Messen gejobbt." },
+  { id: "arztpraxis", thema: "Arbeit und Beruf", aufgabe: "11b", type: "noun", de: "die Arztpraxis, Arztpraxen", speak: "die Arztpraxis, die Arztpraxen", en: "doctor's office / medical practice", ex: "Vanessa macht eine Ausbildung in einer Arztpraxis." },
+  { id: "reisebuero", thema: "Arbeit und Beruf", aufgabe: "3a", type: "noun", de: "das Reisebüro, -s", speak: "das Reisebüro, die Reisebüros", en: "travel agency", ex: "Emin arbeitet jetzt in einem Reisebüro." },
+  { id: "werbeagentur", thema: "Arbeit und Beruf", aufgabe: "1c", type: "noun", de: "die Werbeagentur, -en", speak: "die Werbeagentur, die Werbeagenturen", en: "advertising agency", ex: "Ayla hat ein Praktikum bei einer Werbeagentur gemacht." },
+
+  // Thema: Universität (6 Wörter)
+  { id: "jura", thema: "Universität", aufgabe: "7a", type: "other", de: "Jura (Sg. ohne Artikel)", speak: "Jura", en: "law (field of study)", ex: "Vida studiert Internationales Recht, also Jura." },
+  { id: "medizin", thema: "Universität", aufgabe: "1c", type: "other", de: "Medizin (Sg. ohne Artikel)", speak: "Medizin", en: "medicine (field of study)", ex: "Frida studiert jetzt Medizin in Ulm." },
+  { id: "grafik", thema: "Universität", aufgabe: "1c", type: "other", de: "Grafik (Sg. ohne Artikel)", speak: "Grafik", en: "graphic design", ex: "Sie hat Grafik an der Universität studiert." },
+  { id: "vorlesung", thema: "Universität", aufgabe: "1a ÜB", type: "noun", de: "die Vorlesung, -en", speak: "die Vorlesung, die Vorlesungen", en: "university lecture", ex: "An der Uni muss man viele Vorlesungen besuchen." },
+  { id: "vorlesung_besuchen", thema: "Universität", aufgabe: "7a", type: "verb", de: "besuchen (eine Vorlesung besuchen)", speak: "eine Vorlesung besuchen", en: "to attend (a lecture)", ex: "Studenten besuchen Vorlesungen und lernen in der Bibliothek." },
+
+  // Thema: die Meinung sagen (16 Wörter)
+  { id: "meinung", thema: "die Meinung sagen", aufgabe: "8c", type: "noun", de: "die Meinung, -en", speak: "die Meinung, die Meinungen", en: "opinion", ex: "Das ist meine Meinung!" },
+  { id: "ablehnen", thema: "die Meinung sagen", aufgabe: "8c", type: "verb", de: "ab|lehnen", speak: "ablehnen", en: "to reject / disagree", ex: "Mit „Das sehe ich anders“ kann man eine Meinung ablehnen." },
+  { id: "zustimmen", thema: "die Meinung sagen", aufgabe: "8c", type: "verb", de: "zu|stimmen", speak: "zustimmen", en: "to agree", ex: "Stimmen Sie dem Vorschlag zu oder lehnen Sie ihn ab?" },
+  { id: "nuetzlich", thema: "die Meinung sagen", aufgabe: "9a", type: "adj", de: "nützlich", speak: "nützlich", en: "useful", ex: "Sprachkenntnisse sind für den Beruf später nützlich." },
+  { id: "witzig", thema: "die Meinung sagen", aufgabe: "3a", type: "adj", de: "witzig", speak: "witzig", en: "funny / witty", ex: "Die Partys in der Schulzeit waren immer witzig." },
+  { id: "furchtbar", thema: "die Meinung sagen", aufgabe: "3a", type: "adj", de: "furchtbar", speak: "furchtbar", en: "terrible / awful", ex: "Das Essen in der Schulkantine war furchtbar." },
+  { id: "schlecht", thema: "die Meinung sagen", aufgabe: "8c", type: "adj", de: "schlecht", speak: "schlecht", en: "bad", ex: "Ich finde die Idee gar nicht schlecht." },
+  { id: "wuetend", thema: "die Meinung sagen", aufgabe: "3a", type: "adj", de: "wütend", speak: "wütend", en: "angry / furious", ex: "Man durfte keinen Fehler machen, sonst war sie sofort wütend." },
+  { id: "hauptsache", thema: "die Meinung sagen", aufgabe: "3a", type: "noun", de: "die Hauptsache, -n", speak: "die Hauptsache", en: "main thing", ex: "Hauptsache, die Arbeit macht Spaß!" },
+  { id: "ueberraschen", thema: "die Meinung sagen", aufgabe: "5b", type: "verb", de: "überraschen", speak: "überraschen", en: "to surprise", ex: "Das überrascht mich, weil ich es ganz anders kenne." },
+  { id: "ueberrascht_sein", thema: "die Meinung sagen", aufgabe: "4c", type: "adj", de: "überrascht sein", speak: "überrascht sein", en: "to be surprised", ex: "Mit „Echt?“ zeigt man, dass man überrascht ist." },
+  { id: "gemeinsamkeit", thema: "die Meinung sagen", aufgabe: "11d", type: "noun", de: "die Gemeinsamkeit, -en", speak: "die Gemeinsamkeit, die Gemeinsamkeiten", en: "commonality / similarity", ex: "Welche Gemeinsamkeiten gibt es bei den Schulsystemen?" },
+  { id: "unterschied", thema: "die Meinung sagen", aufgabe: "11d", type: "noun", de: "der Unterschied, -e", speak: "der Unterschied, die Unterschiede", en: "difference", ex: "Zwischen Hauptschule und Gymnasium gibt es große Unterschiede." },
+  { id: "wahrscheinlich", thema: "die Meinung sagen", aufgabe: "1b", type: "other", de: "wahrscheinlich", speak: "wahrscheinlich", en: "probably", ex: "Wahrscheinlich sprechen sie über die Zeit nach der Schule." },
+  { id: "wenigstens", thema: "die Meinung sagen", aufgabe: "3a", type: "other", de: "wenigstens", speak: "wenigstens", en: "at least", ex: "An der Uni kann ich wenigstens an zwei Tagen später kommen." },
+  { id: "ziemlich", thema: "die Meinung sagen", aufgabe: "11b", type: "other", de: "ziemlich", speak: "ziemlich", en: "quite / fairly / pretty", ex: "Mathe war für mich ziemlich schwer." },
+  { id: "zum_beispiel", thema: "die Meinung sagen", aufgabe: "10a", type: "other", de: "zum Beispiel", speak: "zum Beispiel", en: "for example", ex: "Man kann dort zum Beispiel Biologie studieren." },
+
+  // Thema: andere wichtige Wörter und Wendungen (17 Wörter)
+  { id: "ausschlafen", thema: "andere wichtige Wörter und Wendungen", aufgabe: "3a", type: "verb", de: "aus|schlafen, er schläft aus, hat ausgeschlafen", speak: "ausschlafen, er schläft aus, hat ausgeschlafen", en: "to sleep in", ex: "In den Ferien konnte ich endlich ausschlafen!" },
+  { id: "behinderung", thema: "andere wichtige Wörter und Wendungen", aufgabe: "7a", type: "noun", de: "die Behinderung, -en", speak: "die Behinderung, die Behinderungen", en: "disability", ex: "Im FSJ betreut man oft Menschen mit Behinderung." },
+  { id: "rollstuhl", thema: "andere wichtige Wörter und Wendungen", aufgabe: "7a", type: "noun", de: "der Rollstuhl, \"-e", speak: "der Rollstuhl, die Rollstühle", en: "wheelchair", ex: "Tatjana ist 12 Jahre alt und sitzt im Rollstuhl." },
+  { id: "ehrlich", thema: "andere wichtige Wörter und Wendungen", aufgabe: "4c", type: "adj", de: "ehrlich", speak: "ehrlich", en: "honest / really?", ex: "Ich musste nie Hausaufgaben machen. — Ehrlich?" },
+  { id: "erholung", thema: "andere wichtige Wörter und Wendungen", aufgabe: "9a", type: "noun", de: "die Erholung (Sg.)", speak: "die Erholung", en: "rest / relaxation / recovery", ex: "Eine Pause nach der Schule sorgt für Erholung." },
+  { id: "erinnerung", thema: "andere wichtige Wörter und Wendungen", aufgabe: "3a", type: "noun", de: "die Erinnerung, -en", speak: "die Erinnerung, die Erinnerungen", en: "memory", ex: "Ich habe viele lustige Erinnerungen an die Schulzeit." },
+  { id: "weltreise", thema: "andere wichtige Wörter und Wendungen", aufgabe: "9a", type: "noun", de: "die Weltreise, -n", speak: "die Weltreise, die Weltreisen", en: "trip around the world", ex: "Manche machen nach dem Abitur eine Weltreise für ein Jahr." },
+  { id: "erwachsen", thema: "andere wichtige Wörter und Wendungen", aufgabe: "3a", type: "adj", de: "erwachsen", speak: "erwachsen", en: "grown-up / adult", ex: "Als Kind wollte ich immer schnell erwachsen sein." },
+  { id: "unabhaengig", thema: "andere wichtige Wörter und Wendungen", aufgabe: "9a", type: "adj", de: "unabhängig", speak: "unabhängig", en: "independent", ex: "Nach dem Studium bin ich von meinen Eltern unabhängig." },
+  { id: "freiwillig", thema: "andere wichtige Wörter und Wendungen", aufgabe: "7a", type: "adj", de: "freiwillig", speak: "freiwillig", en: "voluntary", ex: "Sara macht ein Freiwilliges Soziales Jahr (FSJ)." },
+  { id: "sozial", thema: "andere wichtige Wörter und Wendungen", aufgabe: "7a", type: "adj", de: "sozial", speak: "sozial", en: "social", ex: "Im FSJ ist man sozial aktiv und hilft anderen Menschen." },
+  { id: "grafik_diagramm", thema: "andere wichtige Wörter und Wendungen", aufgabe: "11a", type: "noun", de: "die Grafik, -en", speak: "die Grafik, die Grafiken", en: "chart / diagram / graphic", ex: "Sehen Sie die Grafik zum Schulsystem in Hessen an." },
+  { id: "heute", thema: "andere wichtige Wörter und Wendungen", aufgabe: "3a", type: "other", de: "heute", speak: "heute", en: "today / nowadays", ex: "Mit vielen Freunden habe ich heute noch Kontakt." },
+  { id: "erst_mal", thema: "andere wichtige Wörter und Wendungen", aufgabe: "11b", type: "other", de: "erst mal", speak: "erst mal", en: "for now / first of all", ex: "Nach dem Abitur habe ich erst mal drei Monate frei." },
+  { id: "paar", thema: "andere wichtige Wörter und Wendungen", aufgabe: "3a", type: "other", de: "paar (alle paar ...)", speak: "alle paar Wochen", en: "a few / every few", ex: "Alle paar Wochen hatten wir Ferien." },
+  { id: "kontakt", thema: "andere wichtige Wörter und Wendungen", aufgabe: "3a", type: "noun", de: "der Kontakt, -e", speak: "der Kontakt, die Kontakte", en: "contact", ex: "Meine alten Freunde und ich haben heute noch viel Kontakt." },
+  { id: "verlieren", thema: "andere wichtige Wörter und Wendungen", aufgabe: "9a", type: "verb", de: "verlieren, er verliert, hat verloren", speak: "verlieren, er verliert, hat verloren", en: "to lose", ex: "Fabian möchte nach der Schule keine Zeit verlieren." },
+  { id: "je", thema: "andere wichtige Wörter und Wendungen", aufgabe: "3a", type: "other", de: "je", speak: "je", en: "each / per", ex: "Je zwei Einträge passen zusammen." },
+  { id: "riesenspass", thema: "andere wichtige Wörter und Wendungen", aufgabe: "3a", type: "noun", de: "der Riesenspaß (Sg.)", speak: "der Riesenspaß", en: "tons of fun / great fun", ex: "Ich hatte mit meinen Freunden immer einen Riesenspaß." },
+  { id: "steckbrief", thema: "andere wichtige Wörter und Wendungen", aufgabe: "1c", type: "noun", de: "der Steckbrief, -e", speak: "der Steckbrief, die Steckbriefe", en: "profile / fact sheet", ex: "Hören Sie die Gespräche und ergänzen Sie die Steckbriefe." },
+  { id: "worueber", thema: "andere wichtige Wörter und Wendungen", aufgabe: "1b", type: "other", de: "worüber", speak: "worüber", en: "about what", ex: "Worüber sprechen die Leute auf der Party?" },
+  { id: "weiter", thema: "andere wichtige Wörter und Wendungen", aufgabe: "7c", type: "other", de: "weiter", speak: "weiter", en: "further / continue / still", ex: "Nach der Schule wollte sie nicht weiter bei ihren Eltern wohnen." }
+];
+
+  </script>
+  <script src="shared/cloud_config.js"></script>
+  <script src="shared/cloud_sync.js"></script>
+  <script src="shared/engine.js"></script>
+</body>
+</html>

@@ -805,7 +805,7 @@
     </section>
 
     <div class="section-head">
-      <h2 class="section-title">Aktive Kapitel (Vollständig ausgebaut)</h2>
+      <h2 class="section-title">Alle 12 Kapitel (Vollständig ausgebaut)</h2>
     </div>
     <section class="active-grid" id="activeKapGrid"></section>
 
@@ -842,10 +842,12 @@
       </div>
     </section>
 
-    <div class="section-head">
-      <h2 class="section-title">Roadmap · Weitere Kapitel (02–10 &amp; 12)</h2>
+    <div id="plannedSectionWrap">
+      <div class="section-head">
+        <h2 class="section-title">Roadmap · Weitere Kapitel</h2>
+      </div>
+      <section class="planned-grid" id="plannedKapGrid"></section>
     </div>
-    <section class="planned-grid" id="plannedKapGrid"></section>
   </main>
 
   <script src="shared/chapters_meta.js"></script>
@@ -872,18 +874,18 @@
     }
 
     const chapters = [
-      { nr: 1, title: "Und was machst du?", desc: "Kennenlernen, Berufe, Freizeit & Perfekt-Rückblick (KB S. 8–17 + ÜB S. 6–17).", tasksN: 53, audiosN: 17, videosN: 3, wordsN: 82, href: "Kapitel 1.html", storageKey: "netzwerk_interactive_kap1_v1", ready: true },
-      { nr: 2, title: "Nach der Schulzeit", desc: "Lernbereich A2", ready: false },
-      { nr: 3, title: "Immer online?", desc: "Lernbereich A2", ready: false },
-      { nr: 4, title: "Große und kleine Gefühle", desc: "Lernbereich A2", ready: false },
-      { nr: 5, title: "Leben in der Stadt", desc: "Lernbereich A2", ready: false },
-      { nr: 6, title: "Arbeitswelten", desc: "Lernbereich A2", ready: false },
-      { nr: 7, title: "Ganz schön mobil", desc: "Lernbereich A2", ready: false },
-      { nr: 8, title: "Gelernt ist gelernt!", desc: "Lernbereich A2", ready: false },
-      { nr: 9, title: "Sportlich, sportlich!", desc: "Lernbereich A2", ready: false },
-      { nr: 10, title: "Zusammen leben", desc: "Lernbereich A2", ready: false },
+      { nr: 1, title: "Und was machst du?", desc: "Kennenlernen, Berufe, Freizeit & Perfekt-Rückblick (KB S. 8–17 + ÜB S. 6–17).", tasksN: 73, audiosN: 17, videosN: 3, wordsN: 82, href: "Kapitel 1.html", storageKey: "netzwerk_interactive_kap1_v1", ready: true },
+      { nr: 2, title: "Nach der Schulzeit", desc: "Schulzeit, Schulfächer, Berufswahl, Präteritum der Modalverben & Dativ-Artikel (KB S. 18–27 + ÜB S. 18–29).", tasksN: 68, audiosN: 16, videosN: 2, wordsN: 126, href: "Kapitel 2.html", storageKey: "netzwerk_interactive_kap2_v1", ready: true },
+      { nr: 3, title: "Immer online?", desc: "Medien, Geräte, Vergleiche (Komparativ/Superlativ) & Nebensatz mit dass (KB S. 28–37 + ÜB S. 30–41).", tasksN: 75, audiosN: 18, videosN: 3, wordsN: 98, href: "Kapitel 3.html", storageKey: "netzwerk_interactive_kap3_v1", ready: true },
+      { nr: 4, title: "Große und kleine Gefühle", desc: "Gefühle, Glückwünsche, Nebensatz mit wenn & reflexive Verben (KB S. 44–53 + ÜB S. 46–57).", tasksN: 74, audiosN: 21, videosN: 4, wordsN: 124, href: "Kapitel 4.html", storageKey: "netzwerk_interactive_kap4_v1", ready: true },
+      { nr: 5, title: "Leben in der Stadt", desc: "Stadtleben, Ämter, Bank, Adjektive mit bestimmtem Artikel & Präpositionen mit/ohne (KB S. 54–63 + ÜB S. 58–69).", tasksN: 67, audiosN: 17, videosN: 2, wordsN: 130, href: "Kapitel 5.html", storageKey: "netzwerk_interactive_kap5_v1", ready: true },
+      { nr: 6, title: "Arbeitswelten", desc: "Arbeitsalltag, Geschäftsreise, Telefonieren, Adjektivdeklination & werden (KB S. 64–73 + ÜB S. 70–81).", tasksN: 74, audiosN: 20, videosN: 3, wordsN: 143, href: "Kapitel 6.html", storageKey: "netzwerk_interactive_kap6_v1", ready: true },
+      { nr: 7, title: "Ganz schön mobil", desc: "Verkehr, Unterwegssein, Wegbeschreibung, indirekte Fragesätze & Ortspräpositionen (KB S. 80–89 + ÜB S. 84–95).", tasksN: 78, audiosN: 18, videosN: 4, wordsN: 136, href: "Kapitel 7.html", storageKey: "netzwerk_interactive_kap7_v1", ready: true },
+      { nr: 8, title: "Gelernt ist gelernt!", desc: "Lerntipps, Prüfungen, Berufsalltag, Präsentation & Ratschläge mit sollte (KB S. 90–99 + ÜB S. 96–107).", tasksN: 66, audiosN: 13, videosN: 3, wordsN: 117, href: "Kapitel 8.html", storageKey: "netzwerk_interactive_kap8_v1", ready: true },
+      { nr: 9, title: "Sportlich, sportlich!", desc: "Sportarten, Vereine, Fans, Vorschläge, Konjunktoren deshalb/trotzdem & Dativ + Akkusativ (KB S. 100–109 + ÜB S. 108–121).", tasksN: 68, audiosN: 15, videosN: 4, wordsN: 95, href: "Kapitel 9.html", storageKey: "netzwerk_interactive_kap9_v1", ready: true },
+      { nr: 10, title: "Zusammen leben", desc: "Wohnformen, Nachbarn, Haustiere, Wechselpräpositionen & Nebensatz mit als vs. wenn (KB S. 116–125 + ÜB S. 126–137).", tasksN: 83, audiosN: 19, videosN: 3, wordsN: 128, href: "Kapitel 10.html", storageKey: "netzwerk_interactive_kap10_v1", ready: true },
       { nr: 11, title: "Wie die Zeit vergeht!", desc: "Lebensphasen, Zeitwünsche (Konjunktiv II) & Sprichwörter (KB S. 126–135 + ÜB S. 138–149).", tasksN: 61, audiosN: 10, videosN: 3, wordsN: 83, href: "Kapitel 11.html", storageKey: "netzwerk_interactive_kap11_v1", ready: true },
-      { nr: 12, title: "Gute Unterhaltung!", desc: "Lernbereich A2", ready: false }
+      { nr: 12, title: "Gute Unterhaltung!", desc: "Festivals, Tickets, Malerei, Indefinitpronomen & Relativsätze im Nominativ/Akkusativ (KB S. 136–145 + ÜB S. 150–161).", tasksN: 71, audiosN: 19, videosN: 2, wordsN: 97, href: "Kapitel 12.html", storageKey: "netzwerk_interactive_kap12_v1", ready: true }
     ];
 
     function escapeHtml(s) {
@@ -993,7 +995,7 @@
               <span class="kpi-ico-box">${svgIcon("book", 15)}</span>
             </div>
             <div class="kpi-val">${readyChapters.length} / 12</div>
-            <div class="kpi-sub">Kapitel 1 &amp; 11 bereit</div>
+            <div class="kpi-sub">${readyChapters.length === 12 ? "Alle 12 Kapitel bereit!" : `${readyChapters.length} von 12 Kapiteln bereit`}</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-head">
@@ -1024,6 +1026,8 @@
 
     renderHubLiveStatsAndCards();
 
+    const plannedWrap = document.getElementById("plannedSectionWrap");
+    if (plannedWrap) plannedWrap.style.display = plannedChapters.length ? "" : "none";
     document.getElementById("plannedKapGrid").innerHTML = plannedChapters.map(ch => {
       const padNr = ch.nr < 10 ? `0${ch.nr}` : String(ch.nr);
       return `

@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netzwerk neu A2 · Kapitel 7 — Interaktive Ausgabe</title>
+  <link rel="stylesheet" href="shared/app.css" />
+</head>
+<body>
+  <div class="app-shell-wrap">
+    <div class="rail-backdrop" id="railBackdrop"></div>
+    <aside class="app-rail" id="bookSidebar" aria-label="Kapitel-Navigation">
+      <div class="rail-head">
+        <div class="rail-head-top">
+          <a class="back-link" href="index.html"><span id="backLinkIcon"></span> Übersicht</a>
+          <button type="button" class="icon-btn rail-close-btn" id="railCloseBtn" aria-label="Menü schließen"></button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:2px;">
+          <span class="brand-badge">NETZWERK NEU A2</span>
+        </div>
+        <div class="rail-chapter-title">Kapitel 7 · Ganz schön mobil</div>
+        <div class="rail-chapter-sub">Kursbuch · Übungsbuch · Wortschatz</div>
+      </div>
+
+      <div>
+        <div class="sidebar-label">Arbeitsbereiche</div>
+        <nav class="rail-nav-list" aria-label="Bereiche">
+          <button type="button" class="rail-nav-btn active" data-view="book"><span id="navIcoBook"></span><span>Buch &amp; Übungen</span><span class="rail-nav-count">78</span></button>
+          <button type="button" class="rail-nav-btn" data-view="media"><span id="navIcoMedia"></span><span>Mediathek</span><span class="rail-nav-count">22</span></button>
+          <button type="button" class="rail-nav-btn" data-view="kk"><span id="navIcoKk"></span><span>Kurz &amp; Klar</span></button>
+          <button type="button" class="rail-nav-btn" data-view="vocab"><span id="navIcoVocab"></span><span>Wortschatz</span><span class="rail-nav-count">136</span></button>
+        </nav>
+      </div>
+
+      <div class="rail-book-section" id="railBookSection">
+        <div>
+          <div class="sidebar-label">Ansicht filtern</div>
+          <div class="filter-seg">
+            <button type="button" class="filter-btn active" data-source-filter="ALL">Alles</button>
+            <button type="button" class="filter-btn" data-source-filter="KB">Nur KB</button>
+            <button type="button" class="filter-btn" data-source-filter="ÜB">Nur ÜB</button>
+          </div>
+          <button type="button" class="flag-filter-btn" id="flagFilterBtn">
+            <span class="h-with-ico"><span id="flagFilterIco"></span> Nur Markierte (Flag)</span>
+            <span id="flagFilterCount">0</span>
+          </button>
+          <button type="button" class="hw-filter-btn" id="hwFilterBtn">
+            <span class="h-with-ico"><span id="hwFilterIco"></span> Nur Hausaufgaben</span>
+            <span id="hwFilterCount">0</span>
+          </button>
+        </div>
+
+        <div>
+          <div class="sidebar-label">Lernmodule (KB &amp; ÜB)</div>
+          <div class="mod-list" id="modNavList"></div>
+        </div>
+      </div>
+
+      <div class="quick-refs">
+        <div class="sidebar-label">Nachschlagewerk</div>
+        <button type="button" class="quick-ref-btn" data-open-drawer="grammar-all"><span class="h-with-ico"><span id="refIcoGrammar"></span> Alle Grammatik-Boxen</span><span>3</span></button>
+        <button type="button" class="quick-ref-btn" data-open-drawer="redemittel-all"><span class="h-with-ico"><span id="refIcoRedemittel"></span> Alle Redemittel</span><span>4</span></button>
+        <button type="button" class="quick-ref-btn" data-jump-view="kk"><span class="h-with-ico"><span id="refIcoCanDo"></span> Can-Do Rückblick (R1–R3)</span><span>→</span></button>
+      </div>
+    </aside>
+
+    <div class="workspace-main">
+      <header class="cmd-topbar">
+        <div class="cmd-left">
+          <button type="button" class="icon-btn mobile-sidebar-btn" id="mobileSidebarBtn" aria-label="Navigation öffnen"></button>
+          <button type="button" class="icon-btn focus-toggle-btn" id="focusToggleBtn" title="Fokus-Modus (Seitenleiste ein-/ausblenden)" aria-label="Fokus-Modus umschalten"></button>
+          <div class="cmd-breadcrumb" id="workspaceBreadcrumb">Kapitel 7 · Buch &amp; Übungen</div>
+        </div>
+
+        <div class="quick-search-wrap cmd-search-area">
+          <div class="cmd-search-box">
+            <span class="cmd-search-ico" id="searchLeadIcon"></span>
+            <input type="search" class="quick-search-input" id="taskQuickSearch" placeholder="Übung suchen ..." autocomplete="off" aria-label="Übung direkt suchen oder auswählen" />
+            <span class="cmd-kbd-hint">Ctrl+K</span>
+            <button type="button" class="picker-toggle-btn" id="pickerToggleBtn" title="Liste aller Übungen öffnen"><span id="pickerListIcon"></span> Alle</button>
+          </div>
+          <div class="quick-search-dropdown hidden" id="taskSearchDropdown"></div>
+        </div>
+
+        <div class="cmd-tools">
+          <button type="button" class="exam-toggle-btn" id="examModeBtn" title="Prüfungsmodus: Lösungen ausblenden &amp; Timer nutzen"><span id="examBtnIcon"></span> Prüfung</button>
+          <div class="progress-pill" title="Abgeschlossene Aufgaben in Kapitel 7">
+            <span id="progressText">0 / 78</span>
+            <div class="progress-mini"><div class="progress-mini-fill" id="progressBar"></div></div>
+          </div>
+          <button type="button" class="cloud-pill-btn" id="cloudAuthBtn"></button>
+          <button type="button" class="icon-btn" id="themeToggleBtn" title="Hell / Dunkel wechseln" aria-label="Design umschalten"></button>
+          <button type="button" class="icon-btn" id="settingsBtn" title="Fortschritt sichern / zurücksetzen" aria-label="Einstellungen"></button>
+        </div>
+      </header>
+
+      <main class="workspace-content">
+        <section id="view-book" class="book-layout-inner">
+          <div id="bookMainContent"></div>
+        </section>
+        <section id="view-media" class="hidden"></section>
+        <section id="view-kk" class="hidden"></section>
+        <section id="view-vocab" class="hidden"></section>
+      </main>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="refDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 id="drawerTitle">Referenz</h2>
+      <button type="button" class="icon-btn" id="drawerCloseBtn" aria-label="Schließen"></button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="margin:0;">Fortschritt &amp; Datensicherung</h3>
+        <button type="button" class="icon-btn" id="closeSettingsBtn" aria-label="Schließen"></button>
+      </div>
+      <p style="font-size:13px;color:var(--text-muted);margin-top:0;">
+        Ihr Lernstand (gelöste Übungen, eigene Texte, Lernkarten &amp; Can-Do-Liste) wird automatisch lokal im Browser gespeichert.
+      </p>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="btn-secondary" id="exportJsonBtn">Backup als JSON exportieren</button>
+        <label class="btn-secondary" style="text-align:center;cursor:pointer;">
+          JSON-Backup importieren
+          <input type="file" id="importJsonInput" accept="application/json" style="display:none;" />
+        </label>
+        <button type="button" class="btn-secondary" id="resetProgressBtn" style="color:var(--danger);border-color:var(--danger);">Kapitel 7 komplett zurücksetzen</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox-backdrop" id="imgLightbox" aria-hidden="true">
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="Vergrößerte Ansicht" />
+      <div class="lightbox-cap" id="lightboxCap"></div>
+    </div>
+  </div>
+
+  <script>
+window.CHAPTER_CONFIG = {
+  nr: 7,
+  title: "Ganz schön mobil",
+  storageKey: "netzwerk_interactive_kap7_v1",
+  backupName: "netzwerk_neu_a2_kapitel7_backup.json",
+  mediaSubtitle: "9 Kursbuch-Tracks (MP3 + Transkripte), 9 Übungsbuch-Tracks (Transkript-Vorlesen), 3 Netzwerk-WG-Szenen & 1 Redemittelclip",
+  kbAudioTitle: "Kursbuch Audio-Tracks (KB 2.1 – 2.9)",
+  kbAudioSub: "Original Klett Audios direkt integriert · Klick auf Transkript-Zeile liest vor",
+  ubAudioTitle: "Übungsbuch Audio-Tracks (ÜB 2.1 – 2.9)",
+  ubAudioSub: "Automatische deutsche Sprachausgabe über vollständige Klett-Transkripte",
+  videoTitle: "Die Netzwerk-WG (Szenen 17–19) & Redemittelclip R7",
+  kkSub: "Alle Strukturen und Wendungen aus Kursbuch S. 89 & Übungsbuch S. 95 (R1–R3) auf einen Blick",
+  vocabSub: "Offizieller Lernwortschatz (ÜB S. 96–97) & Kapitelwortschatz nach 10 Themenbereichen",
+  canDoItems: [
+    { id: "c1", txt: "Ich kann Informationen erfragen und indirekte Fragesätze mit W-Fragen und „ob“ bilden (KB 4–7; ÜB 4–7, R1)." },
+    { id: "c2", txt: "Ich kann eine Wegbeschreibung verstehen und geben sowie Präpositionen für Ortsangaben richtig verwenden (KB 8; ÜB 8, R2)." },
+    { id: "c3", txt: "Ich kann meine eigene Meinung ausdrücken, Vor- und Nachteile nennen und einen Zeitungsartikel verstehen (KB 10; ÜB 10, R3)." },
+    { id: "c4", txt: "Ich kann Gespräche über Verkehrsmittel verstehen, über Verkehrsmittel sprechen und eine Werbeanzeige verstehen (KB 1–3, 6a; ÜB 1–3)." },
+    { id: "c5", txt: "Ich kann über den Weg zur Arbeit sprechen, einen Text darüber verstehen und eine Grafik beschreiben (KB 11–12; ÜB 11–12)." },
+    { id: "c6", txt: "Ich kann kurze Geschichten über Erlebnisse beim Zugfahren verstehen, eine eigene Geschichte schreiben und zusammengesetzte Wörter deutlich aussprechen (KB 9, 13–16; ÜB 9, 13)." }
+  ]
+};
+
+// ============================================================================
+// NETZWERK NEU A2 · KAPITEL 7 — UNIFIED INTERACTIVE DATA STORE
+// ============================================================================
+
+const AUDIO_TRACKS = {
+  "kb_2_1": {
+    id: "kb_2_1", code: "KB 2.1", title: "Szenen 1–6: Unterwegs zum Konzert (KB 1c)",
+    src: "assets/audio/NWn_A2_KB_Audio_2-001.mp3",
+    transcript: [
+      { sp: "1 (Tamara)", txt: "Ah, super, die U-Bahn kommt gleich. Am Max-Weber-Platz steige ich dann in die Tram." },
+      { sp: "2 (Radio/Leon)", txt: "Und jetzt noch zum Verkehr: Es ist immer noch viel los auf den Straßen. Am Isartor nach einem Unfall Stau in alle Richtungen. Auf dem mittleren Ring … — So ein Mist! Wo fahr’ ich denn jetzt am besten? Komm, Navi, sag mir mal schnell einen besseren Weg. — Jetzt rechts abbiegen. Danach in 50 Metern links abbiegen. — Na, hoffentlich geht das dann schneller." },
+      { sp: "3 (Durchsage)", txt: "Nächster Halt: „Am Gasteig“." },
+      { sp: "4 (Tamara)", txt: "Wie immer! Leon ist echt nie pünktlich. Ich rufe ihn jetzt mal an. Das Konzert geht ja gleich los. — Die Nummer ist vorübergehend nicht erreichbar. The Number you have dialed …" },
+      { sp: "5 (Leon)", txt: "Geht es hier nie weiter? Warum fahren die nicht? Ist das nervig! Immer ist so viel Verkehr und immer steh’ ich im Stau, wenn ich es eilig habe. Jetzt fahrt doch mal, Mensch! Das gibt es doch nicht! Halloooo?!?" },
+      { sp: "6 (Leon)", txt: "Jetzt aber schnell. Hoffentlich schaffe ich es noch. Tamara ist bestimmt sauer." }
+    ]
+  },
+  "kb_2_2": {
+    id: "kb_2_2", code: "KB 2.2", title: "Tamara und Leon vor dem Konzert (KB 2)",
+    src: "assets/audio/NWn_A2_KB_Audio_2-002.mp3",
+    transcript: [
+      { sp: "Tamara (○)", txt: "Da bist du ja endlich! War so viel Verkehr?" },
+      { sp: "Leon (●)", txt: "Ja, total. Und am Isartor war auch noch ein Stau." },
+      { sp: "Tamara (○)", txt: "Und was hast du dann gemacht?" },
+      { sp: "Leon (●)", txt: "Ich habe ja ein Navi. Das hat einen anderen Weg gefunden." },
+      { sp: "Tamara (○)", txt: "Und, war der andere Weg schneller?" },
+      { sp: "Leon (●)", txt: "Ja, schon. Aber dann hab’ ich keinen Parkplatz gefunden." },
+      { sp: "Tamara (○)", txt: "Oh, und wo stehst du jetzt?" },
+      { sp: "Leon (●)", txt: "Im Parkhaus. Und bei dir? Hat alles geklappt?" },
+      { sp: "Tamara (○)", txt: "Ja, keine Verspätung bei der U-Bahn. Und die Straßenbahn ist auch gleich gekommen." },
+      { sp: "Leon (●)", txt: "Ah, gut. Das nächste Mal fahre ich auch nicht mit dem Auto." },
+      { sp: "Tamara (○)", txt: "Komm, jetzt müssen wir uns wirklich beeilen." },
+      { sp: "Leon (●)", txt: "Oh ja, du hast recht. Das Konzert beginnt gleich." }
+    ]
+  },
+  "kb_2_3": {
+    id: "kb_2_3", code: "KB 2.3", title: "Gut gesagt: Sie sind ungeduldig (KB 4a)",
+    src: "assets/audio/NWn_A2_KB_Audio_2-003.mp3",
+    transcript: [
+      { sp: "○", txt: "Jetzt steht der Zug schon eine halbe Stunde! Mensch, wann geht es weiter?" },
+      { sp: "●", txt: "Wird die blöde Ampel denn nie grün!? Ist das nervig! Das dauert ja ewig!" }
+    ]
+  },
+  "kb_2_4": {
+    id: "kb_2_4", code: "KB 2.4", title: "Gespräch zwischen Jana und Meike (KB 8b–c)",
+    src: "assets/audio/NWn_A2_KB_Audio_2-004.mp3",
+    transcript: [
+      { sp: "Jana (○)", txt: "Hallo Meike!" },
+      { sp: "Meike (●)", txt: "Hallo Jana! Super, dass du nach München kommst. Und natürlich kannst du bei mir übernachten, dann haben wir mehr Zeit." },
+      { sp: "Jana (○)", txt: "Oh, super, das freut mich!" },
+      { sp: "Meike (●)", txt: "Du kommst mittags an, oder?" },
+      { sp: "Jana (○)", txt: "Ja, warte kurz … Der Zug kommt um 11:37 Uhr an." },
+      { sp: "Meike (●)", txt: "Okay, da muss ich leider noch arbeiten. Aber du kannst einfach allein zu mir kommen. Den Wohnungsschlüssel gebe ich der Nachbarin, Frau Schröter. Die ist immer da." },
+      { sp: "Jana (○)", txt: "Cool, danke dir. Sag mal, wie komme ich noch mal am schnellsten zu dir? Letztes Mal sind wir am Bahnhof rechts gegangen, oder?" },
+      { sp: "Meike (●)", txt: "Ja, genau, du gehst einfach aus dem Bahnhof raus und dann am Kaufhaus vorbei. Hinter dem Kaufhaus gehst du an der zweiten Straße links und dann bis zum Park. Du gehst dann einfach durch den Park, immer geradeaus. Am Ende vom Park ist schon meine Straße. Die Hausnummer 12 ist gegenüber vom Park." },
+      { sp: "Jana (○)", txt: "Okay, wie lange dauert das?" },
+      { sp: "Meike (●)", txt: "Zu Fuß brauchst du ungefähr zehn Minuten. Hast du viel Gepäck?" },
+      { sp: "Jana (○)", txt: "Nein, nur einen Rucksack. Das ist kein Problem. Und wann kommst du nach Hause?" },
+      { sp: "Meike (●)", txt: "Ich hoffe, dass ich um halb zwei da sein kann. Dann können wir noch was essen gehen, okay?" },
+      { sp: "Jana (○)", txt: "Ja, super. Bis Montag also." },
+      { sp: "Meike (●)", txt: "Ja, bis Montag." }
+    ]
+  },
+  "kb_2_5": {
+    id: "kb_2_5", code: "KB 2.5", title: "Aussprache: schwierige Wörter (KB 9a)",
+    src: "assets/audio/NWn_A2_KB_Audio_2-005.mp3",
+    transcript: [
+      { sp: "1–8", txt: "1. Parkhaus · 2. Kundenservice · 3. Führerschein · 4. Verkehrsmittel · 5. Wohnungsschlüssel · 6. Stadtbesichtigung · 7. Platzreservierung · 8. Wegbeschreibung" }
+    ]
+  },
+  "kb_2_6": {
+    id: "kb_2_6", code: "KB 2.6", title: "Zug-Geschichte 1: Laute Geschäftsfrau im Zug (KB 13b–c)",
+    src: "assets/audio/NWn_A2_KB_Audio_2-006.mp3",
+    transcript: [
+      { sp: "Erzähler/in", txt: "Eine Geschichte aus dem Zug? Ja, da weiß ich was. Das kennt ja jeder: Man sitzt im Zug, möchte lesen oder arbeiten, aber es geht nicht, weil zum Beispiel eine lustige und laute Reisegruppe im Zug ist oder weil jemand laut telefoniert – wie die Geschäftsfrau letzte Woche im Zug. Sie hat sehr laut telefoniert und über Details wie Zahlen, Probleme in der Firma mit Geschäftspartnern oder auch mit Kollegen gesprochen. Alle im Abteil konnten und mussten mithören. Nach einiger Zeit hat die Geschäftsfrau plötzlich gesagt: „Ach, entschuldige, ich muss jetzt Schluss machen. Ich schreibe dir alles andere in einer Mail.“ Mein Nachbar hat geklatscht, ich habe sofort mitgemacht und dann haben fast alle Leute im Wagen geklatscht. Ich glaube, so schnell telefoniert die Frau nicht mehr laut im Zug …" }
+    ]
+  },
+  "kb_2_7": {
+    id: "kb_2_7", code: "KB 2.7", title: "Zug-Geschichte 2: In den falschen Zug gestiegen (KB 13b–c)",
+    src: "assets/audio/NWn_A2_KB_Audio_2-007.mp3",
+    transcript: [
+      { sp: "Pendler", txt: "Eine Zug-Geschichte von mir? Ach ja. Ich fahre viel mit dem Zug: Ich pendle jeden Morgen nach Frankfurt zur Arbeit. Einmal war ich morgens sehr spät dran. Ich hatte es eilig und der Zug war schon am Gleis und sollte gleich losfahren. Ich bin, so schnell ich konnte, zum Zug gelaufen und hineingesprungen. Geschafft! Direkt hinter mir sind die Türen zugegangen und der Zug ist losgefahren. Ich habe mich auf einen Platz gesetzt und ein Buch gelesen. An der dritten oder vierten Haltestelle habe ich aus dem Fenster gesehen. Wo war ich? Ich habe den Bahnhof noch nie gesehen! Ich habe meinen Nachbarn gefragt: „Entschuldigung, ist das der Zug nach Frankfurt?“ – „Frankfurt? Nein, der Zug fährt nach Hamburg.“ Ich bin in den falschen Zug gestiegen! An dem Tag bin ich zwei Stunden zu spät zur Arbeit gekommen." }
+    ]
+  },
+  "kb_2_8": {
+    id: "kb_2_8", code: "KB 2.8", title: "Zug-Geschichte 3: Tür blockiert in der S-Bahn (KB 13b–c)",
+    src: "assets/audio/NWn_A2_KB_Audio_2-008.mp3",
+    transcript: [
+      { sp: "Fahrgast", txt: "Letzte Woche war ich mal wieder mit der S-Bahn auf dem Weg zur Arbeit. Am Ostbahnhof hat der Zug sehr lange gestanden und die Türen sind nicht zugegangen. Ich war nervös, denn ich hatte einen wichtigen Termin. Was war da schon wieder los??? Dann ist eine Durchsage gekommen und alle im Zug mussten lachen, ich auch. Die Durchsage war ungefähr so: „Gehen Sie bitte aus der Tür, wir können sonst nicht weiterfahren! Wenn Sie auf einen Freund warten möchten, fahren Sie bitte mit dem Auto!“ Das war lustig, aber zu meinem Termin bin ich an diesem Tag trotzdem zu spät gekommen." }
+    ]
+  },
+  "kb_2_9": {
+    id: "kb_2_9", code: "KB 2.9", title: "Zug-Geschichte 4: Zu früh in Berlin (KB 13b–c)",
+    src: "assets/audio/NWn_A2_KB_Audio_2-009.mp3",
+    transcript: [
+      { sp: "Fahrgast", txt: "Eine lustige Zug-Geschichte? Ja, also, ich war mal im ICE von Augsburg nach Berlin unterwegs. Alles war in Ordnung. Auf einmal hat es eine Durchsage gegeben: „Sehr geehrte Fahrgäste, im Moment haben wir leider Verspätung. Wir kommen 20 Minuten später in Berlin an. Wir möchten aber gerne pünktlich sein, also fahren wir jetzt schneller und hoffen, dass wir doch noch pünktlich ankommen.“ Kurz vor dem Bahnhof in Berlin ist dann die nächste Durchsage gekommen: „Sehr geehrte Fahrgäste, wir sind jetzt 10 Minuten zu früh in Berlin. Leider ist unser Gleis noch nicht frei. Wir kommen deshalb auf Gleis 7 an und nicht auf Gleis 15.“ Alle Leute im Zug haben gelacht." }
+    ]
+  },
+  "ub_2_1": {
+    id: "ub_2_1", source: "ÜB", code: "ÜB 2.1", title: "Gespräch 1: Maria kommt zu spät (ÜB 2)",
+    dur: "TTS", src: "",
+    transcript: [
+      { sp: "Mann (○)", txt: "Mensch Maria, wo bleibst du denn? Der Film fängt gleich an." },
+      { sp: "Maria (●)", txt: "Das tut mir echt leid, aber ich musste über 10 Minuten auf den Bus warten. Der ist viel zu spät gekommen. Warum, weiß ich aber auch nicht, Stau gibt es ja um diese Uhrzeit eigentlich gar nicht. Na ja, wenigstens war der Bus fast leer und ich hatte einen super Sitzplatz. Kauf doch schon mal die Karten. Ich bin gleich da." },
+      { sp: "Mann (○)", txt: "Ja, okay, mache ich. Bis gleich." }
+    ]
+  },
+  "ub_2_2": {
+    id: "ub_2_2", source: "ÜB", code: "ÜB 2.2", title: "Gespräch 2: Tom ist unpünktlich (ÜB 2)",
+    dur: "TTS", src: "",
+    transcript: [
+      { sp: "Freund/in (○)", txt: "Ich warte jetzt schon eine halbe Stunde auf dich, Tom!" },
+      { sp: "Tom (●)", txt: "Ja, ich weiß. Ich bin auch gleich da. Aber du kannst dir gar nicht vorstellen, was hier los ist. Überall Stau, Busse, Lkws und Millionen Autos." },
+      { sp: "Freund/in (○)", txt: "Hat dir dein Navi keinen besseren Weg gezeigt?" },
+      { sp: "Tom (●)", txt: "Doch, aber ich habe gedacht, es ist schneller, durch die Stadt zu fahren. Aber ich bin gleich da. Ah, da ist auch schon ein Parkplatz. Bin in zwei Minuten bei dir. Tschüs!" },
+      { sp: "Freund/in (○)", txt: "Ja, hoffentlich. Tschüs." }
+    ]
+  },
+  "ub_2_3": {
+    id: "ub_2_3", source: "ÜB", code: "ÜB 2.3", title: "Person 1: S-Bahn — Vorteile & Nachteile (ÜB 3a)",
+    dur: "TTS", src: "",
+    transcript: [
+      { sp: "Person 1", txt: "Ich fahre immer mit der S-Bahn. Das ist praktisch, aber die Fahrkarten sind teuer. Und morgens bekomme ich oft keinen Sitzplatz und muss stehen. Aber ich stehe nie im Stau. Das ist doch toll!" }
+    ]
+  },
+  "ub_2_4": {
+    id: "ub_2_4", source: "ÜB", code: "ÜB 2.4", title: "Person 2: Fahrrad — Vorteile & Nachteile (ÜB 3a)",
+    dur: "TTS", src: "",
+    transcript: [
+      { sp: "Person 2", txt: "Ich fahre immer mit dem Fahrrad. Das geht schnell und kostet nichts. Aber wenn es regnet oder schneit, ist das natürlich nicht so schön und auch ein bisschen gefährlich." }
+    ]
+  },
+  "ub_2_5": {
+    id: "ub_2_5", source: "ÜB", code: "ÜB 2.5", title: "Person 3: Auto — Vorteile & Nachteile (ÜB 3a)",
+    dur: "TTS", src: "",
+    transcript: [
+      { sp: "Person 3", txt: "Also, ich fahre mit dem Auto, das finde ich am praktischsten. Da ist es immer schön warm und ich kann Radio hören. Ich kann fahren, wann ich will, und muss nicht ewig an einer Haltestelle warten. Aber natürlich stehe ich oft im Stau und die vielen roten Ampeln – das ist stressig." }
+    ]
+  },
+  "ub_2_6": {
+    id: "ub_2_6", source: "ÜB", code: "ÜB 2.6", title: "Wegbeschreibung: Kaufhaus Müller (ÜB 8c)",
+    dur: "TTS", src: "",
+    transcript: [
+      { sp: "Frager (○)", txt: "Entschuldigung, ich suche das Kaufhaus Müller." },
+      { sp: "Passantin (●)", txt: "Das ist ganz einfach. Gehen Sie hier durch den Park." },
+      { sp: "Frager (○)", txt: "Durch den Park und dann?" },
+      { sp: "Passantin (●)", txt: "Dann gehen Sie an der Post und am Supermarkt vorbei. Dann sehen Sie eine Kirche." },
+      { sp: "Frager (○)", txt: "Und wohin gehe ich, wenn ich an der Kirche bin?" },
+      { sp: "Passantin (●)", txt: "Dann sind Sie schon da. Gegenüber von der Kirche ist das Kaufhaus Müller." },
+      { sp: "Frager (○)", txt: "Vielen Dank." },
+      { sp: "Passantin (●)", txt: "Bitte." }
+    ]
+  },
+  "ub_2_7": {
+    id: "ub_2_7", source: "ÜB", code: "ÜB 2.7", title: "Wegbeschreibung zu Patrick (ÜB 8e)",
+    dur: "TTS", src: "",
+    transcript: [
+      { sp: "Luis (○)", txt: "Hallo Patrick, hier ist Luis. Du, kannst du mir schnell sagen, wie ich zu dir komme? Ich finde deine Adresse gerade nicht. Ich bin gerade aus der U-Bahn ausgestiegen." },
+      { sp: "Patrick (●)", txt: "Ja, klar. Du gehst an der U-Bahn durch das Kaufhaus. Wenn du aus dem Kaufhaus kommst, gehst du nach rechts. Dann gehst du an der Bäckerei vorbei. Du gehst bis zu der Kirche. Da gehst du nach links und dann ein Stück geradeaus. Dann kommt eine Bank. Gegenüber von der Bank wohne ich." },
+      { sp: "Luis (○)", txt: "Ah, super, dann bis gleich." }
+    ]
+  },
+  "ub_2_8": {
+    id: "ub_2_8", source: "ÜB", code: "ÜB 2.8", title: "Aussprache: Komposita 1–9 (ÜB 9a–b)",
+    dur: "TTS", src: "",
+    transcript: [
+      { sp: "1–9", txt: "1. Führerscheinprüfung · 2. Fahrkartenschalter · 3. Versicherungskarte · 4. Zugfahrkarte · 5. Bushaltestelle · 6. Bahnhofshalle · 7. Verkehrsproblem · 8. Kinderabteil · 9. Zugverspätung" }
+    ]
+  },
+  "ub_2_9": {
+    id: "ub_2_9", source: "ÜB", code: "ÜB 2.9", title: "Verkehrsmittel zu fünf Orten (ÜB 13)",
+    dur: "TTS", src: "",
+    transcript: [
+      { sp: "Frau (○)", txt: "Ich muss noch einkaufen. Kommst du mit?" },
+      { sp: "Mann (●)", txt: "Ja, klar. Fahren wir mit dem Auto? Dann müssen wir die Sachen nicht tragen." },
+      { sp: "Frau (○)", txt: "Ach nee, wir brauchen nicht viel, da können wir auch zu Fuß gehen." },
+      { sp: "Mann (●)", txt: "Na gut. Ein bisschen frische Luft ist auch schön." },
+      { sp: "Frau (○)", txt: "Frische Luft habe ich eigentlich jeden Tag genug. Für den Weg mit dem Fahrrad ins Büro brauche ich ja fast eine halbe Stunde. Aber dann habe ich auch gleich Sport gemacht. Und billiger als die Straßenbahn ist es auch." },
+      { sp: "Mann (●)", txt: "Deshalb musst du auch nicht ins Fitness-Studio gehen so wie ich. Blöd, dass das so weit weg ist und ich da nicht mit dem Rad hinkomme. Die U-Bahn fährt dort auch nicht. Die Busfahrt ist immer so langweilig und nach dem Training bin ich oft müde und schlafe fast ein." },
+      { sp: "Frau (○)", txt: "Sag mal, wenn wir am Sonntag an den See fahren, dann nehmen wir den Zug, oder? Das klappt doch auch immer gut, wenn wir in die Berge fahren. Dann stehen wir nicht wieder mit dem Auto im Stau." },
+      { sp: "Mann (●)", txt: "Ach, ich weiß nicht. Wenn wir in die Berge fahren, finde ich den Zug gut. Aber wenn wir an den See fahren, ist das nicht so praktisch. Da muss man vom Bahnhof so weit laufen. Komm, wir nehmen lieber das Auto." },
+      { sp: "Frau (○)", txt: "Na gut, aber du fährst!" },
+      { sp: "Mann (●)", txt: "Ja, klar, kein Problem." }
+    ]
+  }
+};
+
+const VIDEO_SCENES = [
+  {
+    id: "vid_17",
+    nr: 17,
+    title: "Unterwegs",
+    ref: "KB 14",
+    lines: [
+      { sp: "Bea", txt: "Sag mal, Luca, der Tierpark. Ist der nicht auch hier in der Nähe?" },
+      { sp: "Luca", txt: "Mhm, ja." },
+      { sp: "Bea", txt: "Da könnten wir doch auch mal hin, oder?" },
+      { sp: "Luca", txt: "Ja, können wir! Guck mal …" },
+      { sp: "Bea", txt: "Oh, ich kann nicht mehr. Ich will jetzt nicht mehr laufen." },
+      { sp: "Luca", txt: "Ich auch nicht. Ich bin jetzt wirklich müde. Schau mal! Die Räder! Die können wir uns doch leihen." },
+      { sp: "Bea", txt: "Ja, gute Idee." }
+    ]
+  },
+  {
+    id: "vid_18",
+    nr: 18,
+    title: "Die Leihräder",
+    ref: "KB 15",
+    lines: [
+      { sp: "Bea", txt: "Hast du die App dafür?" },
+      { sp: "Luca", txt: "Nein, aber warte, ich kann sie schnell herunterladen." },
+      { sp: "Bea", txt: "Weißt du, wie man das dann bezahlt?" },
+      { sp: "Luca", txt: "Warte ... Ja, man kann mit Kreditkarte bezahlen." },
+      { sp: "Bea", txt: "Okay, okay." },
+      { sp: "Luca", txt: "Weißt du, wie das jetzt funktioniert?" },
+      { sp: "Bea", txt: "Moment, also, wir können hier die Räder auswählen und dann bekommen wir eine PIN." },
+      { sp: "Luca", txt: "Ah, und die geben wir dann hier ein, oder?" },
+      { sp: "Bea", txt: "Ah, das ist ja super! Muss man die hier wieder abgeben?" },
+      { sp: "Luca", txt: "Nö, die kann man an jeder Station wieder abgeben." },
+      { sp: "Bea", txt: "Das ist ja super. Ja, dann los!" }
+    ]
+  },
+  {
+    id: "vid_19",
+    nr: 19,
+    title: "Der Weg zu Anna",
+    ref: "KB 16a–b",
+    lines: [
+      { sp: "Anna", txt: "Hey, hallo, wo seid ihr? Wollt ihr nicht hierher kommen? Hier ist es echt schön! Ah, wo das ist? Also, ihr fahrt immer geradeaus, dann an der Königinstraße links, dann am Café Ola vorbei, dann weiter geradeaus, dann an der Ohmstraße rechts, dann ein Stück durch den Park und dann seht ihr mich. Okay, bis gleich! Ciao!" },
+      { sp: "Anna", txt: "Wo bleiben die denn?" },
+      { sp: "Luca", txt: "Anna!" },
+      { sp: "Anna", txt: "Hey, wo wart ihr?" },
+      { sp: "Bea", txt: "Wir sind ewig gefahren. Du hast gesagt, wir müssen an der Königinstraße rechts fahren." },
+      { sp: "Anna", txt: "Nein, ich habe links gesagt." },
+      { sp: "Bea", txt: "Nein, du hast gesagt: Rechts und dann links." },
+      { sp: "Anna", txt: "Warum habt ihr nicht einfach noch mal angerufen?" },
+      { sp: "Luca", txt: "Also, Bea hat ihr Handy zu Hause liegen gelassen und mein Akku war leer." },
+      { sp: "Bea", txt: "Egal, jetzt sind wir ja hier." },
+      { sp: "Luca", txt: "Sag mal, wo gibt’s denn den Saft?" },
+      { sp: "Anna", txt: "Also, ihr müsst hier geradeaus und dann links." },
+      { sp: "Luca", txt: "Oder doch rechts?" }
+    ]
+  },
+  {
+    id: "vid_rc7",
+    nr: "R7 (Redemittelclip)",
+    title: "die eigene Meinung sagen",
+    ref: "KB 10c",
+    lines: [
+      { sp: "Max", txt: "Wir fahren doch nächste Woche nach Berlin. Sollen wir mit dem Auto fahren? Ich denke, das ist am billigsten." },
+      { sp: "Luca", txt: "Ja, stimmt, das ist am billigsten, aber ich fahre nicht so gerne mit dem Auto." },
+      { sp: "Bea", txt: "Ich finde Autofahren auch nicht gut, weil es schlecht für die Umwelt ist. Ich denke, dass es viel bessere Möglichkeiten gibt – Zugfahren zum Beispiel." },
+      { sp: "Max", txt: "Ich finde es gut, dass du an die Umwelt denkst, aber ich habe keine BahnCard. Für mich ist Zugfahren zu teuer." },
+      { sp: "Bea", txt: "Dann nehmen wir doch den Bus. Das ist günstig und praktisch." },
+      { sp: "Luca", txt: "Stimmt. Für mich ist das die beste Idee." },
+      { sp: "Max", txt: "Ja, dann machen wir das doch! Kommt, wir schauen gleich mal, wann …" }
+    ]
+  }
+];
+
+const GRAMMAR_CARDS = {
+  "g_indirekt_w": {
+    id: "g_indirekt_w",
+    title: "1. Indirekte Fragesätze: W-Fragen",
+    subtitle: "KB S. 82 & S. 89 — Redewiedergabe & Höflichkeit",
+    headers: ["Verwendung / Typ", "Direkte W-Frage", "Indirekte W-Frage (Verb am Ende!)"],
+    rows: [
+      ["Redewiedergabe", "„Warum fährt der Zug nicht weiter?“", "Der Mann fragt, warum der Zug nicht weiterfährt."],
+      ["Redewiedergabe (Pronomen)", "„Wohin kann ich den Koffer stellen?“", "Die Frau weiß nicht, wohin sie den Koffer stellen kann."],
+      ["Höflichkeit", "„Warum steht der Zug?“", "Könnten Sie mir sagen, warum der Zug steht?"]
+    ],
+    notes: [
+      "Das Fragewort (warum, wohin, wann, wo, wie, wie lange, wie viel) leitet den Nebensatz ein.",
+      "Das konjugierte Verb steht im indirekten Fragesatz am Satzende! Trennbare Verben stehen zusammen (weiterfährt).",
+      "Bei der Redewiedergabe oft Pronomen anpassen: ich → er/sie."
+    ]
+  },
+  "g_indirekt_ob": {
+    id: "g_indirekt_ob",
+    title: "2. Indirekte Fragesätze: Ja-/Nein-Fragen mit „ob“",
+    subtitle: "KB S. 83 & S. 89 — Fragen ohne Fragewort",
+    headers: ["Sprecher/in", "Direkte Ja-/Nein-Frage", "Indirekte Frage mit „ob“"],
+    rows: [
+      ["Simon", "„Braucht man für den E-Scooter einen Führerschein?“", "Simon fragt, ob man für den E-Scooter einen Führerschein braucht."],
+      ["Ahmad", "„Kann ich den Kundenservice immer telefonisch erreichen?“", "Ahmad möchte wissen, ob er den Kundenservice immer telefonisch erreichen kann."]
+    ],
+    notes: [
+      "Wenn eine direkte Frage kein W-Fragewort hat (Ja-/Nein-Frage), benutzt man im indirekten Fragesatz die Konjunktion „ob“.",
+      "Das konjugierte Verb steht am Satzende. Nach einem Hauptsatz mit Frage (z. B. „Können Sie mir sagen, ob …?“) steht am Ende ein Fragezeichen."
+    ]
+  },
+  "g_ort_prep": {
+    id: "g_ort_prep",
+    title: "3. Ortsangaben: Präpositionen (Wegbeschreibung)",
+    subtitle: "KB S. 84 & S. 89 · ÜB S. 90–91 — Dativ vs. Akkusativ",
+    headers: ["Präposition", "Kasus", "Beispielsatz"],
+    rows: [
+      ["an … vorbei", "+ Dativ", "Sie geht am (an dem) Kaufhaus / an der Bank vorbei."],
+      ["durch", "+ Akkusativ", "Dann geht sie durch den Park / durch das Kaufhaus."],
+      ["bis zu", "+ Dativ", "Geh bis zum (zu dem) Kaufhaus / bis zur (zu der) Kreuzung und dann links."],
+      ["gegenüber von", "+ Dativ", "Das Haus ist gegenüber vom (von dem) Park / gegenüber von der Kirche."]
+    ],
+    notes: [
+      "Nur „durch“ steht mit Akkusativ (durch den Park, durch die Stadt, durch das Zentrum).",
+      "„an … vorbei“, „bis zu“, „gegenüber von“ (sowie in, an, neben, hinter, auf bei „Wo?“ und aus bei „Woher?“) stehen mit Dativ!"
+    ]
+  }
+};
+
+const REDEMITTEL_CARDS = {
+  "r_info": {
+    id: "r_info",
+    title: "1. Informationen erfragen & Ungeduld ausdrücken (KB S. 82, 83, 89)",
+    groups: [
+      {
+        h: "Höflich fragen / Informationen erfragen",
+        list: [
+          "Könnten Sie / Könntest du mir sagen, …?",
+          "Können Sie / Kannst du mir sagen, …?",
+          "Entschuldigung, wissen Sie / weißt du, …?",
+          "Darf ich (Sie/dich) fragen, …?",
+          "Ich möchte gern wissen, …",
+          "Mich interessiert, …"
+        ]
+      },
+      {
+        h: "Gut gesagt: Sie sind ungeduldig (KB 4a)",
+        list: [
+          "Mensch, wann geht es weiter?",
+          "Ist das nervig!",
+          "Das dauert ja ewig!"
+        ]
+      }
+    ]
+  },
+  "r_weg": {
+    id: "r_weg",
+    title: "2. Eine Wegbeschreibung verstehen und geben (KB S. 84, 88)",
+    groups: [
+      {
+        h: "Richtung & Orte angeben",
+        list: [
+          "Gehen Sie / Geh aus dem Bahnhof raus und immer geradeaus.",
+          "Gehen Sie an der zweiten Straße links / rechts.",
+          "Fahren Sie / Geh am Kaufhaus / an der Post vorbei.",
+          "Gehen Sie durch den Park / durch das Kaufhaus.",
+          "Gehen Sie bis zum Park / bis zur Kreuzung / bis zur Kirche.",
+          "Gegenüber vom Park / Gegenüber von der Kirche ist das Haus."
+        ]
+      }
+    ]
+  },
+  "r_meinung": {
+    id: "r_meinung",
+    title: "3. Die eigene Meinung sagen (KB 10c, S. 85 & S. 89 · Clip R7)",
+    groups: [
+      {
+        h: "Allgemein",
+        list: [
+          "Ich bin der Meinung, dass …",
+          "Ich meine, dass …",
+          "Ich finde, dass …",
+          "Ich denke, …",
+          "Ich glaube, …"
+        ]
+      },
+      {
+        h: "Positiv",
+        list: [
+          "Ich bin für … / dafür, weil …",
+          "Ich finde … gut, weil …",
+          "… ist sehr interessant.",
+          "Ich denke, das ist richtig, weil …",
+          "Für mich ist … gut / praktisch / sinnvoll / …"
+        ]
+      },
+      {
+        h: "Negativ",
+        list: [
+          "Ich bin gegen … / dagegen, weil …",
+          "Ich finde … keine gute Idee, weil …",
+          "Ich glaube, … funktioniert nicht.",
+          "Ich finde nicht gut, wenn man …",
+          "Für mich ist … schlecht / unpraktisch / nicht sinnvoll / …"
+        ]
+      }
+    ]
+  },
+  "r_grafik": {
+    id: "r_grafik",
+    title: "4. Eine Grafik beschreiben (KB 12b, S. 86 & S. 89)",
+    groups: [
+      {
+        h: "Zahlen & Anteile vergleichen",
+        list: [
+          "… Prozent brauchen weniger/mehr als … Minuten zur Arbeit.",
+          "Die meisten / Nur wenige brauchen zwischen … und … Minuten zur Arbeit.",
+          "Die meisten / Nur wenige / … Prozent fahren mit … / benutzen … / gehen zu Fuß.",
+          "Über … Prozent / Nur … Prozent finden/denken …",
+          "Wenn der Weg zur Arbeit länger/weniger als … Minuten dauert, finden …"
+        ]
+      }
+    ]
+  }
+};
+
+function extraAudioHtml(trackId, ctxKey) {
+  const t = AUDIO_TRACKS[trackId];
+  if (!t) return "";
+  const esc = (s) => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  const transHtml = t.transcript.map(line =>
+    `<div class="t-line" data-speak-line="${esc(line.txt)}" title="Klicken zum Vorlesen"><span class="t-sp">${esc(line.sp || "Sprecher")}:</span><span>${esc(line.txt)}</span></div>`
+  ).join("");
+  return `<div class="audio-box" data-audio-box="${esc(ctxKey)}" data-track-id="${esc(trackId)}">
+    <div class="audio-row">
+      <button type="button" class="audio-play-btn" data-audio-action="toggle">▶ Play</button>
+      <button type="button" class="audio-mini-btn" data-audio-action="rew" title="5 Sekunden zurück">-5s</button>
+      <div class="audio-meta">${esc(t.code)} · ${esc(t.title)}</div>
+      <input type="range" class="audio-seek" min="0" max="100" value="0" step="0.5" aria-label="Audio-Position" />
+      <span class="audio-time">0:00 / --:--</span>
+      <button type="button" class="audio-mini-btn" data-audio-action="speed" data-rate="1">1.0×</button>
+      <button type="button" class="audio-mini-btn" data-audio-action="transcript">Transkript</button>
+    </div>
+    <div class="audio-fallback-note">MP3-Datei lokal nicht gefunden — Vorlesen über deutsche Sprachausgabe (Transkript) aktiv.</div>
+    <div class="transcript-panel hidden">${transHtml}</div>
+  </div>`;
+}
+
+// ============================================================================
+// MODULES & INTERACTIVE TASKS (KURSBUCH + ÜBUNGSBUCH UNIFIED)
+// ============================================================================
+
+const MOD1 = {
+  id: "mod1",
+  short: "1. Ganz schön mobil",
+  title: "Modul 1 · Ganz schön mobil: Einstieg & Verkehrsmittel (KB S. 80–81 · ÜB S. 86–87)",
+  sub: "Nachrichten & Fotos ordnen, Gespräche über Verkehrsmittel verstehen, Vor- und Nachteile nennen",
+  tasks: [
+    {
+      id: "kb_1a", source: "KB", badge: "KB 1a", title: "Was haben Tamara und Leon vor? Nachrichten ordnen",
+      instruction: "Lesen Sie die vier SMS-Nachrichten (A–D) und bringen Sie sie in die richtige Reihenfolge (1–4).",
+      type: "book-two-col",
+      options: ["A", "B", "C", "D"],
+      rightCol: [
+        { k: "A", txt: "Kein Problem! Bin pünktlich, versprochen! Bleibe bis 6 Uhr in der Firma. Fahre dann schnell nach Hause, essen und duschen." },
+        { k: "B", txt: "Morgen Abend Konzert in der Philharmonie? Kommst du mit? LG Tamara" },
+        { k: "C", txt: "Habe die Karten. Treffpunkt morgen 19:15 Uhr vor dem Konzertsaal. Bitte sei pünktlich! Bis dann." },
+        { k: "D", txt: "Ja, gerne! Kaufst du die Karten?" }
+      ],
+      items: [
+        { q: "1. Nachricht (Anfrage):", ans: "B" },
+        { q: "2. Nachricht (Zusage):", ans: "D" },
+        { q: "3. Nachricht (Treffpunkt):", ans: "C" },
+        { q: "4. Nachricht (Versprechen):", ans: "A" }
+      ],
+      solutionText: "KB 1a Reihenfolge: B1 · D2 · C3 · A4. Was haben sie vor? Tamara und Leon wollen morgen Abend in ein Konzert in der Philharmonie gehen."
+    },
+    {
+      id: "kb_1b", source: "KB", badge: "KB 1b", title: "Sehen Sie die Fotos an. Was ist das Problem?",
+      images: [
+        { src: "assets/kap7/kb_1_foto_a.jpg", caption: "Foto A", size: "sm" },
+        { src: "assets/kap7/kb_1_foto_b.jpg", caption: "Foto B", size: "sm" },
+        { src: "assets/kap7/kb_1_foto_c.jpg", caption: "Foto C", size: "sm" },
+        { src: "assets/kap7/kb_1_foto_d.jpg", caption: "Foto D", size: "sm" },
+        { src: "assets/kap7/kb_1_foto_e.jpg", caption: "Foto E", size: "sm" },
+        { src: "assets/kap7/kb_1_foto_f.jpg", caption: "Foto F", size: "sm" }
+      ],
+      instruction: "Betrachten Sie alle sechs Fotos (A–F) und beschreiben Sie kurz, was das Problem ist.",
+      type: "writing",
+      promptText: "Leon steht im Stau und kommt zu spät zum Konzert. Tamara ...",
+      solutionText: "KB 1b: Leon kommt zu spät (er steht mit dem Auto im Stau, sucht mit dem Navi einen anderen Weg und muss am Ende rennen), Tamara wartet am Gleis / vor dem Konzertsaal ungeduldig auf ihn."
+    },
+    {
+      id: "kb_1c", source: "KB", badge: "KB 1c · 🎧 2.1", title: "Szenen hören und den Fotos A–F zuordnen",
+      audioId: "kb_2_1",
+      images: [
+        { src: "assets/kap7/kb_1_foto_a.jpg", caption: "Foto A", size: "sm" },
+        { src: "assets/kap7/kb_1_foto_b.jpg", caption: "Foto B", size: "sm" },
+        { src: "assets/kap7/kb_1_foto_c.jpg", caption: "Foto C", size: "sm" },
+        { src: "assets/kap7/kb_1_foto_d.jpg", caption: "Foto D", size: "sm" },
+        { src: "assets/kap7/kb_1_foto_e.jpg", caption: "Foto E", size: "sm" },
+        { src: "assets/kap7/kb_1_foto_f.jpg", caption: "Foto F", size: "sm" }
+      ],
+      instruction: "Hören Sie die sechs kurzen Szenen (Track 2.1) und ordnen Sie jedem Foto (A–F) die passende Szenennummer (1–6) zu.",
+      type: "book-horizontal",
+      options: ["1", "2", "3", "4", "5", "6"],
+      items: [
+        { label: "Foto A (Leon im Stau, genervt)", ans: "5" },
+        { label: "Foto B (Tamara wartet auf U-Bahn)", ans: "1" },
+        { label: "Foto C (Leon bedient Navi im Auto)", ans: "2" },
+        { label: "Foto D (Tamara wartet am Konzertsaal)", ans: "4" },
+        { label: "Foto E (Tamara fährt in der Tram)", ans: "3" },
+        { label: "Foto F (Leon rennt durch die Tür)", ans: "6" }
+      ],
+      solutionText: "KB 1c: A 5 · B 1 · C 2 · D 4 · E 3 · F 6."
+    },
+    {
+      id: "kb_2", source: "KB", badge: "KB 2 · 🎧 2.2", title: "Tamara und Leon vor dem Konzert: Gespräch ordnen",
+      audioId: "kb_2_2",
+      instruction: "Ordnen Sie Tamaras Fragen/Aussagen (1–6) die passenden Antworten von Leon (A–F) zu und hören Sie Track 2.2 zur Kontrolle.",
+      type: "book-two-col",
+      options: ["A", "B", "C", "D", "E", "F"],
+      rightCol: [
+        { k: "A", txt: "Ich habe ja ein Navi. Das hat einen anderen Weg gefunden." },
+        { k: "B", txt: "Im Parkhaus. Und bei dir? Hat alles geklappt?" },
+        { k: "C", txt: "Ja, schon. Aber dann hab’ ich keinen Parkplatz gefunden." },
+        { k: "D", txt: "Ah, gut. Das nächste Mal fahre ich auch nicht mit dem Auto." },
+        { k: "E", txt: "Oh ja, du hast recht. Das Konzert beginnt gleich." },
+        { k: "F", txt: "Ja, total. Und am Isartor war auch noch ein Stau." }
+      ],
+      items: [
+        { q: "1. ○ Da bist du ja endlich! War so viel Verkehr?", ans: "F" },
+        { q: "2. ○ Und was hast du dann gemacht?", ans: "A" },
+        { q: "3. ○ Und, war der andere Weg schneller?", ans: "C" },
+        { q: "4. ○ Oh, und wo stehst du jetzt?", ans: "B" },
+        { q: "5. ○ Ja, keine Verspätung bei der U-Bahn. Und die Straßenbahn ist auch gleich gekommen.", ans: "D" },
+        { q: "6. ○ Komm, jetzt müssen wir uns wirklich beeilen.", ans: "E" }
+      ],
+      solutionText: "KB 2: 1 F · 2 A · 3 C · 4 B · 5 D · 6 E."
+    },
+    {
+      id: "kb_3", source: "KB", badge: "KB 3", title: "Welche Verkehrsmittel benutzen Sie? Vor- und Nachteile",
+      stimulusHtml: `<div class="note-box">
+        <strong>Redemittel &amp; Wortschatz:</strong> mit dem Auto / dem Bus / der Straßenbahn / der U-Bahn / der S-Bahn / dem Fahrrad fahren | den Bus / die Straßenbahn / die U-Bahn / die S-Bahn nehmen | zu Fuß gehen | umsteigen | im Stau / an der Ampel stehen | Verspätung haben | (lange) warten | den Anschluss verpassen | billig/teuer sein | flexibel sein | tanken | eine Fahrkarte kaufen | voll sein | alle Plätze besetzt sein | keinen Führerschein brauchen | praktisch sein | eine App nutzen
+      </div>`,
+      instruction: "Schreiben Sie, welche Verkehrsmittel Sie im Alltag nutzen und was Sie als Vorteile und Nachteile empfinden.",
+      type: "writing",
+      promptText: "Ich fahre meistens mit dem Bus / der U-Bahn. Das ist praktisch, aber ich muss ...",
+      solutionText: "KB 3 Beispiel: Ich fahre meistens mit dem Fahrrad, weil das schnell und billig ist und man keinen Parkplatz suchen muss. Wenn es regnet, nehme ich die U-Bahn. Die ist pünktlich, aber morgens sind oft alle Plätze besetzt."
+    },
+    {
+      id: "ub_1", source: "ÜB", badge: "ÜB 1", title: "Was ist das Problem? Sätze den Bildern A–F zuordnen",
+      images: [
+        { src: "assets/kap7/ub_1_A.jpg", caption: "Bild A", size: "sm" },
+        { src: "assets/kap7/ub_1_B.jpg", caption: "Bild B", size: "sm" },
+        { src: "assets/kap7/ub_1_C.jpg", caption: "Bild C", size: "sm" },
+        { src: "assets/kap7/ub_1_D.jpg", caption: "Bild D", size: "sm" },
+        { src: "assets/kap7/ub_1_E.jpg", caption: "Bild E", size: "sm" },
+        { src: "assets/kap7/ub_1_F.jpg", caption: "Bild F", size: "sm" }
+      ],
+      instruction: "Sehen Sie die sechs Zeichnungen A–F an und ordnen Sie jedem Bild den passenden Satz (1–6) zu.",
+      type: "book-two-col",
+      options: ["1", "2", "3", "4", "5", "6"],
+      rightCol: [
+        { k: "1", txt: "Der Motor macht Probleme." },
+        { k: "2", txt: "Lukas muss an der Ampel halten." },
+        { k: "3", txt: "Lukas findet keinen Parkplatz." },
+        { k: "4", txt: "Lukas hat eine Panne. Der Reifen ist kaputt." },
+        { k: "5", txt: "Auf der Straße ist eine Baustelle." },
+        { k: "6", txt: "Lukas steht im Stau." }
+      ],
+      items: [
+        { q: "Bild A", ans: "6" },
+        { q: "Bild B", ans: "3" },
+        { q: "Bild C", ans: "1" },
+        { q: "Bild D", ans: "4" },
+        { q: "Bild E", ans: "5" },
+        { q: "Bild F", ans: "2" }
+      ],
+      solutionText: "ÜB 1: A6 · B3 · C1 · D4 · E5 · F2."
+    },
+    {
+      id: "ub_2", source: "ÜB", badge: "ÜB 2 · 🎧 2.1–2", title: "Hören Sie die Gespräche: Warum kommen Maria und Tom zu spät?",
+      audioId: "ub_2_1", audioId2: "ub_2_2",
+      instruction: "Hören Sie Track ÜB 2.1 und 2.2 und wählen Sie jeweils die richtige Antwort (a, b oder c).",
+      type: "choice",
+      items: [
+        {
+          q: "1. Maria kommt zu spät, weil …",
+          opts: ["a der Bus zu voll war.", "b der Bus Verspätung hatte.", "c in der Stadt Stau war."],
+          ans: "b der Bus Verspätung hatte."
+        },
+        {
+          q: "2. Tom ist unpünktlich, weil …",
+          opts: ["a er keinen Parkplatz gefunden hat.", "b das Navi nicht funktioniert hat.", "c so viel Verkehr war."],
+          ans: "c so viel Verkehr war."
+        }
+      ],
+      solutionText: "ÜB 2: 1 b (der Bus hatte über 10 Minuten Verspätung) · 2 c (überall Stau, Busse, Lkws und Millionen Autos – viel Verkehr)."
+    },
+    {
+      id: "ub_3a", source: "ÜB", badge: "ÜB 3a · 🎧 2.3–5", title: "Verkehrsmittel, Vorteile und Nachteile notieren",
+      audioId: "ub_2_3", audioId2: "ub_2_4",
+      stimulusHtml: extraAudioHtml("ub_2_5", "task_ub_3a_3"),
+      instruction: "Hören Sie die drei Personen (ÜB 2.3–2.5) und tragen Sie jeweils das Verkehrsmittel, die Vorteile und die Nachteile ein.",
+      type: "cloze",
+      items: [
+        { pre: "Person 1 · Verkehrsmittel:", ans: "S-Bahn", alt: ["die S-Bahn"] },
+        { pre: "Person 1 · Vorteile:", ans: "praktisch, kein Stau", alt: ["praktisch, nie im Stau", "praktisch"] },
+        { pre: "Person 1 · Nachteile:", ans: "teuer, oft kein Sitzplatz", alt: ["Fahrkarten teuer, kein Sitzplatz", "teuer, stehen müssen"] },
+        { pre: "Person 2 · Verkehrsmittel:", ans: "Fahrrad", alt: ["das Fahrrad"] },
+        { pre: "Person 2 · Vorteile:", ans: "schnell, kostet nichts", alt: ["geht schnell, kostenlos"] },
+        { pre: "Person 2 · Nachteile:", ans: "nicht schön bei Regen und Schnee, gefährlich", alt: ["Regen, Schnee, gefährlich", "bei Regen/Schnee nicht schön, gefährlich"] },
+        { pre: "Person 3 · Verkehrsmittel:", ans: "Auto", alt: ["das Auto"] },
+        { pre: "Person 3 · Vorteile:", ans: "praktisch, warm, kann Radio hören", alt: ["praktisch, warm, Radio hören, flexibel"] },
+        { pre: "Person 3 · Nachteile:", ans: "Stau, warten an roten Ampeln", alt: ["Stau, rote Ampeln", "Stau, viele rote Ampeln"] }
+      ],
+      solutionText: "ÜB 3a:\n• Person 1: S-Bahn · Vorteile: praktisch, kein Stau · Nachteile: teuer, oft kein Sitzplatz\n• Person 2: Fahrrad · Vorteile: schnell, kostet nichts · Nachteile: nicht schön bei Regen und Schnee, gefährlich\n• Person 3: Auto · Vorteile: praktisch, warm, kann Radio hören · Nachteile: Stau, warten an roten Ampeln"
+    },
+    {
+      id: "ub_3b", source: "ÜB", badge: "ÜB 3b", title: "Was passt? Zuordnen und Beispielsatz schreiben",
+      sideImg: { src: "assets/kap7/ub_3b_rad.jpg", caption: "ÜB 3b · Mit dem Fahrrad unterwegs" },
+      exampleLine: "1. eine Fahrkarte → D kaufen (Ich kaufe immer eine Fahrkarte für den ganzen Monat.)",
+      instruction: "Ordnen Sie den Ausdrücken 2–6 das passende Verb (A–F) zu.",
+      type: "book-two-col",
+      options: ["A", "B", "C", "D", "E", "F"],
+      rightCol: [
+        { k: "A", txt: "stehen" },
+        { k: "B", txt: "nehmen" },
+        { k: "C", txt: "gehen" },
+        { k: "D", txt: "kaufen" },
+        { k: "E", txt: "kommen" },
+        { k: "F", txt: "verpassen" }
+      ],
+      items: [
+        { q: "2. zu Fuß", ans: "C" },
+        { q: "3. den Anschluss", ans: "F" },
+        { q: "4. das Fahrrad", ans: "B" },
+        { q: "5. zu spät", ans: "E" },
+        { q: "6. im Stau", ans: "A" }
+      ],
+      solutionText: "ÜB 3b: 1 D · 2 C (zu Fuß gehen) · 3 F (den Anschluss verpassen) · 4 B (das Fahrrad nehmen) · 5 E (zu spät kommen) · 6 A (im Stau stehen)."
+    },
+    {
+      id: "ub_3c", source: "ÜB", badge: "ÜB 3c", title: "Wortschatz-Training: Auto, Zug/U-Bahn oder Flugzeug?",
+      instruction: "Ordnen Sie alle 21 Ausdrücke den passenden Verkehrsmitteln zu (einige Wörter passen zu mehreren Verkehrsmitteln).",
+      type: "choice",
+      items: [
+        { q: "1. der Abflug", opts: ["das Auto", "der Zug / die U-Bahn", "das Flugzeug"], ans: "das Flugzeug" },
+        { q: "2. die Garage", opts: ["das Auto", "der Zug / die U-Bahn", "das Flugzeug"], ans: "das Auto" },
+        { q: "3. der Pkw", opts: ["das Auto", "der Zug / die U-Bahn", "das Flugzeug"], ans: "das Auto" },
+        { q: "4. die Versicherung", opts: ["das Auto", "der Zug / die U-Bahn", "das Flugzeug"], ans: "das Auto" },
+        { q: "5. abfliegen", opts: ["das Auto", "der Zug / die U-Bahn", "das Flugzeug"], ans: "das Flugzeug" },
+        { q: "6. vorwärts/rückwärts fahren", opts: ["Auto & Zug/U-Bahn", "nur Auto", "alle drei"], ans: "Auto & Zug/U-Bahn" },
+        { q: "7. bremsen", opts: ["nur Auto", "Auto & Zug/U-Bahn", "alle drei (Auto, Zug/U-Bahn, Flugzeug)"], ans: "alle drei (Auto, Zug/U-Bahn, Flugzeug)" },
+        { q: "8. landen", opts: ["das Auto", "der Zug / die U-Bahn", "das Flugzeug"], ans: "das Flugzeug" },
+        { q: "9. parken", opts: ["nur Auto", "Auto & Flugzeug", "Zug/U-Bahn & Flugzeug"], ans: "Auto & Flugzeug" },
+        { q: "10. das Benzin", opts: ["das Auto", "der Zug / die U-Bahn", "das Flugzeug"], ans: "das Auto" },
+        { q: "11. der Diesel", opts: ["das Auto", "der Zug / die U-Bahn", "das Flugzeug"], ans: "das Auto" },
+        { q: "12. die Monatskarte", opts: ["das Auto", "der Zug / die U-Bahn", "das Flugzeug"], ans: "der Zug / die U-Bahn" },
+        { q: "13. das Kennzeichen", opts: ["das Auto", "der Zug / die U-Bahn", "das Flugzeug"], ans: "das Auto" },
+        { q: "14. einen Flug buchen", opts: ["das Auto", "der Zug / die U-Bahn", "das Flugzeug"], ans: "das Flugzeug" },
+        { q: "15. die Tankstelle", opts: ["das Auto", "der Zug / die U-Bahn", "das Flugzeug"], ans: "das Auto" },
+        { q: "16. der Flughafen", opts: ["das Auto", "der Zug / die U-Bahn", "das Flugzeug"], ans: "das Flugzeug" },
+        { q: "17. die Haltestelle", opts: ["das Auto", "der Zug / die U-Bahn", "das Flugzeug"], ans: "der Zug / die U-Bahn" },
+        { q: "18. umsteigen", opts: ["Auto & Zug/U-Bahn", "Zug/U-Bahn & Flugzeug", "nur Zug/U-Bahn"], ans: "Zug/U-Bahn & Flugzeug" },
+        { q: "19. das Ticket", opts: ["Zug/U-Bahn & Flugzeug", "nur Zug/U-Bahn", "alle drei"], ans: "Zug/U-Bahn & Flugzeug" },
+        { q: "20. der TÜV", opts: ["das Auto", "der Zug / die U-Bahn", "das Flugzeug"], ans: "das Auto" },
+        { q: "21. das Kraftfahrzeug (Kfz)", opts: ["das Auto", "der Zug / die U-Bahn", "das Flugzeug"], ans: "das Auto" }
+      ],
+      solutionText: "ÜB 3c Offizielle Lösung:\n• das Auto: die Garage, der Pkw, die Versicherung, vorwärts/rückwärts fahren, bremsen, parken, das Benzin, der Diesel, das Kennzeichen, die Tankstelle, der TÜV, das Kraftfahrzeug (Kfz)\n• der Zug / die U-Bahn: vorwärts/rückwärts fahren, bremsen, die Monatskarte, die Haltestelle, umsteigen, das Ticket\n• das Flugzeug: der Abflug, abfliegen, bremsen, landen, parken, einen Flug buchen, der Flughafen, umsteigen, das Ticket"
+    }
+  ]
+};
+
+const MOD2 = {
+  id: "mod2",
+  short: "2. Unterwegs & Flexibel",
+  title: "Modul 2 · Unterwegs, Flexi & Indirekte Fragesätze (KB S. 82–83 · ÜB S. 87–89)",
+  sub: "Informationen höflich erfragen, indirekte Fragesätze mit W-Fragen und „ob“ sicher bilden",
+  tasks: [
+    {
+      id: "kb_4a", source: "KB", badge: "KB 4a · 🎧 2.3", title: "Im Zug: Wo sind die Personen? Was machen sie? (+ Gut gesagt)",
+      audioId: "kb_2_3",
+      images: [{ src: "assets/kap7/kb_4a_zug.jpg", caption: "KB 4a · Ungeduldige Fahrgäste im Zug", size: "lg" }],
+      stimulusHtml: `<div class="note-box"><strong>Gut gesagt: Sie sind ungeduldig (KB 2.3):</strong> Mensch, wann geht es weiter? · Ist das nervig! · Das dauert ja ewig!</div>`,
+      instruction: "Betrachten Sie das Bild und hören Sie Track 2.3. Beschreiben Sie, wo die Personen sind und was sie machen/fragen.",
+      type: "writing",
+      promptText: "Die Personen sitzen im Zug. Der Zug steht schon lange. Ein Mann fragt, warum ...",
+      solutionText: "KB 4a: Die Personen sind im Zug. Der Zug steht schon eine halbe Stunde. Alle sind ungeduldig/genervt und stellen verschiedene Fragen (Warum fährt der Zug nicht weiter? Wann kommt der Zug in Berlin an? Wo ist hier das Kinderabteil? Wann sind wir bei Mama? Warum ist es hier so warm? Wohin kann ich den Koffer stellen?)."
+    },
+    {
+      id: "kb_4b", source: "KB", badge: "KB 4b", title: "Was sagt die Frau am Handy? Indirekte W-Fragesätze ergänzen",
+      grammarId: "g_indirekt_w",
+      sideImg: { src: "assets/kap7/kb_4b_frau.jpg", caption: "KB 4b · Die Frau am Handy" },
+      exampleLine: "1. Eine Frau weiß nicht, wohin sie den Koffer stellen kann.",
+      instruction: "Ergänzen Sie die Sätze 2–5 mit den indirekten W-Fragen aus dem Bild in KB 4a (Verb am Satzende!).",
+      type: "cloze",
+      items: [
+        { pre: "2. Ein Mann mit zwei Kindern fragt,", ans: "wo hier das Kinderabteil ist.", alt: ["wo hier das Kinderabteil ist", "wo das Kinderabteil ist."] },
+        { pre: "3. Das Kind fragt seinen Vater,", ans: "wann sie bei Mama sind.", alt: ["wann sie bei Mama sind"] },
+        { pre: "4. Ein Mann fragt ärgerlich,", ans: "warum es hier so warm ist.", alt: ["warum es hier so warm ist"] },
+        { pre: "5. Eine andere Frau will wissen,", ans: "wann der Zug in Berlin ankommt.", alt: ["wann der Zug in Berlin ankommt"] }
+      ],
+      solutionText: "KB 4b:\n2. … wo hier das Kinderabteil ist.\n3. … wann sie bei Mama sind.\n4. … warum es hier so warm ist.\n5. … wann der Zug in Berlin ankommt."
+    },
+    {
+      id: "kb_5a", source: "KB", badge: "KB 5a", title: "Was wollen die Leute wissen? Höfliche indirekte Fragesätze",
+      grammarId: "g_indirekt_w", redemittelId: "r_info",
+      sideImg: { src: "assets/kap7/kb_5a_schaffnerin.jpg", caption: "KB 5a · Schaffnerin im Zug" },
+      exampleLine: "Warum steht der Zug? → Könnten Sie mir sagen, warum der Zug steht?",
+      stimulusHtml: `<div class="note-box"><strong>Redemittel:</strong> Könnten Sie mir sagen, …? · Entschuldigung, wissen Sie, …? · Darf ich fragen, …?</div>`,
+      instruction: "Formulieren Sie alle fünf Fragen höflich als indirekte Fragesätze.",
+      type: "cloze",
+      items: [
+        { pre: "1. Wo kann ich Getränke kaufen? → Könnten Sie mir sagen,", ans: "wo ich Getränke kaufen kann?", alt: ["wo ich Getränke kaufen kann", "wo man Getränke kaufen kann?"] },
+        { pre: "2. Wo finde ich das Bordbistro? → Darf ich fragen,", ans: "wo ich das Bordbistro finde?", alt: ["wo ich das Bordbistro finde"] },
+        { pre: "3. Wann ist der Zug in Hannover? → Könnten Sie mir sagen,", ans: "wann der Zug in Hannover ist?", alt: ["wann der Zug in Hannover ist"] },
+        { pre: "4. Wo ist die Toilette? → Entschuldigung, wissen Sie,", ans: "wo die Toilette ist?", alt: ["wo die Toilette ist"] },
+        { pre: "5. Wo gibt es Platz für einen Kinderwagen? → Darf ich fragen,", ans: "wo es Platz für einen Kinderwagen gibt?", alt: ["wo es Platz für einen Kinderwagen gibt"] }
+      ],
+      solutionText: "KB 5a (Beispiel-Einleitungen):\n1. Könnten Sie mir sagen, wo ich Getränke kaufen kann?\n2. Darf ich fragen, wo ich das Bordbistro finde?\n3. Könnten Sie mir sagen, wann der Zug in Hannover ist?\n4. Entschuldigung, wissen Sie, wo die Toilette ist?\n5. Darf ich fragen, wo es Platz für einen Kinderwagen gibt?"
+    },
+    {
+      id: "kb_5b", source: "KB", badge: "KB 5b", title: "Auf Reisen: Eigene höfliche Fragen & Antworten formulieren",
+      redemittelId: "r_info",
+      instruction: "Schreiben Sie drei eigene W-Fragen für eine Reise und formulieren Sie dazu jeweils eine höfliche indirekte Frage mit Antwort.",
+      type: "writing",
+      promptText: "1. Könnten Sie mir sagen, wo der Bahnhof ist? — Das weiß ich leider nicht.\n2. Entschuldigung, wissen Sie, ...",
+      solutionText: "KB 5b Beispiel:\n1. Könnten Sie mir sagen, wann der nächste Zug nach Köln abfährt? — Um 14:25 Uhr von Gleis 4.\n2. Entschuldigung, wissen Sie, wo hier die Information ist? — Gehen Sie geradeaus und dann links.\n3. Darf ich Sie fragen, wie lange die Fahrt dauert? — Ungefähr zwei Stunden."
+    },
+    {
+      id: "kb_6a", source: "KB", badge: "KB 6a", title: "Werbung „Mit Flexi durch die Stadt“: Ablauf ordnen",
+      images: [{ src: "assets/kap7/kb_6a_flexi.jpg", caption: "KB 6a · Werbung: Mit Flexi durch die Stadt", size: "md" }],
+      stimulusHtml: `<div class="note-box">
+        <strong>MIT FLEXI DURCH DIE STADT:</strong> Müssen Sie schnell von A nach B? Wollen Sie flexibel sein? Ab sofort können Sie Autos, Fahrräder und E-Scooter mit unserer Flexi-App leihen! Das ist ganz einfach: Sie laden die App auf Ihr Handy herunter und registrieren sich. Mit der App suchen Sie ein Fahrzeug in Ihrer Nähe. Sie können wählen, was Sie suchen: Auto, Fahrrad oder E-Scooter. Wenn Sie ein Fahrzeug gefunden haben, bekommen Sie eine PIN. Diese geben Sie in den Bordcomputer ein. Und dann geht’s los!
+      </div>`,
+      instruction: "Lesen Sie die Werbung. In welcher Reihenfolge (1–6) funktionieren die Schritte A–F?",
+      type: "book-horizontal",
+      options: ["1", "2", "3", "4", "5", "6"],
+      items: [
+        { label: "A Man gibt die PIN ein.", ans: "5" },
+        { label: "B Man fährt los.", ans: "6" },
+        { label: "C Man registriert sich.", ans: "2" },
+        { label: "D Man lädt die App herunter.", ans: "1" },
+        { label: "E Man sucht ein Fahrzeug.", ans: "3" },
+        { label: "F Man bekommt eine PIN.", ans: "4" }
+      ],
+      solutionText: "KB 6a: A 5 · B 6 · C 2 · D 1 · E 3 · F 4 (1 D → 2 C → 3 E → 4 F → 5 A → 6 B)."
+    },
+    {
+      id: "kb_6b", source: "KB", badge: "KB 6b", title: "Wie finden Sie das Konzept? Eigene Erfahrungen",
+      instruction: "Schreiben Sie Ihre Meinung zum Sharing-Konzept „Flexi“: Haben Sie schon einmal ein Fahrzeug geliehen? Gibt es so etwas in Ihrer Stadt?",
+      type: "writing",
+      promptText: "Ich finde das Konzept sehr praktisch, weil ... In meiner Stadt gibt es ...",
+      solutionText: "KB 6b Beispiel: Ich finde das Konzept sehr gut, weil man flexibel ist und kein eigenes Auto braucht. Ich habe schon oft ein Leihfahrrad über eine App gemietet; in meiner Stadt gibt es viele E-Scooter und Leihräder."
+    },
+    {
+      id: "kb_6c", source: "KB", badge: "KB 6c", title: "Forum zu Flexi: Direkte oder indirekte Fragesätze erkennen",
+      grammarId: "g_indirekt_ob",
+      stimulusHtml: `<div class="note-box">
+        <strong>Simon:</strong> Ich habe drei Fragen: Braucht man für den E-Scooter einen Führerschein? Muss man auf dem E-Scooter einen Helm tragen? Ist eine Kaution nötig?<br>
+        <strong>Ahmad:</strong> Ich hatte öfter Probleme. Kann ich den Kundenservice immer telefonisch erreichen?<br>
+        <strong>Bine:</strong> Ich habe kein Auto, aber manchmal brauche ich eins. Ich möchte gern wissen, ob ich das Auto überall abstellen kann. Gibt es vielleicht einen bestimmten Parkplatz?<br>
+        <strong>Jan:</strong> Hey Leute, eine Frage: Kann man mit Kreditkarte zahlen?<br>
+        <strong>Paulina:</strong> Ich habe am Wochenende Besuch und wir möchten Fahrräder leihen. Muss man 18 Jahre alt sein, wenn man etwas leihen möchte?<br>
+        <strong>Antoni:</strong> Ist man bei der Fahrt versichert? Und mich interessiert, ob man ein Fahrzeug reservieren kann.
+      </div>`,
+      instruction: "Bestimmen Sie für jeden Fragesatz aus dem Forum: Ist es ein direkter Fragesatz oder ein indirekter Fragesatz (mit „ob“)?",
+      type: "book-matrix",
+      rowQuestions: true,
+      colLabels: ["Direkter Fragesatz", "Indirekter Fragesatz (ob)"],
+      rows: [
+        { label: "1. Braucht man für den E-Scooter einen Führerschein?", ans: "Direkter Fragesatz" },
+        { label: "2. Muss man auf dem E-Scooter einen Helm tragen?", ans: "Direkter Fragesatz" },
+        { label: "3. Ist eine Kaution nötig?", ans: "Direkter Fragesatz" },
+        { label: "4. Kann ich den Kundenservice immer telefonisch erreichen?", ans: "Direkter Fragesatz" },
+        { label: "5. Ich möchte gern wissen, ob ich das Auto überall abstellen kann.", ans: "Indirekter Fragesatz (ob)" },
+        { label: "6. Gibt es vielleicht einen bestimmten Parkplatz?", ans: "Direkter Fragesatz" },
+        { label: "7. Kann man mit Kreditkarte zahlen?", ans: "Direkter Fragesatz" },
+        { label: "8. Muss man 18 Jahre alt sein, wenn man etwas leihen möchte?", ans: "Direkter Fragesatz" },
+        { label: "9. Ist man bei der Fahrt versichert?", ans: "Direkter Fragesatz" },
+        { label: "10. Und mich interessiert, ob man ein Fahrzeug reservieren kann.", ans: "Indirekter Fragesatz (ob)" }
+      ],
+      solutionText: "KB 6c: Indirekte Fragesätze gibt es nur zwei (Nr. 5 bei Bine und Nr. 10 bei Antoni, beide mit „ob“ und Verb am Ende). Alle anderen 8 Fragen sind direkte Ja-/Nein-Fragesätze (Verb auf Position 1)."
+    },
+    {
+      id: "kb_6d", source: "KB", badge: "KB 6d", title: "Direkte Fragen aus 6c in indirekte Fragesätze mit „ob“ umformen",
+      grammarId: "g_indirekt_ob",
+      exampleLine: "Simon fragt, ob man für den E-Scooter einen Führerschein braucht.",
+      instruction: "Bilden Sie aus allen acht direkten Fragen in 6c indirekte Fragesätze mit „ob“ (achten Sie auch auf Pronomen!).",
+      type: "cloze",
+      items: [
+        { pre: "1. Simon möchte wissen,", ans: "ob man auf dem E-Scooter einen Helm tragen muss.", alt: ["ob man auf dem E-Scooter einen Helm tragen muss"] },
+        { pre: "2. Und Simon fragt,", ans: "ob eine Kaution nötig ist.", alt: ["ob eine Kaution nötig ist"] },
+        { pre: "3. Ahmad interessiert,", ans: "ob er den Kundenservice immer telefonisch erreichen kann.", alt: ["ob er den Kundenservice immer telefonisch erreichen kann"] },
+        { pre: "4. Bine fragt,", ans: "ob es vielleicht einen bestimmten Parkplatz gibt.", alt: ["ob es vielleicht einen bestimmten Parkplatz gibt", "ob es einen bestimmten Parkplatz gibt."] },
+        { pre: "5. Jan möchte wissen,", ans: "ob man mit Kreditkarte zahlen kann.", alt: ["ob man mit Kreditkarte zahlen kann"] },
+        { pre: "6. Paulina interessiert,", ans: "ob man 18 Jahre alt sein muss, wenn man etwas leihen möchte.", alt: ["ob man 18 Jahre alt sein muss, wenn man etwas leihen möchte"] },
+        { pre: "7. Antoni fragt,", ans: "ob man bei der Fahrt versichert ist.", alt: ["ob man bei der Fahrt versichert ist"] }
+      ],
+      solutionText: "KB 6d:\n• Simon fragt, ob man für den E-Scooter einen Führerschein braucht. / Er möchte auch wissen, ob man auf dem E-Scooter einen Helm tragen muss. / Und er fragt, ob eine Kaution nötig ist.\n• Ahmad interessiert, ob er den Kundenservice immer telefonisch erreichen kann.\n• Bine fragt, ob es vielleicht einen bestimmten Parkplatz gibt.\n• Jan möchte wissen, ob man mit Kreditkarte zahlen kann.\n• Paulina interessiert, ob man 18 Jahre alt sein muss, wenn man etwas leihen möchte.\n• Antoni fragt, ob man bei der Fahrt versichert ist."
+    },
+    {
+      id: "kb_7", source: "KB", badge: "KB 7", title: "Indirekte Fragesätze formulieren & beantworten",
+      grammarId: "g_indirekt_ob", redemittelId: "r_info",
+      stimulusHtml: `<div class="note-box">
+        <strong>Ideen:</strong> schon mal mit einem E-Scooter gefahren sein | oft mit dem Fahrrad fahren | mit dem Auto zum Sprachkurs fahren | den Führerschein haben | oft zu Fuß gehen | wann den Führerschein gemacht haben | auf dem Fahrrad einen Helm tragen | wo Fahrräder leihen können
+      </div>`,
+      instruction: "Bilden Sie mindestens vier indirekte Fragesätze (mit „ob“ oder W-Fragewort) zu den Themen und notieren Sie Antworten.",
+      type: "writing",
+      promptText: "1. Ich möchte gern wissen, ob du schon mal mit einem E-Scooter gefahren bist. — Ja, einmal.\n2. Mich interessiert, wann ...",
+      solutionText: "KB 7 Beispiele:\n1. Ich möchte gern wissen, ob du schon mal mit einem E-Scooter gefahren bist.\n2. Mich interessiert, ob du auf dem Fahrrad einen Helm trägst.\n3. Kannst du mir sagen, wann du den Führerschein gemacht hast?\n4. Darf ich fragen, wo man hier Fahrräder leihen kann?"
+    },
+    {
+      id: "ub_4a", source: "ÜB", badge: "ÜB 4a", title: "Fragewörter in den fünf Dialogen ergänzen",
+      sideImg: { src: "assets/kap7/ub_4a_bahnhof.jpg", caption: "ÜB 4a · Fragen am Bahnsteig" },
+      wordBank: ["Wohin", "Wann", "Wie lange", "Wo", "Wie"],
+      instruction: "Ergänzen Sie das passende Fragewort (Wohin, Wann, Wie lange, Wo, Wie) in den Fragen 1–5.",
+      type: "book-flow",
+      flowParts: [
+        "1. ○ ", { num: "(1)", blank: 0 }, " fährt der Zug? — ● Nach Prag. Unser Zug nach Wien fährt auf Gleis 5.\n\n",
+        "2. ○ ", { num: "(2)", blank: 1 }, " fährt der Zug ab? — ● Um 16:34 Uhr.\n\n",
+        "3. ○ ", { num: "(3)", blank: 2 }, " dauert die Fahrt? — ● Drei Stunden.\n\n",
+        "4. ○ ", { num: "(4)", blank: 3 }, " kann man Getränke kaufen? — ● Dort ist ein Geschäft.\n\n",
+        "5. ○ ", { num: "(5)", blank: 4 }, " ist das Wetter in Wien? — ● Gut. Die Sonne scheint."
+      ],
+      items: [
+        { ans: "Wohin" }, { ans: "Wann" }, { ans: "Wie lange" }, { ans: "Wo" }, { ans: "Wie" }
+      ],
+      solutionText: "ÜB 4a: 1. Wohin · 2. Wann · 3. Wie lange · 4. Wo · 5. Wie."
+    },
+    {
+      id: "ub_4b", source: "ÜB", badge: "ÜB 4b", title: "Indirekte Fragesätze mit den Fragen aus 4a schreiben",
+      grammarId: "g_indirekt_w",
+      instruction: "Formen Sie alle fünf Fragen aus ÜB 4a in indirekte Fragesätze um (Verb am Satzende).",
+      type: "cloze",
+      items: [
+        { pre: "1. Der Mann weiß nicht,", ans: "wohin der Zug fährt.", alt: ["wohin der Zug fährt"] },
+        { pre: "2. Er fragt,", ans: "wann der Zug abfährt.", alt: ["wann der Zug abfährt"] },
+        { pre: "3. Er möchte wissen,", ans: "wie lange die Fahrt dauert.", alt: ["wie lange die Fahrt dauert"] },
+        { pre: "4. Er fragt auch,", ans: "wo man Getränke kaufen kann.", alt: ["wo man Getränke kaufen kann"] },
+        { pre: "5. Er will wissen,", ans: "wie das Wetter in Wien ist.", alt: ["wie das Wetter in Wien ist"] }
+      ],
+      solutionText: "ÜB 4b: 1. … wohin der Zug fährt. · 2. … wann der Zug abfährt. · 3. … wie lange die Fahrt dauert. · 4. … wo man Getränke kaufen kann. · 5. … wie das Wetter in Wien ist."
+    },
+    {
+      id: "ub_4c", source: "ÜB", badge: "ÜB 4c", title: "Drei Situationen: Pro Foto eine W-Frage notieren",
+      images: [
+        { src: "assets/kap7/ub_4c_1.jpg", caption: "Situation 1 · Am Schalter", size: "sm" },
+        { src: "assets/kap7/ub_4c_2.jpg", caption: "Situation 2 · Vater und Kind", size: "sm" },
+        { src: "assets/kap7/ub_4c_3.jpg", caption: "Situation 3 · Im Zug", size: "sm" }
+      ],
+      instruction: "Sehen Sie die drei Fotos (1–3) an. Was wollen die Leute wissen? Notieren Sie pro Situation eine passende W-Frage.",
+      type: "writing",
+      promptText: "Situation 1: Wann fährt der nächste Zug nach Köln?\nSituation 2: ...\nSituation 3: ...",
+      solutionText: "ÜB 4c Beispiele:\n• Situation 1: Wann fährt der nächste Zug nach Köln?\n• Situation 2: Wie lange müssen wir noch warten?\n• Situation 3: Wie lange dauert die Fahrt? / Wo ist mein Platz?"
+    },
+    {
+      id: "ub_4d", source: "ÜB", badge: "ÜB 4d", title: "Aus den Fragen in 4c indirekte Fragesätze formulieren",
+      grammarId: "g_indirekt_w",
+      instruction: "Schreiben Sie zu Ihren drei W-Fragen aus 4c indirekte Fragesätze.",
+      type: "writing",
+      promptText: "1. Die Frau möchte wissen, wann der nächste Zug nach Köln fährt.\n2. Das Kind fragt, ...\n3. Die Frau möchte wissen, ...",
+      solutionText: "ÜB 4d Beispiele:\n1. Die Frau fragt, wann der nächste Zug nach Köln fährt.\n2. Das Kind möchte wissen, wie lange sie noch warten müssen.\n3. Die Frau möchte wissen, wie lange die Fahrt dauert."
+    },
+    {
+      id: "ub_5a", source: "ÜB", badge: "ÜB 5a", title: "Höfliche Fragen aus Wortvorgaben schreiben",
+      grammarId: "g_indirekt_w", redemittelId: "r_info",
+      instruction: "Bringen Sie die Wörter in die richtige Nebensatz-Reihenfolge (Verb am Satzende!).",
+      type: "cloze",
+      items: [
+        { pre: "1. Könnten Sie mir sagen, (wo / kaufen / man / kann / Fahrkarten)", post: "?", ans: "wo man Fahrkarten kaufen kann" },
+        { pre: "2. Entschuldigung, wissen Sie, (ankommen / wann / der Zug aus Hamburg)", post: "?", ans: "wann der Zug aus Hamburg ankommt" },
+        { pre: "3. Darf ich Sie fragen, (wie lange / fahren / nach München / wir)", post: "?", ans: "wie lange wir nach München fahren" },
+        { pre: "4. Können Sie mir sagen, (eine Fahrkarte nach Köln / kosten / wie viel)", post: "?", ans: "wie viel eine Fahrkarte nach Köln kostet" },
+        { pre: "5. Wissen Sie vielleicht, (können / einen Kaffee / ich / kaufen / wo)", post: "?", ans: "wo ich einen Kaffee kaufen kann" },
+        { pre: "6. Könnten Sie mir sagen, (eine Platzreservierung / wie viel / kosten)", post: "?", ans: "wie viel eine Platzreservierung kostet" }
+      ],
+      solutionText: "ÜB 5a:\n1. … wo man Fahrkarten kaufen kann?\n2. … wann der Zug aus Hamburg ankommt?\n3. … wie lange wir nach München fahren?\n4. … wie viel eine Fahrkarte nach Köln kostet?\n5. … wo ich einen Kaffee kaufen kann?\n6. … wie viel eine Platzreservierung kostet?"
+    },
+    {
+      id: "ub_5b", source: "ÜB", badge: "ÜB 5b", title: "Direkte Fragen höflicher formulieren und beantworten",
+      redemittelId: "r_info",
+      sideImg: { src: "assets/kap7/ub_5b_kurs.jpg", caption: "ÜB 5b · Höfliche Fragen im Kurs üben" },
+      stimulusHtml: `<div class="note-box">
+        <strong>Fragen:</strong> Wie spät ist es? | Wo ist die nächste Bushaltestelle? | Wo kann man Getränke kaufen? | Wie viel kostet eine Fahrkarte? | Wo kann ich Fahrkarten für die U-Bahn kaufen? | Wann schließen die Geschäfte? | Wie lange dauert die Fahrt bis zum Bahnhof? | Wo gibt es einen Parkplatz?
+      </div>`,
+      instruction: "Wählen Sie mindestens vier Fragen aus dem Kasten, formulieren Sie sie höflicher (Darf ich fragen, …? / Weißt du, …? / Könntest du mir sagen, …?) und notieren Sie Antworten.",
+      type: "writing",
+      promptText: "1. Könnten Sie mir sagen, wie spät es ist? — Es ist halb drei.\n2. Weißt du, ...",
+      solutionText: "ÜB 5b Beispiele: Könntest du mir sagen, wo die nächste Bushaltestelle ist? · Darf ich fragen, wie viel eine Fahrkarte kostet? · Weißt du, wann die Geschäfte schließen? · Könnten Sie mir sagen, wie lange die Fahrt bis zum Bahnhof dauert?"
+    },
+    {
+      id: "ub_6a", source: "ÜB", badge: "ÜB 6a", title: "Indirekte Ja-/Nein-Fragen mit „ob“ ergänzen",
+      grammarId: "g_indirekt_ob",
+      wordBank: [
+        "Gibt es bei Flexi auch Motorräder?",
+        "Braucht man für E-Scooter einen Führerschein?",
+        "Holt man die Autos an einem bestimmten Ort ab?",
+        "Dürfen Kinder mit E-Scootern fahren?"
+      ],
+      instruction: "Ordnen Sie den vier Antworten die passende indirekte Frage mit „ob“ zu (Verb am Ende!).",
+      type: "cloze",
+      items: [
+        { pre: "1. ○ Weißt du,", post: "? — ● Ich habe gelesen, dass man keinen Führerschein braucht.", ans: "ob man für E-Scooter einen Führerschein braucht", alt: ["ob man für den E-Scooter einen Führerschein braucht"] },
+        { pre: "2. ○ Ich möchte gern wissen,", post: ". — ● Das ist nicht erlaubt. Man muss mindestens 14 Jahre alt sein.", ans: "ob Kinder mit E-Scootern fahren dürfen" },
+        { pre: "3. ○ Mich interessiert,", post: ". — ● Nein, du siehst auf der Flexi-App, wo das nächste freie Auto steht, und das nimmst du dann.", ans: "ob man die Autos an einem bestimmten Ort abholt" },
+        { pre: "4. ○ Kannst du mir sagen,", post: "? — ● Motorräder? Das weiß ich nicht. Schau mal auf die Webseite.", ans: "ob es bei Flexi auch Motorräder gibt" }
+      ],
+      solutionText: "ÜB 6a: 1. ob man für E-Scooter einen Führerschein braucht · 2. ob Kinder mit E-Scootern fahren dürfen · 3. ob man die Autos an einem bestimmten Ort abholt · 4. ob es bei Flexi auch Motorräder gibt."
+    },
+    {
+      id: "ub_6b", source: "ÜB", badge: "ÜB 6b", title: "Viele Fragen: Wortstellung in indirekten Fragesätzen korrigieren",
+      grammarId: "g_indirekt_ob",
+      sideImg: { src: "assets/kap7/ub_6b_escooter.jpg", caption: "ÜB 6b · E-Scooter in der Stadt" },
+      exampleLine: "1. Können Sie mir sagen, ob stehen die Leihräder an allen Haltestellen? → ob die Leihräder an allen Haltestellen stehen?",
+      instruction: "Korrigieren Sie den Nebensatz nach „ob“ in den Sätzen 2–5 (konjugiertes Verb ganz ans Ende!).",
+      type: "cloze",
+      items: [
+        { pre: "2. Wissen Sie, (ob kann man die E-Roller auch bar bezahlen?)", ans: "ob man die E-Roller auch bar bezahlen kann?", alt: ["ob man die E-Roller auch bar bezahlen kann"] },
+        { pre: "3. Darf ich Sie fragen, (haben ob schon mal ein Auto mit der Flexi-App Sie geliehen?)", ans: "ob Sie schon mal ein Auto mit der Flexi-App geliehen haben?", alt: ["ob Sie schon mal ein Auto mit der Flexi-App geliehen haben"] },
+        { pre: "4. Können Sie mir sagen, (ob gratis ist die Flexi-App?)", ans: "ob die Flexi-App gratis ist?", alt: ["ob die Flexi-App gratis ist"] },
+        { pre: "5. Entschuldigung, weißt du, (ob man muss vor oder nach dem Leihen bezahlen?)", ans: "ob man vor oder nach dem Leihen bezahlen muss?", alt: ["ob man vor oder nach dem Leihen bezahlen muss"] }
+      ],
+      solutionText: "ÜB 6b:\n2. … ob man die E-Roller auch bar bezahlen kann?\n3. … ob Sie schon mal ein Auto mit der Flexi-App geliehen haben?\n4. … ob die Flexi-App gratis ist?\n5. … ob man vor oder nach dem Leihen bezahlen muss?"
+    },
+    {
+      id: "ub_7", source: "ÜB", badge: "ÜB 7", title: "Gespräch ergänzen: ob, wo, wie lange oder wie viel?",
+      grammarId: "g_indirekt_ob",
+      wordBank: ["ob", "wie lange", "wo", "wie viel"],
+      instruction: "Ergänzen Sie im Gespräch die passenden Einleitewörter (ein Wort kommt zweimal vor).",
+      type: "book-flow",
+      flowParts: [
+        "○ Fährst du am Wochenende mit nach Bonn?\n",
+        "● Ich weiß noch nicht, ", { num: "(1)", blank: 0 }, " ich Zeit habe. Habt ihr schon entschieden, ", { num: "(2)", blank: 1 }, " ihr mit dem Auto oder mit dem Zug fahrt?\n",
+        "○ Ja, wir fahren mit einem Leih-Auto.\n",
+        "● Und hast du schon recherchiert, ", { num: "(3)", blank: 2 }, " die Fahrt nach Bonn dauert?\n",
+        "○ Ja, fast fünf Stunden.\n",
+        "● Und wisst ihr, ", { num: "(4)", blank: 3 }, " ihr schlafen wollt?\n",
+        "○ Ja, ich kenne ein günstiges Hotel.\n",
+        "● Weißt du, ", { num: "(5)", blank: 4 }, " eine Nacht dort kostet?\n",
+        "○ 50 Euro pro Person."
+      ],
+      items: [
+        { ans: "ob" }, { ans: "ob" }, { ans: "wie lange" }, { ans: "wo" }, { ans: "wie viel" }
+      ],
+      solutionText: "ÜB 7: 1. ob · 2. ob · 3. wie lange · 4. wo · 5. wie viel."
+    }
+  ]
+};
+
+const MOD3 = {
+  id: "mod3",
+  short: "3. Wegbeschreibung & Phonetik",
+  title: "Modul 3 · So findest du zu mir & Aussprache (KB S. 84 · ÜB S. 90–92)",
+  sub: "Wegbeschreibungen verstehen und geben, Präpositionen mit Dativ/Akkusativ, Wortgrenzen in Komposita",
+  tasks: [
+    {
+      id: "kb_8a", source: "KB", badge: "KB 8a", title: "SMS von Jana lesen und in einem Satz zusammenfassen",
+      stimulusHtml: `<div class="note-box">
+        <strong>SMS von Jana:</strong> Hi Meike, ich habe am Dienstag einen Termin in München. Ich komme schon am Montagmittag an. Bist du da? Können wir uns treffen? Ich kann im Hotel schlafen oder ich übernachte bei dir. Was dir lieber ist … 😊 Hoffentlich klappt’s! Bis bald!
+      </div>`,
+      instruction: "Lesen Sie die SMS von Jana und fassen Sie ihren Inhalt in einem kurzen Satz zusammen.",
+      type: "writing",
+      promptText: "Jana kommt am ...",
+      solutionText: "KB 8a: Jana kommt am Montag nach München und möchte Meike treffen (und fragt, ob sie bei ihr übernachten kann)."
+    },
+    {
+      id: "kb_8b", source: "KB", badge: "KB 8b · 🎧 2.4", title: "Gespräch hören: Wann und wo treffen sich Jana und Meike?",
+      audioId: "kb_2_4",
+      instruction: "Hören Sie das Gespräch zwischen Jana und Meike (Track 2.4) und notieren Sie Uhrzeit und Treffpunkt.",
+      type: "cloze",
+      items: [
+        { pre: "1. Wann treffen sie sich?", ans: "um ungefähr halb zwei", alt: ["um halb zwei", "halb zwei", "am Montag um halb zwei", "13:30 Uhr"] },
+        { pre: "2. Wo treffen sie sich?", ans: "bei Meike zu Hause", alt: ["bei Meike", "bei Jana zu Hause", "in Meikes Wohnung", "zu Hause"] }
+      ],
+      solutionText: "KB 8b: Sie treffen sich am Montag um ungefähr halb zwei bei Meike zu Hause (im offiziellen Lösungsschlüssel steht „bei Jana zu Hause“, gemeint ist Meikes Wohnung in München)."
+    },
+    {
+      id: "kb_8c", source: "KB", badge: "KB 8c · 🎧 2.4", title: "Welche Wegbeschreibung ist richtig? (A, B oder C)",
+      audioId: "kb_2_4",
+      instruction: "Hören Sie Track 2.4 noch einmal und wählen Sie die exakt richtige Wegbeschreibung.",
+      type: "choice",
+      items: [
+        {
+          q: "Welche Wegbeschreibung gibt Meike am Telefon?",
+          opts: [
+            "A: Geh über die Kreuzung und dann durch das Kaufhaus gegenüber vom Bahnhof. Danach gehst du die erste Straße links am Park vorbei. Dann bist du schon bei Hausnummer 12.",
+            "B: Geh am Kaufhaus vorbei und dann an der zweiten Straße rechts bis zum Park. Geh links in die Straße und immer geradeaus. Dann bist du schon da. Hausnummer 12 ist rechts.",
+            "C: Geh am Kaufhaus vorbei und dann die zweite Straße links bis zum Park. Jetzt nur noch geradeaus durch den Park, dann bist du schon da. Hausnummer 12 ist gegenüber vom Park."
+          ],
+          ans: "C: Geh am Kaufhaus vorbei und dann die zweite Straße links bis zum Park. Jetzt nur noch geradeaus durch den Park, dann bist du schon da. Hausnummer 12 ist gegenüber vom Park."
+        }
+      ],
+      solutionText: "KB 8c: Richtig ist C."
+    },
+    {
+      id: "kb_8d", source: "KB", badge: "KB 8d", title: "Grammatik entdecken: Präpositionen mit Dativ oder Akkusativ",
+      grammarId: "g_ort_prep",
+      instruction: "Prüfen Sie die Nomen in 8c (am Kaufhaus vorbei, bis zum Park, durch den Park, gegenüber vom Park) und ordnen Sie jeder Präposition den richtigen Kasus zu.",
+      type: "book-matrix",
+      rowQuestions: true,
+      colLabels: ["Dativ", "Akkusativ"],
+      rows: [
+        { label: "1. an … vorbei (am Kaufhaus vorbei)", ans: "Dativ" },
+        { label: "2. durch (durch den Park)", ans: "Akkusativ" },
+        { label: "3. bis zu (bis zum Park)", ans: "Dativ" },
+        { label: "4. gegenüber von (gegenüber vom Park)", ans: "Dativ" }
+      ],
+      solutionText: "KB 8d: an … vorbei + Dativ · durch + Akkusativ · bis zu + Dativ · gegenüber von + Dativ."
+    },
+    {
+      id: "kb_8e", source: "KB", badge: "KB 8e", title: "Wo wohnt Meike? Den Weg auf dem Stadtplan verfolgen",
+      images: [{ src: "assets/kap7/kb_8e_stadtplan.jpg", caption: "KB 8e · Stadtplan mit Bahnhof, Kaufhaus, Park & Häusern", size: "lg" }],
+      instruction: "Verfolgen Sie Meikes Wegbeschreibung aus 8c auf dem Stadtplan und beantworten Sie die Kontrollfragen.",
+      type: "cloze",
+      items: [
+        { pre: "1. Startpunkt ist der", ans: "Bahnhof", alt: ["Bahnhof."] },
+        { pre: "2. Am Kaufhaus vorbei, dann an der zweiten Straße nach", ans: "links", alt: ["links abbiegen"] },
+        { pre: "3. Man geht geradeaus durch den", ans: "Park", alt: ["Park."] },
+        { pre: "4. Meikes Straße und Hausnummer 12 liegen am Ende", post: "vom Park.", ans: "gegenüber", alt: ["gegenüber vom Park"] }
+      ],
+      solutionText: "KB 8e: Start am Bahnhof → rechts Richtung Kaufhaus, am Kaufhaus vorbei → an der 2. Straße links bis zum Park → geradeaus durch den Park → am oberen/rechten Ende gegenüber vom Park liegt Meikes Haus (Nr. 12)."
+    },
+    {
+      id: "kb_8f", source: "KB", badge: "KB 8f", title: "Eine neue Wegbeschreibung zum Stadtplan schreiben",
+      redemittelId: "r_weg",
+      images: [{ src: "assets/kap7/kb_8e_stadtplan.jpg", caption: "Stadtplan für Ihre eigene Wegbeschreibung", size: "md" }],
+      instruction: "Wählen Sie einen Startpunkt und ein Ziel auf dem Plan in 8e (z. B. von der Schule zum Fluss oder vom Bahnhof zur Kirche) und schreiben Sie eine Wegbeschreibung.",
+      type: "writing",
+      promptText: "Start: Schule → Ziel: Supermarkt.\nGeh aus der Schule raus und ...",
+      solutionText: "KB 8f Beispiel (Start: Bahnhof → Ziel: Schule): Geh aus dem Bahnhof raus, an der Post vorbei und an der ersten Straße links. Dann gehst du an der Kirche vorbei bis zur nächsten Kreuzung. Dort gehst du links und siehst schon die Schule."
+    },
+    {
+      id: "kb_9a", source: "KB", badge: "KB 9a · 🎧 2.5", title: "Aussprache: Wortgrenzen in zusammengesetzten Wörtern markieren",
+      audioId: "kb_2_5",
+      exampleLine: "1. Park|haus",
+      instruction: "Trennen Sie die Wortteile in 2–8 mit einem Senkrechtstrich „|“ (oder Bindestrich „-“) und hören Sie Track 2.5 zur Kontrolle.",
+      type: "cloze",
+      items: [
+        { pre: "2. Kundenservice →", ans: "Kunden|service", alt: ["Kunden-service", "Kunden service"] },
+        { pre: "3. Führerschein →", ans: "Führer|schein", alt: ["Führer-schein", "Führer schein"] },
+        { pre: "4. Verkehrsmittel →", ans: "Verkehrs|mittel", alt: ["Verkehrs-mittel", "Verkehrs mittel"] },
+        { pre: "5. Wohnungsschlüssel →", ans: "Wohnungs|schlüssel", alt: ["Wohnungs-schlüssel", "Wohnungs schlüssel"] },
+        { pre: "6. Stadtbesichtigung →", ans: "Stadt|besichtigung", alt: ["Stadt-besichtigung", "Stadt besichtigung"] },
+        { pre: "7. Platzreservierung →", ans: "Platz|reservierung", alt: ["Platz-reservierung", "Platz reservierung"] },
+        { pre: "8. Wegbeschreibung →", ans: "Weg|beschreibung", alt: ["Weg-beschreibung", "Weg beschreibung"] }
+      ],
+      solutionText: "KB 9a: 1. Park|haus · 2. Kunden|service · 3. Führer|schein · 4. Verkehrs|mittel · 5. Wohnungs|schlüssel · 6. Stadt|besichtigung · 7. Platz|reservierung · 8. Weg|beschreibung."
+    },
+    {
+      id: "kb_9b", source: "KB", badge: "KB 9b · 🎧 2.5", title: "Vier Wörter aus 9a langsam und dann schnell sprechen",
+      audioId: "kb_2_5",
+      instruction: "Wählen Sie vier Wörter aus 9a, sprechen Sie sie erst deutlich mit kleiner Pause an der Wortgrenze und danach flüssig im normalen Tempo. Notieren Sie Ihre vier Wörter.",
+      type: "writing",
+      promptText: "Meine 4 Übungswörter: Wohnungs|schlüssel, Platz|reservierung, ...",
+      solutionText: "KB 9b Hinweis: Achten Sie darauf, das Fugen-s (Verkehrs|mittel, Wohnungs|schlüssel) sauber zum ersten Wortteil zu sprechen."
+    },
+    {
+      id: "ub_8a", source: "ÜB", badge: "ÜB 8a", title: "Präpositionen der Wegbeschreibung ergänzen",
+      grammarId: "g_ort_prep",
+      images: [
+        { src: "assets/kap7/ub_8a_1.jpg", caption: "1. Kreuzung", size: "sm" },
+        { src: "assets/kap7/ub_8a_2.jpg", caption: "2. Café & Bäckerei", size: "sm" },
+        { src: "assets/kap7/ub_8a_3.jpg", caption: "3. Aus dem Kaufhaus", size: "sm" },
+        { src: "assets/kap7/ub_8a_4.jpg", caption: "4. Wilhelmstraße", size: "sm" },
+        { src: "assets/kap7/ub_8a_5.jpg", caption: "5. Rathausplatz", size: "sm" },
+        { src: "assets/kap7/ub_8a_6.jpg", caption: "6. Supermarkt & Post", size: "sm" }
+      ],
+      stimulusHtml: `<div class="note-box">
+        <strong>Tipp — Wegbeschreibung (Wo? / Woher? + Dativ):</strong><br>
+        <em>Wo?</em> <strong>in + Dativ</strong> (In der Ludwigstraße …) · <strong>an + Dativ</strong> (An der Ampel …) · <strong>neben + Dativ</strong> (Neben dem Kaufhaus …) · <strong>hinter + Dativ</strong> (Hinter der Schule …) · <strong>auf + Dativ</strong> (Auf dem Marktplatz …)<br>
+        <em>Woher?</em> <strong>aus + Dativ</strong> (Wenn Sie aus dem Park kommen …)
+      </div>`,
+      wordBank: ["An", "Neben", "aus", "In", "Auf", "Hinter"],
+      instruction: "Betrachten Sie die sechs Bilder und ergänzen Sie die passende Präposition (An, Neben, aus, In, Auf, Hinter).",
+      type: "book-flow",
+      flowParts: [
+        "1. ", { num: "(1)", blank: 0 }, " der Kreuzung gehen Sie nach rechts.\n",
+        "2. ", { num: "(2)", blank: 1 }, " dem Café ist eine Bäckerei. Gehen Sie dort rechts.\n",
+        "3. Wenn Sie ", { num: "(3)", blank: 2 }, " dem Kaufhaus kommen, müssen Sie nach links gehen.\n",
+        "4. ", { num: "(4)", blank: 3 }, " der Wilhelmstraße ist ein Supermarkt.\n",
+        "5. ", { num: "(5)", blank: 4 }, " dem Rathausplatz ist ein kleines Café.\n",
+        "6. ", { num: "(6)", blank: 5 }, " dem Supermarkt ist die Post."
+      ],
+      items: [
+        { ans: "An" }, { ans: "Neben" }, { ans: "aus" }, { ans: "In" }, { ans: "Auf" }, { ans: "Hinter" }
+      ],
+      solutionText: "ÜB 8a: 1. An · 2. Neben · 3. aus · 4. In · 5. Auf · 6. Hinter."
+    },
+    {
+      id: "ub_8b", source: "ÜB", badge: "ÜB 8b", title: "durch, an … vorbei, bis zur oder gegenüber vom?",
+      grammarId: "g_ort_prep",
+      images: [
+        { src: "assets/kap7/ub_8b_1.jpg", caption: "1. Bank", size: "sm" },
+        { src: "assets/kap7/ub_8b_2.jpg", caption: "2. Kreuzung", size: "sm" },
+        { src: "assets/kap7/ub_8b_3.jpg", caption: "3. Park", size: "sm" },
+        { src: "assets/kap7/ub_8b_4.jpg", caption: "4. Café / Supermarkt", size: "sm" }
+      ],
+      wordBank: ["durch", "an ... vorbei", "bis zur", "gegenüber vom"],
+      instruction: "Ergänzen Sie die passenden Ortspräpositionen in den Sätzen 1–4.",
+      type: "book-flow",
+      flowParts: [
+        "1. Geh ", { num: "(1a)", blank: 0 }, " der Bank ", { num: "(1b)", blank: 1 }, ".\n",
+        "2. Geh dann ", { num: "(2)", blank: 2 }, " Kreuzung und dort links. Da beginnt der Park.\n",
+        "3. Geh ", { num: "(3)", blank: 3 }, " den Park. Dann siehst du einen Supermarkt.\n",
+        "4. Und ", { num: "(4)", blank: 4 }, " Supermarkt ist das Café."
+      ],
+      items: [
+        { ans: "an" }, { ans: "vorbei" }, { ans: "bis zur" }, { ans: "durch" }, { ans: "gegenüber vom" }
+      ],
+      solutionText: "ÜB 8b: 1. an … vorbei · 2. bis zur · 3. durch · 4. gegenüber vom."
+    },
+    {
+      id: "ub_8c", source: "ÜB", badge: "ÜB 8c · 🎧 2.6", title: "Gespräch ordnen: Wo ist das Kaufhaus Müller?",
+      audioId: "ub_2_6", redemittelId: "r_weg",
+      sideImg: { src: "assets/kap7/ub_8c_weg.jpg", caption: "ÜB 8c · Nach dem Weg fragen" },
+      instruction: "Bringen Sie alle Sätze des Gesprächs in die richtige Reihenfolge (2–8; Satz 1 ist vorgegeben) und hören Sie ÜB 2.6 zur Kontrolle.",
+      type: "book-order-dialog",
+      colsData: [
+        {
+          heading: "Gespräch am Park (1–8)",
+          lines: [
+            { itemIdx: 0, sp: "○", txt: "Dann gehen Sie an der Post und am Supermarkt vorbei. Dann sehen Sie eine Kirche.", ans: "4" },
+            { itemIdx: 1, sp: "○", txt: "Bitte.", ans: "8" },
+            { itemIdx: 2, sp: "●", txt: "Und wohin gehe ich, wenn ich an der Kirche bin?", ans: "5" },
+            { itemIdx: 3, sp: "●", txt: "Vielen Dank.", ans: "7" },
+            { itemIdx: 4, sp: "○", txt: "Das ist ganz einfach. Gehen Sie hier durch den Park.", ans: "2" },
+            { fixedNum: "1", sp: "●", txt: "Entschuldigung, ich suche das Kaufhaus Müller." },
+            { itemIdx: 5, sp: "●", txt: "Durch den Park und dann?", ans: "3" },
+            { itemIdx: 6, sp: "○", txt: "Dann sind Sie schon da. Gegenüber von der Kirche ist das Kaufhaus Müller.", ans: "6" }
+          ]
+        }
+      ],
+      items: [
+        { ans: "4" }, { ans: "8" }, { ans: "5" }, { ans: "7" }, { ans: "2" }, { ans: "3" }, { ans: "6" }
+      ],
+      solutionText: "ÜB 8c Reihenfolge: 1. Entschuldigung … → 2. Das ist ganz einfach. Gehen Sie hier durch den Park. → 3. Durch den Park und dann? → 4. Dann gehen Sie an der Post … → 5. Und wohin gehe ich … → 6. Dann sind Sie schon da. … → 7. Vielen Dank. → 8. Bitte."
+    },
+    {
+      id: "ub_8d", source: "ÜB", badge: "ÜB 8d", title: "Akkusativ oder Dativ? Richtigen Artikel wählen",
+      grammarId: "g_ort_prep",
+      instruction: "Wählen Sie in den Sätzen 1–4 jeweils den richtigen Artikel (Dativ oder Akkusativ).",
+      type: "book-inline-choice",
+      dialogueLines: [
+        { sp: "1.", parts: ["○ Entschuldigung, ich suche die Post. — ● Die Post? Die ist hinter ", { pick: 0, opts: ["den", "dem"] }, " Bahnhof. Du kannst durch ", { pick: 1, opts: ["den", "dem"] }, " Bahnhof gehen."] },
+        { sp: "2.", parts: ["○ Können Sie mir sagen, wo hier ein Parkhaus ist? — ● Fahren Sie bis zu ", { pick: 2, opts: ["die", "der"] }, " Kreuzung dort und dann sehen Sie links schon das Parkhaus."] },
+        { sp: "3.", parts: ["○ Wissen Sie, wo die nächste Bushaltestelle ist? — ● Sehen Sie die Kirche dort? Gegenüber von ", { pick: 3, opts: ["die", "der"] }, " Kirche ist eine Bushaltestelle."] },
+        { sp: "4.", parts: ["○ Entschuldigung, wissen Sie, wo das Café Koala ist? — ● Ja, gehen Sie an ", { pick: 4, opts: ["die", "den"] }, " Geschäften vorbei. Dann sehen Sie links das Café."] }
+      ],
+      items: [
+        { ans: "dem" }, { ans: "den" }, { ans: "der" }, { ans: "der" }, { ans: "den" }
+      ],
+      solutionText: "ÜB 8d: 1. hinter dem Bahnhof (Dativ), durch den Bahnhof (Akkusativ) · 2. bis zu der Kreuzung (Dativ) · 3. gegenüber von der Kirche (Dativ) · 4. an den Geschäften vorbei (Dativ Plural)."
+    },
+    {
+      id: "ub_8e", source: "ÜB", badge: "ÜB 8e · 🎧 2.7", title: "Wegbeschreibung zu Patrick hören & auf dem Plan verfolgen",
+      audioId: "ub_2_7",
+      images: [{ src: "assets/kap7/ub_8e_plan.jpg", caption: "ÜB 8e · Stadtplan mit U-Bahn, Kaufhaus, Bäckerei, Kirche, Bank & Haus", size: "lg" }],
+      instruction: "Hören Sie die Wegbeschreibung von Patrick (Track ÜB 2.7) und verfolgen Sie den Weg auf dem Plan bis zu Patricks Haus.",
+      type: "cloze",
+      items: [
+        { pre: "1. Luis steigt aus der U-Bahn aus und geht durch das", ans: "Kaufhaus", alt: ["Kaufhaus."] },
+        { pre: "2. Danach geht er nach rechts und an der", post: "vorbei.", ans: "Bäckerei", alt: ["Bäckerei vorbei"] },
+        { pre: "3. Er geht bis zu der", post: "und dort nach links.", ans: "Kirche", alt: ["Kirche."] },
+        { pre: "4. Dann kommt links eine Bank. Gegenüber von der Bank wohnt Patrick im", ans: "Haus", alt: ["Haus oben links", "Haus."] }
+      ],
+      solutionText: "ÜB 8e: U-Bahn → durch das Kaufhaus → rechts an der Bäckerei vorbei → bis zur Kirche → links und geradeaus → vorbei an der Bank → gegenüber der oberen Bank ist das „HAUS“ (Patricks Wohnung)."
+    },
+    {
+      id: "ub_8f", source: "ÜB", badge: "ÜB 8f", title: "Den Weg von der U-Bahn zur Sprachschule beschreiben",
+      redemittelId: "r_weg",
+      images: [{ src: "assets/kap7/ub_8e_plan.jpg", caption: "ÜB 8f · Plan für den Weg zur Sprachschule", size: "md" }],
+      stimulusHtml: `<div class="note-box"><strong>Nachricht:</strong> Hey, ich bin ab Montag auch in der Sprachschule. Kannst du mir schnell schreiben, wie ich von der U-Bahn dorthin komme? Danke!</div>`,
+      instruction: "Beschreiben Sie anhand des Plans in 8e den Weg von der U-Bahn (U) zur Sprachschule.",
+      type: "writing",
+      promptText: "Hallo! Wenn du aus der U-Bahn kommst, gehst du ...",
+      solutionText: "ÜB 8f Beispiel: Hallo! Wenn du aus der U-Bahn kommst, gehst du geradeaus durch das Kaufhaus und dann rechts, an der Bäckerei vorbei, bis zur Kirche. An der Kirche gehst du nach rechts und am Kino vorbei. Direkt nach dem Kino ist die Sprachschule."
+    },
+    {
+      id: "ub_9a", source: "ÜB", badge: "ÜB 9a · 🎧 2.8", title: "Aussprache: Wortgrenzen in Komposita markieren",
+      audioId: "ub_2_8",
+      stimulusHtml: `<div class="note-box">
+        <strong>Merke (Fugen-s):</strong> Bei manchen Komposita steht zwischen den beiden Wortteilen ein <strong>s</strong>: <em>Versicherung + Karte → Versicherungskarte</em>. Wenn man das Wort trennt, gehört das <strong>s</strong> zum ersten Wortteil: <em>Versicherungs-karte</em>.
+      </div>`,
+      instruction: "Markieren Sie die Wortgrenzen mit „|“ (oder „-“) und hören Sie Track ÜB 2.8 zur Kontrolle.",
+      type: "cloze",
+      items: [
+        { pre: "1. Führerscheinprüfung →", ans: "Führerschein|prüfung", alt: ["Führer|schein|prüfung", "Führerschein-prüfung", "Führer-schein-prüfung"] },
+        { pre: "2. Fahrkartenschalter →", ans: "Fahrkarten|schalter", alt: ["Fahr|karten|schalter", "Fahrkarten-schalter"] },
+        { pre: "3. Versicherungskarte →", ans: "Versicherungs|karte", alt: ["Versicherungs-karte"] },
+        { pre: "4. Zugfahrkarte →", ans: "Zug|fahrkarte", alt: ["Zug|fahr|karte", "Zug-fahrkarte"] },
+        { pre: "5. Bushaltestelle →", ans: "Bus|haltestelle", alt: ["Bus|halte|stelle", "Bus-haltestelle"] },
+        { pre: "6. Bahnhofshalle →", ans: "Bahnhofs|halle", alt: ["Bahn|hofs|halle", "Bahnhofs-halle"] },
+        { pre: "7. Verkehrsproblem →", ans: "Verkehrs|problem", alt: ["Verkehrs-problem"] },
+        { pre: "8. Kinderabteil →", ans: "Kinder|abteil", alt: ["Kinder-abteil"] },
+        { pre: "9. Zugverspätung →", ans: "Zug|verspätung", alt: ["Zug-verspätung"] }
+      ],
+      solutionText: "ÜB 9a: 1. Führer|schein|prüfung · 2. Fahr|karten|schalter · 3. Versicherungs|karte · 4. Zug|fahr|karte · 5. Bus|halte|stelle · 6. Bahn|hofs|halle · 7. Verkehrs|problem · 8. Kinder|abteil · 9. Zug|verspätung."
+    },
+    {
+      id: "ub_9b", source: "ÜB", badge: "ÜB 9b · 🎧 2.8", title: "Aussprachetraining: Komposita laut sprechen",
+      audioId: "ub_2_8",
+      instruction: "Sprechen Sie alle neun Wörter aus 9a laut nach und prüfen Sie Ihre Aussprache im Vergleich mit Track ÜB 2.8.",
+      type: "writing",
+      promptText: "Wörter, die ich besonders üben möchte: Versicherungs|karte, ...",
+      solutionText: "ÜB 9b Tipp: Betonen Sie immer den ersten Wortteil stark (z. B. VER-sicherungs-karte, FAHR-karten-schalter, BAHN-hofs-halle)."
+    },
+    {
+      id: "ub_9c", source: "ÜB", badge: "ÜB 9c", title: "Drei Sätze mit Komposita aus 9a schreiben",
+      instruction: "Wählen Sie drei Wörter aus ÜB 9a und schreiben Sie jeweils einen Satz dazu. Lesen Sie Ihre Sätze anschließend laut vor.",
+      type: "writing",
+      promptText: "1. Nach der Führerscheinprüfung habe ich mich sehr gefreut.\n2. Am Fahrkartenschalter ...\n3. ...",
+      solutionText: "ÜB 9c Beispiel:\n1. Nach der Führerscheinprüfung darf ich endlich Auto fahren.\n2. Am Fahrkartenschalter warten heute viele Fahrgäste.\n3. Wegen einer Zugverspätung habe ich meinen Anschluss verpasst."
+    }
+  ]
+};
+
+const MOD4 = {
+  id: "mod4",
+  short: "4. Stadt & Weg zur Arbeit",
+  title: "Modul 4 · Durch die Stadt, Der Weg zur Arbeit & Grafiken (KB S. 85–86 · ÜB S. 92–94)",
+  sub: "Zeitungsartikel über Verkehrslösungen, eigene Meinung sagen, Pendlerberichte & Statistiken beschreiben",
+  tasks: [
+    {
+      id: "kb_10a", source: "KB", badge: "KB 10a", title: "Artikel „Neue Wege durch die Stadt“: Lösungsvorschläge",
+      images: [
+        { src: "assets/kap7/kb_10a_kopenhagen.jpg", caption: "Radwege in Kopenhagen", size: "sm" },
+        { src: "assets/kap7/kb_10a_lapaz.jpg", caption: "Seilbahn in La Paz", size: "sm" },
+        { src: "assets/kap7/kb_10a_maut.jpg", caption: "Maut für Autos (z. B. Mailand)", size: "sm" }
+      ],
+      stimulusHtml: `<div class="note-box">
+        <strong>Neue Wege durch die Stadt</strong><br>
+        <strong>Überall Stau und Stress:</strong> London, Berlin, Mexiko-Stadt oder Tokio – überall die gleiche Situation: Die Menschen müssen zur Arbeit fahren. Wie kommen sie dorthin? Sie fahren mit vielen anderen Menschen in zu vollen U-Bahnen, wo sie sich nicht setzen können, oder stehen mit ihrem Auto im Stau. Die Luft ist schlecht und alle sind genervt. Muss das so sein? Nein, sagen Experten und es gibt viele Ideen, wie man das Problem lösen kann.<br>
+        <strong>Es geht auch anders:</strong> Kopenhagen – die Hauptstadt von Dänemark – ist ein gutes Beispiel: breite Radwege, viele Parkplätze für Fahrräder und besondere Ampeln für Radfahrer. Sie werden schnell grün, wenn ein Radfahrer kommt. Die Konsequenz? Mehr als 50 Prozent der Stadtbewohner fahren mit dem Fahrrad ins Büro. Aber natürlich will oder kann nicht jeder mit dem Fahrrad fahren – und manche Städte sind viel größer als Kopenhagen …<br>
+        Vielleicht sind E-Bikes oder E-Scooter die Lösung für die Zukunft. Diese elektrischen Fahrzeuge machen Spaß und man ist schnell. Aber Untersuchungen zeigen, dass die meisten Menschen sie in der Freizeit nutzen. Nur wenige Leute fahren mit dem E-Bike zur Arbeit.<br>
+        In La Paz in Bolivien haben Seilbahnen das Verkehrsproblem in der Stadt reduziert. Inzwischen kann man dort mit zehn Seilbahn-Linien über der Stadt ohne Stau von A nach B fahren. Seilbahnen sind umweltfreundlich, aber teuer.<br>
+        <strong>Was ist die Lösung?</strong> Wie sieht die Zukunft der Großstädte aus? Die Lösung ist eine Kombination von diesen Ideen und anderen Vorschlägen. Vielleicht dürfen Autos in Zukunft nicht mehr in die Innenstädte fahren oder es kostet Geld – wie zum Beispiel in Mailand.
+      </div>`,
+      instruction: "Lesen Sie den Zeitungsartikel und notieren Sie die vier im Text genannten Lösungsvorschläge.",
+      type: "cloze",
+      items: [
+        { pre: "1. Beispiel Kopenhagen:", ans: "Fahrräder", alt: ["Fahrrad", "Fahrräder / Radwege", "mehr Radwege"] },
+        { pre: "2. Elektrische Fahrzeuge:", ans: "E-Bikes oder E-Scooter", alt: ["E-Bikes und E-Scooter", "E-Bikes, E-Scooter"] },
+        { pre: "3. Beispiel La Paz:", ans: "Seilbahnen", alt: ["Seilbahn", "zehn Seilbahn-Linien"] },
+        { pre: "4. Beispiel Mailand (Autos):", ans: "Maut oder Fahrverbot in der Innenstadt", alt: ["Maut", "Autofahrverbot", "Autos zahlen Geld oder dürfen nicht in die Innenstadt"] }
+      ],
+      solutionText: "KB 10a: Fahrräder (gute Radwege/Ampeln); elektrische Fahrzeuge: E-Bikes oder E-Scooter; Seilbahnen; Kombination der Ideen (Autos zahlen Maut oder dürfen nicht mehr in die Innenstadt)."
+    },
+    {
+      id: "kb_10b", source: "KB", badge: "KB 10b", title: "Informationen zu den Lösungsvorschlägen im Text notieren",
+      instruction: "Fassen Sie zu jedem Lösungsvorschlag (Fahrräder, E-Bikes/E-Scooter, Seilbahnen) die wichtigsten Fakten sowie Vor- und Nachteile aus dem Text zusammen.",
+      type: "writing",
+      promptText: "Fahrräder: breite Radwege, ...\nE-Bikes und E-Scooter: ...\nSeilbahnen: ...",
+      solutionText: "KB 10b:\n• Fahrräder: breite Radwege, viele Parkplätze, Ampeln für Radfahrer werden schnell grün; über 50 % in Kopenhagen fahren damit ins Büro (aber nicht für alle / sehr große Städte).\n• E-Bikes und E-Scooter: machen Spaß, man ist schnell, aber meist nur für Freizeit und nicht für den Weg zur Arbeit genutzt.\n• Seilbahnen: in La Paz 10 Seilbahnlinien ohne Stau über der Stadt; umweltfreundlich, aber teuer."
+    },
+    {
+      id: "kb_10c", source: "KB", badge: "KB 10c · 🎬 R7", title: "Die eigene Meinung sagen: Lösungsvorschläge bewerten",
+      redemittelId: "r_meinung", videoId: "vid_rc7",
+      stimulusHtml: `<div class="note-box">
+        <strong>Redemittel (KB 10c &amp; Redemittelclip R7):</strong><br>
+        • <em>allgemein:</em> Ich bin der Meinung, dass … | Ich meine, dass … | Ich finde, dass … | Ich denke, … | Ich glaube, …<br>
+        • <em>positiv:</em> Ich bin für … / dafür, weil … | Ich finde … gut, weil … | Für mich ist … sinnvoll/praktisch.<br>
+        • <em>negativ:</em> Ich bin gegen … / dagegen, weil … | Ich finde … keine gute Idee, weil … | Für mich ist … unpraktisch.
+      </div>`,
+      instruction: "Sehen/lesen Sie Redemittelclip R7 und schreiben Sie Ihre eigene Meinung (positiv und negativ) zu mindestens zwei Vorschlägen.",
+      type: "writing",
+      promptText: "Ich finde, dass E-Bikes eine tolle Idee sind, weil ...\nFür mich ist ... unpraktisch, weil ...",
+      solutionText: "KB 10c Beispiel: Ich finde, dass breite Radwege wie in Kopenhagen sehr sinnvoll sind, weil dann mehr Menschen sicher zur Arbeit radeln. Dagegen bin ich bei zu teuren Seilbahnen, wenn U-Bahnen schon vorhanden sind."
+    },
+    {
+      id: "kb_10d", source: "KB", badge: "KB 10d", title: "Interessante Informationen aus dem Artikel weitergeben",
+      instruction: "Welche Informationen aus dem Artikel „Neue Wege durch die Stadt“ finden Sie besonders interessant? Berichten Sie kurz.",
+      type: "writing",
+      promptText: "Besonders interessant finde ich, dass in Kopenhagen / La Paz ...",
+      solutionText: "KB 10d Beispiel: Besonders interessant finde ich, dass in La Paz zehn Seilbahnlinien über der Stadt fahren, damit die Menschen ohne Stau von A nach B kommen."
+    },
+    {
+      id: "kb_11a", source: "KB", badge: "KB 11a", title: "Der Weg zur Arbeit in D-A-CH: Anna, Felix und Milan",
+      images: [
+        { src: "assets/kap7/kb_11a_anna.jpg", caption: "Anna Franze (34), Hamburg", size: "sm" },
+        { src: "assets/kap7/kb_11a_felix.jpg", caption: "Felix Pinto (56), Vernay", size: "sm" },
+        { src: "assets/kap7/kb_11a_milan.jpg", caption: "Milan Jurić (22), Wien", size: "sm" }
+      ],
+      stimulusHtml: `<div class="note-box">
+        <strong>Anna Franze, 34, Grafikerin, Hamburg:</strong> Bei mir ist das ganz einfach. Ich fahre immer mit dem Fahrrad, nur bei Gewitter und Glatteis nicht. Das dauert eine halbe Stunde und ich bin viel schneller als mit dem Bus oder der U-Bahn, weil ich nie warten muss. Außerdem bin ich dann im Büro richtig wach!<br><br>
+        <strong>Felix Pinto, 56, Arzt, Vernay am Neuenburger See:</strong> Ich wohne auf dem Land und fahre jeden Tag nach Bern, d. h. ich pendle. Ich fahre mit dem Auto zum Bahnhof, das sind 30 Minuten. Dann fahre ich mit dem Zug. Zum Glück ist meine Praxis gleich beim Bahnhof. Die Zugfahrt dauert 40 Minuten.<br><br>
+        <strong>Milan Jurić, 22, Student, Wien:</strong> Ich wohne noch bei meinen Eltern und muss täglich zur Uni fahren. Zuerst nehme ich den Bus, dann fahre ich mit der Straßenbahn und am Ende noch mit der U-Bahn. Insgesamt dauert das etwa 50 Minuten, manchmal sogar eine Stunde – in eine Richtung!
+      </div>`,
+      instruction: "Lesen Sie die drei Porträts und tragen Sie die Verkehrsmittel und Fahrzeiten ein.",
+      type: "cloze",
+      items: [
+        { pre: "Anna Franze · Verkehrsmittel:", ans: "Fahrrad", alt: ["mit dem Fahrrad"] },
+        { pre: "Anna Franze · Dauer:", ans: "eine halbe Stunde", alt: ["30 Minuten", "halbe Stunde"] },
+        { pre: "Felix Pinto · Verkehrsmittel:", ans: "Auto, dann Zug", alt: ["Auto und Zug", "Auto, Zug"] },
+        { pre: "Felix Pinto · Dauer:", ans: "30 Minuten Auto, 40 Minuten Zug", alt: ["70 Minuten", "30 Minuten + 40 Minuten", "30 Min. Auto und 40 Min. Zug"] },
+        { pre: "Milan Jurić · Verkehrsmittel:", ans: "Bus, Straßenbahn und U-Bahn", alt: ["Bus, Straßenbahn, U-Bahn"] },
+        { pre: "Milan Jurić · Dauer:", ans: "50–60 Minuten", alt: ["etwa 50 Minuten bis eine Stunde", "50 Minuten bis 1 Stunde", "50 Minuten"] }
+      ],
+      solutionText: "KB 11a:\n• Anna Franze: Fahrrad (eine halbe Stunde)\n• Felix Pinto: Auto (30 Minuten), dann Zug (40 Minuten)\n• Milan Jurić: Bus, Straßenbahn und U-Bahn (50–60 Minuten)"
+    },
+    {
+      id: "kb_11b", source: "KB", badge: "KB 11b", title: "Ihr Weg zum Sprachkurs: Verkehrsmittel-Statistik",
+      instruction: "Notieren Sie, wie Sie (und Ihre Bekannten/Kurskollegen) zum Kurs oder zur Arbeit kommen und welches Verkehrsmittel am häufigsten genutzt wird.",
+      type: "writing",
+      promptText: "Ich fahre mit der U-Bahn / dem Bus / zu Fuß. Die meisten nutzen ...",
+      solutionText: "KB 11b Beispiel: Ich fahre meistens mit der Straßenbahn zum Kurs (ca. 20 Minuten). Die meisten im Kurs fahren mit den öffentlichen Verkehrsmitteln (U-Bahn oder Bus), nur wenige kommen mit dem Auto."
+    },
+    {
+      id: "kb_11c", source: "KB", badge: "KB 11c", title: "Wie lange brauchen Sie? Eine Rangliste erstellen",
+      sideImg: { src: "assets/kap7/kb_11c_schlange.jpg", caption: "KB 11c · Von ganz vorn nach ganz hinten" },
+      instruction: "Vergleichen Sie, wie lange Sie für Ihren Weg brauchen: Wer steht in der Schlange ganz vorn („Eine Stunde!“), wer ganz hinten („Fünf Minuten zu Fuß!“)?",
+      type: "writing",
+      promptText: "Mein Weg dauert ... Minuten. Damit stehe ich eher vorn / in der Mitte / hinten.",
+      solutionText: "KB 11c Beispiel: Für meinen Weg brauche ich ungefähr 25 Minuten. Personen mit über einer Stunde Fahrtzeit stehen ganz vorn, Personen mit 5 Minuten zu Fuß ganz hinten."
+    },
+    {
+      id: "kb_12a", source: "KB", badge: "KB 12a", title: "Grafiken A & B auswerten: Langes Pendeln & Der Weg zur Arbeit",
+      images: [
+        { src: "assets/kap7/kb_12a_grafik_a.jpg", caption: "Grafik A · Langes Pendeln nervt", size: "lg" },
+        { src: "assets/kap7/kb_12a_grafik_b.jpg", caption: "Grafik B · Der Weg zur Arbeit", size: "lg" }
+      ],
+      instruction: "Lesen Sie beide Grafiken (A und B) genau und tragen Sie die fehlenden Prozentzahlen ein.",
+      type: "cloze",
+      items: [
+        { pre: "Grafik A: Bei kurzem Arbeitsweg (0–20 Min.) genießen", post: "% den Weg.", ans: "63", alt: ["63 %", "63%"] },
+        { pre: "Grafik A: Bei langem Arbeitsweg (> 40 Min.) finden", post: "%, der Weg ist stressig.", ans: "72", alt: ["72 %", "72%"] },
+        { pre: "Grafik A: Bei langem Arbeitsweg wirkt er sich bei", post: "% negativ auf die Lebensqualität aus.", ans: "54", alt: ["54 %", "54%"] },
+        { pre: "Grafik B: Die größte Gruppe braucht 10 bis 29 Minuten zur Arbeit (", post: "von 100).", ans: "48", alt: ["48 %", "48%"] },
+        { pre: "Grafik B: Für den Arbeitsweg nutzen", post: "von 100 den Pkw.", ans: "68", alt: ["68 %", "68%"] },
+        { pre: "Grafik B: Mit dem Fahrrad fahren", post: "von 100 und zu Fuß gehen 8 von 100.", ans: "9", alt: ["9 %", "9%"] }
+      ],
+      solutionText: "KB 12a:\n• Grafik A: 63 % genießen kurzen Arbeitsweg; bei > 40 Min. finden 72 % den Weg stressig und verlorene Zeit, 54 % sehen negative Wirkung auf die Lebensqualität.\n• Grafik B: 48 % brauchen 10–29 Min., 22 % unter 10 Min., 22 % 30–59 Min., 5 % 60+ Min.; Pkw 68 %, Fahrrad 9 %, zu Fuß 8 %, U-Bahn/Straßenbahn 5 %, Zug/S-Bahn 5 %, Bus 4 %, Motorrad/Roller 1 %."
+    },
+    {
+      id: "kb_12b", source: "KB", badge: "KB 12b", title: "Grafik beschreiben und Ergebnisse vergleichen",
+      redemittelId: "r_grafik",
+      stimulusHtml: `<div class="note-box">
+        <strong>Redemittel:</strong> … Prozent brauchen weniger/mehr als … Minuten zur Arbeit. | Die meisten / Nur wenige brauchen zwischen … und … Minuten zur Arbeit. | Die meisten / Nur wenige / … Prozent fahren mit … / benutzen … / gehen zu Fuß. | Über … Prozent / Nur … Prozent finden/denken … | Wenn der Weg zur Arbeit länger/weniger als … Minuten dauert, finden …
+      </div>`,
+      instruction: "Welche Zahlen in 12a haben Sie überrascht? Schreiben Sie drei bis vier Sätze mit den Redemitteln.",
+      type: "writing",
+      promptText: "Mich hat überrascht, dass über 68 Prozent mit dem Auto fahren und nur 9 Prozent das Fahrrad nehmen. Wenn der Weg länger als 40 Minuten dauert, finden ...",
+      solutionText: "KB 12b Beispiel: Mich hat überrascht, dass nur 9 Prozent mit dem Fahrrad zur Arbeit fahren. Die meisten Berufstätigen in Deutschland (48 %) brauchen zwischen 10 und 29 Minuten. Wenn der Weg länger als 40 Minuten dauert, finden 72 Prozent ihn stressig."
+    },
+    {
+      id: "kb_12c", source: "KB", badge: "KB 12c", title: "Projekt: Ihren Weg zum Kurs beschreiben",
+      instruction: "Stellen Sie sich fünf typische Stationen/Fotos Ihres Weges zum Sprachkurs oder zur Arbeit vor und beschreiben Sie Ihren Weg.",
+      type: "writing",
+      promptText: "1. Morgens gehe ich um 8 Uhr aus dem Haus.\n2. Dann gehe ich zur Bushaltestelle ...",
+      solutionText: "KB 12c Beispiel: 1. Um 8 Uhr verlasse ich das Haus. 2. Ich gehe fünf Minuten zu Fuß bis zur U-Bahn-Station. 3. An der Hauptwache steige ich in die S-Bahn um. 4. Nach 15 Minuten steige ich aus. 5. Ich gehe am Park vorbei bis zur Sprachschule."
+    },
+    {
+      id: "ub_10a", source: "ÜB", badge: "ÜB 10a", title: "Artikel der Nomen aus „Neue Wege durch die Stadt“ ergänzen",
+      instruction: "Ergänzen Sie den bestimmten Artikel im Nominativ Singular (der, die oder das) für alle zwölf Nomen.",
+      type: "book-pair-2col",
+      wordBank: ["der", "die", "das"],
+      items: [
+        { pre: "1.", post: "Situation", ans: "die" },
+        { pre: "2.", post: "Stau", ans: "der" },
+        { pre: "3.", post: "Luft", ans: "die" },
+        { pre: "4.", post: "Radweg", ans: "der" },
+        { pre: "5.", post: "Konsequenz", ans: "die" },
+        { pre: "6.", post: "Lösung", ans: "die" },
+        { pre: "7.", post: "Zukunft", ans: "die" },
+        { pre: "8.", post: "Verkehrsproblem", ans: "das" },
+        { pre: "9.", post: "Großstadt", ans: "die" },
+        { pre: "10.", post: "Kombination", ans: "die" },
+        { pre: "11.", post: "Idee", ans: "die" },
+        { pre: "12.", post: "Vorschlag", ans: "der" }
+      ],
+      solutionText: "ÜB 10a: 1. die Situation · 2. der Stau · 3. die Luft · 4. der Radweg · 5. die Konsequenz · 6. die Lösung · 7. die Zukunft · 8. das Verkehrsproblem · 9. die Großstadt · 10. die Kombination · 11. die Idee · 12. der Vorschlag."
+    },
+    {
+      id: "ub_10b", source: "ÜB", badge: "ÜB 10b", title: "Zusammenfassung zum Artikel ergänzen",
+      images: [
+        { src: "assets/kap7/kb_10a_kopenhagen.jpg", caption: "Kopenhagen", size: "sm" },
+        { src: "assets/kap7/kb_10a_lapaz.jpg", caption: "La Paz", size: "sm" }
+      ],
+      wordBank: ["Kombination", "Fahrzeuge", "Freizeit", "Radwege", "Lösungen", "Innenstadt", "Ampeln", "Fahrrad"],
+      instruction: "Ergänzen Sie die acht fehlenden Wörter aus dem Kasten in der Zusammenfassung.",
+      type: "book-flow",
+      flowParts: [
+        "Experten suchen nach ", { num: "(1)", blank: 0 }, " für das Verkehrsproblem in den großen Städten. In Kopenhagen fahren viele Menschen zum Beispiel mit dem ",
+        { num: "(2)", blank: 1 }, ", denn dort gibt es breite ", { num: "(3)", blank: 2 }, " und besondere ", { num: "(4)", blank: 3 },
+        " für Radfahrer. In vielen Großstädten sind ", { num: "(5)", blank: 4 }, " wie E-Scooter oder E-Bikes beliebt, aber die meisten Menschen nutzen sie nur in der ",
+        { num: "(6)", blank: 5 }, " und nicht auf dem Weg zur Arbeit. In La Paz gibt es umweltfreundliche Seilbahnen, aber die sind teuer. In manchen Städten, zum Beispiel Mailand, dürfen Autos nicht mehr in die ",
+        { num: "(7)", blank: 6 }, " fahren. Die Lösung ist wahrscheinlich eine ", { num: "(8)", blank: 7 }, " von verschiedenen Ideen."
+      ],
+      items: [
+        { ans: "Lösungen" }, { ans: "Fahrrad" }, { ans: "Radwege" }, { ans: "Ampeln" },
+        { ans: "Fahrzeuge" }, { ans: "Freizeit" }, { ans: "Innenstadt" }, { ans: "Kombination" }
+      ],
+      solutionText: "ÜB 10b: 1. Lösungen · 2. Fahrrad · 3. Radwege · 4. Ampeln · 5. Fahrzeuge · 6. Freizeit · 7. Innenstadt · 8. Kombination."
+    },
+    {
+      id: "ub_10c", source: "ÜB", badge: "ÜB 10c", title: "Eine Meinung äußern: Redemittel sortieren (positiv / negativ)",
+      redemittelId: "r_meinung",
+      instruction: "Ordnen Sie alle neun Redemittel in die Tabelle ein: Drücken sie eine positive oder eine negative Meinung aus?",
+      type: "book-matrix",
+      rowQuestions: true,
+      colLabels: ["positiv", "negativ"],
+      rows: [
+        { label: "1. Ich finde … gut, weil …", ans: "positiv" },
+        { label: "2. … ist sehr interessant.", ans: "positiv" },
+        { label: "3. Ich finde … keine gute Idee, weil …", ans: "negativ" },
+        { label: "4. Für mich ist … nicht sinnvoll.", ans: "negativ" },
+        { label: "5. Ich meine, dass … wichtig ist.", ans: "positiv" },
+        { label: "6. Ich bin gegen …, weil …", ans: "negativ" },
+        { label: "7. Ich denke, das ist richtig, weil …", ans: "positiv" },
+        { label: "8. Ich glaube, … funktioniert nicht.", ans: "negativ" },
+        { label: "9. Ich bin für …, weil …", ans: "positiv" }
+      ],
+      solutionText: "ÜB 10c:\n• positiv: Ich finde … gut, weil … · … ist sehr interessant. · Ich meine, dass … wichtig ist. · Ich denke, das ist richtig, weil … · Ich bin für …, weil …\n• negativ: Ich finde … keine gute Idee, weil … · Für mich ist … nicht sinnvoll. · Ich bin gegen …, weil … · Ich glaube, … funktioniert nicht."
+    },
+    {
+      id: "ub_10d", source: "ÜB", badge: "ÜB 10d", title: "Auf eine Aussage (A oder B) reagieren und Meinung begründen",
+      redemittelId: "r_meinung",
+      stimulusHtml: `<div class="two-col-ref">
+        <div><strong>Aussage A:</strong> Wir müssen die Verkehrsprobleme in den Städten lösen. Wenn man für Busse und U-Bahnen nichts bezahlen muss, dann fahren auch weniger Leute mit dem Auto. Das ist gut, oder?</div>
+        <div><strong>Aussage B:</strong> Wir brauchen Straßen nur für Fahrräder. Dort sind Autos dann verboten. So kommt man mit dem Rad schnell von A nach B. Ich bin der Meinung, dass das eine gute Idee ist.</div>
+      </div>`,
+      instruction: "Wählen Sie Aussage A oder B und schreiben Sie Ihre eigene Meinung mit Begründung.",
+      type: "writing",
+      promptText: "Zu A / B: Ich bin der Meinung, dass ..., weil ...",
+      solutionText: "ÜB 10d Beispiel (zu A): Ich bin für kostenlose Busse und U-Bahnen, weil dann mehr Menschen auf das Auto verzichten. Das ist gut für die Umwelt und reduziert den Stau in der Stadt."
+    },
+    {
+      id: "ub_11a", source: "ÜB", badge: "ÜB 11a", title: "Text über den Pendler Hajo W. lesen und Fragen beantworten",
+      sideImg: { src: "assets/kap7/ub_11a_hajo.jpg", caption: "ÜB 11a · Hajo W. arbeitet im Zug" },
+      stimulusHtml: `<div class="note-box">
+        Im Sommer hat Hajo W. eine neue Arbeitsstelle gesucht. Er hatte ein gutes Angebot in Frankfurt, 30 Minuten Fahrzeit von zu Hause zur Arbeit. Aber der interessantere und bessere Job war in Neuwied, einer Kleinstadt, 130 km von seinem Wohnort entfernt. Er hat sich für diesen Job entschieden. Jetzt fährt er fünfmal in der Woche mit der Bahn von Frankfurt nach Neuwied und wieder zurück. Eine Fahrt dauert fast zwei Stunden.<br>
+        „Das Problem ist nicht die Zeit selbst, aber der Zeitdruck ist schwierig. Ich muss pünktlich gehen, denn sonst verpasse ich meinen Zug und dann muss ich eine Stunde warten. Und im Winter sind die Züge oft nicht pünktlich. Ich stehe dann immer noch früher auf, aber oft komme ich zu spät in die Arbeit, weil die Züge Verspätung haben.<br>
+        Aus Frankfurt möchten wir aber auf keinen Fall wegziehen. Wir haben ein Haus gekauft, die Kinder gehen hier zu Schule und haben hier ihre Freunde. Auch die Freunde von meiner Frau und mir wohnen hier.“<br>
+        Aber etwas Gutes hat das Pendeln schon: „Ich habe Zeit zum Lesen, das finde ich gut. Ich lese im Zug Zeitung und Bücher. Und manchmal nutze ich die Zeit auch für meine Arbeit.“
+      </div>`,
+      instruction: "Lesen Sie den Bericht über Hajo W. und beantworten Sie alle fünf Fragen.",
+      type: "cloze",
+      items: [
+        { pre: "1. Wie viele Kilometer fährt Hajo W. jeden Tag (hin und zurück)?", ans: "260 km", alt: ["260 Kilometer", "insgesamt 260 km", "130 km hin und zurück, also 260 km"] },
+        { pre: "2. Wie lange braucht er für eine Fahrt (den Weg zur Arbeit)?", ans: "fast zwei Stunden", alt: ["ca. zwei Stunden", "ungefähr zwei Stunden", "2 Stunden"] },
+        { pre: "3. Was ist im Winter ein Problem?", ans: "Die Züge haben Verspätung", alt: ["Züge sind oft unpünktlich", "Zeitdruck und Verspätungen", "er kommt oft zu spät zur Arbeit"] },
+        { pre: "4. Warum zieht die Familie nicht aus Frankfurt weg?", ans: "Sie haben dort ein Haus, Schule und Freunde.", alt: ["Haus gekauft, Kinder gehen dort zur Schule, Freunde wohnen dort", "Haus, Kinder, Freunde"] },
+        { pre: "5. Was findet er am Pendeln gut?", ans: "Er hat Zeit zum Lesen und Arbeiten.", alt: ["Zeit zum Lesen", "im Zug Zeitung und Bücher lesen oder arbeiten"] }
+      ],
+      solutionText: "ÜB 11a:\n1. Er fährt jeden Tag 130 km hin und zurück, also insgesamt 260 km.\n2. Er braucht fast zwei Stunden für die Fahrt zur Arbeit.\n3. Zeitdruck: Er muss pünktlich gehen, und im Winter sind die Züge oft unpünktlich / haben Verspätung, sodass er zu spät kommt.\n4. Sie möchten in Frankfurt bleiben (Haus gekauft, Schule der Kinder, Freunde).\n5. Er kann im Zug Zeitung und Bücher lesen oder arbeiten."
+    },
+    {
+      id: "ub_11b", source: "ÜB", badge: "ÜB 11b", title: "Was ist wichtiger: ein guter Job oder ein kurzer Arbeitsweg?",
+      redemittelId: "r_meinung",
+      instruction: "Schreiben Sie mindestens fünf Sätze zu der Frage und begründen Sie Ihre Meinung.",
+      type: "writing",
+      promptText: "Für mich ist ein Job nicht weit von zu Hause wichtiger / ein guter Job wichtiger, weil ...",
+      solutionText: "ÜB 11b Beispiel: Für mich ist ein Job in der Nähe meines Wohnorts wichtiger. Wenn man jeden Tag vier Stunden pendeln muss, verliert man viel Freizeit und ist oft gestresst. Ein kurzer Weg mit dem Fahrrad oder der U-Bahn erhöht die Lebensqualität. Wenn der Traumberuf aber etwas weiter weg ist, ist Zugfahren eine gute Alternative."
+    },
+    {
+      id: "ub_12", source: "ÜB", badge: "ÜB 12", title: "Grafik „Fahrradfahren in Deutschland“: Falsche Aussagen korrigieren",
+      redemittelId: "r_grafik",
+      images: [{ src: "assets/kap7/ub_12_grafik.jpg", caption: "ÜB 12 · Grafik: Fahrradfahren in Deutschland", size: "lg" }],
+      instruction: "Vergleichen Sie die fünf Sätze mit den Zahlen in der Grafik und schreiben Sie die korrigierten Aussagen.",
+      type: "cloze",
+      items: [
+        { pre: "1. 49 Prozent fahren im Alltag mit dem Auto. →", ans: "85 Prozent fahren im Alltag mit dem Auto.", alt: ["49 Prozent fahren im Alltag mit dem Rad.", "85 Prozent fahren im Alltag mit dem Auto"] },
+        { pre: "2. Nur wenige sehen das Fahrradfahren als Sport. →", ans: "Viele sehen das Fahrradfahren als Sport.", alt: ["45 Prozent sehen das Fahrradfahren als Sport.", "Die meisten sehen das Fahrradfahren als Sport."] },
+        { pre: "3. 18 Prozent fahren mit dem Rad zur Uni. →", ans: "29 Prozent fahren mit dem Rad zur Uni oder zur Schule.", alt: ["18 Prozent fahren mit dem Rad zum Einkaufen.", "29 Prozent fahren mit dem Rad zur Schule/Studium."] },
+        { pre: "4. Für den Weg ins Büro nehmen 21 Prozent ihr Rad. →", ans: "Für den Weg ins Büro nehmen 16 Prozent das Rad.", alt: ["Für Erledigungen nehmen 21 Prozent ihr Rad.", "16 Prozent nehmen das Rad für die Arbeit."] },
+        { pre: "5. Die meisten fahren mit dem Rad, wenn sie am Abend unterwegs sind. →", ans: "Die wenigsten fahren mit dem Rad, wenn sie am Abend unterwegs sind.", alt: ["Die meisten fahren mit dem Rad, wenn sie Sport machen.", "Nur 16 Prozent fahren beim Ausgehen mit dem Rad."] }
+      ],
+      solutionText: "ÜB 12:\n1. 85 Prozent fahren im Alltag mit dem Auto. / 49 Prozent fahren im Alltag mit dem Rad.\n2. Viele (45 %) sehen das Fahrradfahren als Sport.\n3. 18 Prozent fahren mit dem Rad zum Einkaufen. / 29 Prozent fahren mit dem Rad zur Uni oder zur Schule.\n4. Für den Weg ins Büro (Arbeit) nehmen 16 Prozent das Rad. / Für Erledigungen nehmen 21 Prozent ihr Rad.\n5. Die wenigsten fahren mit dem Rad, wenn sie am Abend unterwegs sind (Ausgehen: 16 %). / Die meisten fahren mit dem Rad, wenn sie Sport machen."
+    }
+  ]
+};
+
+const MOD5 = {
+  id: "mod5",
+  short: "5. Zug-Geschichten, WG & Check",
+  title: "Modul 5 · Zug-Geschichten, Netzwerk-WG & Rückblick (KB S. 87–89 · ÜB S. 94–97)",
+  sub: "Zug-Geschichten hören & schreiben, Netzwerk-WG Szenen 17–19, Rückblick R1–R3 & Lernwortschatz",
+  tasks: [
+    {
+      id: "kb_13a", source: "KB", badge: "KB 13a", title: "Zug-Geschichten: Wörter zu den Fotos A–D sammeln",
+      images: [
+        { src: "assets/kap7/kb_13a_A.jpg", caption: "Foto A", size: "sm" },
+        { src: "assets/kap7/kb_13a_B.jpg", caption: "Foto B", size: "sm" },
+        { src: "assets/kap7/kb_13a_C.jpg", caption: "Foto C", size: "sm" },
+        { src: "assets/kap7/kb_13a_D.jpg", caption: "Foto D", size: "sm" }
+      ],
+      instruction: "Sehen Sie die Fotos A–D an und notieren Sie jeweils vier bis fünf passende Wörter zu jedem Foto.",
+      type: "writing",
+      promptText: "Foto A: Bahnhof, Zug, schnell laufen, spät dran, einsteigen\nFoto B: ...\nFoto C: ...\nFoto D: ...",
+      solutionText: "KB 13a Beispiele:\n• Foto A: Bahnhof, Zug, schnell laufen, (nicht) pünktlich, abfahren\n• Foto B: Mann, S-Bahn, telefonieren, Tür blockieren, warten\n• Foto C: Sitzplatz, Laptop, Fenster, arbeiten, unterwegs, telefonieren\n• Foto D: Bahnsteig, ICE, ankommen, schnell fahren, Achtung!"
+    },
+    {
+      id: "kb_13b", source: "KB", badge: "KB 13b · 🎧 2.6–9", title: "Die vier Zug-Geschichten den Fotos A–D zuordnen",
+      audioId: "kb_2_6", audioId2: "kb_2_7",
+      stimulusHtml: extraAudioHtml("kb_2_8", "task_kb_13b_3") + extraAudioHtml("kb_2_9", "task_kb_13b_4"),
+      images: [
+        { src: "assets/kap7/kb_13a_A.jpg", caption: "Foto A", size: "sm" },
+        { src: "assets/kap7/kb_13a_B.jpg", caption: "Foto B", size: "sm" },
+        { src: "assets/kap7/kb_13a_C.jpg", caption: "Foto C", size: "sm" },
+        { src: "assets/kap7/kb_13a_D.jpg", caption: "Foto D", size: "sm" }
+      ],
+      instruction: "Hören Sie alle vier Zug-Geschichten (Track 2.6–2.9) und ordnen Sie jeder Geschichte das passende Foto (A–D) zu.",
+      type: "book-horizontal",
+      options: ["A", "B", "C", "D"],
+      items: [
+        { label: "Geschichte 1 (KB 2.6 · lautes Telefonieren)", ans: "C" },
+        { label: "Geschichte 2 (KB 2.7 · falscher Zug)", ans: "A" },
+        { label: "Geschichte 3 (KB 2.8 · S-Bahn-Tür)", ans: "B" },
+        { label: "Geschichte 4 (KB 2.9 · ICE nach Berlin)", ans: "D" }
+      ],
+      solutionText: "KB 13b: 1 C · 2 A · 3 B · 4 D."
+    },
+    {
+      id: "kb_13c", source: "KB", badge: "KB 13c · 🎧 2.6–9", title: "Sätze zu den vier Zug-Geschichten ergänzen",
+      audioId: "kb_2_6", audioId2: "kb_2_7",
+      stimulusHtml: extraAudioHtml("kb_2_8", "task_kb_13c_3") + extraAudioHtml("kb_2_9", "task_kb_13c_4"),
+      instruction: "Hören Sie die vier Geschichten noch einmal und ergänzen Sie die sechs Sätze 1–6.",
+      type: "cloze",
+      items: [
+        { pre: "1. Im Zug kann man oft nicht arbeiten, weil", ans: "eine laute Reisegruppe im Zug ist oder jemand laut telefoniert.", alt: ["jemand laut telefoniert.", "eine lustige und laute Reisegruppe im Zug ist oder weil jemand laut telefoniert."] },
+        { pre: "2. Die Menschen im Zug haben geklatscht, weil", ans: "die Geschäftsfrau ihr Telefonat beendet hat.", alt: ["die Frau ihr Telefonat beendet hat", "sie Schluss gemacht hat"] },
+        { pre: "3. Der Mann hat den Zug noch bekommen, aber", ans: "er ist in den falschen Zug gestiegen.", alt: ["der Zug fuhr nach Hamburg", "er ist in den falschen Zug eingestiegen"] },
+        { pre: "4. Eine S-Bahn konnte nicht weiterfahren, weil", ans: "jemand in der Tür stand und auf seinen Freund gewartet hat.", alt: ["jemand in der Tür stand", "die Türen nicht zugingen"] },
+        { pre: "5. Der Zug nach Berlin ist schneller gefahren, weil", ans: "er Verspätung hatte.", alt: ["sie Verspätung hatten", "er pünktlich sein wollte"] },
+        { pre: "6. Der Zug ist in Berlin angekommen und war", ans: "zehn Minuten zu früh da.", alt: ["10 Minuten zu früh da", "10 Minuten zu früh"] }
+      ],
+      solutionText: "KB 13c:\n1. … weil zum Beispiel eine lustige und laute Reisegruppe im Zug ist oder weil jemand laut telefoniert.\n2. … weil die Geschäftsfrau ihr Telefonat beendet hat.\n3. … aber er ist in den falschen Zug gestiegen.\n4. … weil jemand in der Tür stand und auf seinen Freund gewartet hat.\n5. … weil er Verspätung hatte.\n6. … zehn Minuten zu früh da."
+    },
+    {
+      id: "kb_13d", source: "KB", badge: "KB 13d", title: "Eine Geschichte vorbereiten: Bild wählen & Stichpunkte sammeln",
+      images: [
+        { src: "assets/kap7/kb_13d_A.jpg", caption: "Bild A · Gruppe am Tisch", size: "sm" },
+        { src: "assets/kap7/kb_13d_B.jpg", caption: "Bild B · Kinderwagen & Fahrrad", size: "sm" },
+        { src: "assets/kap7/kb_13d_C.jpg", caption: "Bild C · Volles Abteil mit Hund", size: "sm" }
+      ],
+      stimulusHtml: `<div class="note-box">
+        <strong>Lerntipp — eine Geschichte schreiben:</strong><br>
+        – Notieren Sie Stichpunkte.<br>
+        – Sammeln Sie Wörter und Ausdrücke zu den Stichpunkten.<br>
+        – Finden Sie eine passende Reihenfolge.<br>
+        – Überlegen Sie einen Anfang und einen Schluss für Ihre Geschichte.
+      </div>`,
+      instruction: "Wählen Sie Bild A, B oder C (oder eine eigene Zug-Situation) und notieren Sie Stichpunkte, Wörter und die Reihenfolge.",
+      type: "writing",
+      promptText: "Bildwahl: A / B / C\nStichpunkte (Anfang – Hauptteil – Schluss):",
+      solutionText: "KB 13d Beispiel (Bild A): Zugfahrt am Wochenende · viel Gepäck · nette Gruppe am Tisch · Kuchen teilen · gemeinsam lachen · schneller angekommen als gedacht."
+    },
+    {
+      id: "kb_13e", source: "KB", badge: "KB 13e", title: "Ihre Zug-Geschichte schreiben",
+      instruction: "Schreiben Sie Ihre vollständige Geschichte auf Basis Ihrer Stichpunkte aus 13d.",
+      type: "writing",
+      promptText: "Letztes Wochenende bin ich mit dem Zug nach ... gefahren. Am Anfang ...",
+      solutionText: "KB 13e Beispiel (Bild C): Letzten Freitag wollte ich nach Köln fahren. Der Zug war sehr voll und alle Sitzplätze waren besetzt. Im Abteil saß sogar ein kleiner Hund auf dem Sitz! Ein Fahrgast hat mich gefragt, ob ich mich dazusetzen möchte, und plötzlich hatten wir ein lustiges Gespräch bis Köln."
+    },
+    {
+      id: "kb_14", source: "KB", badge: "KB 14 · 🎬 Szene 17", title: "Netzwerk-WG Szene 17: Unterwegs",
+      videoId: "vid_17",
+      images: [{ src: "assets/kap7/kb_14_szene17.jpg", caption: "KB 14 · Bea und Luca auf der Brücke an der Isar", size: "md" }],
+      instruction: "Sehen/lesen Sie Szene 17 („Unterwegs“) und beantworten Sie die drei Fragen.",
+      type: "cloze",
+      items: [
+        { pre: "1. Was machen Bea und Luca?", ans: "Sie machen einen Spaziergang.", alt: ["einen Spaziergang", "sie gehen spazieren", "sie laufen"] },
+        { pre: "2. Wo sind sie?", ans: "In München an der Isar.", alt: ["in München", "an der Isar", "im Park / an der Isar"] },
+        { pre: "3. Was haben sie vor?", ans: "Sie wollen Fahrräder leihen.", alt: ["Fahrräder leihen", "Fahrräder mieten", "Räder leihen"] }
+      ],
+      solutionText: "KB 14: Sie machen einen sehr langen Spaziergang. Sie sind in München an der Isar. Sie wollen nicht mehr laufen, weil sie müde sind. Sie wollen Fahrräder leihen/mieten."
+    },
+    {
+      id: "kb_15", source: "KB", badge: "KB 15 · 🎬 Szene 18", title: "Netzwerk-WG Szene 18: Die Leihräder (Reihenfolge)",
+      videoId: "vid_18",
+      images: [{ src: "assets/kap7/kb_15_szene18.jpg", caption: "KB 15 · Bea und Luca an der MVG-Rad-Station", size: "md" }],
+      instruction: "In welcher Reihenfolge (1–5) leiht man ein Rad? Nummerieren Sie A–E und prüfen Sie mit Szene 18.",
+      type: "book-horizontal",
+      options: ["1", "2", "3", "4", "5"],
+      items: [
+        { label: "A die App herunterladen", ans: "1" },
+        { label: "B das Rad an einer Station zurückgeben", ans: "5" },
+        { label: "C die PIN am Rad eingeben", ans: "4" },
+        { label: "D das Rad auswählen", ans: "2" },
+        { label: "E eine PIN bekommen", ans: "3" }
+      ],
+      solutionText: "KB 15: 1 A · 2 D · 3 E · 4 C · 5 B."
+    },
+    {
+      id: "kb_16a", source: "KB", badge: "KB 16a · 🎬 Szene 19", title: "Netzwerk-WG Szene 19: Annas Wegbeschreibung ergänzen",
+      videoId: "vid_19",
+      sideImg: { src: "assets/kap7/kb_16a_szene19.jpg", caption: "KB 16a · Anna telefoniert im Park" },
+      instruction: "Sehen/lesen Sie Szene 19 und ergänzen Sie die fehlenden Wörter in Annas Wegbeschreibung.",
+      type: "book-flow",
+      flowParts: [
+        "Ihr fahrt immer ", { num: "(1)", blank: 0 }, ",\n",
+        "dann an der Königinstraße ", { num: "(2)", blank: 1 }, ",\n",
+        "dann ", { num: "(3a)", blank: 2 }, " Café Ola ", { num: "(3b)", blank: 3 }, ",\n",
+        "dann weiter geradeaus, dann an der Ohmstraße ", { num: "(4)", blank: 4 }, ",\n",
+        "dann ein Stück ", { num: "(5)", blank: 5 }, " den Park und dann seht ihr mich."
+      ],
+      items: [
+        { ans: "geradeaus" }, { ans: "links" }, { ans: "am" }, { ans: "vorbei" }, { ans: "rechts" }, { ans: "durch" }
+      ],
+      solutionText: "KB 16a: 1. geradeaus · 2. links · 3. am … vorbei · 4. rechts · 5. durch."
+    },
+    {
+      id: "kb_16b", source: "KB", badge: "KB 16b · 🎬 Szene 19", title: "Fragen zu Szene 19 beantworten",
+      videoId: "vid_19",
+      sideImg: { src: "assets/kap7/kb_16b_szene19.jpg", caption: "KB 16b · Bea, Anna und Luca treffen sich" },
+      instruction: "Lesen/sehen Sie Szene 19 noch einmal und beantworten Sie die drei Fragen.",
+      type: "cloze",
+      items: [
+        { pre: "1. Warum kommen Bea und Luca so spät?", ans: "Sie sind falsch gefahren.", alt: ["Sie dachten, dass sie an der Königinstraße rechts fahren müssen.", "Sie sind an der Königinstraße rechts statt links gefahren."] },
+        { pre: "2. Warum haben sie Anna nicht angerufen?", ans: "Beas Handy ist zu Hause und Lucas Akku ist leer.", alt: ["Beas Handy ist zu Hause, Lucas Akku ist leer.", "Kein Handy dabei / Akku leer."] },
+        { pre: "3. Was möchte Luca kaufen?", ans: "Saft", alt: ["einen Saft", "Saft."] }
+      ],
+      solutionText: "KB 16b:\n1. Sie sind falsch gefahren. Sie dachten, dass sie an der Königinstraße rechts fahren müssen.\n2. Beas Handy ist zu Hause, Lucas Akku ist leer.\n3. Saft."
+    },
+    {
+      id: "kb_16c", source: "KB", badge: "KB 16c · 🎬 Szene 19", title: "Max erzählen, was passiert ist (Rollenspiel)",
+      videoId: "vid_19",
+      instruction: "Bea, Luca und Anna treffen Max zu Hause und erzählen ihm vom Ausflug. Schreiben Sie ein kurzes Gespräch.",
+      type: "writing",
+      promptText: "Luca: Bea und ich sind heute spazieren gegangen. Dann waren wir müde und haben ...",
+      solutionText: "KB 16c Beispiel: Luca: Bea und ich sind heute spazieren gegangen, aber wir waren bald müde. Deshalb haben wir zwei Fahrräder geliehen. Dann hat uns Anna angerufen, aber wir haben uns verfahren und konnten nicht anrufen, weil Beas Handy zu Hause lag und mein Akku leer war!"
+    },
+    {
+      id: "kb_16d", source: "KB", badge: "KB 16d", title: "Wann sind Sie schon mal zu spät gekommen? Typische Gründe",
+      instruction: "Schreiben Sie kurz, wann Sie schon einmal zu spät gekommen sind und was typische Gründe für Verspätungen sind.",
+      type: "writing",
+      promptText: "Ich bin einmal zu spät gekommen, weil ... Typische Gründe sind ...",
+      solutionText: "KB 16d Beispiel: Ich bin einmal zu spät zum Kurs gekommen, weil meine S-Bahn Verspätung hatte. Typische Gründe sind Stau, ein kaputtes Fahrrad, verschlafen oder den Weg nicht sofort finden."
+    },
+    {
+      id: "ub_13", source: "ÜB", badge: "ÜB 13 · 🎧 2.9", title: "Hören: Mit welchem Verkehrsmittel kommen sie zu den Orten?",
+      audioId: "ub_2_9",
+      images: [
+        { src: "assets/kap7/ub_13_A.jpg", caption: "Bild A", size: "sm" },
+        { src: "assets/kap7/ub_13_B.jpg", caption: "Bild B", size: "sm" },
+        { src: "assets/kap7/ub_13_C.jpg", caption: "Bild C", size: "sm" },
+        { src: "assets/kap7/ub_13_D.jpg", caption: "Bild D", size: "sm" },
+        { src: "assets/kap7/ub_13_E.jpg", caption: "Bild E", size: "sm" },
+        { src: "assets/kap7/ub_13_F.jpg", caption: "Bild F", size: "sm" },
+        { src: "assets/kap7/ub_13_G.jpg", caption: "Bild G", size: "sm" }
+      ],
+      instruction: "Hören Sie das Gespräch (Track ÜB 2.9) und ordnen Sie jedem Ort (1–5) das passende Bild (A–G) zu.",
+      type: "book-horizontal",
+      options: ["A", "B", "C", "D", "E", "F", "G"],
+      items: [
+        { label: "1. zum Supermarkt", ans: "A" },
+        { label: "2. ins Büro", ans: "G" },
+        { label: "3. ins Fitness-Studio", ans: "C" },
+        { label: "4. an den See", ans: "B" },
+        { label: "5. in die Berge", ans: "D" }
+      ],
+      solutionText: "ÜB 13: 1 A (zu Fuß) · 2 G (mit dem Fahrrad) · 3 C (mit dem Bus) · 4 B (mit dem Auto) · 5 D (mit dem Zug — im Buchbild D/Zug-Straßenbahn; offizieller Schlüssel: 1A, 2G, 3C, 4B, 5D)."
+    },
+    {
+      id: "ub_r1", source: "ÜB", badge: "ÜB R1", title: "Rückblick R1: Informationen erfragen (Bild am Bahnhof)",
+      redemittelId: "r_info", grammarId: "g_indirekt_w",
+      images: [{ src: "assets/kap7/ub_r1_automat.jpg", caption: "ÜB R1 · Schalter geschlossen, Automat kaputt", size: "md" }],
+      instruction: "Sehen Sie das Bild an: Der Schalter ist geschlossen und der Automat kaputt. Was fragt die Frau den Bahn-Mitarbeiter? Schreiben Sie drei höfliche Sätze.",
+      type: "writing",
+      promptText: "1. Entschuldigung, wissen Sie, ...\n2. Können Sie mir sagen, ...\n3. Ich möchte gern wissen, ...",
+      solutionText: "ÜB R1 Beispiele:\n1. Entschuldigung, wissen Sie, wo ich eine Fahrkarte kaufen kann?\n2. Können Sie mir sagen, wo der Zug nach Berlin abfährt?\n3. Ich möchte gern wissen, wie viel eine Fahrkarte nach Berlin kostet."
+    },
+    {
+      id: "ub_r2", source: "ÜB", badge: "ÜB R2", title: "Rückblick R2: Eine Wegbeschreibung an Mara schreiben",
+      redemittelId: "r_weg", grammarId: "g_ort_prep",
+      stimulusHtml: `<div class="note-box">
+        <strong>Maras Nachricht:</strong> Danke für die Einladung, ich komme gern zu deiner Geburtstagsparty! Kannst du mir bitte noch mal kurz den Weg vom Bahnhof zu dir nach Hause beschreiben? LG und bis Samstag, Mara
+      </div>`,
+      instruction: "Lesen Sie Maras Nachricht und beschreiben Sie den Weg vom Bahnhof zu Ihrer Wohnung (nutzen Sie Präpositionen wie an … vorbei, durch, bis zu, gegenüber von).",
+      type: "writing",
+      promptText: "Hallo Mara, ich freue mich sehr! Vom Bahnhof kommst du ganz leicht zu mir: ...",
+      solutionText: "ÜB R2 Beispiel: Hallo Mara, super, dass du kommst! Wenn du aus dem Bahnhof gehst, geh einfach immer geradeaus, am großen Kaufhaus vorbei und bis zur Kreuzung. Dort biegst du links ab und gehst durch den kleinen Park. Gegenüber vom Park ist schon meine Straße – Hausnummer 14!"
+    },
+    {
+      id: "ub_r3", source: "ÜB", badge: "ÜB R3", title: "Rückblick R3: Meinung zu „Autos für alle“ schreiben",
+      redemittelId: "r_meinung",
+      stimulusHtml: `<div class="note-box">
+        <strong>Autos für alle:</strong> Wohnen Sie in der Stadt und brauchen eigentlich kein eigenes Auto? Wollen Sie aber jederzeit günstig und flexibel ein Auto in Ihrer Nähe nutzen? Wir haben die Lösung: Buchen Sie ein Fahrzeug bei uns. Melden Sie sich an und fahren Sie mit Ihrer Kundenkarte einfach los.
+      </div>`,
+      instruction: "Lesen Sie die Anzeige. Wie finden Sie das Angebot? Schreiben Sie einen kurzen Text und begründen Sie Ihre Meinung.",
+      type: "writing",
+      promptText: "Ich finde das Angebot sehr gut / nicht so gut, weil ...",
+      solutionText: "ÜB R3 Beispiel: Ich finde das Angebot sehr sinnvoll und praktisch, weil man in der Stadt nicht jeden Tag ein Auto braucht. Wenn man nur ab und zu einkaufen fährt oder einen Ausflug macht, spart man viel Geld und es gibt weniger Parkplatzprobleme."
+    },
+    {
+      id: "ub_lws", source: "ÜB", badge: "ÜB LWS", title: "Lernwortschatz (ÜB S. 97): Passendes Verb ergänzen",
+      instruction: "Ergänzen Sie in den sechs Ausdrücken (1–6) das passende Verb und notieren Sie im Kopf, welche Verkehrsmittel es in Ihrer Stadt gibt.",
+      type: "cloze",
+      items: [
+        { pre: "1. den Bus", ans: "nehmen", alt: ["nehmen (auch: verpassen)", "verpassen"] },
+        { pre: "2. mit dem Zug", ans: "fahren", alt: ["reisen"] },
+        { pre: "3. zu Fuß", ans: "gehen", alt: ["laufen"] },
+        { pre: "4. im Stau", ans: "stehen", alt: ["stecken"] },
+        { pre: "5. einen Parkplatz", ans: "suchen", alt: ["finden", "bekommen"] },
+        { pre: "6. eine App", ans: "nutzen", alt: ["herunterladen", "benutzen", "verwenden"] }
+      ],
+      solutionText: "ÜB LWS: 1. den Bus nehmen · 2. mit dem Zug fahren · 3. zu Fuß gehen · 4. im Stau stehen · 5. einen Parkplatz suchen · 6. eine App nutzen."
+    }
+  ]
+};
+
+const MODULES = [MOD1, MOD2, MOD3, MOD4, MOD5];
+
+// ============================================================================
+// VOCABULARY — OFFICIAL ÜB LERNWORTSCHATZ (10 THEMA SECTIONS) + KAPITELWORTSCHATZ
+// ============================================================================
+
+const VOCAB_DATA = [
+  // Thema 1: Verkehr in der Stadt (12)
+  { id: "ebike", thema: "Verkehr in der Stadt", aufgabe: "10a", type: "noun", de: "das E-Bike, -s", speak: "das E-Bike, die E-Bikes", en: "e-bike / electric bicycle", ex: "Vielleicht sind E-Bikes die Lösung für den Stadtverkehr." },
+  { id: "escooter", thema: "Verkehr in der Stadt", aufgabe: "6a", type: "noun", de: "der E-Scooter, -", speak: "der E-Scooter, die E-Scooter", en: "e-scooter", ex: "Mit dem E-Scooter kommt man schnell durch die Stadt." },
+  { id: "abstellen", thema: "Verkehr in der Stadt", aufgabe: "6c", type: "verb", de: "ab|stellen", speak: "abstellen", en: "to park / leave (a vehicle)", ex: "Kann ich das Leih-Auto überall in der Stadt abstellen?" },
+  { id: "fahrt", thema: "Verkehr in der Stadt", aufgabe: "6c", type: "noun", de: "die Fahrt, -en", speak: "die Fahrt, die Fahrten", en: "ride / trip / journey", ex: "Ist man bei der Fahrt mit dem Leihfahrzeug versichert?" },
+  { id: "flexibel", thema: "Verkehr in der Stadt", aufgabe: "3", type: "adj", de: "flexibel", speak: "flexibel", en: "flexible", ex: "Mit Leihrädern und Carsharing bleibt man flexibel." },
+  { id: "linie", thema: "Verkehr in der Stadt", aufgabe: "10a", type: "noun", de: "die Linie, -n", speak: "die Linie, die Linien", en: "line / route (transit)", ex: "In La Paz gibt es schon zehn Seilbahn-Linien." },
+  { id: "radfahrer", thema: "Verkehr in der Stadt", aufgabe: "10a", type: "noun", de: "der Radfahrer, -", speak: "der Radfahrer, die Radfahrer", en: "cyclist (male)", ex: "Besondere Ampeln für Radfahrer werden schnell grün." },
+  { id: "radfahrerin", thema: "Verkehr in der Stadt", aufgabe: "10a", type: "noun", de: "die Radfahrerin, -nen", speak: "die Radfahrerin, die Radfahrerinnen", en: "cyclist (female)", ex: "Viele Radfahrerinnen fahren jeden Morgen ins Büro." },
+  { id: "radweg", thema: "Verkehr in der Stadt", aufgabe: "10a", type: "noun", de: "der Radweg, -e", speak: "der Radweg, die Radwege", en: "bike lane / cycle path", ex: "In Kopenhagen gibt es überall breite Radwege." },
+  { id: "seilbahn", thema: "Verkehr in der Stadt", aufgabe: "10a", type: "noun", de: "die Seilbahn, -en", speak: "die Seilbahn, die Seilbahnen", en: "cable car", ex: "Mit der Seilbahn fährt man ohne Stau über die Stadt." },
+  { id: "verkehrsmittel", thema: "Verkehr in der Stadt", aufgabe: "9a", type: "noun", de: "das Verkehrsmittel, -", speak: "das Verkehrsmittel, die Verkehrsmittel", en: "means of transport", ex: "Welches Verkehrsmittel benutzen Sie auf dem Weg zur Arbeit?" },
+  { id: "stadtbewohner", thema: "Verkehr in der Stadt", aufgabe: "10a", type: "noun", de: "der Stadtbewohner, - / die Stadtbewohnerin, -nen", speak: "der Stadtbewohner, die Stadtbewohnerin", en: "city resident", ex: "Über 50 Prozent der Stadtbewohner in Kopenhagen fahren Rad." },
+
+  // Thema 2: Verkehrsprobleme (14)
+  { id: "chaos", thema: "Verkehrsprobleme", aufgabe: "1", type: "noun", de: "das Chaos (Sg.)", speak: "das Chaos", en: "chaos", ex: "Nach dem Unfall gab es ein großes Verkehrschaos." },
+  { id: "stau", thema: "Verkehrsprobleme", aufgabe: "1", type: "noun", de: "der Stau, -s (im Stau stehen)", speak: "der Stau, im Stau stehen", en: "traffic jam (to be stuck in traffic)", ex: "Leon steht mit seinem Auto im Stau und kommt zu spät." },
+  { id: "luft", thema: "Verkehrsprobleme", aufgabe: "10a", type: "noun", de: "die Luft (Sg.)", speak: "die Luft", en: "air", ex: "Bei viel Autoverkehr ist die Luft in der Stadt schlecht." },
+  { id: "zukunft", thema: "Verkehrsprobleme", aufgabe: "10a", type: "noun", de: "in Zukunft", speak: "in Zukunft", en: "in the future", ex: "In Zukunft dürfen Autos vielleicht nicht mehr ins Zentrum." },
+  { id: "reduzieren", thema: "Verkehrsprobleme", aufgabe: "10a", type: "verb", de: "reduzieren", speak: "reduzieren", en: "to reduce", ex: "Neue Seilbahnen haben das Verkehrsproblem stark reduziert." },
+  { id: "umweltfreundlich", thema: "Verkehrsprobleme", aufgabe: "10a", type: "adj", de: "umweltfreundlich", speak: "umweltfreundlich", en: "environmentally friendly", ex: "Fahrräder und Züge sind sehr umweltfreundlich." },
+  { id: "grossstadt", thema: "Verkehrsprobleme", aufgabe: "10a", type: "noun", de: "die Großstadt, \"-e", speak: "die Großstadt, die Großstädte", en: "big city / metropolis", ex: "Wie sieht die Mobilität der Großstädte in Zukunft aus?" },
+  { id: "innenstadt", thema: "Verkehrsprobleme", aufgabe: "10a", type: "noun", de: "die Innenstadt, \"-e", speak: "die Innenstadt, die Innenstädte", en: "city center / downtown", ex: "In Mailand kostet die Fahrt in die Innenstadt Maut." },
+  { id: "kombination", thema: "Verkehrsprobleme", aufgabe: "10a", type: "noun", de: "die Kombination, -en", speak: "die Kombination, die Kombinationen", en: "combination", ex: "Die beste Lösung ist eine Kombination aus vielen Ideen." },
+  { id: "konsequenz", thema: "Verkehrsprobleme", aufgabe: "10a", type: "noun", de: "die Konsequenz, -en", speak: "die Konsequenz, die Konsequenzen", en: "consequence / result", ex: "Breite Radwege haben positive Konsequenzen für den Verkehr." },
+  { id: "konzept", thema: "Verkehrsprobleme", aufgabe: "6b", type: "noun", de: "das Konzept, -e", speak: "das Konzept, die Konzepte", en: "concept / plan", ex: "Wie finden Sie das Sharing-Konzept von Flexi?" },
+  { id: "verkehrsproblem", thema: "Verkehrsprobleme", aufgabe: "10a", type: "noun", de: "das Verkehrsproblem, -e", speak: "das Verkehrsproblem, die Verkehrsprobleme", en: "traffic problem", ex: "Experten suchen Lösungen für das Verkehrsproblem." },
+  { id: "loesungsvorschlag", thema: "Verkehrsprobleme", aufgabe: "10a", type: "noun", de: "der Lösungsvorschlag, \"-e", speak: "der Lösungsvorschlag, die Lösungsvorschläge", en: "proposed solution", ex: "Welche Lösungsvorschläge werden im Artikel genannt?" },
+  { id: "bordcomputer", thema: "Verkehrsprobleme", aufgabe: "6a", type: "noun", de: "der Bordcomputer, -", speak: "der Bordcomputer, die Bordcomputer", en: "on-board computer", ex: "Geben Sie Ihre PIN in den Bordcomputer ein." },
+
+  // Thema 3: rund ums Auto (21)
+  { id: "fahrzeug", thema: "rund ums Auto", aufgabe: "6a", type: "noun", de: "das Fahrzeug, -e", speak: "das Fahrzeug, die Fahrzeuge", en: "vehicle", ex: "Mit der App suchen Sie ein freies Fahrzeug in Ihrer Nähe." },
+  { id: "kfz", thema: "rund ums Auto", aufgabe: "3c ÜB", type: "noun", de: "das Kfz, -s / das Kraftfahrzeug, -e", speak: "das Kfz, das Kraftfahrzeug", en: "motor vehicle", ex: "Ein Auto ist ein Kraftfahrzeug mit vier Rädern." },
+  { id: "pkw", thema: "rund ums Auto", aufgabe: "3c ÜB", type: "noun", de: "der Pkw, -s", speak: "der Pkw, die Pkws", en: "passenger car", ex: "68 Prozent der Berufstätigen nutzen den Pkw." },
+  { id: "kennzeichen", thema: "rund ums Auto", aufgabe: "3c ÜB", type: "noun", de: "das Kennzeichen, -", speak: "das Kennzeichen, die Kennzeichen", en: "license plate", ex: "Jedes Auto in Deutschland hat vorn und hinten ein Kennzeichen." },
+  { id: "motor", thema: "rund ums Auto", aufgabe: "1 ÜB", type: "noun", de: "der Motor, -en", speak: "der Motor, die Motoren", en: "engine / motor", ex: "Der Motor macht Probleme und raucht." },
+  { id: "reifen", thema: "rund ums Auto", aufgabe: "1 ÜB", type: "noun", de: "der Reifen, -", speak: "der Reifen, die Reifen", en: "tire", ex: "Lukas hat eine Panne: Der Reifen ist kaputt." },
+  { id: "panne", thema: "rund ums Auto", aufgabe: "1 ÜB", type: "noun", de: "die Panne, -n", speak: "die Panne, die Pannen", en: "breakdown / flat tire", ex: "Bei einer Panne muss man auf Hilfe warten." },
+  { id: "bremsen", thema: "rund ums Auto", aufgabe: "3c ÜB", type: "verb", de: "bremsen", speak: "bremsen", en: "to brake", ex: "Vor der roten Ampel muss das Auto stark bremsen." },
+  { id: "garage", thema: "rund ums Auto", aufgabe: "3c ÜB", type: "noun", de: "die Garage, -n", speak: "die Garage, die Garagen", en: "garage", ex: "Abends stelle ich mein Auto in die Garage." },
+  { id: "navi", thema: "rund ums Auto", aufgabe: "2", type: "noun", de: "das Navi, -s", speak: "das Navi, die Navis", en: "GPS / sat-nav", ex: "Das Navi zeigt Leon einen schnelleren Weg." },
+  { id: "benzin", thema: "rund ums Auto", aufgabe: "3c ÜB", type: "noun", de: "das Benzin (Sg.)", speak: "das Benzin", en: "gasoline / petrol", ex: "Mein Auto fährt mit Benzin, nicht mit Diesel." },
+  { id: "diesel", thema: "rund ums Auto", aufgabe: "3c ÜB", type: "noun", de: "der Diesel (Sg.)", speak: "der Diesel", en: "diesel", ex: "An der Tankstelle gibt es Benzin und Diesel." },
+  { id: "tanken", thema: "rund ums Auto", aufgabe: "3", type: "verb", de: "tanken", speak: "tanken", en: "to refuel / fill up", ex: "Wir müssen vor der langen Fahrt noch tanken." },
+  { id: "tankstelle", thema: "rund ums Auto", aufgabe: "3c ÜB", type: "noun", de: "die Tankstelle, -n", speak: "die Tankstelle, die Tankstellen", en: "gas station", ex: "An der nächsten Tankstelle halte ich kurz." },
+  { id: "parken", thema: "rund ums Auto", aufgabe: "3c ÜB", type: "verb", de: "parken", speak: "parken", en: "to park", ex: "Hier darf man leider nicht parken." },
+  { id: "parkhaus", thema: "rund ums Auto", aufgabe: "2", type: "noun", de: "das Parkhaus, \"-er", speak: "das Parkhaus, die Parkhäuser", en: "parking garage / multi-storey car park", ex: "Leon hat sein Auto im Parkhaus abgestellt." },
+  { id: "parkplatz", thema: "rund ums Auto", aufgabe: "2", type: "noun", de: "der Parkplatz, \"-e", speak: "der Parkplatz, die Parkplätze", en: "parking space / lot", ex: "In der Innenstadt findet man oft keinen Parkplatz." },
+  { id: "tuev", thema: "rund ums Auto", aufgabe: "3c ÜB", type: "noun", de: "der TÜV (Sg.)", speak: "der TÜV", en: "vehicle technical inspection", ex: "Alle zwei Jahre muss das Auto zum TÜV." },
+  { id: "versichert", thema: "rund ums Auto", aufgabe: "6c", type: "adj", de: "versichert", speak: "versichert", en: "insured", ex: "Antoni fragt, ob man bei der Fahrt versichert ist." },
+  { id: "versicherung", thema: "rund ums Auto", aufgabe: "3c ÜB", type: "noun", de: "die Versicherung, -en", speak: "die Versicherung, die Versicherungen", en: "insurance", ex: "Für ein Auto braucht man eine gute Versicherung." },
+  { id: "fuehrerschein", thema: "rund ums Auto", aufgabe: "9a", type: "noun", de: "der Führerschein, -e", speak: "der Führerschein, die Führerscheine", en: "driver's license", ex: "Für den E-Scooter braucht man keinen Führerschein." },
+
+  // Thema 4: im Zug (13)
+  { id: "zugfahrt", thema: "im Zug", aufgabe: "11a", type: "noun", de: "die Zugfahrt, -en", speak: "die Zugfahrt, die Zugfahrten", en: "train journey / ride", ex: "Die Zugfahrt von Vernay nach Bern dauert 40 Minuten." },
+  { id: "bordbistro", thema: "im Zug", aufgabe: "5a", type: "noun", de: "das Bordbistro, -s", speak: "das Bordbistro, die Bordbistros", en: "on-board bistro / dining car", ex: "Darf ich fragen, wo ich das Bordbistro finde?" },
+  { id: "kinderabteil", thema: "im Zug", aufgabe: "4a", type: "noun", de: "das Kinderabteil, -e", speak: "das Kinderabteil, die Kinderabteile", en: "family/children's compartment", ex: "Ein Mann mit zwei Kindern fragt, wo hier das Kinderabteil ist." },
+  { id: "monatskarte", thema: "im Zug", aufgabe: "3c ÜB", type: "noun", de: "die Monatskarte, -n", speak: "die Monatskarte, die Monatskarten", en: "monthly pass", ex: "Für Pendler ist eine Monatskarte viel günstiger." },
+  { id: "platzreservierung", thema: "im Zug", aufgabe: "9a", type: "noun", de: "die Platzreservierung, -en", speak: "die Platzreservierung, die Platzreservierungen", en: "seat reservation", ex: "Wie viel kostet eine Platzreservierung im ICE?" },
+  { id: "pendeln", thema: "im Zug", aufgabe: "11a", type: "verb", de: "pendeln", speak: "pendeln", en: "to commute", ex: "Hajo pendelt jeden Tag mit dem Zug nach Neuwied." },
+  { id: "brauchen", thema: "im Zug", aufgabe: "11a", type: "verb", de: "brauchen (Wie lange brauchst du zur Arbeit?)", speak: "brauchen", en: "to take (time) / need", ex: "Wie lange brauchst du mit dem Fahrrad zur Arbeit?" },
+  { id: "weiterfahren", thema: "im Zug", aufgabe: "4a", type: "verb", de: "weiter|fahren, er fährt weiter, ist weitergefahren", speak: "weiterfahren, er fährt weiter, ist weitergefahren", en: "to drive/travel on, continue", ex: "Der Mann fragt, warum der Zug nicht weiterfährt." },
+  { id: "weitergehen", thema: "im Zug", aufgabe: "4a", type: "verb", de: "weiter|gehen, er geht weiter, ist weitergegangen", speak: "weitergehen, er geht weiter, ist weitergegangen", en: "to continue / go on", ex: "Mensch, wann geht es endlich weiter?" },
+  { id: "mensch_wann", thema: "im Zug", aufgabe: "4a", type: "other", de: "Mensch, wann geht es weiter?", speak: "Mensch, wann geht es weiter?", en: "Man, when are we moving on?", ex: "Der Zug steht schon 30 Minuten! Mensch, wann geht es weiter?" },
+  { id: "schlange", thema: "im Zug", aufgabe: "11c", type: "noun", de: "die Schlange, -n", speak: "die Schlange, die Schlangen", en: "queue / line", ex: "Am Schalter steht eine lange Schlange." },
+  { id: "vorn", thema: "im Zug", aufgabe: "11c", type: "other", de: "vorn, vorne", speak: "vorne", en: "at the front / in front", ex: "Wer eine Stunde braucht, steht in der Schlange ganz vorn." },
+  { id: "hinten", thema: "im Zug", aufgabe: "11c", type: "other", de: "hinten", speak: "hinten", en: "at the back / behind", ex: "Wer nur fünf Minuten läuft, steht ganz hinten." },
+
+  // Thema 5: rund ums Flugzeug (4)
+  { id: "abfliegen", thema: "rund ums Flugzeug", aufgabe: "3c ÜB", type: "verb", de: "ab|fliegen, er fliegt ab, ist abgeflogen", speak: "abfliegen, er fliegt ab, ist abgeflogen", en: "to depart (plane) / take off", ex: "Unser Flugzeug fliegt pünktlich um 10:15 Uhr ab." },
+  { id: "abflug", thema: "rund ums Flugzeug", aufgabe: "3c ÜB", type: "noun", de: "der Abflug, \"-e", speak: "der Abflug, die Abflüge", en: "departure (flight)", ex: "Zwei Stunden vor dem Abflug müssen wir am Flughafen sein." },
+  { id: "buchen", thema: "rund ums Flugzeug", aufgabe: "3c ÜB", type: "verb", de: "buchen", speak: "buchen", en: "to book", ex: "Wir haben schon gestern den Flug nach Rom gebucht." },
+  { id: "landen", thema: "rund ums Flugzeug", aufgabe: "3c ÜB", type: "verb", de: "landen", speak: "landen", en: "to land", ex: "Die Maschine landet in zwanzig Minuten in München." },
+
+  // Thema 6: einen Weg beschreiben (16)
+  { id: "beschreibung", thema: "einen Weg beschreiben", aufgabe: "8f", type: "noun", de: "die Beschreibung, -en", speak: "die Beschreibung, die Beschreibungen", en: "description", ex: "Mit dieser Beschreibung findest du den Weg sofort." },
+  { id: "wegbeschreibung", thema: "einen Weg beschreiben", aufgabe: "9a", type: "noun", de: "die Wegbeschreibung, -en", speak: "die Wegbeschreibung, die Wegbeschreibungen", en: "directions", ex: "Meike gibt Jana am Telefon eine genaue Wegbeschreibung." },
+  { id: "an_vorbei", thema: "einen Weg beschreiben", aufgabe: "8c", type: "other", de: "an ... vorbei (+ D.)", speak: "an ... vorbei", en: "past (+ dative)", ex: "Geh am Kaufhaus und an der Bäckerei vorbei." },
+  { id: "gegenueber_von", thema: "einen Weg beschreiben", aufgabe: "8c", type: "other", de: "gegenüber von (+ D.)", speak: "gegenüber von", en: "opposite / across from (+ dative)", ex: "Gegenüber von der Kirche ist das Kaufhaus Müller." },
+  { id: "dorthin", thema: "einen Weg beschreiben", aufgabe: "10a", type: "other", de: "dorthin", speak: "dorthin", en: "there / to that place", ex: "Die Menschen müssen zur Arbeit. Wie kommen sie dorthin?" },
+  { id: "richtung", thema: "einen Weg beschreiben", aufgabe: "11a", type: "noun", de: "die Richtung, -en", speak: "die Richtung, die Richtungen", en: "direction", ex: "Die Fahrt dauert etwa 50 Minuten – in eine Richtung!" },
+  { id: "vorwaerts", thema: "einen Weg beschreiben", aufgabe: "3c ÜB", type: "other", de: "vorwärts", speak: "vorwärts", en: "forwards", ex: "Im Stau geht es nur sehr langsam vorwärts." },
+  { id: "rueckwaerts", thema: "einen Weg beschreiben", aufgabe: "3c ÜB", type: "other", de: "rückwärts", speak: "rückwärts", en: "backwards / in reverse", ex: "Vorsicht, der Bus fährt jetzt ein Stück rückwärts." },
+  { id: "geradeaus", thema: "einen Weg beschreiben", aufgabe: "8c", type: "other", de: "Geh immer geradeaus.", speak: "Geh immer geradeaus.", en: "Go straight ahead.", ex: "Du gehst durch den Park, immer geradeaus." },
+  { id: "vorbeigehen", thema: "einen Weg beschreiben", aufgabe: "8c", type: "verb", de: "vorbei|gehen, er geht vorbei, ist vorbeigegangen", speak: "vorbeigehen, er geht vorbei, ist vorbeigegangen", en: "to walk past", ex: "Er ist einfach am Museum vorbeigegangen." },
+  { id: "kreuzung", thema: "einen Weg beschreiben", aufgabe: "8c", type: "noun", de: "die Kreuzung, -en", speak: "die Kreuzung, die Kreuzungen", en: "intersection / crossroads", ex: "An der nächsten Kreuzung gehen Sie nach rechts." },
+  { id: "ampel", thema: "einen Weg beschreiben", aufgabe: "3", type: "noun", de: "die Ampel, -n", speak: "die Ampel, die Ampeln", en: "traffic light", ex: "Wird die blöde Ampel denn nie grün?!" },
+  { id: "halten", thema: "einen Weg beschreiben", aufgabe: "1 ÜB", type: "verb", de: "halten, er hält, hat gehalten (Lukas hält an der Ampel.)", speak: "halten, er hält, hat gehalten", en: "to stop", ex: "Lukas muss an der roten Ampel halten." },
+  { id: "einzeichnen", thema: "einen Weg beschreiben", aufgabe: "8e", type: "verb", de: "ein|zeichnen", speak: "einzeichnen", en: "to draw in / mark on a map", ex: "Zeichnen Sie den Weg in den Stadtplan ein." },
+  { id: "bestimmen", thema: "einen Weg beschreiben", aufgabe: "8f", type: "verb", de: "bestimmen", speak: "bestimmen", en: "to determine / choose", ex: "Bestimmen Sie den Startpunkt auf dem Plan." },
+  { id: "wohnungsschluessel", thema: "einen Weg beschreiben", aufgabe: "9a", type: "noun", de: "der Wohnungsschlüssel, -", speak: "der Wohnungsschlüssel, die Wohnungsschlüssel", en: "apartment key", ex: "Den Wohnungsschlüssel gebe ich meiner Nachbarin." },
+
+  // Thema 7: einen Service nutzen (8)
+  { id: "kundenservice", thema: "einen Service nutzen", aufgabe: "6c", type: "noun", de: "der Kundenservice, -s", speak: "der Kundenservice", en: "customer service", ex: "Kann ich den Kundenservice immer telefonisch erreichen?" },
+  { id: "telefonisch", thema: "einen Service nutzen", aufgabe: "6c", type: "adj", de: "telefonisch", speak: "telefonisch", en: "by telephone", ex: "Der Service ist rund um die Uhr telefonisch erreichbar." },
+  { id: "erreichen", thema: "einen Service nutzen", aufgabe: "6c", type: "verb", de: "erreichen", speak: "erreichen", en: "to reach / contact", ex: "Ich konnte Leon am Handy leider nicht erreichen." },
+  { id: "loesen", thema: "einen Service nutzen", aufgabe: "10a", type: "verb", de: "lösen (ein Problem lösen)", speak: "ein Problem lösen", en: "to solve (a problem)", ex: "Es gibt viele Ideen, wie man das Verkehrsproblem lösen kann." },
+  { id: "registrieren", thema: "einen Service nutzen", aufgabe: "6a", type: "verb", de: "registrieren (sich) (bei + D.)", speak: "sich registrieren", en: "to register / sign up", ex: "Sie laden die App herunter und registrieren sich." },
+  { id: "pin", thema: "einen Service nutzen", aufgabe: "6a", type: "noun", de: "die PIN, -s", speak: "die PIN, die PINs", en: "PIN code", ex: "Wenn Sie ein Fahrzeug gefunden haben, bekommen Sie eine PIN." },
+  { id: "erfragen", thema: "einen Service nutzen", aufgabe: "kurz und klar", type: "verb", de: "erfragen", speak: "erfragen", en: "to inquire about / ask for", ex: "Wie kann man am Schalter höflich Informationen erfragen?" },
+  { id: "direkt", thema: "einen Service nutzen", aufgabe: "6c", type: "adj", de: "direkt (ein direkter Fragesatz)", speak: "direkt", en: "direct", ex: "Markieren Sie die direkten und indirekten Fragesätze." },
+
+  // Thema 8: von Untersuchungen berichten (6)
+  { id: "expertin", thema: "von Untersuchungen berichten", aufgabe: "10a", type: "noun", de: "die Expertin, -nen", speak: "die Expertin, die Expertinnen", en: "expert (female)", ex: "Eine Verkehrsexpertin erklärt neue Konzepte für Großstädte." },
+  { id: "experte", thema: "von Untersuchungen berichten", aufgabe: "10a", type: "noun", de: "der Experte, -n", speak: "der Experte, die Experten", en: "expert (male)", ex: "Experten sagen, dass sich der Verkehr ändern muss." },
+  { id: "prozent", thema: "von Untersuchungen berichten", aufgabe: "10a", type: "noun", de: "das Prozent, -e", speak: "das Prozent, die Prozente", en: "percent", ex: "68 Prozent der Berufstätigen fahren mit dem Auto." },
+  { id: "etwa", thema: "von Untersuchungen berichten", aufgabe: "11a", type: "other", de: "etwa (etwa ein Drittel)", speak: "etwa", en: "about / approximately", ex: "Insgesamt dauert die Fahrt etwa 50 Minuten." },
+  { id: "untersuchung", thema: "von Untersuchungen berichten", aufgabe: "10a", type: "noun", de: "die Untersuchung, -en", speak: "die Untersuchung, die Untersuchungen", en: "study / survey / investigation", ex: "Untersuchungen zeigen, dass viele E-Bikes nur in der Freizeit nutzen." },
+  { id: "zeigen", thema: "von Untersuchungen berichten", aufgabe: "10a", type: "verb", de: "zeigen (Untersuchungen zeigen, dass ...)", speak: "zeigen", en: "to show", ex: "Die Grafik zeigt, wie lange Menschen zur Arbeit brauchen." },
+
+  // Thema 9: die Meinung sagen (8)
+  { id: "meinung", thema: "die Meinung sagen", aufgabe: "10c", type: "noun", de: "die Meinung, -en (Ich bin der Meinung, dass ...)", speak: "die Meinung, Ich bin der Meinung", en: "opinion", ex: "Ich bin der Meinung, dass E-Bikes sehr praktisch sind." },
+  { id: "recht_haben", thema: "die Meinung sagen", aufgabe: "2", type: "other", de: "Du hast recht. (recht haben)", speak: "Du hast recht.", en: "You're right.", ex: "Oh ja, du hast recht. Das Konzert beginnt gleich." },
+  { id: "gegen", thema: "die Meinung sagen", aufgabe: "10c", type: "other", de: "gegen (+ A.) (Ich bin gegen Autos im Stadtzentrum.)", speak: "gegen", en: "against (+ accusative)", ex: "Ich bin gegen Autos im Stadtzentrum, weil die Luft schlecht wird." },
+  { id: "dafuer_sein", thema: "die Meinung sagen", aufgabe: "10c", type: "verb", de: "dafür sein", speak: "dafür sein", en: "to be in favor of it", ex: "Ich bin dafür, weil breite Radwege sehr sicher sind." },
+  { id: "dagegen_sein", thema: "die Meinung sagen", aufgabe: "10c", type: "verb", de: "dagegen sein", speak: "dagegen sein", en: "to be against it", ex: "Viele Autofahrer sind gegen eine Maut in der Innenstadt." },
+  { id: "es_geht_anders", thema: "die Meinung sagen", aufgabe: "10a", type: "other", de: "Es geht auch anders.", speak: "Es geht auch anders.", en: "There is another way. / Things can be different.", ex: "Immer nur Stau? Kopenhagen zeigt: Es geht auch anders." },
+  { id: "sinnvoll", thema: "die Meinung sagen", aufgabe: "10c", type: "adj", de: "sinnvoll", speak: "sinnvoll", en: "sensible / meaningful", ex: "Für mich ist eine Kombination aus Bus und Rad sinnvoll." },
+  { id: "unpraktisch", thema: "die Meinung sagen", aufgabe: "10c", type: "adj", de: "unpraktisch", speak: "unpraktisch", en: "impractical", ex: "Bei Regen ist das Fahrrad manchmal unpraktisch." },
+
+  // Thema 10: andere wichtige Wörter und Wendungen (44)
+  { id: "artikel", thema: "andere wichtige Wörter und Wendungen", aufgabe: "10a", type: "noun", de: "der Artikel, - (ein Artikel in der Zeitung)", speak: "der Artikel, die Artikel", en: "article", ex: "Lesen Sie den Artikel über Verkehrsprobleme in Städten." },
+  { id: "dh", thema: "andere wichtige Wörter und Wendungen", aufgabe: "11a", type: "other", de: "d. h. (das heißt)", speak: "das heißt", en: "i.e. / that means", ex: "Ich wohne auf dem Land und fahre nach Bern, d. h. ich pendle." },
+  { id: "kinderwagen", thema: "andere wichtige Wörter und Wendungen", aufgabe: "5a", type: "noun", de: "der Kinderwagen, -", speak: "der Kinderwagen, die Kinderwagen", en: "stroller / pram", ex: "Darf ich fragen, wo es Platz für einen Kinderwagen gibt?" },
+  { id: "mama", thema: "andere wichtige Wörter und Wendungen", aufgabe: "4a", type: "noun", de: "die Mama, -s", speak: "die Mama, die Mamas", en: "mom / mummy", ex: "Das Kind fragt seinen Vater, wann sie bei Mama sind." },
+  { id: "stadtbesichtigung", thema: "andere wichtige Wörter und Wendungen", aufgabe: "9a", type: "noun", de: "die Stadtbesichtigung, -en", speak: "die Stadtbesichtigung, die Stadtbesichtigungen", en: "city sightseeing tour", ex: "Am Nachmittag machen wir eine Stadtbesichtigung." },
+  { id: "konzertsaal", thema: "andere wichtige Wörter und Wendungen", aufgabe: "1a", type: "noun", de: "der Konzertsaal, -säle", speak: "der Konzertsaal, die Konzertsäle", en: "concert hall", ex: "Treffpunkt ist morgen um 19:15 Uhr vor dem Konzertsaal." },
+  { id: "klatschen", thema: "andere wichtige Wörter und Wendungen", aufgabe: "13c", type: "verb", de: "klatschen", speak: "klatschen", en: "to clap / applaud", ex: "Als die Frau ihr Telefonat beendet hat, haben alle geklatscht." },
+  { id: "gewitter", thema: "andere wichtige Wörter und Wendungen", aufgabe: "11a", type: "noun", de: "das Gewitter, -", speak: "das Gewitter, die Gewitter", en: "thunderstorm", ex: "Anna fährt immer Rad, nur bei Gewitter und Glatteis nicht." },
+  { id: "glatteis", thema: "andere wichtige Wörter und Wendungen", aufgabe: "11a", type: "noun", de: "das Glatteis (Sg.)", speak: "das Glatteis", en: "black ice", ex: "Bei Glatteis ist Fahrradfahren viel zu gefährlich." },
+  { id: "kaution", thema: "andere wichtige Wörter und Wendungen", aufgabe: "6c", type: "noun", de: "die Kaution, -en", speak: "die Kaution, die Kautionen", en: "deposit (security)", ex: "Simon fragt, ob für den E-Scooter eine Kaution nötig ist." },
+  { id: "ob", thema: "andere wichtige Wörter und Wendungen", aufgabe: "6c", type: "other", de: "ob (Ich möchte gern wissen, ob der Zug pünktlich ist.)", speak: "ob", en: "whether / if", ex: "Weißt du, ob man mit Kreditkarte zahlen kann?" },
+  { id: "ganz_schoen_schnell", thema: "andere wichtige Wörter und Wendungen", aufgabe: "1", type: "other", de: "Ganz schön schnell!", speak: "Ganz schön schnell!", en: "Pretty fast!", ex: "Der neue ICE fährt ganz schön schnell!" },
+  { id: "schon_mal", thema: "andere wichtige Wörter und Wendungen", aufgabe: "7", type: "other", de: "schon mal", speak: "schon mal", en: "ever / before", ex: "Bist du schon mal mit einem E-Scooter gefahren?" },
+  { id: "sms", thema: "andere wichtige Wörter und Wendungen", aufgabe: "8a", type: "noun", de: "die SMS, -", speak: "die SMS", en: "text message (SMS)", ex: "Jana schickt Meike vor ihrer Reise eine SMS." },
+  { id: "tarif", thema: "andere wichtige Wörter und Wendungen", aufgabe: "6a", type: "noun", de: "der Tarif, -e", speak: "der Tarif, die Tarife", en: "tariff / fare / rate", ex: "Unsere Tarife finden Sie online und in der App." },
+  { id: "werbung", thema: "andere wichtige Wörter und Wendungen", aufgabe: "6a", type: "noun", de: "die Werbung, -en", speak: "die Werbung, die Werbungen", en: "advertisement / ad", ex: "Lesen Sie die Werbung für das Fahrzeug-Sharing „Flexi“." },
+  { id: "sogar", thema: "andere wichtige Wörter und Wendungen", aufgabe: "11a", type: "other", de: "sogar", speak: "sogar", en: "even", ex: "Manchmal dauert die Fahrt sogar eine ganze Stunde." },
+  { id: "elektrisch", thema: "andere wichtige Wörter und Wendungen", aufgabe: "10a", type: "adj", de: "elektrisch", speak: "elektrisch", en: "electric", ex: "E-Scooter und E-Bikes sind elektrische Fahrzeuge." },
+  { id: "allgemein", thema: "andere wichtige Wörter und Wendungen", aufgabe: "10c", type: "adj", de: "allgemein", speak: "allgemein", en: "general / in general", ex: "Allgemein finde ich öffentliche Verkehrsmittel sehr gut." },
+  { id: "ewig", thema: "andere wichtige Wörter und Wendungen", aufgabe: "4a", type: "adj", de: "ewig", speak: "ewig", en: "forever / eternal", ex: "Das dauert ja ewig! Wann fährt der Zug endlich?" },
+  { id: "nervig", thema: "andere wichtige Wörter und Wendungen", aufgabe: "4a", type: "adj", de: "nervig", speak: "nervig", en: "annoying", ex: "Im Stau zu stehen, ist einfach nervig!" },
+  { id: "noetig", thema: "andere wichtige Wörter und Wendungen", aufgabe: "6c", type: "adj", de: "nötig", speak: "nötig", en: "necessary", ex: "Ist für das Leihen ein Führerschein nötig?" },
+  { id: "ungeduldig", thema: "andere wichtige Wörter und Wendungen", aufgabe: "4a", type: "adj", de: "ungeduldig", speak: "ungeduldig", en: "impatient", ex: "Die Fahrgäste im stehenden Zug werden langsam ungeduldig." },
+  { id: "unterschiedlich", thema: "andere wichtige Wörter und Wendungen", aufgabe: "6c", type: "adj", de: "unterschiedlich", speak: "unterschiedlich", en: "different", ex: "Markieren Sie die Fragesätze in unterschiedlichen Farben." },
+  { id: "setzen", thema: "andere wichtige Wörter und Wendungen", aufgabe: "10a", type: "verb", de: "setzen (sich)", speak: "sich setzen", en: "to sit down", ex: "Die U-Bahn ist so voll, dass man sich nicht setzen kann." },
+  { id: "ueberlegen", thema: "andere wichtige Wörter und Wendungen", aufgabe: "13d", type: "verb", de: "überlegen (sich)", speak: "sich überlegen", en: "to think about / consider", ex: "Überlegen Sie sich einen Anfang und einen Schluss für die Geschichte." },
+  { id: "versprechen", thema: "andere wichtige Wörter und Wendungen", aufgabe: "1a", type: "verb", de: "versprechen, er verspricht, hat versprochen", speak: "versprechen, er verspricht, hat versprochen", en: "to promise", ex: "Bin um sieben pünktlich da, versprochen!" },
+  { id: "vorhaben", thema: "andere wichtige Wörter und Wendungen", aufgabe: "1a", type: "verb", de: "vor|haben, er hat vor, hat vorgehabt", speak: "vorhaben, er hat vor, hat vorgehabt", en: "to plan / intend", ex: "Was haben Tamara und Leon morgen Abend vor?" },
+  { id: "zusammenfassen", thema: "andere wichtige Wörter und Wendungen", aufgabe: "8a", type: "verb", de: "zusammen|fassen", speak: "zusammenfassen", en: "to summarize", ex: "Fassen Sie die SMS von Jana in einem Satz zusammen." },
+  { id: "fragesatz", thema: "andere wichtige Wörter und Wendungen", aufgabe: "4b", type: "noun", de: "der Fragesatz, \"-e", speak: "der Fragesatz, die Fragesätze", en: "interrogative sentence / question", ex: "Bei einem indirekten Fragesatz steht das Verb am Ende." },
+  { id: "indirekt", thema: "andere wichtige Wörter und Wendungen", aufgabe: "4b", type: "adj", de: "indirekt (ein indirekter Fragesatz)", speak: "indirekt", en: "indirect", ex: "Formulieren Sie aus den direkten Fragen indirekte Fragesätze." },
+  { id: "redewiedergabe", thema: "andere wichtige Wörter und Wendungen", aufgabe: "4b", type: "noun", de: "die Redewiedergabe, -n", speak: "die Redewiedergabe", en: "reported speech", ex: "Bei der Redewiedergabe wird oft das Pronomen gewechselt." },
+  { id: "wortgrenze", thema: "andere wichtige Wörter und Wendungen", aufgabe: "9a", type: "noun", de: "die Wortgrenze, -n", speak: "die Wortgrenze, die Wortgrenzen", en: "word boundary", ex: "Markieren Sie die Wortgrenzen in den langen Wörtern." },
+  { id: "immer", thema: "andere wichtige Wörter und Wendungen", aufgabe: "8c", type: "other", de: "immer (Geh immer geradeaus.)", speak: "immer", en: "always / keep going (straight)", ex: "Geh am Kaufhaus vorbei und dann immer geradeaus." }
+];
+  </script>
+  <script src="shared/cloud_config.js"></script>
+  <script src="shared/cloud_sync.js"></script>
+  <script src="shared/engine.js"></script>
+</body>
+</html>
