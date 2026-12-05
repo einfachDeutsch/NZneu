@@ -6,7 +6,17 @@
   const META_SYNC_KEY = "netzwerk_cloud_meta_v1";
   const KNOWN_CHAPTER_KEYS = [
     "netzwerk_interactive_kap1_v1",
-    "netzwerk_interactive_kap11_v1"
+    "netzwerk_interactive_kap2_v1",
+    "netzwerk_interactive_kap3_v1",
+    "netzwerk_interactive_kap4_v1",
+    "netzwerk_interactive_kap5_v1",
+    "netzwerk_interactive_kap6_v1",
+    "netzwerk_interactive_kap7_v1",
+    "netzwerk_interactive_kap8_v1",
+    "netzwerk_interactive_kap9_v1",
+    "netzwerk_interactive_kap10_v1",
+    "netzwerk_interactive_kap11_v1",
+    "netzwerk_interactive_kap12_v1"
   ];
 
   const ICONS = {
