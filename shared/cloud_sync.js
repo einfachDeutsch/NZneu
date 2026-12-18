@@ -94,7 +94,7 @@
     try {
       for (let i = 0; i < localStorage.length; i += 1) {
         const k = localStorage.key(i);
-        if (k && /^netzwerk_interactive_kap\d+_v\d+$/.test(k)) keys.add(k);
+        if (k && (/^netzwerk_interactive_kap\d+_v\d+$/.test(k) || /^netzwerk_v2_(annots|lists|tries|extra)_kap\d+$/.test(k))) keys.add(k);
       }
     } catch { /* ignore */ }
     return Array.from(keys);

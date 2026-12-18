@@ -2733,3 +2733,28 @@
       padding: 2px 8px;
       margin-top: 4px;
     }
+
+    /* New Version Switcher Button */
+    .new-ver-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1.5px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: transform 0.14s ease, filter 0.14s ease, background 0.14s ease;
+    }
+    .new-ver-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+    html[data-theme="dark"] .new-ver-btn:hover {
+      color: #111510;
+    }

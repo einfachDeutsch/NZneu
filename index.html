@@ -977,6 +977,7 @@
               </div>
               <div class="kap-actions">
                 <a class="open-btn" href="${encodeURI(ch.href)}">Kapitel ${ch.nr} öffnen ${svgIcon("arrow", 14)}</a>
+                ${ch.nr === 4 ? `<a class="sub-open-btn" style="background:var(--primary-soft);border-color:var(--primary);color:var(--primary-dark);" href="Kapitel%204%20v2.html">✨ New Version</a>` : ""}
                 <a class="sub-open-btn" href="${encodeURI(ch.href)}#view=vocab">${svgIcon("cards", 13)} Wörter</a>
                 <a class="sub-open-btn" href="${encodeURI(ch.href)}#view=kk">Grammatik</a>
               </div>
