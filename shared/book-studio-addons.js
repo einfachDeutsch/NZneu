@@ -64,10 +64,18 @@
     rate: 1,
     muted: false,
     lineIdx: 0,
+    lastLineIdx: -1,
     lineTimer: 0,
-    objectUrl: null,
+    customUrls: {},
+    pendingStart: null,
+    showTranscript: true,
     hasVideoFile: false
   };
+
+  function getSceneVideoSrc(scene) {
+    if (!scene) return "";
+    return vidState.customUrls[scene.id] || scene.src || "";
+  }
 
   function loadListStore() {
     const def = () => ({
@@ -1416,7 +1424,9 @@
               <strong>🎬 Szene ${esc(v.nr)} · ${esc(v.title)} (${esc(v.ref)})</strong>
               <button type="button" class="al-ad-btn" data-gen-vid="${esc(v.id)}">🎬 Im Video-Player</button>
             </div>
-            <div>${(v.lines || []).map(l => `<div class="t-line" data-gen-speak="${esc(l.txt)}"><span class="t-sp">${esc(l.sp)}:</span><span>${esc(l.txt)}</span></div>`).join("")}</div>
+            <div>${(v.lines || []).map(l => v.src && typeof l.start === "number"
+              ? `<div class="t-line" data-vid-jump="${esc(v.id)}" data-vid-start="${l.start}"><span class="t-line-play" aria-hidden="true">▶</span><span class="t-sp">${esc(l.sp)}:</span><span style="flex:1;">${esc(l.txt)}</span><span class="t-line-time">${host.fmtTime ? host.fmtTime(l.start) : ""}</span></div>`
+              : `<div class="t-line" data-gen-speak="${esc(l.txt)}"><span class="t-sp">${esc(l.sp)}:</span><span>${esc(l.txt)}</span></div>`).join("")}</div>
           </div>
         `).join("")}
       `;
@@ -1638,6 +1648,13 @@
       renderGeneralModal();
       openVideoDock(vid);
     }));
+    modal.querySelectorAll("[data-vid-jump]").forEach(b => b.addEventListener("click", () => {
+      const vid = b.getAttribute("data-vid-jump");
+      const stSec = Number(b.getAttribute("data-vid-start"));
+      genState.open = false;
+      renderGeneralModal();
+      openVideoDock(vid, isFinite(stSec) ? stSec : null);
+    }));
     modal.querySelectorAll("[data-gen-jump]").forEach(b => b.addEventListener("click", () => {
       const tid = b.getAttribute("data-gen-jump");
       const t = DATA.tasksById[tid];
@@ -1855,7 +1872,7 @@
     }
   }
 
-  function openVideoDock(vidId) {
+  function openVideoDock(vidId, startSec) {
     if (!host) return;
     if (typeof host.closeAudioDock === "function") host.closeAudioDock();
     const scenes = host.DATA.videoScenes;
@@ -1866,7 +1883,9 @@
     vidState.minimized = false;
     vidState.activeId = found.id;
     vidState.lineIdx = 0;
-    vidState.hasVideoFile = Boolean(found.src);
+    vidState.lastLineIdx = -1;
+    vidState.pendingStart = (typeof startSec === "number" && isFinite(startSec)) ? Math.max(0, startSec) : null;
+    vidState.hasVideoFile = Boolean(getSceneVideoSrc(found));
     renderVideoDock();
   }
 
@@ -1882,6 +1901,8 @@
     const lines = scene.lines || [];
     const curLine = lines[vidState.lineIdx] || lines[0];
     const sIdx = scenes.findIndex(s => s.id === scene.id);
+    const videoSrc = getSceneVideoSrc(scene);
+    vidState.hasVideoFile = Boolean(videoSrc);
 
     dock.classList.remove("hidden", "is-minimized", "is-theatre");
     if (vidState.minimized) {
@@ -1908,18 +1929,19 @@
 
     dock.innerHTML = `
       <div class="al-vd-head">
-        <div style="min-width:0;">
-          <div style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">🎬 Szene ${esc(scene.nr)} · ${esc(scene.title)}</div>
-          <div style="font-size:11px;color:var(--shell-muted);">Referenz: ${esc(scene.ref)}${scene.duration ? ` · ⏱ ${esc(scene.duration)}` : ""}</div>
+        <div class="al-vd-title-wrap">
+          <div class="al-vd-title">🎬 Szene ${esc(scene.nr)} · ${esc(scene.title)}</div>
+          <div class="al-vd-sub">Referenz: ${esc(scene.ref)}${scene.duration ? ` · ⏱ ${esc(scene.duration)}` : ""}</div>
         </div>
-        <div style="display:flex;gap:4px;align-items:center;">
+        <div class="al-vd-head-btns">
+          ${vidState.hasVideoFile ? `<button type="button" class="al-ad-btn ${vidState.showTranscript ? "is-active-chip" : ""}" data-vid-act="toggleTranscript" title="Transkript ein-/ausblenden">📄 Text</button>` : ""}
           ${scene.allangoUrl ? `<a href="${esc(scene.allangoUrl)}" target="_blank" rel="noopener" class="al-ad-btn" style="text-decoration:none;" title="Originalvideo auf Allango abspielen">↗ Allango</a>` : ""}
           <label class="al-ad-btn" style="cursor:pointer;" title="Lokale MP4-Videodatei laden">
-            📂 Video laden
+            📂 Video
             <input type="file" id="alVidFileInp" accept="video/*" style="display:none;" />
           </label>
           <button type="button" class="al-ad-btn" data-vid-act="toggleMin" title="Minimieren">–</button>
-          <button type="button" class="al-ad-btn" data-vid-act="toggleMax" title="Theatermodus">${vidState.maximized ? "⤡" : "⤢"}</button>
+          <button type="button" class="al-ad-btn" id="alVidMaxBtn" data-vid-act="toggleMax" title="Theatermodus">${vidState.maximized ? "⤡" : "⤢"}</button>
           <button type="button" class="al-ad-btn" data-vid-act="close" title="Schließen">✕</button>
         </div>
       </div>
@@ -1930,7 +1952,16 @@
 
       <div class="al-vd-stage">
         ${vidState.hasVideoFile ? `
-          <video id="alRealVideo" controls playsinline style="width:100%;max-height:${vidState.maximized ? "400px" : "210px"};background:#000;border-radius:6px;" src="${esc(vidState.objectUrl || scene.src)}"></video>
+          <video id="alRealVideo" class="al-vd-video" controls playsinline preload="metadata" src="${esc(videoSrc)}"></video>
+          <div class="al-vd-lines ${vidState.showTranscript ? "" : "hidden"}">
+            ${lines.map((l, i) => `
+              <button type="button" class="al-vid-line" data-vid-line="${i}" data-vid-start="${typeof l.start === "number" ? l.start : ""}">
+                <span class="t-line-play" aria-hidden="true">▶</span>
+                <span class="t-sp">${esc(l.sp)}:</span>
+                <span style="flex:1;">${esc(l.txt)}</span>
+                ${typeof l.start === "number" ? `<span class="t-line-time">${host.fmtTime ? host.fmtTime(l.start) : ""}</span>` : ""}
+              </button>`).join("")}
+          </div>
         ` : `
           <div class="al-vd-storyboard">
             <div class="al-vd-sb-badge">Interaktives Video-Storyboard · Dialog ${vidState.lineIdx + 1} / ${lines.length}</div>
@@ -1950,33 +1981,109 @@
 
       <div class="al-vd-controls">
         <button type="button" class="al-ad-btn" data-vid-act="prev" ${sIdx <= 0 ? "disabled" : ""}>⏮</button>
-        <button type="button" class="al-play-circle" style="width:34px;height:34px;" data-vid-act="togglePlay">${vidState.playing ? "❚❚" : "▶"}</button>
+        <button type="button" class="al-play-circle" id="alVidPlayBtn" style="width:34px;height:34px;" data-vid-act="togglePlay">${vidState.playing ? "❚❚" : "▶"}</button>
         <button type="button" class="al-ad-btn" data-vid-act="next" ${sIdx >= scenes.length - 1 ? "disabled" : ""}>⏭</button>
-        <button type="button" class="al-ad-btn" data-vid-act="rew">-1</button>
-        <button type="button" class="al-ad-btn" data-vid-act="fwd">+1</button>
-        <input type="range" class="al-ad-seek" id="alVidSeek" min="0" max="${Math.max(0, lines.length - 1)}" value="${vidState.lineIdx}" aria-label="Dialogposition" style="min-width:80px;" />
-        <span class="al-ad-time">${pct}%</span>
-        <button type="button" class="al-ad-btn" data-vid-act="rate">${vidState.rate}×</button>
-        <button type="button" class="al-ad-btn" data-vid-act="mute">${vidState.muted ? "🔇" : "🔊"}</button>
+        <button type="button" class="al-ad-btn" data-vid-act="rew">${vidState.hasVideoFile ? "-5s" : "-1"}</button>
+        <button type="button" class="al-ad-btn" data-vid-act="fwd">${vidState.hasVideoFile ? "+5s" : "+1"}</button>
+        ${vidState.hasVideoFile
+          ? `<input type="range" class="al-ad-seek" id="alVidSeek" min="0" max="100" step="0.25" value="0" aria-label="Videoposition" style="min-width:52px;flex:1;" />
+             <span class="al-ad-time" id="alVidTime" style="white-space:nowrap;">0:00 / ${esc(scene.duration || "--:--")}</span>`
+          : `<input type="range" class="al-ad-seek" id="alVidSeek" min="0" max="${Math.max(0, lines.length - 1)}" value="${vidState.lineIdx}" aria-label="Dialogposition" style="min-width:52px;flex:1;" />
+             <span class="al-ad-time" id="alVidTime">${pct}%</span>`}
+        <button type="button" class="al-ad-btn" id="alVidRateBtn" data-vid-act="rate">${vidState.rate}×</button>
+        <button type="button" class="al-ad-btn" id="alVidMuteBtn" data-vid-act="mute">${vidState.muted ? "🔇" : "🔊"}</button>
       </div>
     `;
 
     bindVideoDockEvents(dock, scene, scenes, lines);
-    const activeRow = dock.querySelector(".al-vid-line.active");
-    activeRow?.scrollIntoView({ block: "nearest" });
+    if (!vidState.hasVideoFile) {
+      const activeRow = dock.querySelector(".al-vid-line.active");
+      activeRow?.scrollIntoView({ block: "nearest" });
+    }
   }
 
   function bindVideoDockEvents(dock, scene, scenes, lines) {
+    const vEl = dock.querySelector("#alRealVideo");
+    const fmtT = (s) => (host.fmtTime ? host.fmtTime(s) : "0:00");
+
+    function syncRealVideoUi() {
+      if (!vEl) return;
+      const cur = vEl.currentTime || 0;
+      const dur = vEl.duration || 0;
+      const isPlayingNow = !vEl.paused && !vEl.ended;
+      vidState.playing = isPlayingNow;
+      const playBtn = dock.querySelector("#alVidPlayBtn");
+      if (playBtn) playBtn.textContent = isPlayingNow ? "❚❚" : "▶";
+      const seekEl = dock.querySelector("#alVidSeek");
+      if (seekEl && dur > 0) seekEl.value = String((cur / dur) * 100);
+      const timeEl = dock.querySelector("#alVidTime");
+      if (timeEl) timeEl.textContent = `${fmtT(cur)} / ${dur > 0 ? fmtT(dur) : (scene.duration || "--:--")}`;
+
+      const hiIdx = lines.findIndex(l => typeof l.start === "number" && typeof l.end === "number" && cur >= (l.start - 0.15) && cur < l.end);
+      const changed = hiIdx !== vidState.lastLineIdx;
+      vidState.lastLineIdx = hiIdx;
+      if (hiIdx >= 0) vidState.lineIdx = hiIdx;
+
+      let activeBtn = null;
+      dock.querySelectorAll(".al-vid-line[data-vid-line]").forEach(btn => {
+        const idx = Number(btn.getAttribute("data-vid-line"));
+        const match = idx === hiIdx;
+        btn.classList.toggle("active", match);
+        const ico = btn.querySelector(".t-line-play");
+        if (ico) ico.textContent = (match && isPlayingNow) ? "⏸" : "▶";
+        if (match) activeBtn = btn;
+      });
+      if (changed && activeBtn && vidState.showTranscript) {
+        activeBtn.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+    }
+
+    if (vEl) {
+      vEl.playbackRate = vidState.rate;
+      vEl.muted = vidState.muted;
+      vEl.addEventListener("loadedmetadata", () => {
+        vEl.playbackRate = vidState.rate;
+        vEl.muted = vidState.muted;
+        if (vidState.pendingStart !== null) {
+          const target = Math.min(vEl.duration || vidState.pendingStart, Math.max(0, vidState.pendingStart));
+          vidState.pendingStart = null;
+          vEl.currentTime = target;
+          vEl.play().catch(() => {});
+        }
+        syncRealVideoUi();
+      });
+      vEl.addEventListener("play", syncRealVideoUi);
+      vEl.addEventListener("pause", syncRealVideoUi);
+      vEl.addEventListener("ended", syncRealVideoUi);
+      vEl.addEventListener("timeupdate", syncRealVideoUi);
+      vEl.addEventListener("seeked", syncRealVideoUi);
+    }
+
     dock.querySelectorAll("[data-vid-switch]").forEach(b => b.addEventListener("click", () => {
+      const nextId = b.getAttribute("data-vid-switch");
+      const nextScene = scenes.find(s => s.id === nextId);
       stopVideoPlayback();
-      vidState.activeId = b.getAttribute("data-vid-switch");
+      vidState.activeId = nextId;
       vidState.lineIdx = 0;
-      vidState.hasVideoFile = false;
+      vidState.lastLineIdx = -1;
+      vidState.pendingStart = null;
+      vidState.hasVideoFile = Boolean(getSceneVideoSrc(nextScene));
       renderVideoDock();
     }));
 
     dock.querySelectorAll("[data-vid-line]").forEach(b => b.addEventListener("click", () => {
-      vidState.lineIdx = Number(b.getAttribute("data-vid-line"));
+      const idx = Number(b.getAttribute("data-vid-line"));
+      vidState.lineIdx = idx;
+      if (vidState.hasVideoFile && vEl) {
+        const rawSt = b.getAttribute("data-vid-start");
+        const st = Number(rawSt);
+        if (rawSt !== "" && rawSt !== null && isFinite(st)) {
+          vEl.currentTime = Math.max(0, st);
+          vEl.play().catch(() => {});
+          syncRealVideoUi();
+        }
+        return;
+      }
       if (vidState.playing) stepVideoLine();
       else {
         renderVideoDock();
@@ -1986,6 +2093,13 @@
     }));
 
     dock.querySelector("#alVidSeek")?.addEventListener("input", (e) => {
+      if (vidState.hasVideoFile && vEl) {
+        if (vEl.duration > 0) {
+          vEl.currentTime = (Number(e.target.value) / 100) * vEl.duration;
+          syncRealVideoUi();
+        }
+        return;
+      }
       vidState.lineIdx = Number(e.target.value);
       if (vidState.playing) stepVideoLine();
       else renderVideoDock();
@@ -1995,8 +2109,10 @@
       const f = e.target.files && e.target.files[0];
       if (!f) return;
       stopVideoPlayback();
-      if (vidState.objectUrl) URL.revokeObjectURL(vidState.objectUrl);
-      vidState.objectUrl = URL.createObjectURL(f);
+      if (vidState.customUrls[scene.id]) URL.revokeObjectURL(vidState.customUrls[scene.id]);
+      vidState.customUrls[scene.id] = URL.createObjectURL(f);
+      vidState.pendingStart = null;
+      vidState.lastLineIdx = -1;
       vidState.hasVideoFile = true;
       renderVideoDock();
       showToast(`Video geladen: ${f.name}`);
@@ -2008,19 +2124,28 @@
       if (act === "close") {
         stopVideoPlayback();
         vidState.open = false;
+        vidState.pendingStart = null;
         renderVideoDock();
       } else if (act === "toggleMin") {
         vidState.minimized = !vidState.minimized;
         renderVideoDock();
       } else if (act === "toggleMax") {
         vidState.maximized = !vidState.maximized;
-        renderVideoDock();
-      } else if (act === "togglePlay") {
-        if (vidState.hasVideoFile) {
-          const vEl = document.getElementById("alRealVideo");
-          if (vEl) { if (vEl.paused) vEl.play().catch(() => {}); else vEl.pause(); }
-          vidState.playing = Boolean(vEl && !vEl.paused);
+        if (vidState.hasVideoFile && vEl) {
+          dock.classList.toggle("is-theatre", vidState.maximized);
+          b.textContent = vidState.maximized ? "⤡" : "⤢";
+        } else {
           renderVideoDock();
+        }
+      } else if (act === "toggleTranscript") {
+        vidState.showTranscript = !vidState.showTranscript;
+        const linesBox = dock.querySelector(".al-vd-lines");
+        if (linesBox) linesBox.classList.toggle("hidden", !vidState.showTranscript);
+        b.classList.toggle("is-active-chip", vidState.showTranscript);
+      } else if (act === "togglePlay") {
+        if (vidState.hasVideoFile && vEl) {
+          if (vEl.paused) vEl.play().catch(() => {});
+          else vEl.pause();
           return;
         }
         vidState.playing = !vidState.playing;
@@ -2028,30 +2153,54 @@
         else { stopVideoPlayback(); renderVideoDock(); }
       } else if (act === "prev" && sIdx > 0) {
         stopVideoPlayback();
-        vidState.activeId = scenes[sIdx - 1].id;
+        const prevScene = scenes[sIdx - 1];
+        vidState.activeId = prevScene.id;
         vidState.lineIdx = 0;
+        vidState.lastLineIdx = -1;
+        vidState.pendingStart = null;
+        vidState.hasVideoFile = Boolean(getSceneVideoSrc(prevScene));
         renderVideoDock();
       } else if (act === "next" && sIdx < scenes.length - 1) {
         stopVideoPlayback();
-        vidState.activeId = scenes[sIdx + 1].id;
+        const nextScene = scenes[sIdx + 1];
+        vidState.activeId = nextScene.id;
         vidState.lineIdx = 0;
+        vidState.lastLineIdx = -1;
+        vidState.pendingStart = null;
+        vidState.hasVideoFile = Boolean(getSceneVideoSrc(nextScene));
         renderVideoDock();
       } else if (act === "rew") {
+        if (vidState.hasVideoFile && vEl) {
+          vEl.currentTime = Math.max(0, (vEl.currentTime || 0) - 5);
+          syncRealVideoUi();
+          return;
+        }
         vidState.lineIdx = Math.max(0, vidState.lineIdx - 1);
         if (vidState.playing) stepVideoLine(); else renderVideoDock();
       } else if (act === "fwd") {
+        if (vidState.hasVideoFile && vEl) {
+          vEl.currentTime = Math.min(vEl.duration || 9999, (vEl.currentTime || 0) + 5);
+          syncRealVideoUi();
+          return;
+        }
         vidState.lineIdx = Math.min(Math.max(0, lines.length - 1), vidState.lineIdx + 1);
         if (vidState.playing) stepVideoLine(); else renderVideoDock();
       } else if (act === "rate") {
         const rates = [0.7, 0.8, 1, 1.2];
         vidState.rate = rates[(rates.indexOf(vidState.rate) + 1) % rates.length];
-        const vEl = document.getElementById("alRealVideo");
-        if (vEl) vEl.playbackRate = vidState.rate;
+        if (vidState.hasVideoFile && vEl) {
+          vEl.playbackRate = vidState.rate;
+          b.textContent = `${vidState.rate}×`;
+          return;
+        }
         if (vidState.playing) stepVideoLine(); else renderVideoDock();
       } else if (act === "mute") {
         vidState.muted = !vidState.muted;
-        const vEl = document.getElementById("alRealVideo");
-        if (vEl) vEl.muted = vidState.muted;
+        if (vidState.hasVideoFile && vEl) {
+          vEl.muted = vidState.muted;
+          b.textContent = vidState.muted ? "🔇" : "🔊";
+          return;
+        }
         if (vidState.muted && "speechSynthesis" in window) window.speechSynthesis.cancel();
         renderVideoDock();
       }

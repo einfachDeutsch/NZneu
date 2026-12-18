@@ -2326,7 +2326,7 @@ html[data-theme="dark"] .al-fc-card.is-flipped { background: #182530; }
   position: fixed;
   right: 62px;
   bottom: 14px;
-  width: min(440px, calc(100vw - 80px));
+  width: min(468px, calc(100vw - 80px));
   background: var(--shell-surface);
   color: var(--shell-text);
   border: 1.5px solid var(--al-orange);
@@ -2356,11 +2356,40 @@ html[data-theme="dark"] .al-fc-card.is-flipped { background: #182530; }
   background: var(--shell-surface-alt);
   border-bottom: 1px solid var(--shell-border);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px 8px;
 }
+.al-vd-title-wrap { min-width: 0; flex: 1 1 200px; }
+.al-vd-title {
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.al-vd-sub { font-size: 11px; color: var(--shell-muted); }
+.al-vd-head-btns {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+.al-vd-head-btns .al-ad-btn { padding: 3px 7px; font-size: 11.5px; }
 .al-vd-stage { padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.al-vd-video {
+  width: 100%;
+  max-height: 245px;
+  background: #000;
+  border-radius: 7px;
+  display: block;
+}
+.al-video-dock.is-theatre .al-vd-video {
+  max-height: 440px;
+}
+.al-vd-lines.hidden { display: none; }
 .al-vd-storyboard {
   background: linear-gradient(135deg, #004963 0%, #005F7F 100%);
   color: #ffffff;
@@ -2377,7 +2406,7 @@ html[data-theme="dark"] .al-fc-card.is-flipped { background: #182530; }
   flex-direction: column;
   gap: 3px;
 }
-.al-video-dock.is-theatre .al-vd-lines { max-height: 240px; }
+.al-video-dock.is-theatre .al-vd-lines { max-height: 200px; }
 .al-vid-line {
   width: 100%;
   border: none;
@@ -2388,18 +2417,22 @@ html[data-theme="dark"] .al-fc-card.is-flipped { background: #182530; }
   border-radius: 6px;
   font-size: 12px;
   display: flex;
+  align-items: flex-start;
   gap: 6px;
 }
 .al-vid-line:hover { background: var(--shell-surface-alt); }
 .al-vid-line.active { background: var(--primary-soft); color: var(--primary-dark); font-weight: 700; }
+.al-vid-line.active .t-line-play { background: var(--al-teal); color: #fff; }
 .al-vd-controls {
-  padding: 8px 12px 10px;
+  padding: 8px 10px 10px;
   border-top: 1px solid var(--shell-border);
   display: flex;
   align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
+  gap: 4px;
+  flex-wrap: nowrap;
 }
+.al-vd-controls .al-ad-btn { padding: 3px 6px; font-size: 11.5px; flex-shrink: 0; }
+.al-vd-controls .al-ad-time { font-size: 11px; flex-shrink: 0; }
 
 /* Toast Notification */
 .al-toast {
