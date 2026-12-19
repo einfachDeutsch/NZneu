@@ -123,19 +123,50 @@
 
     // The browser's font is a little wider or narrower than the book's: stretch every
     // text run to its printed width so lines end exactly where they end in the book.
+    // Each text run is squeezed/stretched (scaleX) to its printed width, so it lands exactly on the
+    // artwork whatever fonts the device has. Measured with layout when visible, else with a canvas.
+    let measureCtx = null, fontHook = false;
+    function runWidth(s) {
+      const w = s.offsetWidth;
+      if (w) return w;
+      try {
+        measureCtx = measureCtx || document.createElement("canvas").getContext("2d");
+        const cs = getComputedStyle(s);
+        measureCtx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+        return measureCtx.measureText(s.textContent).width;
+      } catch (e) { return 0; }
+    }
     function fitText(root) {
       root.querySelectorAll(".k1t[data-w]").forEach(s => {
         const want = parseFloat(s.getAttribute("data-w"));
-        const have = s.offsetWidth;
+        const have = runWidth(s);
         if (!have || !want) return;
-        const k = Math.max(0.6, Math.min(1.4, want / have));
+        let k = want / have;
+        // never let a run reach past the page edge
+        if (!s.classList.contains("k1t-rot")) {
+          const left = parseFloat(s.style.left) || 0;
+          const room = 756 - left;
+          if (room > 4 && have * k > room) k = room / have;
+        }
+        k = Math.max(0.3, Math.min(2, k));
         s.style.setProperty("--k", k.toFixed(3));
       });
     }
+    function scheduleFit(root) {
+      fitText(root);
+      requestAnimationFrame(() => fitText(root));
+      [400, 1500].forEach(t => setTimeout(() => { if (root.isConnected) fitText(root); }, t));
+      if (document.fonts) {
+        if (document.fonts.ready) document.fonts.ready.then(() => { if (root.isConnected) fitText(root); });
+        if (!fontHook && document.fonts.addEventListener) {
+          fontHook = true;
+          document.fonts.addEventListener("loadingdone", () => document.querySelectorAll(".bk-page.k1-fx").forEach(fitText));
+        }
+      }
+    }
 
     function bind(root) {
-      fitText(root);
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitText(root));
+      scheduleFit(root);
       root.querySelectorAll("[data-img-task]").forEach(btn => {
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
