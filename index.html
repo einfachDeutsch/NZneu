@@ -2,584 +2,234 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Netzwerk neu A2 — Interaktive Gesamtausgabe</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#005F7F" />
+  <title>Netzwerk neu A2 · Digital Edition</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <script>
+    // Apply the saved theme before first paint (no white flash in dark mode).
+    (function () {
+      try {
+        var t = localStorage.getItem("netzwerk_home_theme");
+        if (!t) {
+          for (var i = 1; i <= 12; i++) {
+            var raw = localStorage.getItem("netzwerk_interactive_kap" + i + "_v1");
+            if (raw && JSON.parse(raw).theme === "dark") { t = "dark"; break; }
+          }
+        }
+        document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+      } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+    })();
+  </script>
   <style>
     :root {
-      --bg: #f3f5f0;
+      --bg: #F3F5F7;
       --surface: #ffffff;
-      --surface-alt: #f6f8f3;
-      --border: #e3e8dc;
-      --border-strong: #cdd6c2;
-      --text: #161d13;
-      --text-muted: #5b6656;
-      --primary: #6fa324;
-      --primary-dark: #4f7b13;
-      --primary-soft: #eef5e3;
-      --blue: #2563eb;
-      --blue-soft: #eff6ff;
+      --surface-alt: #f4f6f8;
+      --border: #e1e5ea;
+      --border-strong: #cbd2da;
+      --text: #1a202c;
+      --text-muted: #5a6573;
+      --primary: #005F7F;
+      --primary-dark: #004963;
+      --primary-soft: #e6f2f6;
+      --accent: #F26522;
+      --accent-hover: #d95516;
+      --accent-soft: #fdf0e9;
+      --accent-text: #b8470f;
+      --done: #15803d;
+      --hero-bg: #005F7F;
       --amber: #b45309;
       --amber-soft: #fef3c7;
-      --teal: #0f766e;
-      --teal-soft: #e6f4f1;
-      --shadow-sm: 0 1px 2px rgba(15, 24, 10, 0.04), 0 4px 12px rgba(15, 24, 10, 0.03);
-      --shadow-md: 0 14px 36px rgba(15, 24, 10, 0.11), 0 2px 6px rgba(15, 24, 10, 0.04);
+      --teal: #005F7F;
+      --teal-soft: #e6f2f6;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 16px 40px rgba(15, 23, 42, 0.18);
       --radius: 16px;
     }
     html[data-theme="dark"] {
-      --bg: #0c100b;
-      --surface: #141a12;
-      --surface-alt: #1b2318;
-      --border: #263122;
-      --border-strong: #394833;
-      --text: #edf2ea;
-      --text-muted: #98a693;
-      --primary: #84bc35;
-      --primary-dark: #a6da57;
-      --primary-soft: #1d2b15;
-      --blue: #60a5fa;
-      --blue-soft: #172554;
+      --bg: #12161b;
+      --surface: #1b2129;
+      --surface-alt: #242b35;
+      --border: #2f3844;
+      --border-strong: #424e5e;
+      --text: #eef2f6;
+      --text-muted: #9aa5b4;
+      --primary: #2b94b8;
+      --primary-dark: #4db4d8;
+      --primary-soft: #143240;
+      --accent-soft: #3a2216;
+      --accent-text: #ff9a66;
+      --done: #22c55e;
+      --hero-bg: #0b4a61;
       --amber: #fbbf24;
       --amber-soft: #31250e;
-      --teal: #2dd4bf;
-      --teal-soft: #132d2a;
-      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --teal: #2b94b8;
+      --teal-soft: #143240;
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
       --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.55);
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
     * { box-sizing: border-box; }
+    html, body { margin: 0; }
     body {
-      margin: 0;
       font-family: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      background-image: radial-gradient(1200px 480px at 12% -10%, rgba(111, 163, 36, 0.11), transparent 62%);
-      background-attachment: fixed;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-    button, a { cursor: pointer; }
-    :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-    .ui-ico { display: inline-block; flex-shrink: 0; vertical-align: -0.16em; }
-    .inline-ico { display: inline-flex; align-items: center; gap: 6px; }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      height: 58px;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      padding: 0 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      box-shadow: var(--shadow-sm);
-    }
-    html[data-theme="dark"] .topbar { background: rgba(20, 26, 18, 0.88); }
-    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 15px; letter-spacing: -0.015em; min-width: 0; }
-    .brand-txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .badge {
-      background: linear-gradient(135deg, #79af2b 0%, #568514 100%);
-      color: #fff;
-      padding: 4px 10px;
-      border-radius: 7px;
-      font-size: 11px;
-      letter-spacing: 0.04em;
-      box-shadow: 0 2px 6px rgba(86, 133, 20, 0.25);
-      flex-shrink: 0;
-    }
-    html[data-theme="dark"] .badge { color: #111510; }
-    .theme-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 7px 13px;
-      font-weight: 700;
-      font-size: 13px;
-      flex-shrink: 0;
-      transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    .theme-btn:hover { border-color: var(--primary); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
-
-    .container { max-width: 1220px; margin: 0 auto; padding: 24px 20px 60px; }
-
-    /* Bento Top Studio Grid (Hero + 2x2 Metric Cluster) */
-    .bento-top {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 16px;
-      margin-bottom: 20px;
-      align-items: stretch;
-    }
-    .hero-bento {
-      min-width: 0;
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-alt) 100%);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px 26px 24px 30px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      box-shadow: var(--shadow-sm);
-    }
-    .hero-bento::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 5px;
-      background: linear-gradient(180deg, #79af2b 0%, #548414 100%);
-    }
-    .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--primary-dark);
-      margin-bottom: 6px;
-    }
-    .hero-bento h1 { margin: 0 0 8px 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
-    .hero-bento p { margin: 0; color: var(--text-muted); font-size: 14px; max-width: 660px; }
-    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .cta-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: linear-gradient(180deg, #79af2b 0%, #5c8c18 100%);
-      color: #fff;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 13.5px;
-      padding: 10px 16px;
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(92, 140, 24, 0.28);
-      transition: transform 0.14s ease, filter 0.14s ease;
-    }
-    .cta-primary:hover { filter: brightness(1.05); transform: translateY(-1px); }
-    html[data-theme="dark"] .cta-primary { color: #111510; }
-    .cta-ghost {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 13px;
-      padding: 9px 14px;
-      border-radius: 10px;
-      transition: border-color 0.14s ease, transform 0.14s ease;
-    }
-    .cta-ghost:hover { border-color: var(--primary); color: var(--primary-dark); transform: translateY(-1px); }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 7px; }
-    .info-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-    .kpi-card {
-      min-width: 0;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 15px 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-      box-shadow: var(--shadow-sm);
-    }
-    .kpi-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .kpi-label {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-    }
-    .kpi-ico-box {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .kpi-val {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      font-variant-numeric: tabular-nums;
-      color: var(--text);
-      line-height: 1.1;
-    }
-    .kpi-sub { font-size: 12px; color: var(--text-muted); font-weight: 600; }
-
-    /* Featured Active Chapters Showcase */
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin: 8px 0 12px 2px;
-    }
-    .section-title {
-      font-size: 13px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      margin: 0;
-    }
-    .active-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-bottom: 22px;
-    }
-    .kap-card.ready {
-      min-width: 0;
-      background: var(--surface);
-      border: 1.5px solid var(--border-strong);
-      border-radius: 18px;
-      padding: 20px 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      box-shadow: 0 8px 24px -10px rgba(111, 163, 36, 0.22);
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
-    }
-    .kap-card.ready:hover {
-      transform: translateY(-2px);
-      border-color: var(--primary);
-      box-shadow: 0 14px 32px -10px rgba(111, 163, 36, 0.30);
-    }
-    .kap-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-    .kap-nr {
-      font-size: 11.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--primary-dark);
-    }
-    .kap-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-      border: 1px solid rgba(111, 163, 36, 0.35);
-    }
-    .kap-title { font-size: 20px; font-weight: 800; letter-spacing: -0.018em; margin: 0 0 6px; }
-    .kap-desc { font-size: 13px; color: var(--text-muted); margin: 0; line-height: 1.5; }
-    .kap-meta-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-    .kap-meta-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 8px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-    }
-    .stats-bar {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .stats-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .stats-badges { display: inline-flex; align-items: center; gap: 6px; }
-    .prog-track {
-      width: 100%;
-      height: 6px;
-      border-radius: 999px;
-      background: var(--border);
-      overflow: hidden;
-    }
-    .prog-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #79af2b 0%, #4f7b13 100%);
-      transition: width 0.25s ease;
-    }
-    .kap-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .open-btn {
-      flex: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      background: linear-gradient(180deg, #79af2b 0%, #5c8c18 100%);
-      color: #fff;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 13.5px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      box-shadow: 0 3px 10px rgba(92, 140, 24, 0.25);
-      transition: filter 0.14s ease, transform 0.14s ease;
-    }
-    .open-btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
-    html[data-theme="dark"] .open-btn { color: #111510; }
-    .sub-open-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 12.5px;
-      transition: border-color 0.14s ease, color 0.14s ease;
-    }
-    .sub-open-btn:hover { border-color: var(--primary); color: var(--primary-dark); }
-
-    /* Search + Marks Workbench */
-    .hub-tools {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-    .hub-panel {
-      min-width: 0;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      box-shadow: var(--shadow-sm);
-    }
-    .hub-panel h2 {
-      margin: 0;
-      font-size: 15.5px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .hub-search-input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-    .hub-search-ico {
-      position: absolute;
-      left: 12px;
-      color: var(--text-muted);
-      pointer-events: none;
-      display: inline-flex;
-    }
-    .hub-search-input {
-      width: 100%;
-      border: 1.5px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 9px 13px 9px 36px;
-      font-size: 13.5px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    .hub-search-input:focus {
-      outline: none;
-      border-color: var(--primary);
-      background: var(--surface);
-      box-shadow: 0 0 0 3px rgba(111, 163, 36, 0.15);
-    }
-    .hub-filter-row { display: flex; flex-wrap: wrap; gap: 6px; }
-    .hub-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text-muted);
-      border-radius: 999px;
-      padding: 4px 11px;
-      font-size: 12px;
-      font-weight: 700;
-      transition: all 0.14s ease;
-    }
-    .hub-pill:hover { border-color: var(--primary); color: var(--text); }
-    .hub-pill.active {
-      background: linear-gradient(180deg, #79af2b 0%, #5c8c18 100%);
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 2px 6px rgba(92, 140, 24, 0.24);
-    }
-    html[data-theme="dark"] .hub-pill.active { color: #111510; }
-    .hub-list {
-      max-height: 240px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      padding-right: 4px;
-    }
-    .hub-hit {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 13px;
-      transition: transform 0.12s ease, border-color 0.14s ease, background 0.14s ease;
-    }
-    .hub-hit:hover { border-color: var(--primary); background: var(--primary-soft); transform: translateX(2px); }
-    .hub-hit-meta { font-size: 11.5px; font-weight: 800; color: var(--primary-dark); white-space: nowrap; }
-    .hub-tag-flag {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--amber-soft);
-      color: var(--amber);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-    }
-    .hub-tag-hw {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--teal-soft);
-      color: var(--teal);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-    }
-    .empty-hub-state {
-      display: flex;
-      align-items: flex-start;
-      gap: 11px;
-      padding: 14px;
-      border-radius: 12px;
-      border: 1px dashed var(--border-strong);
-      background: var(--surface-alt);
-      color: var(--text-muted);
-      font-size: 13px;
       line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
     }
+    body.no-scroll { overflow: hidden; }
+    button, a { cursor: pointer; font-family: inherit; }
+    a { color: var(--primary); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .ui-ico { display: inline-block; flex-shrink: 0; vertical-align: -0.16em; }
+    .hidden { display: none !important; }
 
-    /* Compact Planned Roadmap Grid */
-    .planned-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
-      gap: 11px;
+    /* Top bar */
+    .topbar { position: sticky; top: 0; z-index: 40; background: var(--surface); border-bottom: 1px solid var(--border); padding-top: env(safe-area-inset-top); }
+    .topbar-in { max-width: 1080px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; gap: 10px; }
+    .kap-btn {
+      height: 44px; padding: 0 16px; border-radius: 11px; border: 1px solid var(--primary);
+      background: var(--primary-soft); color: var(--primary); font-size: 14px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0;
     }
-    .kap-card.planned {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      opacity: 0.72;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 6px;
+    .kap-btn:hover { background: var(--primary); color: #fff; }
+    .brand { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; text-decoration: none; color: var(--text); }
+    .brand-logo { width: 36px; height: 36px; border-radius: 10px; background: var(--primary); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0; }
+    .brand-name { font-weight: 700; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .icon-btn-top {
+      width: 44px; height: 44px; border-radius: 11px; border: 1px solid var(--border-strong);
+      background: var(--surface); color: var(--text); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .planned-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--text-muted);
+    .icon-btn-top:hover { border-color: var(--primary); color: var(--primary); }
+    .cloud-pill-btn {
+      display: inline-flex; align-items: center; gap: 7px; height: 44px; padding: 0 14px; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+      font-size: 13px; font-weight: 600; white-space: nowrap; flex-shrink: 0; max-width: 200px;
     }
-    .planned-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-    }
+    .cloud-pill-btn:hover { border-color: var(--primary); }
+    .cloud-btn-txt { overflow: hidden; text-overflow: ellipsis; }
 
-    @media (max-width: 960px) {
-      .bento-top { grid-template-columns: 1fr; }
-      .active-grid { grid-template-columns: 1fr; }
-      .hub-tools { grid-template-columns: 1fr; }
+    /* Home */
+    .home { max-width: 760px; margin: 0 auto; padding: 56px 24px 64px; display: flex; flex-direction: column; gap: 20px; }
+    .greet { margin: 0; font-size: 15px; color: var(--text-muted); }
+    .hero { background: var(--hero-bg); color: #fff; border-radius: 20px; padding: 30px 32px; display: flex; flex-direction: column; gap: 18px; }
+    .hero-kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #bfe0ec; }
+    .hero h1 { margin: 0 0 6px; font-size: 30px; line-height: 1.2; letter-spacing: -0.01em; }
+    .hero-sub { margin: 0; font-size: 15px; color: #dcedf3; }
+    .hero-prog { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 700; }
+    .hero-track { flex: 1; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); overflow: hidden; }
+    .hero-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+    .hero-cta {
+      align-self: flex-start; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; font-size: 16px;
+      padding: 0 26px; height: 50px; border-radius: 12px; display: inline-flex; align-items: center; gap: 8px;
     }
-    @media (max-width: 560px) {
-      .topbar { padding: 0 12px; }
-      .container { padding: 14px 12px 40px; }
-      .hero-bento { padding: 18px 14px 18px 18px; }
-      .hero-bento h1 { font-size: 20px; }
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-      .kpi-val { font-size: 20px; }
+    .hero-cta:hover { background: var(--accent-hover); }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
+    .prog-card { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: var(--text); }
+    .prog-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .prog-head strong { font-size: 15px; }
+    .prog-pct { font-size: 24px; font-weight: 800; color: var(--primary); font-variant-numeric: tabular-nums; }
+    .seg-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; }
+    .seg { height: 10px; border-radius: 3px; background: var(--border); overflow: hidden; display: block; }
+    .seg > span { display: block; height: 100%; background: var(--accent); }
+    .seg.is-done > span { background: var(--done); }
+    .prog-meta { font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+    .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .tile { padding: 16px 18px; display: flex; align-items: center; gap: 14px; color: var(--text); text-decoration: none; text-align: left; font: inherit; width: 100%; }
+    .tile:hover { border-color: var(--primary); }
+    .tile-num { width: 46px; height: 46px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; flex-shrink: 0; }
+    .tile-num.orange { background: var(--accent-soft); color: var(--accent-text); }
+    .tile-num.teal { background: var(--primary-soft); color: var(--primary); }
+    .tile-txt { display: flex; flex-direction: column; min-width: 0; }
+    .tile-txt strong { font-size: 15px; }
+    .tile-txt span { font-size: 13px; color: var(--text-muted); }
+
+    /* Overlays: chapter drawer, list panel, search */
+    .backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(15, 23, 42, 0.4); }
+    .drawer {
+      position: fixed; top: 0; bottom: 0; z-index: 61; width: min(380px, 100vw); background: var(--surface);
+      box-shadow: var(--shadow-md); display: flex; flex-direction: column; padding-bottom: env(safe-area-inset-bottom);
+    }
+    .drawer.left { left: 0; }
+    .drawer.right { right: 0; width: min(440px, 100vw); }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px 14px 20px; border-bottom: 1px solid var(--border); padding-top: calc(14px + env(safe-area-inset-top)); }
+    .drawer-head strong { font-size: 18px; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+    .close-btn { width: 44px; height: 44px; border-radius: 11px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-size: 16px; display: inline-flex; align-items: center; justify-content: center; }
+    .kap-row { display: flex; align-items: center; gap: 12px; padding: 9px 10px; border-radius: 11px; color: var(--text); text-decoration: none; min-height: 52px; }
+    .kap-row:hover { background: var(--surface-alt); }
+    .kap-row.is-current { background: var(--primary-soft); }
+    .kap-nr { width: 36px; height: 36px; flex-shrink: 0; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; background: var(--primary-soft); color: var(--primary); }
+    .kap-nr.started { background: var(--primary); color: #fff; }
+    .kap-nr.done { background: var(--done); color: #fff; }
+    .kap-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+    .kap-title { display: flex; align-items: center; gap: 6px; font-size: 14.5px; font-weight: 600; }
+    .kap-title span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .kap-bar { height: 4px; border-radius: 999px; background: var(--border); overflow: hidden; display: block; }
+    .kap-bar > span { display: block; height: 100%; background: var(--accent); }
+    .kap-bar.done > span { background: var(--done); }
+    .kap-pct { font-size: 12px; font-weight: 700; color: var(--text-muted); width: 38px; text-align: right; font-variant-numeric: tabular-nums; }
+    .new-pill { font-size: 10.5px; font-weight: 700; color: var(--accent-text); background: var(--accent-soft); border-radius: 999px; padding: 1px 7px; flex-shrink: 0; }
+    .drawer-foot { border-top: 1px solid var(--border); padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; }
+    .drawer-foot a, .drawer-foot button { color: var(--primary); background: none; border: 0; padding: 6px 0; font-size: 13px; font-weight: 600; text-decoration: none; }
+
+    .seg-tabs { display: flex; gap: 4px; background: var(--surface-alt); border-radius: 11px; padding: 4px; margin: 12px 16px 4px; }
+    .seg-tab { flex: 1; border: 0; background: transparent; color: var(--text-muted); border-radius: 8px; padding: 8px 6px; font-size: 13px; font-weight: 600; min-height: 38px; }
+    .seg-tab.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); font-weight: 700; }
+    .hit { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 11px; color: var(--text); text-decoration: none; background: var(--surface-alt); border: 1px solid transparent; margin-bottom: 6px; }
+    .hit:hover { border-color: var(--primary); }
+    .hit-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .hit-main strong { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .hit-main span { font-size: 12px; color: var(--text-muted); }
+    .hit-kind { font-size: 12px; font-weight: 700; color: var(--primary); white-space: nowrap; }
+    .empty { padding: 28px 16px; text-align: center; color: var(--text-muted); font-size: 14px; }
+
+    .search-box {
+      position: fixed; z-index: 61; left: 50%; top: 72px; transform: translateX(-50%); width: min(640px, calc(100vw - 24px));
+      max-height: calc(100vh - 96px); background: var(--surface); border-radius: 16px; box-shadow: var(--shadow-md);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .search-field { display: flex; align-items: center; gap: 10px; padding: 0 14px; border-bottom: 1px solid var(--border); color: var(--text-muted); }
+    .search-field input { flex: 1; min-width: 0; height: 56px; border: 0; background: transparent; color: var(--text); font-size: 16px; outline: none; }
+    .search-filters { display: flex; gap: 6px; padding: 10px 14px 4px; flex-wrap: wrap; }
+    .chip { height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600; }
+    .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .search-results { overflow-y: auto; padding: 8px 14px 14px; }
+    .kbd { font-size: 11px; border: 1px solid var(--border-strong); border-radius: 6px; padding: 2px 6px; color: var(--text-muted); }
+
+    @media (min-width: 601px) and (min-height: 900px) {
+      .home { min-height: calc(100vh - 65px); justify-content: center; padding-top: 32px; padding-bottom: 96px; }
+    }
+    @media (max-width: 600px) {
+      .topbar-in { padding: 8px 12px; gap: 8px; }
+      .kap-btn { padding: 0 12px; }
+      .brand-logo { display: none; }
+      .brand { justify-content: center; }
+      .brand-name { font-size: 15px; }
+      .brand-neu { display: none; }
+      .cloud-pill-btn { width: 44px; padding: 0; justify-content: center; }
+      .cloud-pill-btn .cloud-btn-txt { display: none; }
+      .cloud-pill-btn .cloud-dot { position: absolute; margin: 22px 0 0 22px; }
+      .cloud-pill-btn { position: relative; }
+      .home { padding: 24px 16px 40px; gap: 14px; }
+      .hero { padding: 22px 20px; gap: 14px; border-radius: 18px; }
+      .hero h1 { font-size: 23px; }
+      .hero-cta { align-self: stretch; justify-content: center; }
+      .tiles { grid-template-columns: 1fr; gap: 10px; }
+      .drawer.left, .drawer.right { width: 100vw; }
+      .search-box { top: 0; left: 0; transform: none; width: 100vw; height: 100%; max-height: none; border-radius: 0; padding-top: env(safe-area-inset-top); }
+      .kbd { display: none; }
+    }
+    @media (max-width: 380px) {
+      .kap-btn .kap-btn-txt { display: none; }
+      .kap-btn { width: 44px; padding: 0; justify-content: center; }
     }
 
     /* Cloud Sync Modal & Shared Utility Classes */
@@ -596,11 +246,11 @@
       transition: all 0.14s ease;
     }
     .btn-primary {
-      background: linear-gradient(180deg, #79af2b 0%, #5c8c18 100%);
+      background: var(--primary);
       color: #fff;
-      box-shadow: 0 2px 6px rgba(92, 140, 24, 0.24);
+      box-shadow: 0 2px 6px rgba(0, 95, 127, 0.22);
     }
-    html[data-theme="dark"] .btn-primary { color: #111510; }
+    html[data-theme="dark"] .btn-primary { color: #fff; }
     .btn-primary:hover { filter: brightness(1.05); }
     .btn-secondary {
       background: var(--surface);
@@ -646,7 +296,7 @@
       padding: 7px 11px;
       border-radius: 9px;
     }
-    .task-feedback.ok { background: var(--primary-soft); color: var(--primary-dark); border: 1px solid rgba(111, 163, 36, 0.35); }
+    .task-feedback.ok { background: var(--primary-soft); color: var(--primary-dark); border: 1px solid rgba(0, 95, 127, 0.3); }
     .task-feedback.partial { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(180, 83, 9, 0.28); }
     .cloud-pill-btn {
       display: inline-flex;
@@ -666,7 +316,7 @@
     .cloud-pill-btn:hover { border-color: var(--primary); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
     .cloud-pill-btn.is-signed-in {
       background: var(--primary-soft);
-      border-color: rgba(111, 163, 36, 0.4);
+      border-color: rgba(0, 95, 127, 0.35);
       color: var(--primary-dark);
     }
     .cloud-btn-txt { max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -754,7 +404,7 @@
       border-radius: 999px;
       background: var(--primary-soft);
       color: var(--primary-dark);
-      border: 1px solid rgba(111, 163, 36, 0.35);
+      border: 1px solid rgba(0, 95, 127, 0.3);
     }
     .cloud-setup-details {
       margin-top: 10px;
@@ -771,432 +421,433 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <span class="badge">NETZWERK NEU A2</span>
-      <span class="brand-txt">Interaktive Gesamtausgabe · Studio-Ausgabe</span>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+    <div class="topbar-in">
+      <button type="button" class="kap-btn" id="openKapBtn" aria-haspopup="dialog" aria-controls="kapDrawer">
+        <svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+        <span class="kap-btn-txt">Kapitel</span>
+      </button>
+      <a class="brand" href="index.html" aria-label="Netzwerk neu A2 – Startseite">
+        <span class="brand-logo" aria-hidden="true">N</span>
+        <span class="brand-name">Netzwerk <span class="brand-neu">neu </span>A2</span>
+      </a>
+      <button type="button" class="icon-btn-top" id="openSearchBtn" aria-label="Suchen (Ctrl+K)" title="Suchen (Ctrl+K)">
+        <svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button type="button" class="icon-btn-top" id="themeBtn" aria-label="Hell oder Dunkel"></button>
       <button type="button" class="cloud-pill-btn" id="cloudAuthBtn"></button>
-      <button type="button" class="theme-btn" id="hubThemeBtn" aria-label="Hell oder Dunkel wechseln"></button>
     </div>
   </header>
 
-  <main class="container">
-    <section class="bento-top">
-      <div class="hero-bento">
-        <div>
-          <div class="hero-kicker" id="heroKicker">Deutsch als Fremdsprache · Niveau A2</div>
-          <h1>Netzwerk neu A2 — Kapitel-Bibliothek</h1>
-          <p>
-            Kursbuch und Übungsbuch pro Kapitel nach Lernmodulen vereint: integrierte Klett-Audios mit Transkript,
-            Netzwerk-WG-Szenen, Grammatik- &amp; Redemittel-Boxen sowie der komplette Kapitelwortschatz.
-          </p>
-        </div>
-        <div class="hero-actions" id="heroActions"></div>
-        <div class="pill-row">
-          <span class="info-pill" id="pillBook">Kursbuch + Übungsbuch</span>
-          <span class="info-pill" id="pillExam">Prüfungsmodus + Timer</span>
-          <span class="info-pill" id="pillVocab">Schreib- &amp; Artikeltest</span>
-          <span class="info-pill" id="pillSearch">Kapitelübergreifende Suche</span>
-        </div>
+  <main class="home">
+    <p class="greet" id="greet"></p>
+    <section class="hero" aria-labelledby="heroTitle">
+      <span class="hero-kicker" id="heroKicker"></span>
+      <div>
+        <h1 id="heroTitle"></h1>
+        <p class="hero-sub" id="heroSub"></p>
       </div>
-
-      <div class="kpi-grid" id="hubKpiGrid"></div>
+      <div class="hero-prog">
+        <div class="hero-track"><div class="hero-fill" id="heroFill"></div></div>
+        <span id="heroPct"></span>
+      </div>
+      <a class="hero-cta" id="heroCta" href="#"></a>
     </section>
 
-    <div class="section-head">
-      <h2 class="section-title">Alle 12 Kapitel (Vollständig ausgebaut)</h2>
-    </div>
-    <section class="active-grid" id="activeKapGrid"></section>
+    <button type="button" class="card prog-card" id="progCard" style="font:inherit;text-align:left;width:100%;" aria-label="Dein A2-Fortschritt – Kapitel anzeigen">
+      <span class="prog-head">
+        <strong>Dein A2-Fortschritt</strong>
+        <span class="prog-pct" id="progPct"></span>
+      </span>
+      <span class="seg-row" id="segRow"></span>
+      <span class="prog-meta" id="progMeta"></span>
+    </button>
 
-    <section class="hub-tools">
-      <div class="hub-panel">
-        <h2>
-          <span class="inline-ico" id="searchPanelTitle">Gesamtsuche über alle Kapitel</span>
-          <span id="hubSearchCount" style="font-size:12px;color:var(--text-muted);"></span>
-        </h2>
-        <div class="hub-search-input-wrap">
-          <span class="hub-search-ico" id="hubSearchIco"></span>
-          <input type="search" class="hub-search-input" id="hubGlobalSearch" placeholder="Aufgabe (z. B. KB 7a, ÜB 2), Grammatik oder Wort suchen ..." autocomplete="off" />
-        </div>
-        <div class="hub-filter-row" id="hubSearchFilters">
-          <button type="button" class="hub-pill active" data-hub-cat="ALL">Alles</button>
-          <button type="button" class="hub-pill" data-hub-cat="TASK">Übungen</button>
-          <button type="button" class="hub-pill" data-hub-cat="GRAMMAR">Grammatik</button>
-          <button type="button" class="hub-pill" data-hub-cat="VOCAB">Wortschatz</button>
-        </div>
-        <div class="hub-list" id="hubSearchResults"></div>
-      </div>
-
-      <div class="hub-panel">
-        <h2>
-          <span class="inline-ico" id="markPanelTitle">Gemerkte Übungen (Alle Kapitel)</span>
-          <span id="hubMarkCount" style="font-size:12px;color:var(--text-muted);"></span>
-        </h2>
-        <div class="hub-filter-row" id="hubMarkFilters">
-          <button type="button" class="hub-pill active" data-hub-mark="ALL">Alle</button>
-          <button type="button" class="hub-pill" data-hub-mark="FLAG" id="hubFilterFlagPill">Nur Flags</button>
-          <button type="button" class="hub-pill" data-hub-mark="HW" id="hubFilterHwPill">Nur Hausaufgaben</button>
-        </div>
-        <div class="hub-list" id="hubMarkList"></div>
-      </div>
-    </section>
-
-    <div id="plannedSectionWrap">
-      <div class="section-head">
-        <h2 class="section-title">Roadmap · Weitere Kapitel</h2>
-      </div>
-      <section class="planned-grid" id="plannedKapGrid"></section>
+    <div class="tiles">
+      <a class="card tile" id="vocabTile" href="#">
+        <span class="tile-num orange" id="vocabNum"></span>
+        <span class="tile-txt"><strong>Wörter üben</strong><span id="vocabSub"></span></span>
+      </a>
+      <button type="button" class="card tile" id="openListBtn" aria-haspopup="dialog">
+        <span class="tile-num teal" id="listNum"></span>
+        <span class="tile-txt"><strong>Meine Liste</strong><span>Markiert, Hausaufgaben, Fehler</span></span>
+      </button>
     </div>
   </main>
 
+  <!-- Chapter drawer -->
+  <div class="backdrop hidden" id="kapBackdrop"></div>
+  <aside class="drawer left hidden" id="kapDrawer" role="dialog" aria-modal="true" aria-label="Kapitel">
+    <div class="drawer-head">
+      <strong>Kapitel</strong>
+      <button type="button" class="close-btn" data-close aria-label="Schließen">✕</button>
+    </div>
+    <nav class="drawer-body" id="kapList"></nav>
+    <div class="drawer-foot">
+      <a href="Kapitel%204.html">Kapitel 4 · klassische Ansicht</a>
+      <button type="button" class="hidden" id="installBtn">Als App installieren</button>
+    </div>
+  </aside>
+
+  <!-- My list panel -->
+  <div class="backdrop hidden" id="listBackdrop"></div>
+  <aside class="drawer right hidden" id="listDrawer" role="dialog" aria-modal="true" aria-label="Meine Liste">
+    <div class="drawer-head">
+      <strong>Meine Liste</strong>
+      <button type="button" class="close-btn" data-close aria-label="Schließen">✕</button>
+    </div>
+    <div class="seg-tabs" role="tablist" id="listTabs">
+      <button type="button" class="seg-tab active" role="tab" data-list-tab="FLAG"></button>
+      <button type="button" class="seg-tab" role="tab" data-list-tab="HW"></button>
+      <button type="button" class="seg-tab" role="tab" data-list-tab="ERR"></button>
+    </div>
+    <div class="drawer-body" id="listBody"></div>
+  </aside>
+
+  <!-- Search -->
+  <div class="backdrop hidden" id="searchBackdrop"></div>
+  <div class="search-box hidden" id="searchBox" role="dialog" aria-modal="true" aria-label="Suche">
+    <div class="search-field">
+      <svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" id="searchInput" placeholder="Übung (z. B. KB 7a), Grammatik oder Wort …" autocomplete="off" aria-label="Suchbegriff" />
+      <button type="button" class="close-btn" data-close aria-label="Schließen" style="width:40px;height:40px;">✕</button>
+    </div>
+    <div class="search-filters" id="searchFilters">
+      <button type="button" class="chip active" data-cat="ALL">Alles</button>
+      <button type="button" class="chip" data-cat="TASK">Übungen</button>
+      <button type="button" class="chip" data-cat="GRAMMAR">Grammatik</button>
+      <button type="button" class="chip" data-cat="VOCAB">Wortschatz</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+
   <script src="shared/chapters_meta.js"></script>
   <script>
-    const SVG_PATHS = {
-      book: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
-      cards: '<rect x="2" y="6" width="16" height="14" rx="2"/><path d="M6 2h14a2 2 0 0 1 2 2v12"/>',
-      search: '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
-      flag: '<path fill="currentColor" d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>',
-      bookmark: '<path fill="currentColor" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
-      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+  (function () {
+    "use strict";
+    const V2_HREF = "Kapitel%204%20v2.html";
+    const chapters = [
+      { nr: 1, title: "Und was machst du?", tasksN: 73, wordsN: 82, href: "Kapitel%201.html" },
+      { nr: 2, title: "Nach der Schulzeit", tasksN: 68, wordsN: 126, href: "Kapitel%202.html" },
+      { nr: 3, title: "Immer online?", tasksN: 75, wordsN: 98, href: "Kapitel%203.html" },
+      { nr: 4, title: "Große und kleine Gefühle", tasksN: 74, wordsN: 124, href: V2_HREF, isNew: true },
+      { nr: 5, title: "Leben in der Stadt", tasksN: 67, wordsN: 130, href: "Kapitel%205.html" },
+      { nr: 6, title: "Arbeitswelten", tasksN: 74, wordsN: 143, href: "Kapitel%206.html" },
+      { nr: 7, title: "Ganz schön mobil", tasksN: 78, wordsN: 136, href: "Kapitel%207.html" },
+      { nr: 8, title: "Gelernt ist gelernt!", tasksN: 66, wordsN: 117, href: "Kapitel%208.html" },
+      { nr: 9, title: "Sportlich, sportlich!", tasksN: 68, wordsN: 95, href: "Kapitel%209.html" },
+      { nr: 10, title: "Zusammen leben", tasksN: 83, wordsN: 128, href: "Kapitel%2010.html" },
+      { nr: 11, title: "Wie die Zeit vergeht!", tasksN: 61, wordsN: 83, href: "Kapitel%2011.html" },
+      { nr: 12, title: "Gute Unterhaltung!", tasksN: 71, wordsN: 97, href: "Kapitel%2012.html" }
+    ].map(ch => ({ ...ch, storageKey: `netzwerk_interactive_kap${ch.nr}_v1`, classicHref: `Kapitel%20${ch.nr}.html` }));
+
+    const INDEX = Array.isArray(window.CHAPTERS_INDEX) ? window.CHAPTERS_INDEX : [];
+    const indexByNr = {};
+    INDEX.forEach(c => { indexByNr[c.nr] = c; });
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    const pad = (n) => (n < 10 ? "0" + n : String(n));
+    const fmt = (n) => Number(n).toLocaleString("de-DE");
+
+    function readJson(key) {
+      try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) || {} : {}; } catch { return {}; }
+    }
+    // Link to one task: chapter 4 opens the Digital Edition with that exercise.
+    function taskHref(nr, taskId) {
+      if (nr === 4) return `${V2_HREF}?task=${encodeURIComponent(taskId)}`;
+      return `Kapitel%20${nr}.html#task-${encodeURIComponent(taskId)}`;
+    }
+    function chapterStats(ch) {
+      const st = readJson(ch.storageKey);
+      const checked = st.checked || {};
+      const solved = Object.values(checked).filter(c => c && c.solved).length;
+      const errors = Object.keys(checked).filter(k => checked[k] && !checked[k].solved);
+      const words = Object.keys(st.knownWords || {}).filter(k => st.knownWords[k]).length;
+      const flagged = Object.keys(st.flagged || {}).filter(k => st.flagged[k]);
+      const homework = Object.keys(st.homework || {}).filter(k => st.homework[k]);
+      const now = Date.now();
+      const due = Object.values(st.srs || {}).filter(e => e && e.due && e.due <= now).length;
+      const pct = ch.tasksN ? Math.min(100, Math.round((solved / ch.tasksN) * 100)) : 0;
+      return { solved, errors, words, flagged, homework, due, pct, touched: solved > 0 || errors.length > 0 || words > 0 };
+    }
+
+    const ICONS = {
       moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
-      play: '<polygon points="6 3 20 12 6 21 6 3"/>',
-      exam: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/>',
-      pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
-      headphones: '<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>',
-      video: '<polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/>',
-      check: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
-      clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
       arrow: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>'
     };
-    function svgIcon(name, size = 15) {
-      return `<svg class="ui-ico" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVG_PATHS[name] || ""}</svg>`;
-    }
+    const ico = (n, s = 18) => `<svg class="ui-ico" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
 
-    const chapters = [
-      { nr: 1, title: "Und was machst du?", desc: "Kennenlernen, Berufe, Freizeit & Perfekt-Rückblick (KB S. 8–17 + ÜB S. 6–17).", tasksN: 73, audiosN: 17, videosN: 3, wordsN: 82, href: "Kapitel 1.html", storageKey: "netzwerk_interactive_kap1_v1", ready: true },
-      { nr: 2, title: "Nach der Schulzeit", desc: "Schulzeit, Schulfächer, Berufswahl, Präteritum der Modalverben & Dativ-Artikel (KB S. 18–27 + ÜB S. 18–29).", tasksN: 68, audiosN: 16, videosN: 2, wordsN: 126, href: "Kapitel 2.html", storageKey: "netzwerk_interactive_kap2_v1", ready: true },
-      { nr: 3, title: "Immer online?", desc: "Medien, Geräte, Vergleiche (Komparativ/Superlativ) & Nebensatz mit dass (KB S. 28–37 + ÜB S. 30–41).", tasksN: 75, audiosN: 18, videosN: 3, wordsN: 98, href: "Kapitel 3.html", storageKey: "netzwerk_interactive_kap3_v1", ready: true },
-      { nr: 4, title: "Große und kleine Gefühle", desc: "Gefühle, Glückwünsche, Nebensatz mit wenn & reflexive Verben (KB S. 44–53 + ÜB S. 46–57).", tasksN: 74, audiosN: 21, videosN: 4, wordsN: 124, href: "Kapitel 4.html", storageKey: "netzwerk_interactive_kap4_v1", ready: true },
-      { nr: 5, title: "Leben in der Stadt", desc: "Stadtleben, Ämter, Bank, Adjektive mit bestimmtem Artikel & Präpositionen mit/ohne (KB S. 54–63 + ÜB S. 58–69).", tasksN: 67, audiosN: 17, videosN: 2, wordsN: 130, href: "Kapitel 5.html", storageKey: "netzwerk_interactive_kap5_v1", ready: true },
-      { nr: 6, title: "Arbeitswelten", desc: "Arbeitsalltag, Geschäftsreise, Telefonieren, Adjektivdeklination & werden (KB S. 64–73 + ÜB S. 70–81).", tasksN: 74, audiosN: 20, videosN: 3, wordsN: 143, href: "Kapitel 6.html", storageKey: "netzwerk_interactive_kap6_v1", ready: true },
-      { nr: 7, title: "Ganz schön mobil", desc: "Verkehr, Unterwegssein, Wegbeschreibung, indirekte Fragesätze & Ortspräpositionen (KB S. 80–89 + ÜB S. 84–95).", tasksN: 78, audiosN: 18, videosN: 4, wordsN: 136, href: "Kapitel 7.html", storageKey: "netzwerk_interactive_kap7_v1", ready: true },
-      { nr: 8, title: "Gelernt ist gelernt!", desc: "Lerntipps, Prüfungen, Berufsalltag, Präsentation & Ratschläge mit sollte (KB S. 90–99 + ÜB S. 96–107).", tasksN: 66, audiosN: 13, videosN: 3, wordsN: 117, href: "Kapitel 8.html", storageKey: "netzwerk_interactive_kap8_v1", ready: true },
-      { nr: 9, title: "Sportlich, sportlich!", desc: "Sportarten, Vereine, Fans, Vorschläge, Konjunktoren deshalb/trotzdem & Dativ + Akkusativ (KB S. 100–109 + ÜB S. 108–121).", tasksN: 68, audiosN: 15, videosN: 4, wordsN: 95, href: "Kapitel 9.html", storageKey: "netzwerk_interactive_kap9_v1", ready: true },
-      { nr: 10, title: "Zusammen leben", desc: "Wohnformen, Nachbarn, Haustiere, Wechselpräpositionen & Nebensatz mit als vs. wenn (KB S. 116–125 + ÜB S. 126–137).", tasksN: 83, audiosN: 19, videosN: 3, wordsN: 128, href: "Kapitel 10.html", storageKey: "netzwerk_interactive_kap10_v1", ready: true },
-      { nr: 11, title: "Wie die Zeit vergeht!", desc: "Lebensphasen, Zeitwünsche (Konjunktiv II) & Sprichwörter (KB S. 126–135 + ÜB S. 138–149).", tasksN: 61, audiosN: 10, videosN: 3, wordsN: 83, href: "Kapitel 11.html", storageKey: "netzwerk_interactive_kap11_v1", ready: true },
-      { nr: 12, title: "Gute Unterhaltung!", desc: "Festivals, Tickets, Malerei, Indefinitpronomen & Relativsätze im Nominativ/Akkusativ (KB S. 136–145 + ÜB S. 150–161).", tasksN: 71, audiosN: 19, videosN: 2, wordsN: 97, href: "Kapitel 12.html", storageKey: "netzwerk_interactive_kap12_v1", ready: true }
-    ];
+    let stats = {};
+    let currentNr = 1;
 
-    function escapeHtml(s) {
-      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    }
+    function render() {
+      stats = {};
+      chapters.forEach(ch => { stats[ch.nr] = chapterStats(ch); });
 
-    function readRawState(storageKey) {
-      try {
-        const raw = localStorage.getItem(storageKey);
-        return raw ? JSON.parse(raw) : {};
-      } catch {
-        return {};
+      // Greeting by time of day
+      const h = new Date().getHours();
+      $("greet").textContent = h < 11 ? "Guten Morgen! Schön, dass du da bist." : h < 18 ? "Guten Tag! Schön, dass du da bist." : "Guten Abend! Schön, dass du wieder da bist.";
+
+      // Which chapter to resume
+      let lastNr = 0;
+      try { lastNr = Number(localStorage.getItem("netzwerk_last_chapter")) || 0; } catch {}
+      const anyTouched = chapters.some(ch => stats[ch.nr].touched);
+      if (!chapters.some(ch => ch.nr === lastNr)) {
+        const firstOpen = chapters.find(ch => stats[ch.nr].touched && stats[ch.nr].pct < 100);
+        lastNr = firstOpen ? firstOpen.nr : 1;
       }
-    }
+      currentNr = lastNr;
+      const ch = chapters.find(c => c.nr === lastNr);
+      const s = stats[lastNr];
+      let href = ch.href;
+      let sub = `${s.solved} von ${ch.tasksN} Übungen gelöst`;
+      if (lastNr === 4) {
+        const ui = readJson("netzwerk_v2_ui_kap4");
+        const tid = ui.lastTask && ui.lastTask.id;
+        if (tid) {
+          href = taskHref(4, tid);
+          const t = (indexByNr[4] && indexByNr[4].tasks || []).find(x => x.id === tid);
+          sub = t ? `${t.badge} – ${t.title}` : `Zuletzt: ${String(tid).replace(/_/g, " ").toUpperCase()}`;
+        }
+      }
+      $("heroKicker").textContent = anyTouched ? "Weiter, wo du warst" : "Los geht's";
+      $("heroTitle").textContent = `Kapitel ${ch.nr} · ${ch.title}`;
+      $("heroSub").textContent = sub;
+      $("heroFill").style.width = s.pct + "%";
+      $("heroPct").textContent = s.pct + "%";
+      $("heroCta").href = href;
+      $("heroCta").innerHTML = `${anyTouched ? "Weiterlernen" : "Jetzt starten"} ${ico("arrow", 17)}`;
 
-    function readKapStats(storageKey) {
-      const st = readRawState(storageKey);
-      const solved = Object.values(st.checked || {}).filter(c => c && c.solved).length;
-      const words = Object.keys(st.knownWords || {}).filter(k => st.knownWords[k]).length;
-      const flagged = Object.keys(st.flagged || {}).filter(k => st.flagged[k]).length;
-      const hw = Object.keys(st.homework || {}).filter(k => st.homework[k]).length;
-      return { solved, words, flagged, hw };
-    }
-
-    // Hydrate static pills and chrome with crisp vectors
-    document.getElementById("pillBook").innerHTML = `${svgIcon("book", 13)} Kursbuch + Übungsbuch`;
-    document.getElementById("pillExam").innerHTML = `${svgIcon("exam", 13)} Prüfungsmodus + Timer`;
-    document.getElementById("pillVocab").innerHTML = `${svgIcon("pen", 13)} Schreib- &amp; Artikeltest`;
-    document.getElementById("pillSearch").innerHTML = `${svgIcon("search", 13)} Kapitelübergreifende Suche`;
-    document.getElementById("searchPanelTitle").innerHTML = `${svgIcon("search", 16)} Gesamtsuche über alle Kapitel`;
-    document.getElementById("markPanelTitle").innerHTML = `${svgIcon("flag", 15)} Gemerkte Übungen (Alle Kapitel)`;
-    document.getElementById("hubSearchIco").innerHTML = svgIcon("search", 15);
-    document.getElementById("hubFilterFlagPill").innerHTML = `${svgIcon("flag", 12)} Nur Flags`;
-    document.getElementById("hubFilterHwPill").innerHTML = `${svgIcon("bookmark", 12)} Nur Hausaufgaben`;
-
-    const readyChapters = chapters.filter(c => c.ready);
-    const plannedChapters = chapters.filter(c => !c.ready);
-
-    function renderHubLiveStatsAndCards() {
-      let lastKapNr = 1;
-      try {
-        const savedNr = Number(localStorage.getItem("netzwerk_last_chapter"));
-        if (readyChapters.some(c => c.nr === savedNr)) lastKapNr = savedNr;
-      } catch {}
-      const resumeCh = readyChapters.find(c => c.nr === lastKapNr) || readyChapters[0];
-      document.getElementById("heroActions").innerHTML = `
-        <a class="cta-primary" href="${encodeURI(resumeCh.href)}">${svgIcon("play", 14)} Weiterlernen · Kapitel ${resumeCh.nr}</a>
-        <a class="cta-ghost" href="${encodeURI(resumeCh.href)}#view=vocab">${svgIcon("cards", 14)} Wortschatz</a>
-        <a class="cta-ghost" href="${encodeURI(resumeCh.href)}#view=kk">${svgIcon("book", 14)} Kurz &amp; Klar</a>`;
-
-      let totSolved = 0, totTasks = 0, totWordsDone = 0, totWordsAll = 0, totFlag = 0, totHw = 0;
-      document.getElementById("activeKapGrid").innerHTML = readyChapters.map(ch => {
-        const stats = readKapStats(ch.storageKey);
-        totSolved += stats.solved;
-        totTasks += ch.tasksN;
-        totWordsDone += stats.words;
-        totWordsAll += ch.wordsN;
-        totFlag += stats.flagged;
-        totHw += stats.hw;
-        const pct = ch.tasksN ? Math.round((stats.solved / ch.tasksN) * 100) : 0;
-        const padNr = ch.nr < 10 ? `0${ch.nr}` : String(ch.nr);
-
-        return `
-          <article class="kap-card ready">
-            <div>
-              <div class="kap-head">
-                <span class="kap-nr">Kapitel ${padNr}</span>
-                <span class="kap-status">${svgIcon("check", 12)} Bereit</span>
-              </div>
-              <h3 class="kap-title">${escapeHtml(ch.title)}</h3>
-              <p class="kap-desc">${escapeHtml(ch.desc)}</p>
-              <div class="kap-meta-pills">
-                <span class="kap-meta-pill">${svgIcon("book", 12)} ${ch.tasksN} Übungen</span>
-                <span class="kap-meta-pill">${svgIcon("headphones", 12)} ${ch.audiosN} Audios</span>
-                <span class="kap-meta-pill">${svgIcon("video", 12)} ${ch.videosN} Videos</span>
-                <span class="kap-meta-pill">${svgIcon("cards", 12)} ${ch.wordsN} Wörter</span>
-              </div>
-            </div>
-            <div>
-              <div class="stats-bar" style="margin-bottom:12px;">
-                <div class="stats-top-row">
-                  <span>Fortschritt: ${stats.solved} / ${ch.tasksN} (${pct} %) · ${stats.words}/${ch.wordsN} Wörter</span>
-                  <span class="stats-badges">
-                    <span class="hub-tag-flag">${svgIcon("flag", 10)} ${stats.flagged}</span>
-                    <span class="hub-tag-hw">${svgIcon("bookmark", 10)} ${stats.hw}</span>
-                  </span>
-                </div>
-                <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
-              </div>
-              <div class="kap-actions">
-                <a class="open-btn" href="${encodeURI(ch.href)}">Kapitel ${ch.nr} öffnen ${svgIcon("arrow", 14)}</a>
-                ${ch.nr === 4 ? `<a class="sub-open-btn" style="background:var(--primary-soft);border-color:var(--primary);color:var(--primary-dark);" href="Kapitel%204%20v2.html">✨ New Version</a>` : ""}
-                <a class="sub-open-btn" href="${encodeURI(ch.href)}#view=vocab">${svgIcon("cards", 13)} Wörter</a>
-                <a class="sub-open-btn" href="${encodeURI(ch.href)}#view=kk">Grammatik</a>
-              </div>
-            </div>
-          </article>`;
+      // Overall A2 progress
+      let totSolved = 0, totTasks = 0, totWords = 0, totWordsAll = 0, done = 0;
+      chapters.forEach(c => {
+        const x = stats[c.nr];
+        totSolved += Math.min(x.solved, c.tasksN); totTasks += c.tasksN;
+        totWords += Math.min(x.words, c.wordsN); totWordsAll += c.wordsN;
+        if (x.pct >= 100) done += 1;
+      });
+      const totPct = totTasks ? Math.round((totSolved / totTasks) * 100) : 0;
+      $("progPct").textContent = totPct + "%";
+      $("segRow").innerHTML = chapters.map(c => {
+        const p = stats[c.nr].pct;
+        return `<span class="seg ${p >= 100 ? "is-done" : ""}" title="Kapitel ${c.nr}: ${p} %"><span style="width:${p}%"></span></span>`;
       }).join("");
+      $("progMeta").textContent = `${fmt(totSolved)} / ${fmt(totTasks)} Übungen · ${fmt(totWords)} / ${fmt(totWordsAll)} Wörter · ${done} von 12 Kapiteln fertig`;
 
-      const kpiEl = document.getElementById("hubKpiGrid");
-      if (kpiEl) {
-        const taskPct = totTasks ? Math.round((totSolved / totTasks) * 100) : 0;
-        const wordPct = totWordsAll ? Math.round((totWordsDone / totWordsAll) * 100) : 0;
-        kpiEl.innerHTML = `
-          <div class="kpi-card">
-            <div class="kpi-head">
-              <span class="kpi-label">Aktive Kapitel</span>
-              <span class="kpi-ico-box">${svgIcon("book", 15)}</span>
-            </div>
-            <div class="kpi-val">${readyChapters.length} / 12</div>
-            <div class="kpi-sub">${readyChapters.length === 12 ? "Alle 12 Kapitel bereit!" : `${readyChapters.length} von 12 Kapiteln bereit`}</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-head">
-              <span class="kpi-label">Gelöste Übungen</span>
-              <span class="kpi-ico-box">${svgIcon("check", 15)}</span>
-            </div>
-            <div class="kpi-val">${totSolved} / ${totTasks}</div>
-            <div class="prog-track"><div class="prog-fill" style="width:${taskPct}%"></div></div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-head">
-              <span class="kpi-label">Wortschatz gelernt</span>
-              <span class="kpi-ico-box">${svgIcon("cards", 15)}</span>
-            </div>
-            <div class="kpi-val">${totWordsDone} / ${totWordsAll}</div>
-            <div class="prog-track"><div class="prog-fill" style="width:${wordPct}%"></div></div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-head">
-              <span class="kpi-label">Markiert &amp; HA</span>
-              <span class="kpi-ico-box">${svgIcon("flag", 15)}</span>
-            </div>
-            <div class="kpi-val">${totFlag} / ${totHw}</div>
-            <div class="kpi-sub">${totFlag} Flags · ${totHw} Hausaufgaben</div>
-          </div>`;
+      // Vocabulary tile: due words of the current chapter, else learned/total
+      const dueAll = chapters.reduce((a, c) => a + stats[c.nr].due, 0);
+      const vocabCh = lastNr;
+      $("vocabTile").href = `Kapitel%20${vocabCh}.html#view=vocab`;
+      if (dueAll > 0) {
+        $("vocabNum").textContent = dueAll;
+        $("vocabSub").textContent = "heute zur Wiederholung fällig";
+      } else {
+        $("vocabNum").textContent = stats[vocabCh].words;
+        $("vocabSub").textContent = `von ${chapters.find(c => c.nr === vocabCh).wordsN} Wörtern in Kapitel ${vocabCh} gelernt`;
       }
+
+      // My list count
+      const listCount = chapters.reduce((a, c) => a + stats[c.nr].flagged.length + stats[c.nr].homework.length + stats[c.nr].errors.length, 0);
+      $("listNum").textContent = listCount;
+
+      renderKapList();
+      renderList();
     }
 
-    renderHubLiveStatsAndCards();
-
-    const plannedWrap = document.getElementById("plannedSectionWrap");
-    if (plannedWrap) plannedWrap.style.display = plannedChapters.length ? "" : "none";
-    document.getElementById("plannedKapGrid").innerHTML = plannedChapters.map(ch => {
-      const padNr = ch.nr < 10 ? `0${ch.nr}` : String(ch.nr);
-      return `
-        <article class="kap-card planned">
-          <div class="planned-head">
-            <span>KAPITEL ${padNr}</span>
-            <span class="inline-ico">${svgIcon("clock", 12)} Geplant</span>
-          </div>
-          <div class="planned-title">${escapeHtml(ch.title)}</div>
-        </article>`;
-    }).join("");
-
-    const indexData = Array.isArray(window.CHAPTERS_INDEX) ? window.CHAPTERS_INDEX : [];
-    let hubCat = "ALL";
-    let hubMarkMode = "ALL";
-    const searchEl = document.getElementById("hubGlobalSearch");
-    const resultsEl = document.getElementById("hubSearchResults");
-    const countEl = document.getElementById("hubSearchCount");
-
-    function normQ(s) {
-      return String(s || "").toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss").trim();
+    function renderKapList() {
+      $("kapList").innerHTML = chapters.map(c => {
+        const p = stats[c.nr].pct;
+        const cls = p >= 100 ? "done" : p > 0 ? "started" : "";
+        return `<a class="kap-row ${c.nr === currentNr ? "is-current" : ""}" href="${c.href}">
+          <span class="kap-nr ${cls}">${pad(c.nr)}</span>
+          <span class="kap-main">
+            <span class="kap-title"><span>${esc(c.title)}</span>${c.isNew ? '<span class="new-pill">Neu</span>' : ""}</span>
+            <span class="kap-bar ${p >= 100 ? "done" : ""}"><span style="width:${p}%"></span></span>
+          </span>
+          <span class="kap-pct">${p}%</span>
+        </a>`;
+      }).join("");
     }
 
-    function renderGlobalSearch() {
-      const q = normQ(searchEl ? searchEl.value : "");
+    // ---- My list (flags / homework / errors) ----
+    let listTab = "FLAG";
+    function renderList() {
+      const groups = { FLAG: [], HW: [], ERR: [] };
+      chapters.forEach(c => {
+        const x = stats[c.nr];
+        const tasks = (indexByNr[c.nr] && indexByNr[c.nr].tasks) || [];
+        const byId = {}; tasks.forEach(t => { byId[t.id] = t; });
+        const add = (arr, id) => {
+          const t = byId[id];
+          arr.push({ nr: c.nr, id, label: t ? `${t.badge} – ${t.title}` : String(id).replace(/_/g, " ").toUpperCase() });
+        };
+        x.flagged.forEach(id => add(groups.FLAG, id));
+        x.homework.forEach(id => add(groups.HW, id));
+        x.errors.forEach(id => add(groups.ERR, id));
+      });
+      const names = { FLAG: "Markiert", HW: "Hausaufgaben", ERR: "Fehler" };
+      document.querySelectorAll("[data-list-tab]").forEach(b => {
+        const k = b.getAttribute("data-list-tab");
+        b.textContent = `${names[k]} ${groups[k].length}`;
+        b.classList.toggle("active", k === listTab);
+        b.setAttribute("aria-selected", k === listTab ? "true" : "false");
+      });
+      const items = groups[listTab];
+      const emptyTxt = {
+        FLAG: "Noch nichts markiert. Markiere eine Übung im Kapitel, dann erscheint sie hier.",
+        HW: "Keine Hausaufgaben gespeichert.",
+        ERR: "Keine offenen Fehler. Super!"
+      };
+      $("listBody").innerHTML = items.length ? items.map(it => `
+        <a class="hit" href="${taskHref(it.nr, it.id)}">
+          <span class="hit-main"><strong>${esc(it.label)}</strong><span>Kapitel ${it.nr}</span></span>
+          <span class="hit-kind">Öffnen</span>
+        </a>`).join("") : `<div class="empty">${emptyTxt[listTab]}</div>`;
+    }
+    $("listTabs").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-list-tab]");
+      if (!b) return;
+      listTab = b.getAttribute("data-list-tab");
+      renderList();
+    });
+
+    // ---- Search ----
+    let cat = "ALL";
+    const normQ = (s) => String(s || "").toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss").trim();
+    function renderSearch() {
+      const q = normQ($("searchInput").value);
+      const out = $("searchResults");
+      if (!q) {
+        out.innerHTML = `<div class="empty">Suche über alle 12 Kapitel: Übungen, Grammatik und Wörter.</div>`;
+        return;
+      }
       const hits = [];
-      for (const ch of indexData) {
-        if (hubCat === "ALL" || hubCat === "TASK") {
-          for (const t of (ch.tasks || [])) {
-            const hay = normQ(`${ch.nr} ${t.src} ${t.badge} ${t.title} ${t.mod}`);
-            if (!q || hay.includes(q)) {
-              hits.push({
-                kind: "Übung",
-                href: `${encodeURI(ch.href)}#task-${encodeURIComponent(t.id)}`,
-                main: `${t.badge} · ${t.title}`,
-                sub: `Kapitel ${ch.nr} · ${t.mod}`
-              });
-            }
+      for (const c of INDEX) {
+        if (cat === "ALL" || cat === "TASK") {
+          for (const t of (c.tasks || [])) {
+            if (normQ(`${c.nr} ${t.src} ${t.badge} ${t.title} ${t.mod}`).includes(q)) hits.push({ kind: "Übung", href: taskHref(c.nr, t.id), main: `${t.badge} · ${t.title}`, sub: `Kapitel ${c.nr} · ${t.mod}` });
           }
         }
-        if (hubCat === "ALL" || hubCat === "GRAMMAR") {
-          for (const g of (ch.grammar || [])) {
-            const hay = normQ(`${g.title} ${g.sub}`);
-            if (!q || hay.includes(q)) {
-              hits.push({
-                kind: "Grammatik",
-                href: `${encodeURI(ch.href)}#view=kk`,
-                main: g.title,
-                sub: `Kapitel ${ch.nr} · ${g.sub}`
-              });
-            }
+        if (cat === "ALL" || cat === "GRAMMAR") {
+          for (const g of (c.grammar || [])) {
+            if (normQ(`${g.title} ${g.sub}`).includes(q)) hits.push({ kind: "Grammatik", href: `Kapitel%20${c.nr}.html#view=kk`, main: g.title, sub: `Kapitel ${c.nr} · ${g.sub}` });
           }
         }
-        if (hubCat === "ALL" || hubCat === "VOCAB") {
-          for (const w of (ch.vocab || [])) {
-            const hay = normQ(`${w.de} ${w.en} ${w.aufg}`);
-            if (q && hay.includes(q)) {
-              hits.push({
-                kind: "Wort",
-                href: `${encodeURI(ch.href)}#view=vocab`,
-                main: `${w.de} — ${w.en}`,
-                sub: `Kapitel ${ch.nr} · Aufg. ${w.aufg}`
-              });
-            }
+        if (cat === "ALL" || cat === "VOCAB") {
+          for (const w of (c.vocab || [])) {
+            if (normQ(`${w.de} ${w.en}`).includes(q)) hits.push({ kind: "Wort", href: `Kapitel%20${c.nr}.html#view=vocab`, main: `${w.de} — ${w.en}`, sub: `Kapitel ${c.nr}` });
           }
         }
       }
-
-      if (!q && hubCat === "VOCAB") {
-        countEl.textContent = "Suchbegriff eingeben";
-        resultsEl.innerHTML = `<div class="empty-hub-state">${svgIcon("search", 18)}<div>Tippen Sie oben ein deutsches oder englisches Wort ein (z. B. <em>verbringen</em>, <em>Heizung</em>, <em>Beruf</em>).</div></div>`;
-        return;
-      }
-
-      const shown = hits.slice(0, q ? 40 : 12);
-      countEl.textContent = q ? `${hits.length} Treffer` : `${readyChapters.length} aktive Kapitel`;
-      if (!shown.length) {
-        resultsEl.innerHTML = `<div class="empty-hub-state">${svgIcon("search", 18)}<div>Keine passenden Einträge gefunden.</div></div>`;
-        return;
-      }
-      resultsEl.innerHTML = shown.map(h => `
-        <a class="hub-hit" href="${h.href}">
-          <div>
-            <div style="font-weight:700;">${escapeHtml(h.main)}</div>
-            <div style="font-size:11.5px;color:var(--text-muted);">${escapeHtml(h.sub)}</div>
-          </div>
-          <span class="hub-hit-meta">${escapeHtml(h.kind)} →</span>
-        </a>`).join("");
+      out.innerHTML = hits.length
+        ? `<div style="font-size:12px;color:var(--text-muted);margin:4px 2px 8px;">${hits.length} Treffer</div>` + hits.slice(0, 60).map(h => `
+          <a class="hit" href="${h.href}">
+            <span class="hit-main"><strong>${esc(h.main)}</strong><span>${esc(h.sub)}</span></span>
+            <span class="hit-kind">${esc(h.kind)}</span>
+          </a>`).join("")
+        : `<div class="empty">Keine Treffer.</div>`;
     }
-
-    document.getElementById("hubSearchFilters").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-hub-cat]");
-      if (!btn) return;
-      hubCat = btn.getAttribute("data-hub-cat");
-      document.querySelectorAll("[data-hub-cat]").forEach(b => b.classList.toggle("active", b === btn));
-      renderGlobalSearch();
-    });
-    if (searchEl) searchEl.addEventListener("input", renderGlobalSearch);
-
-    function renderGlobalMarks() {
-      const listEl = document.getElementById("hubMarkList");
-      const markCountEl = document.getElementById("hubMarkCount");
-      const items = [];
-      for (const ch of indexData) {
-        const st = readRawState(ch.storageKey);
-        const flagged = st.flagged || {};
-        const hw = st.homework || {};
-        for (const t of (ch.tasks || [])) {
-          const isF = Boolean(flagged[t.id]);
-          const isH = Boolean(hw[t.id]);
-          if (!isF && !isH) continue;
-          if (hubMarkMode === "FLAG" && !isF) continue;
-          if (hubMarkMode === "HW" && !isH) continue;
-          items.push({ ch, t, isF, isH });
-        }
-      }
-      markCountEl.textContent = `${items.length} markiert`;
-      if (!items.length) {
-        listEl.innerHTML = `<div class="empty-hub-state">${svgIcon("flag", 18)}<div>Noch keine Übungen markiert. Öffnen Sie ein Kapitel und nutzen Sie <strong>Flag</strong> oder <strong>Hausaufgabe</strong> oben rechts an jeder Aufgabe.</div></div>`;
-        return;
-      }
-      listEl.innerHTML = items.map(({ ch, t, isF, isH }) => `
-        <a class="hub-hit" href="${encodeURI(ch.href)}#task-${encodeURIComponent(t.id)}">
-          <div>
-            <div style="font-weight:700;">Kap. ${ch.nr} · ${escapeHtml(t.badge)} — ${escapeHtml(t.title)}</div>
-            <div style="display:flex;gap:6px;margin-top:4px;flex-wrap:wrap;">
-              ${isF ? `<span class="hub-tag-flag">${svgIcon("flag", 10)} Flag</span>` : ""}
-              ${isH ? `<span class="hub-tag-hw">${svgIcon("bookmark", 10)} Hausaufgabe</span>` : ""}
-            </div>
-          </div>
-          <span class="hub-hit-meta">Öffnen →</span>
-        </a>`).join("");
-    }
-
-    document.getElementById("hubMarkFilters").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-hub-mark]");
-      if (!btn) return;
-      hubMarkMode = btn.getAttribute("data-hub-mark");
-      document.querySelectorAll("[data-hub-mark]").forEach(b => b.classList.toggle("active", b === btn));
-      renderGlobalMarks();
+    $("searchInput").addEventListener("input", renderSearch);
+    $("searchFilters").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-cat]");
+      if (!b) return;
+      cat = b.getAttribute("data-cat");
+      document.querySelectorAll("[data-cat]").forEach(x => x.classList.toggle("active", x === b));
+      renderSearch();
+      $("searchInput").focus();
     });
 
-    renderGlobalSearch();
-    renderGlobalMarks();
-
-    let theme = "light";
-    try {
-      const tP = new URLSearchParams(window.location.search).get("theme");
-      if (tP === "dark" || tP === "light") theme = tP;
-      else {
-        for (const ch of readyChapters) {
-          const st = readRawState(ch.storageKey);
-          if (st.theme === "dark") { theme = "dark"; break; }
-        }
-      }
-    } catch {}
-    function syncHubTheme() {
-      document.documentElement.setAttribute("data-theme", theme);
-      const tBtn = document.getElementById("hubThemeBtn");
-      tBtn.innerHTML = theme === "dark"
-        ? `${svgIcon("sun", 15)} Hell`
-        : `${svgIcon("moon", 15)} Dunkel`;
+    // ---- Overlay handling ----
+    const panels = {
+      kap: { el: $("kapDrawer"), bd: $("kapBackdrop"), opener: $("openKapBtn") },
+      list: { el: $("listDrawer"), bd: $("listBackdrop"), opener: $("openListBtn") },
+      search: { el: $("searchBox"), bd: $("searchBackdrop"), opener: $("openSearchBtn") }
+    };
+    let openPanel = null;
+    function open(name) {
+      if (openPanel) close();
+      const p = panels[name];
+      p.el.classList.remove("hidden");
+      p.bd.classList.remove("hidden");
+      document.body.classList.add("no-scroll");
+      openPanel = name;
+      if (name === "search") { renderSearch(); $("searchInput").focus(); }
+      else { const f = p.el.querySelector(".is-current, .kap-row, [data-list-tab].active, [data-close]"); if (f) f.focus(); }
     }
-    syncHubTheme();
-    document.getElementById("hubThemeBtn").addEventListener("click", () => {
-      theme = theme === "dark" ? "light" : "dark";
-      syncHubTheme();
+    function close() {
+      if (!openPanel) return;
+      const p = panels[openPanel];
+      p.el.classList.add("hidden");
+      p.bd.classList.add("hidden");
+      document.body.classList.remove("no-scroll");
+      openPanel = null;
+      if (p.opener) p.opener.focus();
+    }
+    $("openKapBtn").addEventListener("click", () => open("kap"));
+    $("progCard").addEventListener("click", () => open("kap"));
+    $("openListBtn").addEventListener("click", () => open("list"));
+    $("openSearchBtn").addEventListener("click", () => open("search"));
+    Object.values(panels).forEach(p => {
+      p.bd.addEventListener("click", close);
+      p.el.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", close));
     });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && openPanel) { e.preventDefault(); close(); return; }
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || "");
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); open("search"); return; }
+      if (!typing && !openPanel && e.key === "/") { e.preventDefault(); open("search"); }
+    });
+    // Swipe the chapter drawer closed on touch screens
+    (function () {
+      let x0 = null;
+      $("kapDrawer").addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+      $("kapDrawer").addEventListener("touchend", (e) => {
+        if (x0 !== null && x0 - e.changedTouches[0].clientX > 70) close();
+        x0 = null;
+      }, { passive: true });
+    })();
+
+    // ---- Theme ----
+    function syncTheme() {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      $("themeBtn").innerHTML = ico(dark ? "sun" : "moon", 18);
+      $("themeBtn").setAttribute("aria-label", dark ? "Heller Modus" : "Dunkler Modus");
+      $("themeBtn").title = dark ? "Heller Modus" : "Dunkler Modus";
+    }
+    $("themeBtn").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("netzwerk_home_theme", next); } catch {}
+      syncTheme();
+    });
+    syncTheme();
+
+    // ---- Install as app (only when the browser offers it) ----
+    let installEvt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      installEvt = e;
+      $("installBtn").classList.remove("hidden");
+    });
+    $("installBtn").addEventListener("click", async () => {
+      if (!installEvt) return;
+      installEvt.prompt();
+      try { await installEvt.userChoice; } catch {}
+      installEvt = null;
+      $("installBtn").classList.add("hidden");
+    });
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http") && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+
+    // Refresh numbers when coming back to this tab (e.g. after studying in another tab)
+    window.addEventListener("pageshow", (e) => { if (e.persisted) render(); });
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") render(); });
+
+    window.NetzwerkHome = { render };
+    render();
+  })();
   </script>
   <script src="shared/cloud_config.js"></script>
   <script src="shared/cloud_sync.js"></script>
@@ -1204,10 +855,7 @@
     if (window.NetzwerkCloud && typeof window.NetzwerkCloud.init === "function") {
       window.NetzwerkCloud.init({
         triggerSelector: "#cloudAuthBtn",
-        onRemoteApplied: () => {
-          renderHubLiveStatsAndCards();
-          renderGlobalMarks();
-        }
+        onRemoteApplied: () => window.NetzwerkHome && window.NetzwerkHome.render()
       });
     }
   </script>
