@@ -3151,3 +3151,110 @@ body.read-mode .al-right-rail-wrap, body.read-mode .al-right-reopen, body.read-m
   }
 }
 @media (pointer: coarse) { .al-sb-close { width: 42px; height: 42px; } }
+
+/* ===== Study round 3: Meine Fehler, resume card, notes sheet size, FABs, phone layout ===== */
+.al-err-badge {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 5px;
+  border-radius: 9px; background: #dc2626; color: #fff; font-size: 10.5px; font-weight: 800; line-height: 1;
+}
+.al-err-badge.hidden { display: none; }
+.al-rail-err { position: relative; }
+.al-rail-err .al-err-badge { position: absolute; top: 2px; right: 0; }
+.al-sb-tab .al-err-badge { margin-left: 3px; vertical-align: 1px; }
+.al-err-head { padding: 12px 14px; border-bottom: 1px solid var(--shell-border); display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; color: var(--shell-muted); }
+.al-err-head strong { font-size: 14px; color: var(--shell-text); }
+.al-err-main { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.al-err-score { flex: none; font-weight: 800; color: #b45309; font-size: 12px; }
+.al-err-empty { padding: 28px 16px; text-align: center; color: var(--shell-muted); font-weight: 600; }
+.al-err-empty small { font-weight: 500; }
+
+.al-resume-card {
+  position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 1300;
+  display: flex; align-items: stretch; max-width: min(520px, calc(100vw - 24px));
+  background: var(--al-teal, #005F7F); color: #fff; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 40, 60, .3);
+  transition: opacity .25s, transform .25s;
+}
+.al-resume-card.is-out { opacity: 0; transform: translate(-50%, 12px); }
+.al-resume-go { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 14px; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+.al-resume-kicker { font-size: 11.5px; font-weight: 700; opacity: .85; }
+.al-resume-task { font-size: 14px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.al-resume-task::after { content: "  →"; font-weight: 800; }
+.al-resume-x { flex: none; width: 44px; border: 0; border-left: 1px solid rgba(255,255,255,.25); background: none; color: inherit; font-size: 15px; cursor: pointer; }
+
+.tn-head-btns { display: flex; gap: 6px; flex: none; }
+.tn-size { display: none; width: 36px; height: 36px; border: 1px solid #d6dfe0; border-radius: 8px; background: #fff; cursor: pointer; font-size: 15px; color: inherit; }
+html[data-theme="dark"] .tn-size { background: #15242c; border-color: #24343d; color: #e3eaee; }
+.al-tbar-btn.is-notes.is-open { background: #f2a33a; color: #1f1300; }
+@media (max-width: 999px), (orientation: portrait) and (max-width: 1100px) {
+  .tn-size { display: inline-flex; align-items: center; justify-content: center; }
+}
+
+/* Orange media buttons: on portrait tablets / phones they sit in a row at the bottom instead of over the text. */
+@media (max-width: 900px) {
+  .al-fab-stack { top: auto; bottom: 14px; right: 66px; flex-direction: row; align-items: flex-end; }
+  .al-fab-row { flex-direction: column; align-items: flex-end; }
+  .al-fab-menu { top: auto; bottom: 52px; right: 0; max-height: 50vh; }
+  .al-canvas { padding-right: 12px; padding-bottom: 120px; }
+  body.tn-drawer-open .al-fab-stack { display: none; }
+}
+
+/* Lesemodus on narrow screens: inline multi-column layouts stack, fixed-size pictures shrink. */
+@media (max-width: 640px) {
+  .is-read-mode .bk-cutout-card [style*="grid-template-columns"] { grid-template-columns: minmax(0, 1fr) !important; }
+  .is-read-mode .bk-cutout-card [style*="display:flex"]:not(.kp-ex-tools) { flex-wrap: wrap; }
+  .is-read-mode .bk-cutout-card img { max-width: 100%; height: auto; }
+  .is-read-mode .kp-collage-tile { height: auto !important; min-height: 190px; }
+  .is-read-mode .kp-collage-tile img { height: 190px !important; width: 100%; object-fit: cover; }
+  .is-read-mode .bk-cutout-card { padding: 10px 12px 14px; zoom: 1 !important; }
+  .is-read-mode .kp-row { grid-template-columns: 30px minmax(0, 1fr); }
+  .is-read-mode .kp-main { min-width: 0; }
+  .is-read-mode table { display: block; overflow-x: auto; }
+}
+
+/* Phones */
+.al-bottom-nav { display: none; }
+@media (max-width: 600px) {
+  .al-left-rail { display: none; }
+  .al-app { height: calc(100vh - 58px); height: calc(100dvh - 58px); }
+  .al-bottom-nav {
+    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; height: 58px;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+    background: var(--shell-surface); border-top: 1px solid var(--shell-border); box-shadow: 0 -4px 14px rgba(0,0,0,.06);
+  }
+  .al-bn-btn {
+    flex: 1; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    border: 0; background: none; color: var(--shell-muted); font-size: 10.5px; font-weight: 700; text-decoration: none; cursor: pointer;
+  }
+  .al-bn-btn.is-on { color: var(--al-teal, #005F7F); }
+  .al-bn-btn .al-err-badge { position: absolute; top: 5px; left: calc(50% + 6px); }
+  .al-sidebar { left: 0; width: min(320px, calc(100vw - 40px)); bottom: 58px; }
+  body.sb-open .al-sb-backdrop { left: 0; bottom: 58px; }
+  .al-sb-collapse-strip { display: none; }
+  /* Header: mode switch lives in the bottom bar; keep book source + tools. */
+  .al-teal-bar .al-mode-seg, .al-teal-bar a.al-teal-btn, #toggleToolsBtn { display: none; }
+  .al-teal-bar { min-height: 44px; }
+  .al-teal-seg-btn { padding-left: 8px; padding-right: 8px; font-size: 12px; }
+  /* Page toolbar: only what is needed on a phone. */
+  #alTbRight [data-cond-toggle="view"], #alTbRight #alVersionBtn, #alTbRight [data-page-act], #alZoomSelect, #alFullscreenBtn { display: none !important; }
+  body.read-mode #alZoomSelect { display: none !important; }
+  .al-tb-icon-btn { min-width: 38px; }
+  .al-canvas { padding: 8px 8px 130px; }
+  .al-fab-stack { bottom: 70px; right: 10px; }
+  .al-right-reopen { bottom: 72px; right: auto; left: 10px; }
+  .al-resume-card { bottom: 70px; }
+  .tn-drawer { bottom: 58px; height: calc(var(--tn-sheet-h) - 20px); }
+  body.tn-drawer-open .al-app { height: calc(100vh - 58px - var(--tn-sheet-h) + 20px); }
+  .al-tbar-btn span { display: none; }
+  .al-tbar-btn { padding: 4px 9px; }
+  .al-tbar-count { display: none; }
+  .al-page-end-nav { padding: 0 2px; }
+  .al-pen-btn { padding: 8px 12px; font-size: 13px; }
+}
+.al-sb-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.al-sb-tab { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 1440px) { body.sb-open .al-brand-title { display: none; } }
+@media (max-width: 640px) {
+  .is-read-mode .kp-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .is-read-mode .kp-margin { flex-direction: row; flex-wrap: wrap; }
+  .is-read-mode .kp-margin:empty { display: none; }
+}

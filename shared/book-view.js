@@ -54,7 +54,9 @@
     moreOpen: false,
     fabOpen: null, // null | "audio" | "video" | "exercises" | "vocab" | "refs"
     audioMaximized: false,
-    readMode: false // Lesemodus: tasks of the visible page(s) as natural-size cards, drawing layer off
+    readMode: false, // Lesemodus: tasks of the visible page(s) as natural-size cards, drawing layer off
+    readModeUserSet: false, // true once the student switched Lesemodus by hand (phones then keep that choice)
+    lastTask: null // { id, ts }: the task the student worked on last ("Weiter, wo ich war")
   });
 
   function loadJson(key, fallbackFn) {
@@ -2977,6 +2979,7 @@
     if (sb) sb.classList.toggle("collapsed", !ui.sidebarOpen);
     if (chev) chev.textContent = ui.sidebarOpen ? "‹" : "›";
     document.body.classList.toggle("sb-open", Boolean(ui.sidebarOpen));
+    if (typeof syncBottomNav === "function") syncBottomNav();
 
     const rr = document.getElementById("alRightRail");
     const reopen = document.getElementById("alRightReopen");
@@ -3001,6 +3004,25 @@
     }
     if (ui.sidebarTab === "lists" && window.BookStudioAddons) {
       window.BookStudioAddons.renderListsSidebar(body);
+      return;
+    }
+    updateErrorBadge();
+    if (ui.sidebarTab === "errors") {
+      const errs = errorTasks();
+      body.innerHTML = `
+        <div class="al-err-head">
+          <strong>Meine Fehler</strong>
+          <span>Aufgaben, die nach „Prüfen“ noch nicht ganz richtig sind.</span>
+        </div>
+        ${errs.length ? errs.map(t => {
+          const chk = state.checked[t.id];
+          const badge = String(t.badge || t.id).replace(/\s*·.*$/, "");
+          return `<button type="button" class="al-ch-row al-err-row" data-err-goto="${escapeHtml(t.id)}">
+            <span class="al-err-main"><strong>${escapeHtml(badge)}</strong> · ${escapeHtml(t.title || "")}</span>
+            <span class="al-err-score">${t.type === "writing" ? "…" : `${chk.right}/${chk.total}`}</span>
+          </button>`;
+        }).join("") : `<div class="al-err-empty">Keine offenen Fehler 🎉<br><small>Nach „Prüfen“ landen nicht ganz richtige Aufgaben hier.</small></div>`}
+      `;
       return;
     }
     if (ui.sidebarTab === "chapters") {
@@ -3662,6 +3684,7 @@
 
   function setReadMode(on) {
     ui.readMode = Boolean(on);
+    ui.readModeUserSet = true;
     if (ui.readMode && window.BookAnnotations && window.BookAnnotations.getTool() !== "cursor") window.BookAnnotations.setTool("cursor");
     saveUi();
     const tid = taskBarState.current;
@@ -5004,6 +5027,7 @@
     taskBarState.current = tid;
     taskBarState.lockUntil = Date.now() + 900; // ignore the scroll events of this jump
     renderTaskBar();
+    rememberTask(tid);
     return true;
   }
 
@@ -5080,7 +5104,7 @@
     const badge = String(t.badge || tid).split("·")[0].trim();
     bar.classList.remove("hidden");
     bar.innerHTML = `
-      <button type="button" class="al-tbar-nav" data-tbar-goto="${escapeHtml(prevId || "")}" ${prevId ? "" : "disabled"} title="Vorherige Aufgabe" aria-label="Vorherige Aufgabe">${ico("chevL", 16)}</button>
+      <button type="button" class="al-tbar-nav" data-tbar-goto="${escapeHtml(prevId || "")}" ${prevId ? "" : "disabled"} title="Vorherige Aufgabe (K)" aria-label="Vorherige Aufgabe">${ico("chevL", 16)}</button>
       <div class="al-tbar-info">
         <span class="al-tbar-badge">${escapeHtml(badge)}</span>
         <span class="al-tbar-title">${escapeHtml(t.title || "")}</span>
@@ -5088,16 +5112,17 @@
         <span class="al-tbar-count">${i + 1} / ${seq.length}</span>
       </div>
       <div class="al-tbar-acts">
-        ${ui.sourceMode !== "ALL" ? `<button type="button" class="al-tbar-btn is-check" data-tbar-act="check">${ico("check", 13)} Prüfen</button>
-        <button type="button" class="al-tbar-btn" data-tbar-act="sol">${ico("bulb", 13)} ${solOpen ? "Ausblenden" : "Lösung"}</button>` : ""}
-        ${nNotes ? `<button type="button" class="al-tbar-btn is-notes" data-tbar-act="notes">Notizen · ${nNotes}</button>` : ""}
+        ${ui.sourceMode !== "ALL" ? `<button type="button" class="al-tbar-btn is-check" data-tbar-act="check" title="Prüfen (Enter)">${ico("check", 13)} <span>Prüfen</span></button>
+        <button type="button" class="al-tbar-btn" data-tbar-act="sol" title="Lösung (L)">${ico("bulb", 13)} <span>${solOpen ? "Ausblenden" : "Lösung"}</span></button>` : ""}
+        ${nNotes ? `<button type="button" class="al-tbar-btn is-notes ${window.TeacherNotes?.isOpen?.() && window.TeacherNotes.currentTask?.() === tid ? "is-open" : ""}" data-tbar-act="notes" title="Notizen (N)">Notizen · ${nNotes}</button>` : ""}
       </div>
-      <button type="button" class="al-tbar-nav" data-tbar-goto="${escapeHtml(nextId || "")}" ${nextId ? "" : "disabled"} title="Nächste Aufgabe" aria-label="Nächste Aufgabe">${ico("chevR", 16)}</button>`;
+      <button type="button" class="al-tbar-nav" data-tbar-goto="${escapeHtml(nextId || "")}" ${nextId ? "" : "disabled"} title="Nächste Aufgabe (J)" aria-label="Nächste Aufgabe">${ico("chevR", 16)}</button>`;
   }
 
   function updateTaskBar() {
     detectCurrentTask();
     renderTaskBar();
+    rememberTask(taskBarState.current);
   }
 
   {
@@ -5109,7 +5134,7 @@
         tbRaf = 0;
         const before = taskBarState.current + "|" + taskBarState.firstBelow;
         detectCurrentTask();
-        if (before !== taskBarState.current + "|" + taskBarState.firstBelow) renderTaskBar();
+        if (before !== taskBarState.current + "|" + taskBarState.firstBelow) { renderTaskBar(); rememberTask(taskBarState.current); }
       });
     }, { passive: true });
 
@@ -5125,7 +5150,9 @@
 
     // Keep the bar's score/solution label in sync after in-page Prüfen / Lösung clicks.
     document.getElementById("v2Workspace")?.addEventListener("click", (e) => {
-      if (e.target.closest("[data-check-task], [data-sol-task], [data-reset-task]")) setTimeout(renderTaskBar, 60);
+      if (e.target.closest("[data-check-task], [data-sol-task], [data-reset-task]")) setTimeout(() => { renderTaskBar(); updateErrorBadge(); }, 60);
+      const chk = e.target.closest("[data-check-task]");
+      if (chk) { ui.lastTask = { id: chk.getAttribute("data-check-task"), ts: Date.now() }; saveUi(); }
     });
 
     document.getElementById("alTaskBar")?.addEventListener("click", (e) => {
@@ -5139,7 +5166,12 @@
       const tid = taskBarState.current;
       if (!act || !tid) return;
       const el = taskElement(tid);
-      if (act === "notes") { window.TeacherNotes?.open(tid); return; }
+      if (act === "notes") {
+        if (window.TeacherNotes?.isOpen?.() && window.TeacherNotes.currentTask?.() === tid) window.TeacherNotes.close();
+        else window.TeacherNotes?.open(tid);
+        setTimeout(renderTaskBar, 30);
+        return;
+      }
       const sel = act === "check" ? `[data-check-task="${CSS.escape(tid)}"]` : `[data-sol-task="${CSS.escape(tid)}"]`;
       const btn = el?.querySelector(sel);
       if (btn) {
@@ -5148,6 +5180,155 @@
       }
     });
   }
+
+  // ---------------- Meine Fehler ----------------
+  function errorTasks() {
+    const order = [...DATA.kbPages, ...DATA.ubPages].flatMap(m => m.tasks || []);
+    const seen = new Set();
+    return order.filter(id => !seen.has(id) && seen.add(id))
+      .map(id => DATA.tasksById[id])
+      .filter(t => t && state.checked[t.id] && !state.checked[t.id].solved);
+  }
+  function updateErrorBadge() {
+    const n = errorTasks().length;
+    document.querySelectorAll("[data-err-count]").forEach(el => {
+      el.textContent = n ? String(n) : "";
+      el.classList.toggle("hidden", !n);
+    });
+  }
+  document.getElementById("alSidebarBody")?.addEventListener("click", (e) => {
+    const g = e.target.closest("[data-err-goto]");
+    if (!g) return;
+    if (window.matchMedia("(max-width: 900px)").matches) closeSidebarIfOpen();
+    goToTask(g.getAttribute("data-err-goto"));
+  });
+  function closeSidebarIfOpen() {
+    if (!ui.sidebarOpen) return;
+    ui.sidebarOpen = false;
+    saveUi();
+    renderHeaderState();
+    setTimeout(applyScale, 210);
+  }
+
+  // ---------------- Weiter, wo ich war ----------------
+  const resumeTarget = ui.lastTask && DATA.tasksById[ui.lastTask.id] ? ui.lastTask.id : null;
+  let lastTaskSaveTimer = 0;
+  function rememberTask(tid) {
+    if (!tid || !DATA.tasksById[tid] || ui.lastTask?.id === tid) return;
+    clearTimeout(lastTaskSaveTimer);
+    // Only count a task the student stays on for a moment (not one scrolled past).
+    lastTaskSaveTimer = setTimeout(() => {
+      if (taskBarState.current !== tid) return;
+      ui.lastTask = { id: tid, ts: Date.now() };
+      saveUi();
+    }, 2500);
+  }
+  function showResumeCard() {
+    if (!resumeTarget) return;
+    const firstTask = [...DATA.kbPages].flatMap(m => m.tasks || [])[0];
+    if (resumeTarget === firstTask) return;
+    const t = DATA.tasksById[resumeTarget];
+    const badge = String(t.badge || t.id).replace(/\s*·.*$/, "");
+    const card = document.createElement("div");
+    card.className = "al-resume-card";
+    card.setAttribute("role", "status");
+    card.innerHTML = `
+      <button type="button" class="al-resume-go" data-resume-go>
+        <span class="al-resume-kicker">Weiter, wo du warst</span>
+        <span class="al-resume-task"><strong>${escapeHtml(badge)}</strong> · ${escapeHtml(t.title || "")}</span>
+      </button>
+      <button type="button" class="al-resume-x" data-resume-x aria-label="Schließen">✕</button>`;
+    document.body.appendChild(card);
+    const done = () => { card.classList.add("is-out"); setTimeout(() => card.remove(), 250); };
+    card.addEventListener("click", (e) => {
+      if (e.target.closest("[data-resume-go]")) {
+        if (document.getElementById("alApp")?.classList.contains("is-review")) document.querySelector('[data-study-mode="study"]')?.click();
+        goToTask(resumeTarget);
+      }
+      done();
+    });
+    setTimeout(() => { if (card.isConnected) done(); }, 15000);
+  }
+
+  // ---------------- Keyboard shortcuts for tasks (laptop) ----------------
+  // Enter = Prüfen (also from inside an answer field), L = Lösung, N = Notizen, J / K = nächste / vorherige Aufgabe.
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+    if (document.getElementById("alApp")?.classList.contains("is-review")) return;
+    if (exModalState && !exModalState.minimized) return;
+    if (document.querySelector(".modal-backdrop.open, #settingsModal.open, #imgLightbox.open, .al-ex-modal:not(.hidden)")) return;
+    const el = document.activeElement;
+    const tag = el?.tagName;
+    if (tag === "TEXTAREA" || tag === "SELECT" || el?.isContentEditable) return;
+    if (tag === "INPUT") {
+      if (e.key !== "Enter" || !["text", "search", ""].includes(el.type || "") || el.closest(".v2-search-input, #alFilterSearch, .al-cond-subbar")) return;
+      const host = el.closest(".kp-ex[data-ex-id], .bk-cutout-card[id^='cutout-']");
+      const tid = host ? (host.getAttribute("data-ex-id") || host.id.replace(/^cutout-/, "")) : null;
+      const btn = tid ? host.querySelector(`[data-check-task="${CSS.escape(tid)}"]`) : null;
+      if (btn) { e.preventDefault(); btn.click(); setTimeout(renderTaskBar, 60); }
+      return;
+    }
+    if (tag === "BUTTON" && e.key === "Enter") return; // keep normal button activation
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    const bar = document.getElementById("alTaskBar");
+    const click = sel => { const b = bar?.querySelector(sel); if (b && !b.disabled) { e.preventDefault(); b.click(); } };
+    if (k === "Enter") click('[data-tbar-act="check"]');
+    else if (k === "l") click('[data-tbar-act="sol"]');
+    else if (k === "n") click('[data-tbar-act="notes"]');
+    else if (k === "j") click('.al-tbar-nav:last-of-type');
+    else if (k === "k") click('.al-tbar-nav:first-of-type');
+  });
+
+  // ---------------- Touch keyboards: keep the answer field visible ----------------
+  if (window.matchMedia("(pointer: coarse)").matches) {
+    document.getElementById("alCanvas")?.addEventListener("focusin", (e) => {
+      const f = e.target;
+      if (!f.matches("input, textarea")) return;
+      const reveal = () => {
+        const vv = window.visualViewport;
+        const r = f.getBoundingClientRect();
+        const visibleBottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
+        if (r.bottom > visibleBottom - 16 || r.top < 60) f.scrollIntoView({ block: "center", behavior: "smooth" });
+      };
+      setTimeout(reveal, 320);
+      window.visualViewport?.addEventListener("resize", reveal, { once: true });
+    });
+  }
+
+  // ---------------- Phone: bottom navigation ----------------
+  const isPhone = () => window.matchMedia("(max-width: 600px)").matches;
+  {
+    const nav = document.getElementById("alBottomNav");
+    nav?.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-bn]");
+      if (!b) return;
+      const act = b.getAttribute("data-bn");
+      if (act === "chapters" || act === "errors" || act === "search") {
+        document.querySelector(`[data-rail-act="${act}"]`)?.click();
+      } else if (act === "media") {
+        const inReview = document.getElementById("alApp")?.classList.contains("is-review");
+        if (inReview) document.querySelector('[data-study-mode="study"]')?.click();
+        document.querySelector('[data-rail-act="media"]')?.click();
+      } else if (act === "mode") {
+        const inReview = document.getElementById("alApp")?.classList.contains("is-review");
+        document.querySelector(`[data-study-mode="${inReview ? "study" : "review"}"]`)?.click();
+      }
+      syncBottomNav();
+    });
+  }
+  function syncBottomNav() {
+    const nav = document.getElementById("alBottomNav");
+    if (!nav) return;
+    const inReview = document.getElementById("alApp")?.classList.contains("is-review");
+    const modeBtn = nav.querySelector('[data-bn="mode"]');
+    if (modeBtn) {
+      modeBtn.querySelector("span").textContent = inReview ? "Lernen" : "Wiederholen";
+      modeBtn.classList.toggle("is-on", Boolean(inReview));
+    }
+    nav.querySelectorAll('[data-bn="chapters"], [data-bn="errors"], [data-bn="media"]').forEach(b =>
+      b.classList.toggle("is-on", ui.sidebarOpen && ui.sidebarTab === b.getAttribute("data-bn")));
+  }
+  document.querySelectorAll("[data-study-mode]").forEach(b => b.addEventListener("click", () => setTimeout(syncBottomNav, 30)));
 
   window.BookStudioHost = {
     DATA,
@@ -5204,8 +5385,11 @@
   if (window.innerWidth <= 900 || (window.matchMedia?.("(pointer: coarse)").matches && window.innerWidth < 1280)) {
     ui.rightRailOpen = false;
   }
+  // Phones: the full book page is too small to study on, so start in Lesemodus unless the student chose otherwise.
+  if (window.innerWidth <= 600 && !ui.readModeUserSet) ui.readMode = true;
 
   applyUrlParamsOnInit();
   // Initial Render
   renderAll();
+  setTimeout(showResumeCard, 700);
 })();

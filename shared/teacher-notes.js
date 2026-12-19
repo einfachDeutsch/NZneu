@@ -153,11 +153,13 @@
     if (!drawer) return;
     drawer.classList.toggle("is-expanded", on);
     document.body.classList.toggle("tn-sheet-expanded", on);
-    const b = drawer.querySelector("[data-tn-expand]");
+    const b = drawer.querySelector(".tn-grip");
     if (b) {
       b.setAttribute("aria-expanded", String(on));
       b.title = on ? "Notizen verkleinern" : "Notizen vergrößern";
     }
+    const sz = drawer.querySelector(".tn-size");
+    if (sz) sz.textContent = on ? "▾" : "▴";
     refit();
   }
 
@@ -188,7 +190,10 @@
           <div class="tn-title">${current.showAll ? "Alle Notizen · Kapitel " + esc(notes.chapter) : "zu " + esc(info.badge)}</div>
           ${!current.showAll && info.title ? `<div class="tn-sub">${esc(info.title)}</div>` : ""}
         </div>
-        <button type="button" class="tn-close" data-tn-close aria-label="Notizen schließen">✕</button>
+        <div class="tn-head-btns">
+          <button type="button" class="tn-size" data-tn-expand aria-label="Notizen vergrößern oder verkleinern" title="Größer / kleiner">${d.classList.contains("is-expanded") ? "▾" : "▴"}</button>
+          <button type="button" class="tn-close" data-tn-close aria-label="Notizen schließen">✕</button>
+        </div>
       </div>
       ${current.showAll ? "" : `<div class="tn-navrow">${navBtn(prevId, -1)}${navBtn(nextId, 1)}</div>`}
       <div class="tn-body">${content}</div>
@@ -202,7 +207,12 @@
   }
 
   // The book viewer re-computes "Fit" zoom on resize; tell it the stage width changed.
-  function refit() { requestAnimationFrame(() => window.dispatchEvent(new Event("resize"))); }
+  function refit() {
+    requestAnimationFrame(() => {
+      window.dispatchEvent(new Event("resize"));
+      window.BookStudioHost?.updateTaskBar?.();
+    });
+  }
 
   // On side-panel layouts, fold the chapter sidebar while notes are open so the page keeps its size.
   function foldSidebar() {
@@ -271,5 +281,5 @@
     if (e.key === "Escape" && drawer && !drawer.hidden) close();
   });
 
-  window.TeacherNotes = { buttonHtml, open, close, isOpen: () => Boolean(drawer && !drawer.hidden), count: tid => (load(), (byTask[tid] || []).length) };
+  window.TeacherNotes = { buttonHtml, open, close, isOpen: () => Boolean(drawer && !drawer.hidden), currentTask: () => current.showAll ? null : current.taskId, count: tid => (load(), (byTask[tid] || []).length) };
 })();
