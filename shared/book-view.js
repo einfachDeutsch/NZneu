@@ -775,7 +775,7 @@
     if (!t) return;
     const html = `
       <div style="font-size:12px;color:var(--shell-muted);margin-bottom:10px;">Klicken Sie auf eine Zeile, um diesen Satz aus dem Original-Audio abzuspielen (erneuter Klick pausiert).</div>
-      ${t.transcript.map((l, idx) => `<div class="t-line" data-audio-track="${escapeHtml(t.id)}" data-line-idx="${idx}" data-seg-start="${l.start}" data-seg-end="${l.end}"><span class="t-line-play" aria-hidden="true">▶</span><span class="t-sp">${escapeHtml(l.sp)}:</span><span style="flex:1;">${escapeHtml(l.txt)}</span><span class="t-line-time">${fmtTime(l.start)}</span></div>`).join("")}
+      ${t.transcript.map((l, idx) => `<div class="t-line" data-audio-track="${escapeHtml(t.id)}" data-line-idx="${idx}" data-seg-start="${l.start}" data-seg-end="${l.end}"><span class="t-line-play" aria-hidden="true">▶</span>${l.sp ? `<span class="t-sp">${escapeHtml(l.sp)}:</span>` : ""}<span style="flex:1;">${escapeHtml(l.txt)}</span><span class="t-line-time">${fmtTime(l.start)}</span></div>`).join("")}
     `;
     openDrawer(`${t.code} · ${t.title}`, html);
   }
@@ -789,7 +789,7 @@
     if (!v) return;
     const html = `
       <div style="font-size:12px;color:var(--shell-muted);margin-bottom:10px;">Referenz: ${escapeHtml(v.ref)} · Klick auf Zeile spricht den Satz auf Deutsch.</div>
-      ${v.lines.map(l => `<div class="t-line" data-speak-line="${escapeHtml(l.txt)}"><span class="t-sp">${escapeHtml(l.sp)}:</span><span>${escapeHtml(l.txt)}</span></div>`).join("")}
+      ${v.lines.map(l => `<div class="t-line" data-speak-line="${escapeHtml(l.txt)}">${l.sp ? `<span class="t-sp">${escapeHtml(l.sp)}:</span>` : ""}<span>${escapeHtml(l.txt)}</span></div>`).join("")}
     `;
     openDrawer(`Video Szene ${v.nr} · ${v.title}`, html);
   }

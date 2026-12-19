@@ -79,7 +79,57 @@
     "transcript": [
       {
         "sp": "",
-        "txt": "Hallo, ich heiße Marie. Also, meine Familie ist ziemlich groß. Ich habe drei Schwestern und einen Bruder. In meiner Freizeit will ich mich entspannen. Ich spiele Gitarre, das ist mein Hobby. Und ich liebe Bücher und lese sehr viel. Manchmal lese ich auch ein Buch auf Englisch. Ich habe auch Spanisch in der Schule gelernt, aber das habe ich alles vergessen. Ich spreche nur Deutsch und Englisch."
+        "txt": "Hallo, ich heiße Marie.",
+        "start": 0,
+        "end": 1.8
+      },
+      {
+        "sp": "",
+        "txt": "Also, meine Familie ist ziemlich groß.",
+        "start": 2.3,
+        "end": 5
+      },
+      {
+        "sp": "",
+        "txt": "Ich habe drei Schwestern und einen Bruder.",
+        "start": 5.5,
+        "end": 8.2
+      },
+      {
+        "sp": "",
+        "txt": "In meiner Freizeit will ich mich entspannen.",
+        "start": 8.8,
+        "end": 11.3
+      },
+      {
+        "sp": "",
+        "txt": "Ich spiele Gitarre, das ist mein Hobby.",
+        "start": 11.9,
+        "end": 14.5
+      },
+      {
+        "sp": "",
+        "txt": "Und ich liebe Bücher und lese sehr viel.",
+        "start": 15.4,
+        "end": 18.2
+      },
+      {
+        "sp": "",
+        "txt": "Manchmal lese ich auch ein Buch auf Englisch.",
+        "start": 18.9,
+        "end": 21.8
+      },
+      {
+        "sp": "",
+        "txt": "Ich habe auch Spanisch in der Schule gelernt, aber das habe ich alles vergessen.",
+        "start": 22.2,
+        "end": 26.5
+      },
+      {
+        "sp": "",
+        "txt": "Ich spreche nur Deutsch und Englisch.",
+        "start": 26.5,
+        "end": 30.2
       }
     ]
   },
@@ -91,19 +141,111 @@
     "transcript": [
       {
         "sp": "",
-        "txt": "Ach ja, es ist viel passiert. Letztes Jahr habe ich zum Beispiel meinen Freund kennengelernt. Eine Freundin von mir hatte Geburtstag und hat eine Party gefeiert. Da habe ich Jan zum ersten Mal getroffen. Wir haben den ganzen Abend geredet und getanzt. Na ja, und dann haben wir uns gleich am nächsten Tag wiedergesehen. Und seitdem treffen wir uns fast jeden Tag."
+        "txt": "Ach ja, es ist viel passiert.",
+        "start": 0,
+        "end": 2.5
       },
       {
         "sp": "",
-        "txt": "Im Sommer sind wir zusammen für eine Woche in die Berge gefahren. Dort sind wir jeden Tag gewandert, das hat mir gut gefallen. Mein Job ist oft stressig und im Urlaub habe ich mich richtig ausgeruht."
+        "txt": "Letztes Jahr habe ich zum Beispiel meinen Freund kennengelernt.",
+        "start": 2.9,
+        "end": 6.4
       },
       {
         "sp": "",
-        "txt": "Hm, was noch ...? Ach ja, ich mache ja viel Sport. Ich gehe ins Fitness-Studio und jogge viel. Und letztes Jahr bin ich zum ersten Mal einen Marathon gelaufen. Ich hab' natürlich nicht gewonnen, aber das Mitmachen war toll."
+        "txt": "Eine Freundin von mir hatte Geburtstag und hat eine Party gefeiert.",
+        "start": 6.9,
+        "end": 10.8
       },
       {
         "sp": "",
-        "txt": "Und ich war letztes Jahr zum ersten Mal in Berlin! Ich bin mit einer Freundin gefahren und wir haben viele Sehenswürdigkeiten besichtigt. Geschlafen haben wir in einer Jugendherberge, so war es nicht so teuer. Mal sehen, welche Reisen ich dieses Jahr mache."
+        "txt": "Da habe ich Jan zum ersten Mal getroffen.",
+        "start": 11.1,
+        "end": 13.5
+      },
+      {
+        "sp": "",
+        "txt": "Wir haben den ganzen Abend geredet und getanzt.",
+        "start": 14.2,
+        "end": 17
+      },
+      {
+        "sp": "",
+        "txt": "Na ja, und dann haben wir uns gleich am nächsten Tag wiedergesehen.",
+        "start": 17.4,
+        "end": 20.8
+      },
+      {
+        "sp": "",
+        "txt": "Und seitdem treffen wir uns fast jeden Tag.",
+        "start": 22,
+        "end": 24.7
+      },
+      {
+        "sp": "",
+        "txt": "Im Sommer sind wir zusammen für eine Woche in die Berge gefahren.",
+        "start": 25.2,
+        "end": 28.9
+      },
+      {
+        "sp": "",
+        "txt": "Dort sind wir jeden Tag gewandert, das hat mir gut gefallen.",
+        "start": 29.2,
+        "end": 32.5
+      },
+      {
+        "sp": "",
+        "txt": "Mein Job ist oft stressig und im Urlaub habe ich mich richtig ausgeruht.",
+        "start": 33.3,
+        "end": 38.4
+      },
+      {
+        "sp": "",
+        "txt": "Hm, was noch …? Ach ja, ich mache ja viel Sport.",
+        "start": 39.1,
+        "end": 43.2
+      },
+      {
+        "sp": "",
+        "txt": "Ich gehe ins Fitness-Studio und jogge viel.",
+        "start": 43.6,
+        "end": 46.9
+      },
+      {
+        "sp": "",
+        "txt": "Und letztes Jahr bin ich zum ersten Mal einen Marathon gelaufen.",
+        "start": 46.9,
+        "end": 50.7
+      },
+      {
+        "sp": "",
+        "txt": "Ich hab‘ natürlich nicht gewonnen, aber das Mitmachen war toll.",
+        "start": 51,
+        "end": 54.7
+      },
+      {
+        "sp": "",
+        "txt": "Und ich war letztes Jahr zum ersten Mal in Berlin!",
+        "start": 55.4,
+        "end": 58.1
+      },
+      {
+        "sp": "",
+        "txt": "Ich bin mit einer Freundin gefahren und wir haben viele Sehenswürdigkeiten besichtigt.",
+        "start": 58.5,
+        "end": 63.1
+      },
+      {
+        "sp": "",
+        "txt": "Geschlafen haben wir in einer Jugendherberge, so war es nicht so teuer.",
+        "start": 63.9,
+        "end": 67.9
+      },
+      {
+        "sp": "",
+        "txt": "Mal sehen, welche Reisen ich dieses Jahr mache.",
+        "start": 68.3,
+        "end": 70.7
       }
     ]
   },
@@ -115,7 +257,51 @@
     "transcript": [
       {
         "sp": "",
-        "txt": "1. Tochter · 2. machen · 3. echt · 4. möchten · 5. nach · 6. nicht · 7. Kirche · 8. besuchen"
+        "txt": "1. Tochter",
+        "start": 2.5,
+        "end": 7.9
+      },
+      {
+        "sp": "",
+        "txt": "2. machen",
+        "start": 7.9,
+        "end": 12.9
+      },
+      {
+        "sp": "",
+        "txt": "3. echt",
+        "start": 12.9,
+        "end": 17.9
+      },
+      {
+        "sp": "",
+        "txt": "4. möchten",
+        "start": 17.9,
+        "end": 23.6
+      },
+      {
+        "sp": "",
+        "txt": "5. nach",
+        "start": 23.6,
+        "end": 27.8
+      },
+      {
+        "sp": "",
+        "txt": "6. nicht",
+        "start": 27.8,
+        "end": 33.3
+      },
+      {
+        "sp": "",
+        "txt": "7. Kirche",
+        "start": 33.3,
+        "end": 38
+      },
+      {
+        "sp": "",
+        "txt": "8. besuchen",
+        "start": 38,
+        "end": 40
       }
     ]
   },
@@ -126,12 +312,16 @@
     "src": "assets/audio/NWn_A2_KB_Audio_1-004.mp3",
     "transcript": [
       {
-        "sp": "ch wie ich",
-        "txt": "durch – sprechen – manchmal – vielleicht – Bücher"
+        "sp": "",
+        "txt": "ch wie ich: durch – sprechen – manchmal – vielleicht – Bücher",
+        "start": 0,
+        "end": 15.5
       },
       {
-        "sp": "ch wie acht",
-        "txt": "Wochenende – Sprache – Hochzeit – Buch – kochen"
+        "sp": "",
+        "txt": "ch wie acht: Wochenende – Sprache – Hochzeit – Buch – kochen",
+        "start": 18.5,
+        "end": 34.7
       }
     ]
   },
@@ -143,19 +333,33 @@
     "transcript": [
       {
         "sp": "",
-        "txt": "Das mache ich. → Mach ich."
+        "txt": "Gut gesagt: Kurzformen in Nachrichten",
+        "start": 0,
+        "end": 3.6
       },
       {
         "sp": "",
-        "txt": "Ich komme gern. → Komme gern."
+        "txt": "Das mache ich. Mach ich.",
+        "start": 4.7,
+        "end": 10.5
       },
       {
         "sp": "",
-        "txt": "Ich habe dich lang nicht gesehen. → Lang nicht gesehen."
+        "txt": "Ich komme gern. Komme gern.",
+        "start": 10.7,
+        "end": 18.3
       },
       {
         "sp": "",
-        "txt": "Es ist alles da. → Alles da."
+        "txt": "Ich habe dich lang nicht gesehen. Lang nicht gesehen.",
+        "start": 18.5,
+        "end": 28.3
+      },
+      {
+        "sp": "",
+        "txt": "Es ist alles da. Alles da.",
+        "start": 28.5,
+        "end": 32.5
       }
     ]
   },
@@ -166,76 +370,112 @@
     "src": "assets/audio/NWn_A2_KB_Audio_1-006.mp3",
     "transcript": [
       {
-        "sp": "Lea",
-        "txt": "Hallo Lea!"
+        "sp": "○",
+        "txt": "Hallo Lea!",
+        "start": 2.5,
+        "end": 3.8
       },
       {
-        "sp": "Ben",
-        "txt": "Hi Ben. Wie war dein Urlaub?"
+        "sp": "●",
+        "txt": "Hi Ben. Wie war dein Urlaub?",
+        "start": 3.9,
+        "end": 6.7
       },
       {
-        "sp": "Lea",
-        "txt": "Schön, aber viel zu kurz, leider. Und wie geht's deinem Vater?"
+        "sp": "○",
+        "txt": "Schön, aber viel zu kurz, leider. Und wie geht’s deinem Vater?",
+        "start": 6.9,
+        "end": 11.9
       },
       {
-        "sp": "Ben",
-        "txt": "Er war richtig krank. Aber jetzt geht es ihm wieder ein bisschen besser."
+        "sp": "●",
+        "txt": "Er war richtig krank. Aber jetzt geht es ihm wieder ein bisschen besser.",
+        "start": 12.6,
+        "end": 16.9
       },
       {
-        "sp": "Lea",
-        "txt": "Das ist gut. Und wie geht's dir?"
+        "sp": "○",
+        "txt": "Das ist gut. Und wie geht’s dir?",
+        "start": 17.1,
+        "end": 19.8
       },
       {
-        "sp": "Ben",
-        "txt": "Alles okay. Du, ich möchte dich mal wieder sehen. Dann musst du mir von deinem Urlaub erzählen. Gehen wir zusammen essen? Vielleicht am Wochenende?"
+        "sp": "●",
+        "txt": "Alles okay. Du, ich möchte dich mal wieder sehen. Dann musst du mir von deinem Urlaub erzählen. Gehen wir zusammen essen? Vielleicht am Wochenende?",
+        "start": 20.2,
+        "end": 31
       },
       {
-        "sp": "Lea",
-        "txt": "Oh ja, gern."
+        "sp": "○",
+        "txt": "Oh ja, gern.",
+        "start": 31.2,
+        "end": 32.5
       },
       {
-        "sp": "Ben",
-        "txt": "Hast du am Samstagabend Zeit?"
+        "sp": "●",
+        "txt": "Hast du am Samstagabend Zeit?",
+        "start": 32.8,
+        "end": 35.7
       },
       {
-        "sp": "Lea",
-        "txt": "Schade, da geht es leider nicht, weil ich zu einem Konzert gehe. Ich habe Tickets für Felix Jaehn in der „TonHalle“."
+        "sp": "○",
+        "txt": "Schade, da geht es leider nicht, weil ich zu einem Konzert gehe. Ich habe Tickets für Felix Jaehn in der „TonHalle“.",
+        "start": 35.7,
+        "end": 42.9
       },
       {
-        "sp": "Ben",
-        "txt": "Cool! Und am Sonntag? Geht es da? Wir können zum Brunch gehen, ins „Central“ am Karlsplatz. Hast du Lust?"
+        "sp": "●",
+        "txt": "Cool! Und am Sonntag? Geht es da? Wir können zum Brunch gehen, ins „Central“ am Karlsplatz. Hast du Lust?",
+        "start": 43,
+        "end": 52.7
       },
       {
-        "sp": "Lea",
-        "txt": "Das ist eine gute Idee. Wann möchtest du dort sein?"
+        "sp": "○",
+        "txt": "Das ist eine gute Idee. Wann möchtest du dort sein?",
+        "start": 52.7,
+        "end": 56.5
       },
       {
-        "sp": "Ben",
-        "txt": "So um elf, geht das?"
+        "sp": "●",
+        "txt": "So um elf, geht das?",
+        "start": 57,
+        "end": 59.1
       },
       {
-        "sp": "Lea",
-        "txt": "Geht es auch ein bisschen später? Dann kann ich am Vormittag noch schwimmen."
+        "sp": "○",
+        "txt": "Geht es auch ein bisschen später? Dann kann ich am Vormittag noch schwimmen.",
+        "start": 59.2,
+        "end": 63.6
       },
       {
-        "sp": "Ben",
-        "txt": "Ist zwölf Uhr gut?"
+        "sp": "●",
+        "txt": "Ist zwölf Uhr gut?",
+        "start": 63.8,
+        "end": 65.5
       },
       {
-        "sp": "Lea",
-        "txt": "Ja, das passt. Dann sehen wir uns am Sonntag im „Central“."
+        "sp": "○",
+        "txt": "Ja, das passt. Dann sehen wir uns am Sonntag im „Central“.",
+        "start": 65.5,
+        "end": 69.2
       },
       {
-        "sp": "Ben",
-        "txt": "Ja, genau, am Sonntag um 12. Das ist doch super."
+        "sp": "●",
+        "txt": "Ja, genau, am Sonntag um 12. Das ist doch super.",
+        "start": 69.4,
+        "end": 73.6
       },
       {
-        "sp": "Lea",
-        "txt": "Ich freue mich. Ciao, Lea."
+        "sp": "○",
+        "txt": "Ich freue mich. Ciao, Lea.",
+        "start": 73.8,
+        "end": 75.8
       },
       {
-        "sp": "Ben",
-        "txt": "Ciao."
+        "sp": "●",
+        "txt": "Ciao.",
+        "start": 76,
+        "end": 76.8
       }
     ]
   },
@@ -246,64 +486,94 @@
     "src": "assets/audio/NWn_A2_KB_Audio_1-007.mp3",
     "transcript": [
       {
-        "sp": "Nele",
-        "txt": "Hast du es auch schon gehört, Gloria? In der Vorstadt gibt es ein neues Lokal, das „lichtlos“. Man kann dort Kaffee trinken und auch essen, aber es ist total dunkel, ohne Licht, eben lichtlos."
+        "sp": "○",
+        "txt": "Hast du es auch schon gehört, Gloria? In der Vorstadt gibt es ein neues Lokal, das „lichtlos“. Man kann dort Kaffee trinken und auch essen, aber es ist total dunkel, ohne Licht, eben lichtlos.",
+        "start": 0,
+        "end": 15.4
       },
       {
-        "sp": "Gloria",
-        "txt": "Warst du schon dort, Nele?"
+        "sp": "●",
+        "txt": "Warst du schon dort, Nele?",
+        "start": 15.7,
+        "end": 17.6
       },
       {
-        "sp": "Nele",
-        "txt": "Nein, aber ein paar Freunde von mir. Es hat ihnen super gefallen. Man isst und trinkt, aber man sieht nichts dabei, gar nichts. Ich möchte da auch gern mal hingehen. Kommst du mit?"
+        "sp": "○",
+        "txt": "Nein, aber ein paar Freunde von mir. Es hat ihnen super gefallen. Man isst und trinkt, aber man sieht nichts dabei, gar nichts. Ich möchte da auch gern mal hingehen. Kommst du mit?",
+        "start": 17.7,
+        "end": 31.9
       },
       {
-        "sp": "Gloria",
-        "txt": "Ich weiß nicht, ich finde das ziemlich komisch: Plötzlich ist das Licht aus."
+        "sp": "●",
+        "txt": "Ich weiß nicht, ich finde das ziemlich komisch: Plötzlich ist das Licht aus.",
+        "start": 32.1,
+        "end": 38.3
       },
       {
-        "sp": "Nele",
-        "txt": "Nein, nein, da ist es immer dunkel. Komm, das wird spannend!"
+        "sp": "○",
+        "txt": "Nein, nein, da ist es immer dunkel. Komm, das wird spannend!",
+        "start": 38.7,
+        "end": 43.8
       },
       {
-        "sp": "Gloria",
-        "txt": "Und wie findet man seinen Platz?"
+        "sp": "●",
+        "txt": "Und wie findet man seinen Platz?",
+        "start": 44.3,
+        "end": 46.2
       },
       {
-        "sp": "Nele",
-        "txt": "Die Kellnerinnen und Kellner nehmen dich an der Hand und bringen dich zum Tisch."
+        "sp": "○",
+        "txt": "Die Kellnerinnen und Kellner nehmen dich an der Hand und bringen dich zum Tisch.",
+        "start": 46.7,
+        "end": 50.9
       },
       {
-        "sp": "Gloria",
-        "txt": "Und wie bestellt man? Man kann ja keine Speisekarte lesen."
+        "sp": "●",
+        "txt": "Und wie bestellt man? Man kann ja keine Speisekarte lesen.",
+        "start": 51.1,
+        "end": 55
       },
       {
-        "sp": "Nele",
-        "txt": "Das macht man beim Eingang, an der Rezeption. Dort bezahlt man auch nach dem Essen."
+        "sp": "○",
+        "txt": "Das macht man beim Eingang, an der Rezeption. Dort bezahlt man auch nach dem Essen.",
+        "start": 55,
+        "end": 60.6
       },
       {
-        "sp": "Gloria",
-        "txt": "Aber Essen ohne Licht, das ist schon komisch. Da kann man das Essen auf dem Teller gar nicht finden. Das sieht bestimmt dumm aus."
+        "sp": "●",
+        "txt": "Aber Essen ohne Licht, das ist schon komisch. Da kann man das Essen auf dem Teller gar nicht finden. Das sieht bestimmt dumm aus.",
+        "start": 60.6,
+        "end": 69.9
       },
       {
-        "sp": "Nele",
-        "txt": "Das macht doch nichts, du siehst nichts, aber alle anderen sehen auch nichts. Ich finde das interessant. Man muss da ganz anders aufpassen. Das möchte ich erleben."
+        "sp": "○",
+        "txt": "Das macht doch nichts, du siehst nichts, aber alle anderen sehen auch nichts. Ich finde das interessant. Man muss da ganz anders aufpassen. Das möchte ich erleben.",
+        "start": 70.5,
+        "end": 81.9
       },
       {
-        "sp": "Gloria",
-        "txt": "Wann willst du denn da hin?"
+        "sp": "●",
+        "txt": "Wann willst du denn da hin?",
+        "start": 82.2,
+        "end": 83.5
       },
       {
-        "sp": "Nele",
-        "txt": "Vielleicht am Freitag in zwei Wochen. Hast du am 22. Zeit?"
+        "sp": "○",
+        "txt": "Vielleicht am Freitag in zwei Wochen. Hast du am 22. Zeit?",
+        "start": 83.5,
+        "end": 89
       },
       {
-        "sp": "Gloria",
-        "txt": "Moment, am Freitag ... am 22. ... Ja, das geht. Wir können auch Ole und Simon fragen. Vielleicht kommen sie auch mit."
+        "sp": "●",
+        "txt": "Moment, am Freitag … am 22. … Ja, das geht. Wir können auch Ole und Simon fragen. Vielleicht kommen sie auch mit.",
+        "start": 89.3,
+        "end": 102.1
       },
       {
-        "sp": "Nele",
-        "txt": "Das ist eine gute Idee. Ich reserviere uns gleich mal einen Tisch ..."
+        "sp": "○",
+        "txt": "Das ist eine gute Idee. Ich reserviere uns gleich mal einen Tisch …",
+        "start": 102.1,
+        "end": 106
       }
     ]
   },
@@ -314,27 +584,27 @@
     "src": "",
     "transcript": [
       {
-        "sp": "A",
+        "sp": "○",
         "txt": "Hey, wo wart ihr gestern?"
       },
       {
-        "sp": "B",
+        "sp": "●",
         "txt": "Wir waren im Kino. Meine Kollegin hat den Film empfohlen. Sie findet ihn so toll."
       },
       {
-        "sp": "A",
+        "sp": "○",
         "txt": "Und, hat euch der Film auch gefallen?"
       },
       {
-        "sp": "C",
+        "sp": "△",
         "txt": "Ja, er war ganz gut."
       },
       {
-        "sp": "A",
+        "sp": "○",
         "txt": "Und wo sind Maike und Leo?"
       },
       {
-        "sp": "B",
+        "sp": "●",
         "txt": "Ich weiß es nicht. Sie hat mir nichts von ihren Plänen erzählt."
       }
     ]
@@ -346,16 +616,22 @@
     "src": "assets/audio/NWn_A2_UeB_Audio_1-002.mp3",
     "transcript": [
       {
-        "sp": "A",
-        "txt": "Letztes Jahr habe ich am Marathon teilgenommen. Vielleicht mache ich das dieses Jahr wieder."
+        "sp": "○",
+        "txt": "Letztes Jahr habe ich am Marathon teilgenommen. Vielleicht mache ich das dieses Jahr wieder.",
+        "start": 2,
+        "end": 6.8
       },
       {
-        "sp": "B",
-        "txt": "Echt? Vielleicht mache ich mit. Ich habe ja auch diesen Sommer mit dem Joggen angefangen. Aber heute bin ich zu müde. Lenny hat mich heute auch schon um 6 Uhr mit dem Auto abgeholt. Wir hatten einen Termin in Stuttgart."
+        "sp": "●",
+        "txt": "Echt? Vielleicht mache ich mit. Ich habe ja auch diesen Sommer mit dem Joggen angefangen. Aber heute bin ich zu müde. Lenny hat mich heute auch schon um 6 Uhr mit dem Auto abgeholt. Wir hatten einen Termin in Stuttgart.",
+        "start": 7,
+        "end": 22.1
       },
       {
-        "sp": "A",
-        "txt": "Das ist wirklich früh."
+        "sp": "○",
+        "txt": "Das ist wirklich früh.",
+        "start": 22.4,
+        "end": 23.9
       }
     ]
   },
@@ -367,19 +643,27 @@
     "transcript": [
       {
         "sp": "",
-        "txt": "1. Manchmal möchte ich am Wochenende nur ein Buch lesen."
+        "txt": "1. Manchmal möchte ich am Wochenende nur ein Buch lesen.",
+        "start": 0,
+        "end": 7
       },
       {
         "sp": "",
-        "txt": "2. Vielleicht besuche ich im Sommer einen Sprachkurs."
+        "txt": "2. Vielleicht besuche ich im Sommer einen Sprachkurs.",
+        "start": 9.7,
+        "end": 15.4
       },
       {
         "sp": "",
-        "txt": "3. Letztes Jahr war ich auf acht Hochzeiten."
+        "txt": "3. Letztes Jahr war ich auf acht Hochzeiten.",
+        "start": 19.1,
+        "end": 25.9
       },
       {
         "sp": "",
-        "txt": "4. Kochen wir am Mittwoch zusammen?"
+        "txt": "4. Kochen wir am Mittwoch zusammen?",
+        "start": 28.5,
+        "end": 32.5
       }
     ]
   },
@@ -390,32 +674,46 @@
     "src": "assets/audio/NWn_A2_UeB_Audio_1-004.mp3",
     "transcript": [
       {
-        "sp": "A",
-        "txt": "Warum kannst du denn heute nicht kommen?"
+        "sp": "○",
+        "txt": "Warum kannst du denn heute nicht kommen?",
+        "start": 4,
+        "end": 6.3
       },
       {
-        "sp": "B",
-        "txt": "Ich habe einen Termin vergessen, da muss ich jetzt noch hin."
+        "sp": "●",
+        "txt": "Ich habe einen Termin vergessen, da muss ich jetzt noch hin.",
+        "start": 6.4,
+        "end": 9.7
       },
       {
-        "sp": "A",
-        "txt": "Und danach?"
+        "sp": "○",
+        "txt": "Und danach?",
+        "start": 9.7,
+        "end": 10.6
       },
       {
-        "sp": "B",
-        "txt": "Das dauert bestimmt drei Stunden, leider. Das ist dann sicher zu spät fürs Kino."
+        "sp": "●",
+        "txt": "Das dauert bestimmt drei Stunden, leider. Das ist dann sicher zu spät fürs Kino.",
+        "start": 10.6,
+        "end": 15.3
       },
       {
-        "sp": "A",
-        "txt": "Schade. Dann gehe ich mit Monika allein."
+        "sp": "○",
+        "txt": "Schade. Dann gehe ich mit Monika allein.",
+        "start": 15.3,
+        "end": 18.6
       },
       {
-        "sp": "B",
-        "txt": "Gute Idee. Aber wir können uns ja am Samstag treffen, hast du da Zeit?"
+        "sp": "●",
+        "txt": "Gute Idee. Aber wir können uns ja am Samstag treffen, hast du da Zeit?",
+        "start": 18.6,
+        "end": 23.2
       },
       {
-        "sp": "A",
-        "txt": "Ja, gern, dann machen wir das."
+        "sp": "○",
+        "txt": "Ja, gern, dann machen wir das.",
+        "start": 23.3,
+        "end": 25.5
       }
     ]
   },
@@ -426,24 +724,34 @@
     "src": "assets/audio/NWn_A2_UeB_Audio_1-005.mp3",
     "transcript": [
       {
-        "sp": "Tina",
-        "txt": "Vera, kannst du mit mir zusammen Mathe lernen?"
+        "sp": "○",
+        "txt": "Vera, kannst du mit mir zusammen Mathe lernen?",
+        "start": 3.4,
+        "end": 6.3
       },
       {
-        "sp": "Vera",
-        "txt": "Du bist doch so gut in Mathe, Tina! Was kann ich dir denn da helfen?"
+        "sp": "●",
+        "txt": "Du bist doch so gut in Mathe, Tina! Was kann ich dir denn da helfen?",
+        "start": 6.4,
+        "end": 10.7
       },
       {
-        "sp": "Tina",
-        "txt": "Aber ich war doch krank."
+        "sp": "○",
+        "txt": "Aber ich war doch krank.",
+        "start": 10.8,
+        "end": 12.4
       },
       {
-        "sp": "Vera",
-        "txt": "Also, ich kann dir gern meine Sachen zeigen. Du kannst das bestimmt gleich."
+        "sp": "●",
+        "txt": "Also, ich kann dir gern meine Sachen zeigen. Du kannst das bestimmt gleich.",
+        "start": 12.5,
+        "end": 17.6
       },
       {
-        "sp": "Tina",
-        "txt": "Mal sehen. Wir können ja sonst auch Arno fragen."
+        "sp": "○",
+        "txt": "Mal sehen. Wir können ja sonst auch Arno fragen.",
+        "start": 17.8,
+        "end": 21.1
       }
     ]
   },
@@ -454,32 +762,46 @@
     "src": "assets/audio/NWn_A2_UeB_Audio_1-006.mp3",
     "transcript": [
       {
-        "sp": "A",
-        "txt": "Kommst du morgen mit zum Wandern?"
+        "sp": "○",
+        "txt": "Kommst du morgen mit zum Wandern?",
+        "start": 3.8,
+        "end": 5.9
       },
       {
-        "sp": "B",
-        "txt": "Ich glaube, ich kann nicht."
+        "sp": "●",
+        "txt": "Ich glaube, ich kann nicht.",
+        "start": 5.9,
+        "end": 7.6
       },
       {
-        "sp": "A",
-        "txt": "Warum denn nicht, hast du keine Zeit?"
+        "sp": "○",
+        "txt": "Warum denn nicht, hast du keine Zeit?",
+        "start": 7.7,
+        "end": 9.9
       },
       {
-        "sp": "B",
-        "txt": "Doch, und Lust habe ich eigentlich auch."
+        "sp": "●",
+        "txt": "Doch, und Lust habe ich eigentlich auch.",
+        "start": 9.9,
+        "end": 12.9
       },
       {
-        "sp": "A",
-        "txt": "Was ist denn das Problem?"
+        "sp": "○",
+        "txt": "Was ist denn das Problem?",
+        "start": 13.1,
+        "end": 14.7
       },
       {
-        "sp": "B",
-        "txt": "Ich habe keine Wanderschuhe."
+        "sp": "●",
+        "txt": "Ich habe keine Wanderschuhe.",
+        "start": 14.9,
+        "end": 16.8
       },
       {
-        "sp": "A",
-        "txt": "Mhm. Welche Schuhgröße hast du denn? Vielleicht passen die dir ja ..."
+        "sp": "○",
+        "txt": "Mhm. Welche Schuhgröße hast du denn? Vielleicht passen die dir ja …",
+        "start": 17.9,
+        "end": 21.7
       }
     ]
   },
@@ -491,23 +813,33 @@
     "transcript": [
       {
         "sp": "",
-        "txt": "Warum kommst du nicht zu dem Treffen?"
+        "txt": "Warum kommst du nicht zu dem Treffen?",
+        "start": 1.1,
+        "end": 3.5
       },
       {
         "sp": "",
-        "txt": "Warum gehst du nicht mit uns ins Kino?"
+        "txt": "Warum gehst du nicht mit uns ins Kino?",
+        "start": 9.9,
+        "end": 12.3
       },
       {
         "sp": "",
-        "txt": "Warum hast du so viel Kuchen gekauft?"
+        "txt": "Warum hast du so viel Kuchen gekauft?",
+        "start": 19.1,
+        "end": 21.8
       },
       {
         "sp": "",
-        "txt": "Warum bist du so müde?"
+        "txt": "Warum bist du so müde?",
+        "start": 31.2,
+        "end": 33
       },
       {
         "sp": "",
-        "txt": "Warum hast du heute keine Zeit?"
+        "txt": "Warum hast du heute keine Zeit?",
+        "start": 40.9,
+        "end": 43.1
       }
     ]
   },
@@ -518,28 +850,40 @@
     "src": "assets/audio/NWn_A2_UeB_Audio_1-008.mp3",
     "transcript": [
       {
-        "sp": "A",
-        "txt": "Ich gehe morgen ins Museum. Kommst du mit?"
+        "sp": "●",
+        "txt": "Ich gehe morgen ins Museum. Kommst du mit?",
+        "start": 0,
+        "end": 4.7
       },
       {
-        "sp": "B",
-        "txt": "Schade, das geht leider nicht. Morgen bin ich bei meinen Eltern."
+        "sp": "○",
+        "txt": "Schade, das geht leider nicht. Morgen bin ich bei meinen Eltern.",
+        "start": 5,
+        "end": 8.9
       },
       {
-        "sp": "A",
-        "txt": "Wir können auch am Wochenende zusammen gehen."
+        "sp": "●",
+        "txt": "Wir können auch am Wochenende zusammen gehen.",
+        "start": 9.4,
+        "end": 12.5
       },
       {
-        "sp": "B",
-        "txt": "Oh ja, gern. Und wann möchtest du gehen? Samstag oder Sonntag?"
+        "sp": "○",
+        "txt": "Oh ja, gern. Und wann möchtest du gehen? Samstag oder Sonntag?",
+        "start": 12.5,
+        "end": 17.8
       },
       {
-        "sp": "A",
-        "txt": "Samstag ist super. Am Nachmittag, so um drei Uhr?"
+        "sp": "●",
+        "txt": "Samstag ist super. Am Nachmittag, so um drei Uhr?",
+        "start": 17.9,
+        "end": 22.2
       },
       {
-        "sp": "B",
-        "txt": "Ja, das finde ich gut."
+        "sp": "○",
+        "txt": "Ja, das finde ich gut.",
+        "start": 22.6,
+        "end": 24.3
       }
     ]
   },
@@ -550,28 +894,40 @@
     "src": "assets/audio/NWn_A2_UeB_Audio_1-009.mp3",
     "transcript": [
       {
-        "sp": "A",
-        "txt": "Ich möchte am Freitag eine Radtour machen. Hast du auch Lust?"
+        "sp": "●",
+        "txt": "Ich möchte am Freitag eine Radtour machen. Hast du auch Lust?",
+        "start": 2.1,
+        "end": 5.8
       },
       {
-        "sp": "B",
-        "txt": "Da kann ich leider nicht, weil ich arbeiten muss."
+        "sp": "○",
+        "txt": "Da kann ich leider nicht, weil ich arbeiten muss.",
+        "start": 6,
+        "end": 8.9
       },
       {
-        "sp": "A",
-        "txt": "Und am Samstag? So um 11 Uhr?"
+        "sp": "●",
+        "txt": "Und am Samstag? So um 11 Uhr?",
+        "start": 8.9,
+        "end": 11.4
       },
       {
-        "sp": "B",
-        "txt": "Geht es auch ein bisschen später? Vielleicht so um 14 Uhr?"
+        "sp": "○",
+        "txt": "Geht es auch ein bisschen später? Vielleicht so um 14 Uhr?",
+        "start": 11.7,
+        "end": 16.1
       },
       {
-        "sp": "A",
-        "txt": "Ja, klar. Nachmittags geht auch."
+        "sp": "●",
+        "txt": "Ja, klar. Nachmittags geht auch.",
+        "start": 16.1,
+        "end": 18.2
       },
       {
-        "sp": "B",
-        "txt": "Super, dann komm' ich gern mit."
+        "sp": "○",
+        "txt": "Super, dann komm‘ ich gern mit.",
+        "start": 18.2,
+        "end": 20.6
       }
     ]
   },
@@ -582,224 +938,1055 @@
     "src": "assets/audio/NWn_A2_UeB_Audio_1-010.mp3",
     "transcript": [
       {
-        "sp": "A",
-        "txt": "Und dann habe ich am Samstag noch einen Ausflug gemacht."
+        "sp": "○",
+        "txt": "Und dann habe ich am Samstag noch einen Ausflug gemacht.",
+        "start": 0,
+        "end": 3
       },
       {
-        "sp": "B",
-        "txt": "Wer ist denn mitgefahren?"
+        "sp": "●",
+        "txt": "Wer ist denn mitgefahren?",
+        "start": 3.2,
+        "end": 4.8
       },
       {
-        "sp": "A",
-        "txt": "Niemand, Maria hatte leider keine Zeit. Ich habe morgens den Zug genommen und bin in die Berge gefahren."
+        "sp": "○",
+        "txt": "Niemand, Maria hatte leider keine Zeit. Ich habe morgens den Zug genommen und bin in die Berge gefahren.",
+        "start": 5.1,
+        "end": 12
       },
       {
-        "sp": "B",
-        "txt": "Und was hast du da gemacht?"
+        "sp": "●",
+        "txt": "Und was hast du da gemacht?",
+        "start": 12.3,
+        "end": 14.1
       },
       {
-        "sp": "A",
-        "txt": "Erst bin ich ein bisschen gewandert und dann war ich am See. Dort habe ich mich ausgeruht. Das war echt schön. Um fünf Uhr bin ich dann zurückgefahren."
+        "sp": "○",
+        "txt": "Erst bin ich ein bisschen gewandert und dann war ich am See. Dort habe ich mich ausgeruht. Das war echt schön. Um fünf Uhr bin ich dann zurückgefahren.",
+        "start": 14.4,
+        "end": 24
       },
       {
-        "sp": "B",
-        "txt": "Ah, hattest du noch Pläne für den Abend?"
+        "sp": "●",
+        "txt": "Ah, hattest du noch Pläne für den Abend?",
+        "start": 24.1,
+        "end": 26.5
       },
       {
-        "sp": "A",
-        "txt": "Ja, ich habe Maria getroffen. Wir sind zusammen essen gegangen und danach sogar noch tanzen."
+        "sp": "○",
+        "txt": "Ja, ich habe Maria getroffen. Wir sind zusammen essen gegangen und danach sogar noch tanzen.",
+        "start": 26.5,
+        "end": 32.6
       },
       {
-        "sp": "B",
-        "txt": "Das klingt ja schön."
+        "sp": "●",
+        "txt": "Das klingt ja schön.",
+        "start": 32.7,
+        "end": 34.2
       },
       {
-        "sp": "A",
-        "txt": "Ja, war es auch. Das nächste Mal kommst du einfach mit."
+        "sp": "○",
+        "txt": "Ja, war es auch. Das nächste Mal kommst du einfach mit.",
+        "start": 34.4,
+        "end": 38.5
       }
     ]
   }
 };
 
-  // Netzwerk-WG scenes (transcripts). Video files follow in the media step.
+  // Netzwerk-WG scenes with official transcripts, timed to the original films.
   const VIDEO_SCENES = [
   {
     "id": "vid_1",
-    "nr": "Szene 1",
+    "nr": 1,
     "title": "Das sind wir.",
-    "ref": "KB 11",
+    "ref": "KB 2b, 11",
+    "duration": "01:17",
+    "src": "assets/videos/NWn_A2_Film_001_UT.mp4",
+    "allangoUrl": "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=14&id=978-3-12-607162-8%2F1035toc20202&type=video",
     "lines": [
       {
         "sp": "Erzähler",
-        "txt": "Das ist die Netzwerk-WG. Anna, Bea, Luca und Max wohnen zusammen in München."
+        "txt": "Das ist die Netzwerk-WG. Anna, Bea, Luca und Max wohnen zusammen in München.",
+        "start": 1.2,
+        "end": 9.1
       },
       {
-        "sp": "Bea",
-        "txt": "Bea kommt aus Berlin und arbeitet bei einer Produktionsfirma. Sie arbeitet hinter der Kamera. Bea klettert gern."
+        "sp": "Erzähler",
+        "txt": "Bea kommt aus Berlin und arbeitet bei einer Produktionsfirma. Sie arbeitet hinter der Kamera. Bea klettert gern.",
+        "start": 9.8,
+        "end": 20.6
       },
       {
-        "sp": "Max",
-        "txt": "Max studiert in München und hat viele Jobs. Er möchte Lehrer werden. Er hilft seinen Freunden gern, manchmal kommt er auch zu spät. Max geht gern wandern und spielt gern Computerspiele."
+        "sp": "Erzähler",
+        "txt": "Max studiert in München und hat viele Jobs. Er möchte Lehrer werden.",
+        "start": 22,
+        "end": 26.7
       },
       {
-        "sp": "Luca",
-        "txt": "Luca kommt aus München und arbeitet als Krankenpfleger in einem Krankenhaus. Er muss auch nachts arbeiten und ist deshalb oft müde. In seiner Freizeit geht Luca gern schwimmen."
+        "sp": "Erzähler",
+        "txt": "Er hilft seinen Freunden gern, manchmal kommt er auch zu spät. Max geht gern wandern und spielt gern Computerspiele.",
+        "start": 27,
+        "end": 35.7
       },
       {
-        "sp": "Anna",
-        "txt": "Anna kommt aus Hannover und ist neu in München. Sie macht ein Praktikum in einem Ingenieurbüro. Anna schwimmt auch gern und geht gern wandern."
+        "sp": "Erzähler",
+        "txt": "Luca kommt aus München und arbeitet als Krankenpfleger in einem Krankenhaus.",
+        "start": 37.6,
+        "end": 43
+      },
+      {
+        "sp": "Erzähler",
+        "txt": "Er muss auch nachts arbeiten und ist deshalb oft müde. In seiner Freizeit geht Luca gern schwimmen.",
+        "start": 43.9,
+        "end": 50.5
+      },
+      {
+        "sp": "Erzähler",
+        "txt": "Anna kommt aus Hannover und ist neu in München. Sie macht ein Praktikum in einem Ingenieurbüro.",
+        "start": 53.5,
+        "end": 60.8
+      },
+      {
+        "sp": "Erzähler",
+        "txt": "Anna schwimmt auch gern und geht gern wandern.",
+        "start": 61.4,
+        "end": 64.3
       }
     ]
   },
   {
     "id": "vid_2",
-    "nr": "Szene 2",
+    "nr": 2,
     "title": "Wir haben etwas mitgebracht.",
     "ref": "KB 12",
+    "duration": "02:20",
+    "src": "assets/videos/NWn_A2_Film_002_UT.mp4",
+    "allangoUrl": "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=14&id=978-3-12-607162-8%2F1037toc20204&type=video",
     "lines": [
       {
         "sp": "Max",
-        "txt": "So, Wurst. Mhm, Schinken. Käse ... und Brot."
+        "txt": "So, Wurst. Mhm, Schinken. Käse … und Brot.",
+        "start": 11.8,
+        "end": 32.4
       },
       {
         "sp": "Anna",
-        "txt": "Mmm! Der Käse sieht sehr lecker aus! Ach, in den Bergen war es so schön."
+        "txt": "Mmm! Der Käse sieht sehr lecker aus! Ach, in den Bergen war es so schön.",
+        "start": 32.4,
+        "end": 37.7
       },
       {
         "sp": "Max",
-        "txt": "Mir hat der Kaffee am Morgen vor der Hütte am besten gefallen ..."
+        "txt": "Mir hat der Kaffee am Morgen vor der Hütte am besten gefallen …",
+        "start": 38.1,
+        "end": 41.1
       },
       {
         "sp": "Anna",
-        "txt": "Ja, und so viel Natur, einfach super!"
-      },
-      {
-        "sp": "Max & Bea",
-        "txt": "Hey! — Hallo. — Hi!"
-      },
-      {
-        "sp": "Anna",
-        "txt": "Hallo, Bea! Schön, dass du auch wieder da bist!"
-      },
-      {
-        "sp": "Bea",
-        "txt": "Und, wie war es bei euch?"
-      },
-      {
-        "sp": "Anna",
-        "txt": "Super, sehr gemütlich."
+        "txt": "Ja, und so viel Natur, einfach super!",
+        "start": 41.6,
+        "end": 45
       },
       {
         "sp": "Max",
-        "txt": "Und bei dir in Bremen? Du hast ja tolle Fotos geschickt."
+        "txt": "Hey!",
+        "start": 50.6,
+        "end": 51.5
       },
       {
         "sp": "Bea",
-        "txt": "Es war herrlich. Ich kann euch nachher noch mehr Fotos zeigen. Ich hab' was mitgebracht."
-      },
-      {
-        "sp": "Bea",
-        "txt": "Oh, wow, ihr habt ja auch einiges mitgebracht. Also, ich habe hier: Bremer Kluten, Tee, Bremer Knüppel. Ähm, das ist typisches Brot aus Bremen: Kaffeebrot. Und noch Knipp!"
+        "txt": "Hallo.",
+        "start": 51.8,
+        "end": 52.3
       },
       {
         "sp": "Max",
-        "txt": "Was ist denn das??? Das sieht ja komisch aus."
+        "txt": "Hi!",
+        "start": 52.3,
+        "end": 52.6
       },
       {
         "sp": "Anna",
-        "txt": "Wow, so viel zu essen! Das schaffen wir ja gar nicht ..."
+        "txt": "Hallo, Bea! Schön, dass du auch wieder da bist!",
+        "start": 52.6,
+        "end": 56.5
       },
       {
         "sp": "Bea",
-        "txt": "Wir können doch ein bayerisch-bremisches Spezialitäten-Essen machen!"
+        "txt": "Und, wie war es bei euch?",
+        "start": 57.2,
+        "end": 58.6
       },
       {
         "sp": "Anna",
-        "txt": "Ja, super Idee. Wir können auch noch ein paar Freunde einladen. Was haltet ihr davon?"
+        "txt": "Super, sehr gemütlich.",
+        "start": 58.6,
+        "end": 60.1
       },
       {
         "sp": "Max",
-        "txt": "Ja, cool! Machen wir am Samstag einen Brunch?"
+        "txt": "Und bei dir in Bremen? Du hast ja tolle Fotos geschickt.",
+        "start": 60.1,
+        "end": 63
       },
       {
         "sp": "Bea",
-        "txt": "Ja, gerne. Um 11 Uhr?"
+        "txt": "Es war herrlich. Ich kann euch nachher noch mehr Fotos zeigen.",
+        "start": 63,
+        "end": 66
+      },
+      {
+        "sp": "Max",
+        "txt": "Oh ja, gerne!",
+        "start": 66,
+        "end": 67
+      },
+      {
+        "sp": "Bea",
+        "txt": "Ich hab’ was mitgebracht.",
+        "start": 67,
+        "end": 68.4
+      },
+      {
+        "sp": "Bea",
+        "txt": "Oh, wow, ihr habt ja auch einiges mitgebracht. Also, ich habe hier: Bremer Kluten, Tee, Bremer Knüppel.",
+        "start": 69.4,
+        "end": 89
+      },
+      {
+        "sp": "Bea",
+        "txt": "Ähm, das ist typisches Brot aus Bremen: Kaffeebrot.",
+        "start": 89,
+        "end": 92.2
       },
       {
         "sp": "Anna",
-        "txt": "Super! Komm, wir rufen Luca an!"
+        "txt": "Oh, lecker!",
+        "start": 92.2,
+        "end": 92.9
+      },
+      {
+        "sp": "Bea",
+        "txt": "Und noch Knipp!",
+        "start": 94.7,
+        "end": 97.1
+      },
+      {
+        "sp": "Max",
+        "txt": "Was ist denn das??? Das sieht ja komisch aus.",
+        "start": 97.1,
+        "end": 101.3
+      },
+      {
+        "sp": "Anna",
+        "txt": "Wow, so viel zu essen! Das schaffen wir ja gar nicht …",
+        "start": 101.4,
+        "end": 104.1
+      },
+      {
+        "sp": "Bea",
+        "txt": "Wir können doch ein bayerisch-bremisches Spezialitäten-Essen machen!",
+        "start": 104.4,
+        "end": 108.7
+      },
+      {
+        "sp": "Anna",
+        "txt": "Ja, super Idee. Wir können auch noch ein paar Freunde einladen. Was haltet ihr davon?",
+        "start": 108.9,
+        "end": 113.2
+      },
+      {
+        "sp": "Max",
+        "txt": "Ja, cool! Machen wir am Samstag einen Brunch?",
+        "start": 113.2,
+        "end": 116
+      },
+      {
+        "sp": "Bea",
+        "txt": "Ja, gerne. Um 11 Uhr?",
+        "start": 116,
+        "end": 118
+      },
+      {
+        "sp": "Anna",
+        "txt": "Super! Komm, wir rufen Luca an!",
+        "start": 118.5,
+        "end": 120.6
+      },
+      {
+        "sp": "Max",
+        "txt": "Komisch!",
+        "start": 130,
+        "end": 130.7
+      },
+      {
+        "sp": "Bea",
+        "txt": "Hey!",
+        "start": 130.7,
+        "end": 132.2
       }
     ]
   },
   {
     "id": "vid_3",
-    "nr": "Szene 3",
+    "nr": 3,
     "title": "Lecker!",
-    "ref": "KB 13",
+    "ref": "KB 13a–c",
+    "duration": "01:57",
+    "src": "assets/videos/NWn_A2_Film_003_UT.mp4",
+    "allangoUrl": "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=14&id=978-3-12-607162-8%2F1038toc20205&type=video",
     "lines": [
       {
         "sp": "Luca",
-        "txt": "Ich hab' noch einen Salat gekauft. Willst du den Salat waschen, bitte?"
+        "txt": "Ich hab‘ noch einen Salat gekauft. Willst du den Salat waschen, bitte?",
+        "start": 13.7,
+        "end": 17.9
       },
       {
         "sp": "Bea",
-        "txt": "Ja, klar, mach' ich."
+        "txt": "Ja, klar, mach’ ich.",
+        "start": 17.9,
+        "end": 19.2
       },
       {
         "sp": "Anna",
-        "txt": "Oh, Hilfe, so viele Sachen. Wo ... Wie sollen wir das hinstellen?"
+        "txt": "Oh, Hilfe, so viele Sachen. Wo … Wie sollen wir das hinstellen?",
+        "start": 23.1,
+        "end": 26.9
       },
       {
         "sp": "Luca",
-        "txt": "Moment. Ich hab' eine Idee: Die süßen Sachen stellen wir erst mal hier hin. Also die Nachspeisen."
+        "txt": "Moment. Ich hab‘ eine Idee: Die süßen Sachen stellen wir erst mal hier hin.",
+        "start": 28.2,
+        "end": 34.3
       },
       {
         "sp": "Anna",
-        "txt": "Kannst du noch Gläser auf den Tisch stellen?"
+        "txt": "Mhm, gute Idee.",
+        "start": 34.3,
+        "end": 35.1
       },
       {
         "sp": "Luca",
-        "txt": "Ja, mach ich! Und könntest du das Besteck noch hinlegen?"
-      },
-      {
-        "sp": "Freundin",
-        "txt": "Ich bin zu früh. Kann ich was helfen?"
-      },
-      {
-        "sp": "Anna",
-        "txt": "Nein, danke, alles klar. Wir sind fast fertig."
-      },
-      {
-        "sp": "Freundin",
-        "txt": "Das sieht ja lecker aus. Was ist das?"
+        "txt": "Also die Nachspeisen.",
+        "start": 35.1,
+        "end": 36.5
       },
       {
         "sp": "Anna",
-        "txt": "Bremer Knipp."
+        "txt": "Kannst du noch Gläser auf den Tisch stellen?",
+        "start": 37.3,
+        "end": 39
+      },
+      {
+        "sp": "Luca",
+        "txt": "Ja, mach ich! Und könntest du das Besteck noch hinlegen?",
+        "start": 39,
+        "end": 59.3
       },
       {
         "sp": "Freundin",
-        "txt": "Hm, riecht nach Fleisch. Und was ist das?"
+        "txt": "Ich bin zu früh. Kann ich was helfen?",
+        "start": 59.3,
+        "end": 62.1
       },
       {
         "sp": "Anna",
-        "txt": "Probier doch mal."
+        "txt": "Nein, danke, alles klar. Wir sind fast fertig.",
+        "start": 62.5,
+        "end": 64.7
       },
       {
         "sp": "Freundin",
-        "txt": "Mh, scharf!"
+        "txt": "Das sieht ja lecker aus. Was ist das?",
+        "start": 66.6,
+        "end": 70.5
+      },
+      {
+        "sp": "Anna",
+        "txt": "Bremer Knipp.",
+        "start": 70.9,
+        "end": 72.2
+      },
+      {
+        "sp": "Freundin",
+        "txt": "Hm, riecht nach Fleisch. Und was ist das?",
+        "start": 75.2,
+        "end": 79.3
+      },
+      {
+        "sp": "Anna",
+        "txt": "Probier doch mal.",
+        "start": 79.5,
+        "end": 80.6
+      },
+      {
+        "sp": "Freundin",
+        "txt": "Mh, scharf!",
+        "start": 86.3,
+        "end": 91.2
       },
       {
         "sp": "Max",
-        "txt": "Hallo! Schön, dass ihr da seid!"
+        "txt": "Hallo! Schön, dass ihr da seid!",
+        "start": 91.2,
+        "end": 93.1
       },
       {
         "sp": "Freundin",
-        "txt": "Das ist ja lecker. ... Mh, super süß!"
+        "txt": "Das ist ja lecker.",
+        "start": 96.5,
+        "end": 99
+      },
+      {
+        "sp": "Anna",
+        "txt": "Mhm.",
+        "start": 99,
+        "end": 100.5
+      },
+      {
+        "sp": "Freundin",
+        "txt": "Mh, super süß!",
+        "start": 105.1,
+        "end": 106.6
+      }
+    ]
+  },
+  {
+    "id": "vid_g2_3",
+    "nr": "2–3",
+    "title": "Szenen 2 und 3 komplett",
+    "ref": "KB 10a",
+    "duration": "04:06",
+    "src": "assets/videos/NWn_A2_Film_002-003_UT.mp4",
+    "allangoUrl": "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=13&id=978-3-12-607162-8%2F1036toc20203&type=video",
+    "lines": [
+      {
+        "sp": "Max [Sz. 2]",
+        "txt": "So, Wurst. Mhm, Schinken. Käse … und Brot.",
+        "start": 11.8,
+        "end": 32.4
+      },
+      {
+        "sp": "Anna [Sz. 2]",
+        "txt": "Mmm! Der Käse sieht sehr lecker aus! Ach, in den Bergen war es so schön.",
+        "start": 32.4,
+        "end": 37.7
+      },
+      {
+        "sp": "Max [Sz. 2]",
+        "txt": "Mir hat der Kaffee am Morgen vor der Hütte am besten gefallen …",
+        "start": 38.1,
+        "end": 41.1
+      },
+      {
+        "sp": "Anna [Sz. 2]",
+        "txt": "Ja, und so viel Natur, einfach super!",
+        "start": 41.6,
+        "end": 45
+      },
+      {
+        "sp": "Max [Sz. 2]",
+        "txt": "Hey!",
+        "start": 50.6,
+        "end": 51.5
+      },
+      {
+        "sp": "Bea [Sz. 2]",
+        "txt": "Hallo.",
+        "start": 51.7,
+        "end": 52.3
+      },
+      {
+        "sp": "Max [Sz. 2]",
+        "txt": "Hi!",
+        "start": 52.3,
+        "end": 52.6
+      },
+      {
+        "sp": "Anna [Sz. 2]",
+        "txt": "Hallo, Bea! Schön, dass du auch wieder da bist!",
+        "start": 52.6,
+        "end": 56.5
+      },
+      {
+        "sp": "Bea [Sz. 2]",
+        "txt": "Und, wie war es bei euch?",
+        "start": 57.2,
+        "end": 58.6
+      },
+      {
+        "sp": "Anna [Sz. 2]",
+        "txt": "Super, sehr gemütlich.",
+        "start": 58.6,
+        "end": 60.1
+      },
+      {
+        "sp": "Max [Sz. 2]",
+        "txt": "Und bei dir in Bremen? Du hast ja tolle Fotos geschickt.",
+        "start": 60.1,
+        "end": 63
+      },
+      {
+        "sp": "Bea [Sz. 2]",
+        "txt": "Es war herrlich. Ich kann euch nachher noch mehr Fotos zeigen.",
+        "start": 63,
+        "end": 66
+      },
+      {
+        "sp": "Max [Sz. 2]",
+        "txt": "Oh ja, gerne!",
+        "start": 66,
+        "end": 67
+      },
+      {
+        "sp": "Bea [Sz. 2]",
+        "txt": "Ich hab’ was mitgebracht.",
+        "start": 67,
+        "end": 68.4
+      },
+      {
+        "sp": "Bea [Sz. 2]",
+        "txt": "Oh, wow, ihr habt ja auch einiges mitgebracht. Also, ich habe hier: Bremer Kluten, Tee, Bremer Knüppel.",
+        "start": 69.3,
+        "end": 88.9
+      },
+      {
+        "sp": "Bea [Sz. 2]",
+        "txt": "Ähm, das ist typisches Brot aus Bremen: Kaffeebrot.",
+        "start": 88.9,
+        "end": 92.2
+      },
+      {
+        "sp": "Anna [Sz. 2]",
+        "txt": "Oh, lecker!",
+        "start": 92.2,
+        "end": 93
+      },
+      {
+        "sp": "Bea [Sz. 2]",
+        "txt": "Und noch Knipp!",
+        "start": 94.6,
+        "end": 97.1
+      },
+      {
+        "sp": "Max [Sz. 2]",
+        "txt": "Was ist denn das??? Das sieht ja komisch aus.",
+        "start": 97.1,
+        "end": 101.3
+      },
+      {
+        "sp": "Anna [Sz. 2]",
+        "txt": "Wow, so viel zu essen! Das schaffen wir ja gar nicht …",
+        "start": 101.4,
+        "end": 104.1
+      },
+      {
+        "sp": "Bea [Sz. 2]",
+        "txt": "Wir können doch ein bayerisch-bremisches Spezialitäten-Essen machen!",
+        "start": 104.4,
+        "end": 108.8
+      },
+      {
+        "sp": "Anna [Sz. 2]",
+        "txt": "Ja, super Idee. Wir können auch noch ein paar Freunde einladen. Was haltet ihr davon?",
+        "start": 108.9,
+        "end": 113.2
+      },
+      {
+        "sp": "Max [Sz. 2]",
+        "txt": "Ja, cool! Machen wir am Samstag einen Brunch?",
+        "start": 113.2,
+        "end": 116
+      },
+      {
+        "sp": "Bea [Sz. 2]",
+        "txt": "Ja, gerne. Um 11 Uhr?",
+        "start": 116,
+        "end": 118
+      },
+      {
+        "sp": "Anna [Sz. 2]",
+        "txt": "Super! Komm, wir rufen Luca an!",
+        "start": 118.5,
+        "end": 120.6
+      },
+      {
+        "sp": "Max [Sz. 2]",
+        "txt": "Komisch!",
+        "start": 130.1,
+        "end": 131
+      },
+      {
+        "sp": "Bea [Sz. 2]",
+        "txt": "Hey!",
+        "start": 131.1,
+        "end": 132
+      },
+      {
+        "sp": "Luca [Sz. 3]",
+        "txt": "Ich hab‘ noch einen Salat gekauft. Willst du den Salat waschen, bitte?",
+        "start": 142,
+        "end": 146.6
+      },
+      {
+        "sp": "Bea [Sz. 3]",
+        "txt": "Ja, klar, mach’ ich.",
+        "start": 146.6,
+        "end": 147.7
+      },
+      {
+        "sp": "Anna [Sz. 3]",
+        "txt": "Oh, Hilfe, so viele Sachen. Wo … Wie sollen wir das hinstellen?",
+        "start": 151.8,
+        "end": 155.5
+      },
+      {
+        "sp": "Luca [Sz. 3]",
+        "txt": "Moment. Ich hab‘ eine Idee: Die süßen Sachen stellen wir erst mal hier hin.",
+        "start": 157,
+        "end": 163.2
+      },
+      {
+        "sp": "Anna [Sz. 3]",
+        "txt": "Mhm, gute Idee.",
+        "start": 163.3,
+        "end": 163.8
+      },
+      {
+        "sp": "Luca [Sz. 3]",
+        "txt": "Also die Nachspeisen.",
+        "start": 163.8,
+        "end": 165.1
+      },
+      {
+        "sp": "Anna [Sz. 3]",
+        "txt": "Kannst du noch Gläser auf den Tisch stellen?",
+        "start": 166,
+        "end": 167.7
+      },
+      {
+        "sp": "Luca [Sz. 3]",
+        "txt": "Ja, mach ich! Und könntest du das Besteck noch hinlegen?",
+        "start": 167.7,
+        "end": 187.5
+      },
+      {
+        "sp": "Freundin [Sz. 3]",
+        "txt": "Ich bin zu früh. Kann ich was helfen?",
+        "start": 187.5,
+        "end": 191.2
+      },
+      {
+        "sp": "Anna [Sz. 3]",
+        "txt": "Nein, danke, alles klar. Wir sind fast fertig.",
+        "start": 191.2,
+        "end": 193.3
+      },
+      {
+        "sp": "Freundin [Sz. 3]",
+        "txt": "Das sieht ja lecker aus. Was ist das?",
+        "start": 195.3,
+        "end": 199.1
+      },
+      {
+        "sp": "Anna [Sz. 3]",
+        "txt": "Bremer Knipp.",
+        "start": 199.5,
+        "end": 200.8
+      },
+      {
+        "sp": "Freundin [Sz. 3]",
+        "txt": "Hm, riecht nach Fleisch. Und was ist das?",
+        "start": 203.8,
+        "end": 208.2
+      },
+      {
+        "sp": "Anna [Sz. 3]",
+        "txt": "Probier doch mal.",
+        "start": 208.2,
+        "end": 209.2
+      },
+      {
+        "sp": "Freundin [Sz. 3]",
+        "txt": "Mh, scharf!",
+        "start": 215,
+        "end": 219.8
+      },
+      {
+        "sp": "Max [Sz. 3]",
+        "txt": "Hallo! Schön, dass ihr da seid!",
+        "start": 219.8,
+        "end": 221.7
+      },
+      {
+        "sp": "Freundin [Sz. 3]",
+        "txt": "Das ist ja lecker.",
+        "start": 226.2,
+        "end": 227.6
+      },
+      {
+        "sp": "Anna [Sz. 3]",
+        "txt": "Mhm.",
+        "start": 227.6,
+        "end": 229.1
+      },
+      {
+        "sp": "Freundin [Sz. 3]",
+        "txt": "Mh, super süß!",
+        "start": 233.1,
+        "end": 235.2
       }
     ]
   }
 ];
+
+  // Official Klett Onlineübungen 1–4 (uebungen-nneu-a2-k01)
+  const ONLINE_EXERCISES = [
+  {
+    "id": "ou_1",
+    "nr": 1,
+    "kbRef": "KB 4a",
+    "kbPage": 9,
+    "taskId": "kb_4a",
+    "title": "Perfekt",
+    "instruction": "Ergänzen Sie die Sätze.",
+    "type": "wordbank",
+    "klettUrl": "https://einstufungstests.klett-sprachen.de/eks/uebungen-nneu-a2-k01/",
+    "paragraphs": [
+      "Letztes Jahr {{0}} ich nach Brasilien {{1}}. (fliegen)",
+      "Ich {{2}} dort in einem Kindergarten {{3}}. (arbeiten)",
+      "Die Arbeit mit den Kindern {{4}} mir viel Spaß {{5}}. (machen)",
+      "Ich {{6}} Portugiesisch {{7}} und mit den Kindern viel {{8}}. (lernen / sprechen)",
+      "Nach drei Monaten {{9}} ich Beatriz {{10}}. (kennenlernen)",
+      "Zusammen {{11}} wir durch Brasilien {{12}}. (reisen)",
+      "Vor zwei Wochen {{13}} wir nach Deutschland {{14}}. (zurückkommen)",
+      "Ich {{15}} einen Job in einem Kindergarten {{16}} und Beatriz {{17}} ihr Studium {{18}}. (finden / beginnen)",
+      "Und was {{19}} ihr letztes Jahr {{20}}? (erleben)"
+    ],
+    "answers": [
+      "bin",
+      "geflogen",
+      "habe",
+      "gearbeitet",
+      "hat",
+      "gemacht",
+      "habe",
+      "gelernt",
+      "gesprochen",
+      "habe",
+      "kennengelernt",
+      "sind",
+      "gereist",
+      "sind",
+      [
+        "zurückgekommen",
+        "zurueckgekommen"
+      ],
+      "habe",
+      "gefunden",
+      "hat",
+      "begonnen",
+      "habt",
+      "erlebt"
+    ]
+  },
+  {
+    "id": "ou_2",
+    "nr": 2,
+    "kbRef": "KB 4c",
+    "kbPage": 9,
+    "taskId": "kb_4c",
+    "title": "Gretas Erlebnisse letztes Jahr",
+    "instruction": "Hören Sie (KB 1.02) und wählen Sie: richtig oder falsch?",
+    "type": "classify",
+    "klettUrl": "https://einstufungstests.klett-sprachen.de/eks/uebungen-nneu-a2-k01/",
+    "audio": "assets/audio/NWn_A2_KB_Audio_1-002.mp3",
+    "options": [
+      "richtig",
+      "falsch"
+    ],
+    "optionLabels": {
+      "richtig": "✓ richtig",
+      "falsch": "✗ falsch"
+    },
+    "items": [
+      {
+        "txt": "1. Greta hat Jan auf einer Geburtstagsfeier kennengelernt.",
+        "ans": "richtig"
+      },
+      {
+        "txt": "2. Sie sind zum Skifahren in die Berge gefahren.",
+        "ans": "falsch"
+      },
+      {
+        "txt": "3. Greta läuft jedes Jahr einen Marathon.",
+        "ans": "falsch"
+      },
+      {
+        "txt": "4. Sie war mit einer Freundin in Berlin.",
+        "ans": "richtig"
+      }
+    ]
+  },
+  {
+    "id": "ou_3",
+    "nr": 3,
+    "kbRef": "KB 7b",
+    "kbPage": 11,
+    "taskId": "kb_7b",
+    "title": "Nebensatz mit weil",
+    "instruction": "Ordnen Sie die Sätze.",
+    "type": "order",
+    "klettUrl": "https://einstufungstests.klett-sprachen.de/eks/uebungen-nneu-a2-k01/",
+    "items": [
+      {
+        "prefix": "Marta ist glücklich, weil sie",
+        "prompt": "feiert | ihren | Geburtstag",
+        "tokens": [
+          "feiert",
+          "ihren",
+          "Geburtstag"
+        ],
+        "ans": "ihren Geburtstag feiert",
+        "alt": [
+          "Marta ist glücklich, weil sie ihren Geburtstag feiert"
+        ]
+      },
+      {
+        "prefix": "Ron ist böse, weil",
+        "prompt": "Freundin | gekommen | ist | seine | nicht",
+        "tokens": [
+          "Freundin",
+          "gekommen",
+          "ist",
+          "seine",
+          "nicht"
+        ],
+        "ans": "seine Freundin nicht gekommen ist",
+        "alt": [
+          "Ron ist böse, weil seine Freundin nicht gekommen ist"
+        ]
+      },
+      {
+        "prefix": "Lisa geht heute früh aus dem Büro, weil sie",
+        "prompt": "Verabredung | hat | eine",
+        "tokens": [
+          "Verabredung",
+          "hat",
+          "eine"
+        ],
+        "ans": "eine Verabredung hat",
+        "alt": [
+          "Lisa geht heute früh aus dem Büro, weil sie eine Verabredung hat"
+        ]
+      },
+      {
+        "prefix": "Frau Koch ist müde, weil sie",
+        "prompt": "hat | gearbeitet | viel",
+        "tokens": [
+          "hat",
+          "gearbeitet",
+          "viel"
+        ],
+        "ans": "viel gearbeitet hat",
+        "alt": [
+          "Frau Koch ist müde, weil sie viel gearbeitet hat"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ou_4",
+    "nr": 4,
+    "kbRef": "KB 8b",
+    "kbPage": 11,
+    "taskId": "kb_8b",
+    "title": "Hast du Zeit?",
+    "instruction": "Ordnen Sie den Dialog. Wählen Sie für jeden Satz die Position (1–7).",
+    "type": "select",
+    "klettUrl": "https://einstufungstests.klett-sprachen.de/eks/uebungen-nneu-a2-k01/",
+    "items": [
+      {
+        "q": "Ja, das geht. Wann fängt der Film an?",
+        "opts": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "ans": "4"
+      },
+      {
+        "q": "Gehen wir am Dienstag ins Kino? Es läuft der neue Film mit Ryan Reynolds.",
+        "opts": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "ans": "1"
+      },
+      {
+        "q": "Dann treffen wir uns um 19:45 Uhr vor dem Kino.",
+        "opts": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "ans": "6"
+      },
+      {
+        "q": "Und am Mittwoch?",
+        "opts": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "ans": "3"
+      },
+      {
+        "q": "Super, dann bis Mittwoch!",
+        "opts": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "ans": "7"
+      },
+      {
+        "q": "Da kann ich leider nicht, weil Julia Geburtstag hat.",
+        "opts": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "ans": "2"
+      },
+      {
+        "q": "Um 20:00 Uhr.",
+        "opts": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "ans": "5"
+      }
+    ]
+  }
+];
+
+  // Allgemeine Medien: clips overview + Klett "Wortschatz üben" links on Allango
+  const EXTRA_MEDIA = {
+  "clipsOverview": [
+    {
+      "vidId": "vid_1",
+      "label": "Video 1",
+      "title": "Das sind wir.",
+      "kbRef": "KB 2b, 11",
+      "src": "KB",
+      "page": 14,
+      "duration": "01:17",
+      "inPdf": false,
+      "allangoUrl": "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=14&id=978-3-12-607162-8%2F1035toc20202&type=video"
+    },
+    {
+      "vidId": "vid_2",
+      "label": "Video 2",
+      "title": "Wir haben etwas mitgebracht.",
+      "kbRef": "KB 12",
+      "src": "KB",
+      "page": 14,
+      "duration": "02:20",
+      "inPdf": false,
+      "allangoUrl": "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=14&id=978-3-12-607162-8%2F1037toc20204&type=video"
+    },
+    {
+      "vidId": "vid_3",
+      "label": "Video 3",
+      "title": "Lecker!",
+      "kbRef": "KB 13a–c",
+      "src": "KB",
+      "page": 14,
+      "duration": "01:57",
+      "inPdf": false,
+      "allangoUrl": "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=14&id=978-3-12-607162-8%2F1038toc20205&type=video"
+    },
+    {
+      "vidId": "vid_g2_3",
+      "label": "V02–03 (Gesamtfilm)",
+      "title": "Szenen 2 und 3 komplett",
+      "kbRef": "KB 10a",
+      "src": "KB",
+      "page": 13,
+      "duration": "04:06",
+      "inPdf": false,
+      "allangoUrl": "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=13&id=978-3-12-607162-8%2F1036toc20203&type=video"
+    }
+  ],
+  "wortschatzModules": [
+    {
+      "id": "ws_1943toc20174",
+      "title": "Wortschatz üben · KB Kap. 1, Aufg. 1c",
+      "detail": "Klett Flipquiz auf Allango",
+      "src": "KB",
+      "page": 6,
+      "allangoUrl": "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=6&id=978-3-12-607162-8%2F1943toc20174&type=html"
+    },
+    {
+      "id": "ws_1944toc20175",
+      "title": "Wortschatz üben · KB Kap. 1, Aufg. 4a (Teil 1)",
+      "detail": "Klett Flipquiz auf Allango",
+      "src": "KB",
+      "page": 9,
+      "allangoUrl": "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=9&id=978-3-12-607162-8%2F1944toc20175&type=html"
+    },
+    {
+      "id": "ws_1945toc20176",
+      "title": "Wortschatz üben · KB Kap. 1, Aufg. 4a (Teil 2)",
+      "detail": "Klett Flipquiz auf Allango",
+      "src": "KB",
+      "page": 9,
+      "allangoUrl": "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=9&id=978-3-12-607162-8%2F1945toc20176&type=html"
+    },
+    {
+      "id": "ws_1951toc20182",
+      "title": "Wortschatz üben · ÜB Kap. 1, Aufg. 10",
+      "detail": "Klett Flipquiz auf Allango",
+      "src": "UB",
+      "page": 86,
+      "allangoUrl": "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=86&id=978-3-12-607162-8%2F1951toc20182&type=html"
+    }
+  ]
+};
 
   const GRAMMAR_CARDS = {
   "genitiv": {
@@ -1189,7 +2376,8 @@
         "instruction": "Wählen Sie drei Themen (Familie, Wohnen, Beruf, Freizeit, Sprachen) und schreiben oder üben Sie Ihre eigene Vorstellung.",
         "type": "writing",
         "promptText": "Ich heiße ... Ich bin ... Meine Freizeit verbringe ich ...",
-        "solutionText": "KB 2b Beispiel:\nIch heiße Natascha. Ich bin verheiratet und habe einen Sohn. Er heißt Leo. Wir wohnen im Stadtzentrum und in meiner Freizeit lese ich gern."
+        "solutionText": "KB 2b Beispiel:\nIch heiße Natascha. Ich bin verheiratet und habe einen Sohn. Er heißt Leo. Wir wohnen im Stadtzentrum und in meiner Freizeit lese ich gern.",
+        "videoId": "vid_1"
       },
       {
         "id": "ub_1a",
@@ -4233,7 +5421,8 @@
             "ans": "Schmecken"
           }
         ],
-        "solutionText": "KB 10a–b: A Sehen · B Fühlen · C Hören · D Riechen · E Schmecken."
+        "solutionText": "KB 10a–b: A Sehen · B Fühlen · C Hören · D Riechen · E Schmecken.",
+        "videoId": "vid_g2_3"
       },
       {
         "id": "kb_10c",
@@ -6035,8 +7224,8 @@
     tasksById,
     allTasks,
     vocabData: VOCAB_DATA,
-    onlineExercises: [],
-    extraMedia: {},
+    onlineExercises: ONLINE_EXERCISES,
+    extraMedia: EXTRA_MEDIA,
     kbPages,
     ubPages
   };

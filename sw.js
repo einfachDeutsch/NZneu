@@ -1,4 +1,4 @@
-const CACHE_NAME = "netzwerk-a2-v2-14";
+const CACHE_NAME = "netzwerk-a2-v2-15";
 const CORE_ASSETS = [
   "./index.html",
   "./shared/chapters_meta.js",
@@ -60,6 +60,8 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
   if (url.hostname === "127.0.0.1" || url.hostname === "localhost") return;
+  // Videos stream straight from the server (range requests); the service worker stays out of the way.
+  if (/\.(mp4|webm)$/i.test(url.pathname)) return;
 
   // Book images rarely change: answer from cache at once, refresh it in the background.
   if (IMAGE_RE.test(url.pathname)) {

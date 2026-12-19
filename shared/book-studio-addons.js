@@ -156,7 +156,7 @@
     } else if (ex.type === "wordbank") {
       targets = ex.answers.map((ans, i) => {
         const u = normOu(ansMap[i] || "");
-        return { filled: Boolean(u), ok: u === normOu(ans) };
+        return { filled: Boolean(u), ok: [].concat(ans).map(normOu).includes(u) };
       });
     } else {
       targets = ex.items.map((it, i) => {
@@ -1208,13 +1208,13 @@
             const val = ansMap[idx] || "";
             const res = chk?.perItem?.[idx];
             const stCls = res ? (res.ok ? "is-right" : "is-wrong") : "";
-            const exp = curEx.answers[idx];
+            const exp = [].concat(curEx.answers[idx])[0];
             return `<input type="text" class="kp-blank md ${stCls}" value="${esc(val)}" data-ou-inp="${idx}" autocomplete="off" />${((res && !res.ok) || showSol) ? `<span class="kp-ans-hint">→ ${esc(exp)}</span>` : ""}`;
           });
           exBody = `
-            <div class="al-ou-chips" style="margin-bottom:12px;">
+            ${(curEx.wordBank || []).length ? `<div class="al-ou-chips" style="margin-bottom:12px;">
               ${curEx.wordBank.map(w => `<button type="button" class="al-ou-chip ${used.includes(normOu(w)) ? "is-used" : ""}" data-ou-wb="${esc(w)}">${esc(w)}</button>`).join("")}
-            </div>
+            </div>` : ""}
             <div class="al-ou-card" style="line-height:2;font-size:13.5px;">
               ${curEx.paragraphs.map(p => `<p style="margin:0 0 10px;">${renderGapPara(p)}</p>`).join("")}
             </div>`;
@@ -1234,6 +1234,8 @@
               </div>`;
           }).join("");
         } else {
+          const clsOpts = curEx.options || ["positiv", "negativ"];
+          const clsLabels = curEx.optionLabels || { positiv: "😊 positiv", negativ: "☹️ negativ" };
           exBody = curEx.items.map((it, i) => {
             const val = ansMap[i] || "";
             const res = chk?.perItem?.[i];
@@ -1241,13 +1243,13 @@
               <div class="al-ou-classify-row">
                 <span style="flex:1;font-size:13px;">${esc(it.txt)}</span>
                 <div style="display:flex;gap:6px;flex-shrink:0;">
-                  ${["positiv", "negativ"].map(opt => {
+                  ${clsOpts.map(opt => {
                     let cls = "al-ou-cls-btn";
                     if (res) {
                       if (opt === it.ans) cls += " is-right";
                       else if (val === opt) cls += " is-wrong";
                     } else if (val === opt) cls += " is-picked";
-                    return `<button type="button" class="${cls}" data-ou-cls="${i}" data-ou-val="${opt}">${opt === "positiv" ? "😊 positiv" : "☹️ negativ"}</button>`;
+                    return `<button type="button" class="${cls}" data-ou-cls="${i}" data-ou-val="${esc(opt)}">${esc(clsLabels[opt] || opt)}</button>`;
                   }).join("")}
                 </div>
                 ${showSol && !res ? `<span class="kp-ans-hint">→ ${esc(it.ans)}</span>` : ""}
@@ -1281,6 +1283,7 @@
               </div>
             </div>
 
+            ${curEx.audio ? `<div class="al-ou-audio" style="margin:4px 0 12px;"><audio controls preload="none" src="${esc(curEx.audio)}" style="width:100%;max-width:520px;"></audio></div>` : ""}
             ${exBody}
           </div>
         `;
@@ -1341,7 +1344,7 @@
           <textarea id="alVerlagsNotes" class="kp-write-pad" rows="3" placeholder="Notieren Sie hier Ihre Antworten zum Video ...">${esc(extraStore.verlagsNotes || "")}</textarea>
         </div>` : ""}
 
-        <div class="al-gen-card">
+        ${clips.length ? `<div class="al-gen-card">
           <div class="al-gen-card-head">
             <strong>🎞️ Übersicht Clips · Kapitel ${NR}${em.clipsOverviewNote ? ` (${esc(em.clipsOverviewNote)})` : ""}</strong>
           </div>
@@ -1354,14 +1357,14 @@
                 </div>
                 <div style="display:flex;gap:6px;flex-shrink:0;">
                   <button type="button" class="al-ad-btn" data-gen-vid="${esc(c.vidId)}">🎬 Player</button>
-                  <a href="${esc(c.allangoUrl)}" target="_blank" rel="noopener" class="al-ad-btn" style="text-decoration:none;">↗ Allango</a>
+                  ${c.allangoUrl ? `<a href="${esc(c.allangoUrl)}" target="_blank" rel="noopener" class="al-ad-btn" style="text-decoration:none;">↗ Allango</a>` : ""}
                 </div>
               </div>
             `).join("")}
           </div>
-        </div>
+        </div>` : ""}
 
-        <div class="al-gen-card">
+        ${exList.length ? `<div class="al-gen-card">
           <div class="al-gen-card-head"><strong>📋 Übersicht Onlineübungen · Kapitel ${NR}</strong></div>
           <div class="al-clips-table">
             ${exList.map(ex => `
@@ -1374,9 +1377,9 @@
               </div>
             `).join("")}
           </div>
-        </div>
+        </div>` : ""}
 
-        <div class="al-gen-card">
+        ${wsMods.length ? `<div class="al-gen-card">
           <div class="al-gen-card-head"><strong>🃏 Offizielle Klett „Wortschatz üben“-Module auf Allango</strong></div>
           <div class="al-clips-table">
             ${wsMods.map(m => `
@@ -1386,13 +1389,13 @@
                   <div style="font-size:11.5px;color:var(--shell-muted);">${esc(m.detail)}</div>
                 </div>
                 <div style="display:flex;gap:6px;flex-shrink:0;">
-                  <button type="button" class="al-ad-btn" data-open-ws-mod="${esc(m.id)}">🎯 Hier üben</button>
-                  <a href="${esc(m.allangoUrl)}" target="_blank" rel="noopener" class="al-ad-btn" style="text-decoration:none;">↗ Allango</a>
+                  ${m.deck || m.id === "ws_kb1c" || m.id === "ws_ub12a" ? `<button type="button" class="al-ad-btn" data-open-ws-mod="${esc(m.id)}">🎯 Hier üben</button>` : ""}
+                  ${m.allangoUrl ? `<a href="${esc(m.allangoUrl)}" target="_blank" rel="noopener" class="al-ad-btn" style="text-decoration:none;">↗ Allango</a>` : ""}
                 </div>
               </div>
             `).join("")}
           </div>
-        </div>
+        </div>` : ""}
       `;
     } else if (genState.tab === "transcripts") {
       const tracks = Object.values(DATA.audioTracks).filter(tr => {
@@ -1424,7 +1427,7 @@
               <strong>${esc(tr.code)} · ${esc(tr.title)}</strong>
               <button type="button" class="al-ad-btn" data-gen-play="${esc(tr.id)}">▶ Abspielen</button>
             </div>
-            <div>${(tr.transcript || []).map((l, idx) => `<div class="t-line" data-audio-track="${esc(tr.id)}" data-line-idx="${idx}" data-seg-start="${l.start}" data-seg-end="${l.end}"><span class="t-line-play" aria-hidden="true">▶</span><span class="t-sp">${esc(l.sp)}:</span><span style="flex:1;">${esc(l.txt)}</span><span class="t-line-time">${host.fmtTime ? host.fmtTime(l.start) : ""}</span></div>`).join("")}</div>
+            <div>${(tr.transcript || []).map((l, idx) => `<div class="t-line" data-audio-track="${esc(tr.id)}" data-line-idx="${idx}" data-seg-start="${l.start}" data-seg-end="${l.end}"><span class="t-line-play" aria-hidden="true">▶</span>${l.sp ? `<span class="t-sp">${esc(l.sp)}:</span>` : ""}<span style="flex:1;">${esc(l.txt)}</span><span class="t-line-time">${host.fmtTime ? host.fmtTime(l.start) : ""}</span></div>`).join("")}</div>
           </div>
         `).join("")}
         ${videos.map(v => `
@@ -1434,8 +1437,8 @@
               <button type="button" class="al-ad-btn" data-gen-vid="${esc(v.id)}">🎬 Im Video-Player</button>
             </div>
             <div>${(v.lines || []).map(l => v.src && typeof l.start === "number"
-              ? `<div class="t-line" data-vid-jump="${esc(v.id)}" data-vid-start="${l.start}"><span class="t-line-play" aria-hidden="true">▶</span><span class="t-sp">${esc(l.sp)}:</span><span style="flex:1;">${esc(l.txt)}</span><span class="t-line-time">${host.fmtTime ? host.fmtTime(l.start) : ""}</span></div>`
-              : `<div class="t-line" data-gen-speak="${esc(l.txt)}"><span class="t-sp">${esc(l.sp)}:</span><span>${esc(l.txt)}</span></div>`).join("")}</div>
+              ? `<div class="t-line" data-vid-jump="${esc(v.id)}" data-vid-start="${l.start}"><span class="t-line-play" aria-hidden="true">▶</span>${l.sp ? `<span class="t-sp">${esc(l.sp)}:</span>` : ""}<span style="flex:1;">${esc(l.txt)}</span><span class="t-line-time">${host.fmtTime ? host.fmtTime(l.start) : ""}</span></div>`
+              : `<div class="t-line" data-gen-speak="${esc(l.txt)}">${l.sp ? `<span class="t-sp">${esc(l.sp)}:</span>` : ""}<span>${esc(l.txt)}</span></div>`).join("")}</div>
           </div>
         `).join("")}
       `;
@@ -1951,7 +1954,7 @@
             ${lines.map((l, i) => `
               <button type="button" class="al-vid-line" data-vid-line="${i}" data-vid-start="${typeof l.start === "number" ? l.start : ""}">
                 <span class="t-line-play" aria-hidden="true">▶</span>
-                <span class="t-sp">${esc(l.sp)}:</span>
+                ${l.sp ? `<span class="t-sp">${esc(l.sp)}:</span>` : ""}
                 <span style="flex:1;">${esc(l.txt)}</span>
                 ${typeof l.start === "number" ? `<span class="t-line-time">${host.fmtTime ? host.fmtTime(l.start) : ""}</span>` : ""}
               </button>`).join("")}
@@ -1967,7 +1970,7 @@
           <div class="al-vd-lines">
             ${lines.map((l, i) => `
               <button type="button" class="al-vid-line ${i === vidState.lineIdx ? "active" : ""}" data-vid-line="${i}">
-                <span class="t-sp">${esc(l.sp)}:</span><span>${esc(l.txt)}</span>
+                ${l.sp ? `<span class="t-sp">${esc(l.sp)}:</span>` : ""}<span>${esc(l.txt)}</span>
               </button>`).join("")}
           </div>
         `}
