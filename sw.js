@@ -1,4 +1,4 @@
-const CACHE_NAME = "netzwerk-a2-v2-17";
+const CACHE_NAME = "netzwerk-a2-v2-18";
 const CORE_ASSETS = [
   "./index.html",
   "./shared/chapters_meta.js",
@@ -20,6 +20,7 @@ const CORE_ASSETS = [
   "./shared/task-types.js",
   "./shared/task-types.css",
   "./shared/kap1-book-data.js",
+  "./shared/pages/kap1-page-text.js",
   "./shared/pages/kap1-pages.js",
   "./shared/pages/kap1-pages.css",
   "./shared/cloud_config.js",
