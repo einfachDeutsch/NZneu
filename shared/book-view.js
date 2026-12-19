@@ -2891,25 +2891,54 @@
     return w >= 980 ? "spread" : "single";
   }
 
-  function applyScale() {
-    const outer = document.getElementById("bkScaleOuter");
-    const inner = document.getElementById("bkScaleInner");
+  function fitScale() {
     const canvas = document.getElementById("alCanvas");
-    if (!outer || !inner) return;
-    const layout = resolveBookLayout();
-    const baseW = layout === "spread" ? 1520 : 760;
+    const baseW = resolveBookLayout() === "spread" ? 1520 : 760;
     let gutter = 86;
     if (canvas) {
       const cs = getComputedStyle(canvas);
       gutter = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0) + 2;
     }
-    const availW = Math.max(300, (canvas ? canvas.clientWidth : document.documentElement.clientWidth) - gutter);
-    const scale = ui.zoomMode === "fit" ? Math.min(1.04, availW / baseW) : Number(ui.zoomMode);
+    const availW = Math.max(240, (canvas ? canvas.clientWidth : document.documentElement.clientWidth) - gutter);
+    return Math.min(1.04, availW / baseW);
+  }
+
+  function currentScale() {
+    return ui.zoomMode === "fit" ? fitScale() : Number(ui.zoomMode);
+  }
+
+  function applyScale() {
+    const outer = document.getElementById("bkScaleOuter");
+    const inner = document.getElementById("bkScaleInner");
+    if (!outer || !inner) return;
+    const layout = resolveBookLayout();
+    const baseW = layout === "spread" ? 1520 : 760;
+    const scale = currentScale();
     inner.style.width = `${baseW}px`;
     inner.style.transform = `scale(${scale})`;
     const rectH = inner.offsetHeight || 1030;
     outer.style.width = `${Math.round(baseW * scale)}px`;
     outer.style.height = `${Math.round(rectH * scale)}px`;
+    document.body.classList.toggle("is-zoomed", ui.zoomMode !== "fit" && Math.abs(scale - fitScale()) > 0.02);
+  }
+
+  // Zoom the book page to `scale`, keeping the page point under (clientX, clientY) where it is.
+  function zoomAt(scale, clientX, clientY, opts = {}) {
+    const canvas = document.getElementById("alCanvas");
+    const outer = document.getElementById("bkScaleOuter");
+    if (!canvas || !outer) return;
+    const old = currentScale();
+    const fit = fitScale();
+    const next = Math.max(Math.min(fit, 0.5) * 0.9, Math.min(3, scale));
+    const r0 = outer.getBoundingClientRect();
+    const px = (clientX - r0.left) / old;
+    const py = (clientY - r0.top) / old;
+    ui.zoomMode = Math.abs(next - fit) < 0.015 ? "fit" : Math.round(next * 1000) / 1000;
+    applyScale();
+    const r1 = outer.getBoundingClientRect();
+    canvas.scrollLeft += r1.left + px * next - clientX;
+    canvas.scrollTop += r1.top + py * next - clientY;
+    if (opts.commit !== false) { saveUi(); renderToolbar(); }
   }
 
   function getVisiblePagesMeta() {
@@ -4888,21 +4917,25 @@
       });
     }).observe(canvasEl);
   }
-  // Touch Gestures: Horizontal Swipe Page-Turn & 2-Finger Pinch Zoom
+  // Touch Gestures: swipe page-turn, smooth 2-finger pinch zoom (anchored at the fingers), double-tap zoom
   if (canvasEl) {
     let swipeTouch = null;
-    let pinchStartDist = 0;
-    let pinchStartZoom = 1;
+    let pinch = null;
+    let pinchRaf = 0;
+    let lastTap = null;
     const touchDist = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+    const bookMode = () => ui.sourceMode !== "ALL" && !ui.readMode && document.getElementById("bkScaleOuter");
+    const canPanX = () => canvasEl.scrollWidth > canvasEl.clientWidth + 4;
     canvasEl.addEventListener("touchstart", (e) => {
       if (ui.sourceMode === "ALL") return;
-      if (e.touches.length === 2) {
+      if (e.touches.length === 2 && bookMode()) {
         swipeTouch = null;
-        pinchStartDist = touchDist(e.touches[0], e.touches[1]);
-        pinchStartZoom = ui.zoomMode === "fit" ? 1 : Number(ui.zoomMode);
+        lastTap = null;
+        const [a, b] = e.touches;
+        pinch = { dist: touchDist(a, b), scale: currentScale(), x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2 };
       } else if (e.touches.length === 1) {
         const tool = window.BookAnnotations?.getTool() || "cursor";
-        if (tool !== "cursor" || e.target.closest("input, textarea, select, button, .al-sticky-wrap, .al-freetext-wrap")) {
+        if (tool !== "cursor" || e.target.closest("input, textarea, select, button, a, label, .al-sticky-wrap, .al-freetext-wrap")) {
           swipeTouch = null;
           return;
         }
@@ -4910,26 +4943,52 @@
       }
     }, { passive: true });
     canvasEl.addEventListener("touchmove", (e) => {
-      if (ui.sourceMode === "ALL" || e.touches.length !== 2 || !pinchStartDist) return;
-      const dist = touchDist(e.touches[0], e.touches[1]);
-      if (dist > 10) {
-        const ratio = dist / pinchStartDist;
-        ui.zoomMode = Math.max(0.65, Math.min(1.5, Math.round(pinchStartZoom * ratio * 100) / 100));
-        applyScale();
-      }
+      if (!pinch || e.touches.length !== 2) return;
+      const [a, b] = e.touches;
+      const dist = touchDist(a, b);
+      if (dist < 10) return;
+      const target = pinch.scale * (dist / pinch.dist);
+      const mx = (a.clientX + b.clientX) / 2;
+      const my = (a.clientY + b.clientY) / 2;
+      if (pinchRaf) cancelAnimationFrame(pinchRaf);
+      pinchRaf = requestAnimationFrame(() => {
+        pinchRaf = 0;
+        zoomAt(target, pinch.x, pinch.y, { commit: false });
+        // two-finger pan while pinching
+        canvasEl.scrollLeft -= mx - pinch.x;
+        canvasEl.scrollTop -= my - pinch.y;
+        pinch.x = mx; pinch.y = my;
+      });
     }, { passive: true });
     canvasEl.addEventListener("touchend", (e) => {
-      if (pinchStartDist && e.touches.length < 2) {
-        pinchStartDist = 0;
+      if (pinch && e.touches.length < 2) {
+        pinch = null;
         saveUi();
         renderToolbar();
+        swipeTouch = null;
+        return;
       }
       if (!swipeTouch || e.changedTouches.length !== 1) return;
-      const dx = e.changedTouches[0].clientX - swipeTouch.x;
-      const dy = e.changedTouches[0].clientY - swipeTouch.y;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - swipeTouch.x;
+      const dy = t.clientY - swipeTouch.y;
       const dt = Date.now() - swipeTouch.ts;
       swipeTouch = null;
-      if (dt < 550 && Math.abs(dx) > 72 && Math.abs(dy) < 50 && ui.sourceMode !== "ALL") {
+      // Double tap on the book page: zoom in to reading size around the tap, or back to "Fit".
+      if (dt < 260 && Math.abs(dx) < 12 && Math.abs(dy) < 12 && bookMode()) {
+        const now = Date.now();
+        if (lastTap && now - lastTap.ts < 320 && Math.hypot(t.clientX - lastTap.x, t.clientY - lastTap.y) < 40) {
+          lastTap = null;
+          const fit = fitScale();
+          const cur = currentScale();
+          if (cur > fit * 1.15) zoomAt(fit, t.clientX, t.clientY);
+          else zoomAt(Math.max(1, fit * 1.8), t.clientX, t.clientY);
+          return;
+        }
+        lastTap = { ts: now, x: t.clientX, y: t.clientY };
+      }
+      // Page turn by swipe only when the page is not zoomed wider than the screen (then a swipe pans).
+      if (dt < 550 && Math.abs(dx) > 72 && Math.abs(dy) < 50 && ui.sourceMode !== "ALL" && !canPanX()) {
         const pages = getPagesList();
         const cur = getCurrentPageNum();
         const step = resolveBookLayout() === "spread" ? 2 : 1;
@@ -4942,6 +5001,32 @@
         }
       }
     }, { passive: true });
+
+    // Laptop: Ctrl + mouse wheel / trackpad pinch zooms the book page around the pointer.
+    canvasEl.addEventListener("wheel", (e) => {
+      if (!e.ctrlKey || !bookMode()) return;
+      e.preventDefault();
+      zoomAt(currentScale() * Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY, { commit: false });
+      clearTimeout(canvasEl._zoomSaveT);
+      canvasEl._zoomSaveT = setTimeout(() => { saveUi(); renderToolbar(); }, 250);
+    }, { passive: false });
+  }
+
+  // "Fit" chip: one tap back to the whole page after zooming (shown only while zoomed).
+  {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "al-zoom-chip";
+    chip.id = "alZoomChip";
+    chip.title = "Ganze Seite anzeigen";
+    chip.innerHTML = `${ico("zoomOut", 15)}<span>Ganze Seite</span>`;
+    document.querySelector(".al-canvas-stage")?.appendChild(chip);
+    chip.addEventListener("click", () => {
+      ui.zoomMode = "fit";
+      saveUi();
+      renderToolbar();
+      applyScale();
+    });
   }
   window.addEventListener("resize", () => {
     if (ui.sourceMode !== "ALL") applyScale();

@@ -3206,8 +3206,6 @@ html[data-theme="dark"] .tn-size { background: #15242c; border-color: #24343d; c
   .is-read-mode .kp-gbox { overflow-x: auto; }
   .is-read-mode .bk-cutout-card [style*="display:flex"]:not(.kp-ex-tools) { flex-wrap: wrap; }
   .is-read-mode .bk-cutout-card img { max-width: 100%; height: auto; }
-  .is-read-mode .kp-collage-tile { height: auto !important; min-height: 190px; }
-  .is-read-mode .kp-collage-tile img { height: 190px !important; width: 100%; object-fit: cover; }
   .is-read-mode .bk-cutout-card { padding: 10px 12px 14px; zoom: 1 !important; }
   .is-read-mode .kp-row { grid-template-columns: 30px minmax(0, 1fr); }
   .is-read-mode .kp-main { min-width: 0; }
@@ -3291,3 +3289,34 @@ html[data-theme="dark"] .tn-size { background: #15242c; border-color: #24343d; c
   .al-teal-bar { padding-top: env(safe-area-inset-top, 0px); }
 }
 .al-read-head.is-slim { flex-direction: row !important; align-items: center !important; }
+
+/* ===== Book-page zoom (pinch / double tap / Ctrl+wheel) ===== */
+/* The app handles pinch + double tap itself on the book page; the browser only scrolls. */
+body:not(.read-mode) .al-canvas { touch-action: pan-x pan-y; }
+/* Zoomed wider than the screen: start at the left edge so every part can be scrolled to (no clipped left side). */
+.v2-workspace > .bk-scale-outer { align-self: flex-start; margin-left: auto; margin-right: auto; }
+.al-zoom-chip {
+  display: none; position: absolute; left: 50%; top: 10px; transform: translateX(-50%); z-index: 37;
+  align-items: center; gap: 6px; min-height: 36px; padding: 4px 14px; border-radius: 18px; border: 0;
+  background: rgba(0, 63, 85, .88); color: #fff; font-weight: 800; font-size: 13px; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0,0,0,.2);
+}
+body.is-zoomed:not(.read-mode) .al-zoom-chip { display: inline-flex; }
+.al-app.is-review ~ * .al-zoom-chip, .al-app.is-review .al-zoom-chip { display: none !important; }
+
+/* ===== Lesemodus: pictures are shown whole (the book layout cropped them to fit its boxes) ===== */
+.is-read-mode .bk-cutout-card img {
+  object-fit: contain !important; height: auto !important; max-height: 70vh; max-width: 100% !important;
+  transform: none !important; background: #fff; cursor: zoom-in;
+}
+.is-read-mode .bk-cutout-card img[style*="width:100%"], .is-read-mode .kp-collage-tile img { width: 100% !important; }
+.is-read-mode .kp-collage-tile { height: auto !important; min-height: 0 !important; overflow: visible; background: #fff; display: flex; flex-direction: column; }
+.is-read-mode .kp-collage-tile img { height: auto !important; }
+/* Word strips that sat on top of the photo go underneath it, so they hide nothing. */
+.is-read-mode .kp-cap-strip, .is-read-mode .kp-cap-strip.is-top { position: static; left: auto; right: auto; top: auto; bottom: auto; margin-top: 4px; }
+.is-read-mode [style*="float:left"] > img, .is-read-mode img[style*="float:left"] { max-width: 45% !important; }
+@media (max-width: 640px) {
+  .is-read-mode .kp-collage-tile img { height: auto !important; }
+}
+/* With a drawing tool active, one finger draws instead of scrolling; two-finger pinch/pan is handled in JS */
+body:not(.read-mode):not([data-annot-tool="cursor"]):not([data-annot-tool="translate"]) .al-canvas .bk-scale-inner { touch-action: none; }
