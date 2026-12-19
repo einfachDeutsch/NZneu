@@ -630,3 +630,14 @@ html[data-theme="dark"] .tt .tf-btn.selected { color: #111510; }
   color: var(--text-muted);
 }
 
+
+/* Task markers on original page images (Kap. 1): tap the printed task number to open it. */
+.bk-img-wrap { position: relative; }
+.bk-spot { position: absolute; width: 4.6%; height: 2.5%; margin: -0.3% 0 0 -0.5%; padding: 0; border: 1.5px solid rgba(0, 95, 127, .35); border-radius: 6px; background: rgba(0, 95, 127, .04); cursor: pointer; z-index: 2; transition: background .15s, border-color .15s; }
+.bk-spot:hover, .bk-spot:focus-visible { border-color: #F26522; background: rgba(242, 101, 34, .14); outline: none; }
+.bk-spot.is-solved { border-color: #15803d; background: rgba(21, 128, 61, .10); }
+.bk-spot.is-tried { border-color: #b45309; background: rgba(245, 158, 11, .12); }
+.bk-spot-dot { display: none; position: absolute; right: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; place-items: center; font-size: 9px; font-weight: 900; line-height: 1; color: #fff; }
+.bk-spot.is-solved .bk-spot-dot { display: grid; background: #15803d; }
+.bk-spot.is-tried .bk-spot-dot { display: grid; background: #b45309; }
+@media (pointer: coarse) { .bk-spot { width: 6%; height: 3.2%; margin: -0.7% 0 0 -1%; } }
