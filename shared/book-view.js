@@ -186,6 +186,43 @@
       return { right: done ? 1 : 0, total: 1, solved: done, perItem: [] };
     }
     const ansMap = getTaskAnswerMap(task.id);
+    // Answer-key formats of the classic engine (shared/engine.js), so progress stays shared with "Kapitel N.html"
+    if (task.type === "book-odd-one") {
+      const perItem = (task.items || []).map((item, idx) => {
+        const uOdd = ansMap[`odd_${idx}`] || "";
+        const uCat = ansMap[`cat_${idx}`] || "";
+        const oddOk = matchesAnswer(uOdd, item.oddAns);
+        const catOk = matchesAnswer(uCat, item.catAns, item.catAlt);
+        return { filled: Boolean(uOdd || uCat), ok: oddOk && catOk, oddOk, catOk };
+      });
+      const right = perItem.reduce((acc, r) => acc + (r.oddOk ? 1 : 0) + (r.catOk ? 1 : 0), 0);
+      const total = (task.items || []).length * 2;
+      return { right, total, solved: total > 0 && right === total, perItem };
+    }
+    if (task.type === "book-ub9a" && task.singleCol) {
+      const rows = task.rows || [];
+      const perItem = rows.map((r, idx) => {
+        const uVal = ansMap[idx] || "";
+        return { filled: Boolean(String(uVal).trim()), ok: matchesAnswer(uVal, r.wordAns, r.alt) };
+      });
+      const uSol = ansMap[rows.length] || "";
+      perItem.push({ filled: Boolean(String(uSol).trim()), ok: matchesAnswer(uSol, task.solutionWordAns) });
+      const right = perItem.filter(r => r.ok).length;
+      const total = perItem.length;
+      return { right, total, solved: total > 0 && right === total, perItem };
+    }
+    if (task.type === "book-double-blank") {
+      const perItem = (task.items || []).map((item, idx) => {
+        const u1 = ansMap[`a1_${idx}`] || "";
+        const u2 = ansMap[`a2_${idx}`] || "";
+        const ok1 = matchesAnswer(u1, item.ans1);
+        const ok2 = matchesAnswer(u2, item.ans2, item.alt2);
+        return { filled: Boolean(u1 || u2), ok: ok1 && ok2, ok1, ok2 };
+      });
+      const right = perItem.reduce((acc, r) => acc + (r.ok1 ? 1 : 0) + (r.ok2 ? 1 : 0), 0);
+      const total = (task.items || []).length * 2;
+      return { right, total, solved: total > 0 && right === total, perItem };
+    }
     if (task.type === "book-matrix" && task.rowQuestions) {
       const perItem = (task.rows || []).map((r, idx) => {
         const uVal = ansMap[idx] || "";
@@ -916,6 +953,8 @@
     if (!t) return "";
     const ans = getTaskAnswerMap(t.id);
     const chk = state.checked[t.id];
+    // Shared type renderer (shared/task-types.js): classic task data, same answer keys as "Kapitel N.html"
+    if (window.BookTaskTypes && window.BookTaskTypes.has(t.type)) return typedTaskHtml(t, ans, chk);
     const imgs = (t.images || []).map(im => `<figure style="margin:0;"><img loading="lazy" decoding="async" class="zoomable-img" src="${escapeHtml(im.src)}" alt="${escapeHtml(im.caption || "")}" style="width:100%;max-height:180px;object-fit:contain;background:#fff;" />${im.caption ? `<figcaption style="font-size:10.5px;color:#64748b;">${escapeHtml(im.caption)}</figcaption>` : ""}</figure>`).join("");
     let items = "";
     if (t.type === "writing") {
@@ -940,6 +979,29 @@
       ${imgs ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin:4px 0 6px;">${imgs}</div>` : ""}
       ${Array.isArray(t.wordBank) && t.wordBank.length ? wordBankHtml(t.id, t.wordBank) : ""}
       <div style="font-size:11.6px;line-height:1.7;">${items}</div>
+    `);
+  }
+
+  function taskMarginHtml(t) {
+    const audios = Array.from(new Set([t.audioId, t.audioId2].concat(t.audioIds || []).filter(id => id && DATA.audioTracks[id])));
+    const media = [
+      audios.length ? audioTriggerHtml(audios, audios.map(id => DATA.audioTracks[id].code).join(" · ")) : "",
+      t.videoId && (DATA.videoScenes || []).some(v => v.id === t.videoId) ? videoTriggerHtml(t.videoId, "Video") : ""
+    ].join("");
+    return `<span class="kp-num">${escapeHtml(String(t.badge || "").replace(/^(KB|ÜB)\s*/, "").replace(/\s*·.*$/, ""))}</span>${media}`;
+  }
+
+  function typedTaskHtml(t, ans, chk) {
+    const TT = window.BookTaskTypes;
+    const body = TT.render(t, { esc: escapeHtml, ansMap: ans, checkState: chk, state });
+    const sub = t.instruction && t.instruction !== t.title ? `<div class="tt-sub">${escapeHtml(t.instruction)}</div>` : "";
+    return wrapEx(t.id, taskMarginHtml(t), `
+      <div class="tt">
+        <div class="kp-head"><span class="kp-instr">${escapeHtml(t.title || t.instruction || "")}</span></div>
+        ${sub}
+        ${TT.stimulusHtml(t, escapeHtml)}
+        ${body}
+      </div>
     `);
   }
 
@@ -2018,6 +2080,9 @@
         }
       });
     });
+
+    // Shared task types (named inputs, odd-one words, word bank, umlaut bar, word counter)
+    if (window.BookTaskTypes) window.BookTaskTypes.bind(root, { state, saveState });
 
     // Chapter-specific widgets (e.g. Kap. 4: KB 1c word ticks, ÜB 3a T-chart) bind their own handlers
     if (typeof PAGES.bind === "function") {
@@ -3164,6 +3229,12 @@
       if (mod) ui.activeMod = mod;
       const tid = params.get("task");
       if (tid && DATA.tasksById[tid]) {
+        // open the task's own page first (else the modal falls back to the first task of page 1)
+        const t = DATA.tasksById[tid];
+        if (!p && t.bookPage && src !== "ALL") {
+          ui.sourceMode = t.source === "ÜB" ? "UB" : "KB";
+          setCurrentPageNum(t.bookPage);
+        }
         setTimeout(() => openExerciseModal(tid), 80);
       }
     } catch { /* ignore */ }

@@ -1,7 +1,9 @@
 # Adding a chapter to the v2 Digital Edition
 
 All chapters share one engine. A chapter is only data files plus one small HTML shell.
-Kapitel 4 (`Kapitel 4 v2.html`) is the reference chapter.
+Kapitel 4 (`Kapitel 4 v2.html`) is the reference chapter with hand-made, print-faithful pages.
+Kapitel 1 (`Kapitel 1 v2.html`) is the reference for the fast route: original book pages as images
+plus the classic task data, drawn by the shared task-type renderer.
 
 ## Shared engine (same for every chapter, do not copy)
 
@@ -12,6 +14,7 @@ Kapitel 4 (`Kapitel 4 v2.html`) is the reference chapter.
 | `shared/book-studio-addons.js` | Wortschatz üben, Allgemeine Medien, progress, bookmarks/lists |
 | `shared/teacher-notes.js` | "Notizen" button + drawer (reads `TEACHER_NOTES.kap<N>`) |
 | `shared/review-mode.js` + `.css` | Lernen / Wiederholen + Abschlusstest (reads `CHAPTER_TESTS.kap<N>`) |
+| `shared/task-types.js` + `.css` | Renders classic task types (`book-two-col`, `book-pair-2col`, `book-double-blank`, `book-odd-one`, `book-flow`, `book-dialogue`, `book-inline-choice`, `book-matrix`, `book-order-dialog`, `book-horizontal`, `book-ub9a`, `matching`, `choice`, `tf`, `cloze`, `writing`) with the same answer keys as `shared/engine.js`. Load it in chapters that use classic task data (Kap. 4 does not need it). |
 
 The engine takes the chapter number from `config.nr` and derives everything else:
 storage keys (`netzwerk_interactive_kap<N>_v1`, `netzwerk_v2_{ui,tries,annots,lists,extra,review}_kap<N>`),
@@ -69,10 +72,18 @@ Every key is optional. A task without `R[id]` gets the generic layout (instructi
 one field per item, select box when `options` exist, text area for `type: "writing"`). A missing
 `renderKbPageHtml` / `renderUbPageHtml` stacks the page's tasks under the normal page header/footer.
 So a new chapter works with the data file alone, and hand-made renderers can follow task by task.
+When `shared/task-types.js` is loaded, tasks without `R[id]` use it instead of the simple generic layout.
+
+**Original pages as images (Kap. 1 route).** Give each page meta an `img` path
+(`assets/kap<N>_v2/pages/kap<N>_KB_p006.webp`, 1601×2134 from Allango) and use `shared/pages/kap1-pages.js`
+as the template: the page is the image plus a strip of task buttons that open the exercise window;
+Lesemodus shows the same tasks as cards. Page numbers follow the Allango A2.1/A2.2 books, so map every
+task to its page (`PAGE_MAP`) from the Allango page text. Old task data from `Kapitel <N>.html` can be
+converted as is (same ids and answers, so progress stays shared with the classic page).
 
 ### 3. HTML shell `Kapitel <N> v2.html`
 
-Copy `Kapitel 4 v2.html` and change only the 4 chapter script lines:
+Copy `Kapitel 4 v2.html` (or `Kapitel 1 v2.html` for the image route, which also loads `task-types.js/.css`) and change only the chapter script lines:
 
 ```html
 <script src="shared/kap5-book-data.js"></script>
@@ -86,7 +97,7 @@ Titles and labels in the shell are filled in by the engine.
 ### 4. Publish
 
 - `sw.js`: add the new files to `CORE_ASSETS` and bump `CACHE_NAME`.
-- `index.html`: point that chapter's card to the v2 page (today only Kap. 4 has `V2_HREF`).
+- `index.html`: add the chapter number to `V2_CHAPTERS` and set its card `href: v2Href(<N>)`.
 
 ## Rules that still apply
 
