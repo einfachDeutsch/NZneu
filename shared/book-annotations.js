@@ -4,7 +4,8 @@
 (() => {
   "use strict";
 
-  const ANNOT_KEY = "netzwerk_v2_annots_kap4";
+  const chapterData = () => window.BOOK_CHAPTER_DATA || window.KAP4_BOOK_DATA || null;
+  const ANNOT_KEY = `netzwerk_v2_annots_kap${(chapterData() && chapterData().config && chapterData().config.nr) || 4}`;
   const PAGE_W = 760;
   const PAGE_H = 1030;
 
@@ -126,7 +127,7 @@
 
   // Vocabulary lookup for Mark & Translate
   function lookupVocab(rawWord) {
-    const vocab = (window.KAP4_BOOK_DATA && window.KAP4_BOOK_DATA.vocabData) || [];
+    const vocab = (chapterData() && chapterData().vocabData) || [];
     const clean = String(rawWord || "").replace(/[.,!?;:„“"‚‘’'()\[\]–—…]/g, "").trim().toLowerCase();
     if (!clean || clean.length < 2) return null;
 

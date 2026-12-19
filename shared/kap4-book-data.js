@@ -4,6 +4,15 @@
   nr: 4,
   title: "Große und kleine Gefühle",
   storageKey: "netzwerk_interactive_kap4_v1",
+  searchExample: "KB 3b, ÜB 6c, Kieler Woche",
+  // Sidebar title for the opening spread (KB p. 1 of the chapter has no topic line)
+  coverTopic: "Auftakt: Große und kleine Gefühle",
+  // Special book pages the engine links to (Buch-Referenzen, full vocab on these pages)
+  specialPages: {
+    kurzKlar: { src: "KB", page: 53 },
+    rueckblick: { src: "UB", page: 55 },
+    lernwortschatz: { src: "UB", pages: [56, 57] }
+  },
   backupName: "netzwerk_neu_a2_kapitel4_backup.json",
   mediaSubtitle: "11 Kursbuch-Tracks (MP3 + Transkripte), 10 Übungsbuch-Tracks (MP3 + Transkripte), 3 Netzwerk-WG-Szenen & 1 Redemittelclip",
   kbAudioTitle: "Kursbuch Audio-Tracks (KB 1.29 – 1.39)",
@@ -638,7 +647,7 @@ const MOD1 = {
     },
     {
       id: "kb_1b", source: "KB", badge: "KB 1b · 🎧 1.29–1.31", title: "Drei Gespräche hören und Fotos zuordnen",
-      audioId: "kb_1_29", audioId2: "kb_1_30",
+      audioId: "kb_1_29", audioId2: "kb_1_30", audioIds: ["kb_1_29", "kb_1_30", "kb_1_31"],
       stimulusHtml: extraAudioHtml("kb_1_31", "task_kb_1b_3"),
       instruction: "Hören Sie die drei Gespräche (1.29, 1.30, 1.31). Zu welchen Fotos aus 1a passen sie?",
       type: "book-horizontal",
@@ -1045,7 +1054,7 @@ const MOD2 = {
     },
     {
       id: "ub_4b", source: "ÜB", badge: "ÜB 4b · 🎧 1.31–1.34", title: "Monas Einladung & Mailbox-Nachrichten",
-      audioId: "ub_1_31", audioId2: "ub_1_32",
+      audioId: "ub_1_31", audioId2: "ub_1_32", audioIds: ["ub_1_31", "ub_1_32", "ub_1_33", "ub_1_34"],
       stimulusHtml: `
         <div class="note-box" style="margin-bottom:10px;">
           <strong>Monas Einladung:</strong> „Liebe Freunde, ich werde 25 und das möchte ich mit euch feiern! Wann: Samstag, 11.08., 20 Uhr · Wo: Café Schnitt · Geht das bei euch? Meldet euch bitte bis 5. August.“
@@ -2317,9 +2326,33 @@ const VOCAB_DATA = [
       { vidId: "vid_11", label: "Video 11", title: "Die Nachricht", kbRef: "KB 15a", src: "KB", page: 52, duration: "00:48", inPdf: false, allangoUrl: "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=50&id=978-3-12-607162-8%2F1049toc20216&type=video" }
     ],
     wortschatzModules: [
-      { id: "ws_kb1c", title: "Wortschatz üben · KB Kap. 4, Aufg. 1c", detail: "18 Bildkarten (besondere Ereignisse & Gefühle · Klett Originalbilder)", src: "KB", page: 44, allangoUrl: "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=42&id=978-3-12-607162-8%2F1955toc20186&type=html" },
-      { id: "ws_ub12a", title: "Wortschatz üben · ÜB Kap. 4, Aufg. 12a", detail: "20 Wortkarten („Wie heißt das Gegenteil?“ z. B. teuer / billig · Klett Originaldeck)", src: "UB", page: 54, allangoUrl: "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=126&id=978-3-12-607162-8%2F1956toc20187&type=html" }
+      { id: "ws_kb1c", deck: "pics", title: "Wortschatz üben · KB Kap. 4, Aufg. 1c", detail: "18 Bildkarten (besondere Ereignisse & Gefühle · Klett Originalbilder)", src: "KB", page: 44, allangoUrl: "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=42&id=978-3-12-607162-8%2F1955toc20186&type=html" },
+      { id: "ws_ub12a", deck: "opposites", title: "Wortschatz üben · ÜB Kap. 4, Aufg. 12a", detail: "20 Wortkarten („Wie heißt das Gegenteil?“ z. B. teuer / billig · Klett Originaldeck)", src: "UB", page: 54, allangoUrl: "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=126&id=978-3-12-607162-8%2F1956toc20187&type=html" }
     ],
+    clipsOverviewNote: "inkl. Redemittel-Clip 1 PDF",
+    // Short D-A-CH facts (Allgemeine Medien → Kurssprache & Infos)
+    dachFacts: [
+      ["Kieler Woche (D)", "Das größte Segelfest der Welt im Norden Deutschlands (Ende Juni in Kiel)."],
+      ["Almabtrieb in Tirol (A)", "Traditionelles Fest im Herbst in Österreich, wenn die Kühe geschmückt ins Tal kommen."],
+      ["Grüezi / Servus / Moin", "Typische Begrüßungen in der Schweiz (Grüezi), Süddeutschland/Österreich (Servus) und Norddeutschland (Moin)."]
+    ],
+    // D-A-CH map pins (Allgemeine Medien → D-A-CH). x/y are coordinates on the built-in map.
+    dachPins: [
+      { id: "kiel", name: "Kiel", country: "D · Schleswig-Holstein", x: 185, y: 58, ref: "KB 10a–b (S. 50)", title: "Kieler Woche (Juni)", desc: "Weltweit bekanntes Segelfest und Sommerfestival mit über 3 Millionen Besuchern, 4.000 Seglern aus 70 Nationen und großem Abschlussfeuerwerk." },
+      { id: "hamburg", name: "Hamburg", country: "D · Hansestadt", x: 175, y: 92, ref: "KB 12a / S. 52", title: "Hafengeburtstag & Moin!", desc: "Norddeutscher Gruß „Moin!“. Zweitgrößte Stadt Deutschlands mit dem großen Hafen an der Elbe." },
+      { id: "berlin", name: "Berlin", country: "D · Hauptstadt", x: 268, y: 122, ref: "KB 10c–d", title: "Karneval der Kulturen", desc: "Bundeshauptstadt an der Spree mit großen Straßenfesten, Musikbühnen und internationaler Kultur." },
+      { id: "dresden", name: "Dresden", country: "D · Sachsen", x: 278, y: 192, ref: "KB 8b (R1)", title: "Reise nach Dresden (Video R1)", desc: "Im Redemittelclip „Freude oder Bedauern“ freut sich Anna zuerst riesig über einen vermeintlichen Gewinn einer Reise nach Dresden!" },
+      { id: "koeln", name: "Köln", country: "D · NRW", x: 92, y: 190, ref: "KB 10c", title: "Kölner Karneval", desc: "Berühmter rheinischer Karneval mit Umzügen, Musik, Kostümen und guter Laune im Februar/März." },
+      { id: "frankfurt", name: "Frankfurt a.M.", country: "D · Hessen", x: 132, y: 236, ref: "Kapitel 4", title: "Museumsuferfest am Main", desc: "Großes Kultur- und Stadtfest rund um die Museen am Mainufer mit Live-Musik und internationalem Essen." },
+      { id: "muenchen", name: "München & Chiemsee", country: "D · Bayern", x: 222, y: 318, ref: "ÜB R2 (Hörtext)", title: "Oktoberfest & Chiemsee-Festival", desc: "In ÜB Audio R2 gibt es Veranstaltungstipps für das Chiemsee-Festival (LaBrassBanda & Gentleman) bei München." },
+      { id: "zugspitze", name: "Zugspitze (2962 m)", country: "D / A · Alpen", x: 192, y: 356, ref: "D-A-CH Geografie", title: "Höchster Berg Deutschlands", desc: "Liegt an der Grenze zwischen Bayern (Deutschland) und Tirol (Österreich)." },
+      { id: "innsbruck", name: "Tirol / Innsbruck", country: "A · Österreich", x: 204, y: 376, ref: "KB 10c (S. 50)", title: "Almabtrieb in Tirol", desc: "Traditionelles Fest im Herbst in den österreichischen Alpen, wenn die geschmückten Kühe von den Bergen ins Tal kommen." },
+      { id: "wien", name: "Wien", country: "A · Hauptstadt", x: 344, y: 350, ref: "D-A-CH Kultur", title: "Donauinselfest & „Servus“", desc: "Österreichs Hauptstadt an der Donau — bekannt für klassische Musik, Kaffeehauskultur und eines der größten Open-Air-Feste Europas." },
+      { id: "zuerich", name: "Zürich", country: "CH · Schweiz", x: 112, y: 368, ref: "KB 10c", title: "Street Parade & „Grüezi!“", desc: "Typische Begrüßung in der Deutschschweiz („Grüezi!“). Größte Stadt der Schweiz am Zürichsee." }
+    ],
+    // Labels for the two Klett "Wortschatz üben" decks below
+    pictureDeckInfo: { book: "Kursbuch", ref: "KB 1c", aufgabe: "1c", taskId: "kb_1c" },
+    oppositeDeckInfo: { book: "Übungsbuch", ref: "ÜB 12a", aufgabe: "12a", taskId: "ub_12a" },
     kb1cPictureDeck: [
       { nr: 1, img: "assets/kap4_v2/ws_kb1c/card_01.webp", de: "das Baby, -s", speak: "das Baby, die Babys", en: "baby", ar: "الطفل الرضيع" },
       { nr: 2, img: "assets/kap4_v2/ws_kb1c/card_02.webp", de: "der Ring, -e", speak: "der Ring, die Ringe", en: "ring", ar: "الخاتم" },
@@ -2364,7 +2397,8 @@ const VOCAB_DATA = [
     ]
   };
 
-  window.KAP4_BOOK_DATA = {
+  // BOOK_CHAPTER_DATA is what the shared engine reads; KAP4_BOOK_DATA stays as an alias.
+  window.BOOK_CHAPTER_DATA = window.KAP4_BOOK_DATA = {
     config: CHAPTER_CONFIG,
     audioTracks: AUDIO_TRACKS,
     videoScenes: VIDEO_SCENES,

@@ -48,7 +48,7 @@
   const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 
   function taskInfo(taskId) {
-    const t = window.BookStudioHost?.DATA?.tasksById?.[taskId] || window.KAP4_BOOK_DATA?.tasksById?.[taskId];
+    const t = window.BookStudioHost?.DATA?.tasksById?.[taskId] || (window.BOOK_CHAPTER_DATA || window.KAP4_BOOK_DATA)?.tasksById?.[taskId];
     return { badge: t?.badge ? String(t.badge).split("·")[0].trim() : taskId, title: t?.title || "" };
   }
 

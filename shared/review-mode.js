@@ -2,7 +2,7 @@
    - "Lernen": die bekannte Buchansicht (Aufgabe für Aufgabe, Audio, Video, Unterrichtsnotizen).
    - "Wiederholen": kompakte Kapitel-Wiederholung vor dem nächsten Kapitel
      (Lernziele, Grammatik, Redemittel, Wortschatz, Lehrer-Tipps, Kapiteltest).
-   Alle Inhalte kommen aus den Kapiteldaten (window.KAP4_BOOK_DATA / BookStudioHost.DATA)
+   Alle Inhalte kommen aus den Kapiteldaten (window.BOOK_CHAPTER_DATA / BookStudioHost.DATA)
    und den Unterrichtsnotizen (window.TEACHER_NOTES). Arabisch nur nach Klick auf AR. */
 (() => {
   "use strict";

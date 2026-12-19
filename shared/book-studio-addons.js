@@ -5,8 +5,17 @@
 (() => {
   "use strict";
 
-  const LISTS_KEY = "netzwerk_v2_lists_kap4";
-  const EXTRA_KEY = "netzwerk_v2_extra_kap4";
+  // Per-chapter keys: the chapter number comes from the chapter data file (BOOK_CHAPTER_DATA)
+  const CHAPTER_DATA = window.BOOK_CHAPTER_DATA || window.KAP4_BOOK_DATA || { config: { nr: 4 } };
+  const NR = CHAPTER_DATA.config.nr;
+  const KAP = "kap" + NR;
+  const LISTS_KEY = `netzwerk_v2_lists_${KAP}`;
+  const EXTRA_KEY = `netzwerk_v2_extra_${KAP}`;
+  const chapterMedia = () => (host && host.DATA.extraMedia) || CHAPTER_DATA.extraMedia || {};
+  const picDeck = () => chapterMedia().pictureDeck || chapterMedia().kb1cPictureDeck || [];
+  const oppDeck = () => chapterMedia().oppositeDeck || chapterMedia().ub12aGegenteilDeck || [];
+  const picInfo = () => chapterMedia().pictureDeckInfo || {};
+  const oppInfo = () => chapterMedia().oppositeDeckInfo || {};
   let host = null;
   let listStore = loadListStore();
   let extraStore = loadExtraStore();
@@ -270,7 +279,7 @@
     vocabState.open = true;
     vocabState.allPageWords = list;
     vocabState.words = list;
-    vocabState.scopeLabel = scopeLabel || `Kapitel 4 (${all.length} Wörter)`;
+    vocabState.scopeLabel = scopeLabel || `Kapitel ${NR} (${all.length} Wörter)`;
     vocabState.onlyUnknown = false;
     vocabState.picIdx = 0;
     vocabState.picFlipped = false;
@@ -285,8 +294,8 @@
   function openVocabTab(tabName) {
     const all = host.DATA.vocabData || [];
     const lbl = tabName === "kb1c_pics"
-      ? "Klett Wortschatz üben · KB 1c (18 Bildkarten)"
-      : (tabName === "ub12a_opp" ? "Klett Wortschatz üben · ÜB 12a (20 Gegenteil-Karten)" : `Kapitel 4 (${all.length} Wörter)`);
+      ? `Klett Wortschatz üben · ${picInfo().ref || ""} (${picDeck().length} Bildkarten)`
+      : (tabName === "ub12a_opp" ? `Klett Wortschatz üben · ${oppInfo().ref || ""} (${oppDeck().length} Gegenteil-Karten)` : `Kapitel ${NR} (${all.length} Wörter)`);
     openVocabModal(all, lbl, tabName);
   }
 
@@ -488,11 +497,11 @@
         `;
       }
     } else if (vocabState.tab === "kb1c_pics") {
-      const deck = host.DATA.extraMedia?.kb1cPictureDeck || [];
+      const deck = picDeck();
       const curIdx = Math.max(0, Math.min(deck.length - 1, vocabState.picIdx));
       const c = deck[curIdx];
       bodyHtml = c ? `
-        <div class="al-klett-banner"><span>Klett · Netzwerk neu A2, Kursbuch</span> <em>Kapitel 4, Aufgabe 1c</em></div>
+        <div class="al-klett-banner"><span>Klett · Netzwerk neu A2, ${esc(picInfo().book || "Kursbuch")}</span> <em>Kapitel ${NR}, Aufgabe ${esc(picInfo().aufgabe || "")}</em></div>
         <div class="al-voc-bar">
           <span class="al-voc-stat">Bildkarte ${c.nr} / ${deck.length}</span>
           <a href="${esc(host.DATA.extraMedia?.wortschatzModules?.[0]?.allangoUrl || "#")}" target="_blank" rel="noopener" class="al-ad-btn" style="text-decoration:none;">↗ Allango Original</a>
@@ -526,11 +535,11 @@
         </div>
       ` : `<div style="padding:24px;text-align:center;">Keine Bildkarten geladen.</div>`;
     } else {
-      const deck = host.DATA.extraMedia?.ub12aGegenteilDeck || [];
+      const deck = oppDeck();
       const curIdx = Math.max(0, Math.min(deck.length - 1, vocabState.oppIdx));
       const c = deck[curIdx];
       bodyHtml = c ? `
-        <div class="al-klett-banner"><span>Klett · Netzwerk neu A2, Übungsbuch</span> <em>Kapitel 4, Aufgabe 12a</em></div>
+        <div class="al-klett-banner"><span>Klett · Netzwerk neu A2, ${esc(oppInfo().book || "Übungsbuch")}</span> <em>Kapitel ${NR}, Aufgabe ${esc(oppInfo().aufgabe || "")}</em></div>
         <div class="al-voc-bar">
           <span class="al-voc-stat">Gegenteil-Karte ${c.nr} / ${deck.length}</span>
           <a href="${esc(host.DATA.extraMedia?.wortschatzModules?.[1]?.allangoUrl || "#")}" target="_blank" rel="noopener" class="al-ad-btn" style="text-decoration:none;">↗ Allango Original</a>
@@ -585,8 +594,8 @@
           <button type="button" class="al-sb-tab ${vocabState.tab === "quiz" ? "active" : ""}" data-voc-tab="quiz">Schnell-Quiz</button>
           <button type="button" class="al-sb-tab ${vocabState.tab === "artikel" ? "active" : ""}" data-voc-tab="artikel">Artikel (der/die/das)</button>
           <button type="button" class="al-sb-tab ${vocabState.tab === "write" ? "active" : ""}" data-voc-tab="write">Schreiben</button>
-          <button type="button" class="al-sb-tab ${vocabState.tab === "kb1c_pics" ? "active" : ""}" data-voc-tab="kb1c_pics">🖼️ Bildkarten (18)</button>
-          <button type="button" class="al-sb-tab ${vocabState.tab === "ub12a_opp" ? "active" : ""}" data-voc-tab="ub12a_opp">↔️ Gegenteil (20)</button>
+          ${picDeck().length ? `<button type="button" class="al-sb-tab ${vocabState.tab === "kb1c_pics" ? "active" : ""}" data-voc-tab="kb1c_pics">🖼️ Bildkarten (${picDeck().length})</button>` : ""}
+          ${oppDeck().length ? `<button type="button" class="al-sb-tab ${vocabState.tab === "ub12a_opp" ? "active" : ""}" data-voc-tab="ub12a_opp">↔️ Gegenteil (${oppDeck().length})</button>` : ""}
         </div>
         <div class="al-ex-answer-zone" style="padding:18px 22px;overflow-y:auto;">
           ${bodyHtml}
@@ -611,7 +620,7 @@
         vocabState.scopeLabel = `Seiten-Wortschatz (${pageWords.length} Wörter)`;
       } else {
         vocabState.words = host.DATA.vocabData;
-        vocabState.scopeLabel = `Kapitel 4 (${host.DATA.vocabData.length} Wörter)`;
+        vocabState.scopeLabel = `Kapitel ${NR} (${host.DATA.vocabData.length} Wörter)`;
       }
       resetVocabModes(vocabState.words);
       renderVocabModal();
@@ -777,7 +786,7 @@
       renderVocabModal();
     });
     // KB 1c Picture Cards (18) & UB 12a Gegenteil Cards (20) handlers
-    const picDeckLen = (host.DATA.extraMedia?.kb1cPictureDeck || []).length || 18;
+    const picDeckLen = picDeck().length || 1;
     const togglePic = () => { vocabState.picFlipped = !vocabState.picFlipped; renderVocabModal(); };
     const nextPic = () => { vocabState.picIdx = (vocabState.picIdx + 1) % picDeckLen; vocabState.picFlipped = false; renderVocabModal(); };
     const prevPic = () => { vocabState.picIdx = (vocabState.picIdx - 1 + picDeckLen) % picDeckLen; vocabState.picFlipped = false; renderVocabModal(); };
@@ -794,7 +803,7 @@
       renderVocabModal();
     }));
 
-    const oppDeckLen = (host.DATA.extraMedia?.ub12aGegenteilDeck || []).length || 20;
+    const oppDeckLen = oppDeck().length || 1;
     const toggleOpp = () => { vocabState.oppFlipped = !vocabState.oppFlipped; renderVocabModal(); };
     const nextOpp = () => { vocabState.oppIdx = (vocabState.oppIdx + 1) % oppDeckLen; vocabState.oppFlipped = false; renderVocabModal(); };
     const prevOpp = () => { vocabState.oppIdx = (vocabState.oppIdx - 1 + oppDeckLen) % oppDeckLen; vocabState.oppFlipped = false; renderVocabModal(); };
@@ -871,7 +880,7 @@
     modal.innerHTML = `
       <div class="al-ex-dialog" style="max-width:820px;height:min(86vh,720px);">
         <div class="al-ex-head">
-          <strong style="font-size:16px;">Mein Lernfortschritt · Kapitel 4</strong>
+          <strong style="font-size:16px;">Mein Lernfortschritt · Kapitel ${NR}</strong>
           <button type="button" class="al-tb-icon-btn" id="alProgCloseBtn" aria-label="Schließen">✕</button>
         </div>
         <div class="al-ex-body" style="padding:20px 24px;gap:16px;background:var(--shell-surface-alt);">
@@ -1334,7 +1343,7 @@
 
         <div class="al-gen-card">
           <div class="al-gen-card-head">
-            <strong>🎞️ Übersicht Clips · Kapitel 4 (inkl. Redemittel-Clip 1 PDF)</strong>
+            <strong>🎞️ Übersicht Clips · Kapitel ${NR}${em.clipsOverviewNote ? ` (${esc(em.clipsOverviewNote)})` : ""}</strong>
           </div>
           <div class="al-clips-table">
             ${clips.map(c => `
@@ -1353,13 +1362,13 @@
         </div>
 
         <div class="al-gen-card">
-          <div class="al-gen-card-head"><strong>📋 Übersicht Onlineübungen · Kapitel 4</strong></div>
+          <div class="al-gen-card-head"><strong>📋 Übersicht Onlineübungen · Kapitel ${NR}</strong></div>
           <div class="al-clips-table">
             ${exList.map(ex => `
               <div class="al-clips-row">
                 <div style="min-width:0;flex:1;">
                   <div style="font-weight:800;font-size:13px;">Onlineübung ${ex.nr} · ${esc(ex.title)}</div>
-                  <div style="font-size:11.5px;color:var(--shell-muted);">Kapitel 4, ${esc(ex.kbRef)} (S. ${ex.kbPage})</div>
+                  <div style="font-size:11.5px;color:var(--shell-muted);">Kapitel ${NR}, ${esc(ex.kbRef)} (S. ${ex.kbPage})</div>
                 </div>
                 <button type="button" class="al-btn-teal" style="padding:5px 12px;font-size:12px;" data-ou-jump-tab="${esc(ex.id)}">Jetzt üben →</button>
               </div>
@@ -1480,20 +1489,8 @@
         </div>
       `;
     } else if (genState.tab === "dach") {
-      const DACH_PINS = [
-        { id: "kiel", name: "Kiel", country: "D · Schleswig-Holstein", x: 185, y: 58, ref: "KB 10a–b (S. 50)", title: "Kieler Woche (Juni)", desc: "Weltweit bekanntes Segelfest und Sommerfestival mit über 3 Millionen Besuchern, 4.000 Seglern aus 70 Nationen und großem Abschlussfeuerwerk." },
-        { id: "hamburg", name: "Hamburg", country: "D · Hansestadt", x: 175, y: 92, ref: "KB 12a / S. 52", title: "Hafengeburtstag & Moin!", desc: "Norddeutscher Gruß „Moin!“. Zweitgrößte Stadt Deutschlands mit dem großen Hafen an der Elbe." },
-        { id: "berlin", name: "Berlin", country: "D · Hauptstadt", x: 268, y: 122, ref: "KB 10c–d", title: "Karneval der Kulturen", desc: "Bundeshauptstadt an der Spree mit großen Straßenfesten, Musikbühnen und internationaler Kultur." },
-        { id: "dresden", name: "Dresden", country: "D · Sachsen", x: 278, y: 192, ref: "KB 8b (R1)", title: "Reise nach Dresden (Video R1)", desc: "Im Redemittelclip „Freude oder Bedauern“ freut sich Anna zuerst riesig über einen vermeintlichen Gewinn einer Reise nach Dresden!" },
-        { id: "koeln", name: "Köln", country: "D · NRW", x: 92, y: 190, ref: "KB 10c", title: "Kölner Karneval", desc: "Berühmter rheinischer Karneval mit Umzügen, Musik, Kostümen und guter Laune im Februar/März." },
-        { id: "frankfurt", name: "Frankfurt a.M.", country: "D · Hessen", x: 132, y: 236, ref: "Kapitel 4", title: "Museumsuferfest am Main", desc: "Großes Kultur- und Stadtfest rund um die Museen am Mainufer mit Live-Musik und internationalem Essen." },
-        { id: "muenchen", name: "München & Chiemsee", country: "D · Bayern", x: 222, y: 318, ref: "ÜB R2 (Hörtext)", title: "Oktoberfest & Chiemsee-Festival", desc: "In ÜB Audio R2 gibt es Veranstaltungstipps für das Chiemsee-Festival (LaBrassBanda & Gentleman) bei München." },
-        { id: "zugspitze", name: "Zugspitze (2962 m)", country: "D / A · Alpen", x: 192, y: 356, ref: "D-A-CH Geografie", title: "Höchster Berg Deutschlands", desc: "Liegt an der Grenze zwischen Bayern (Deutschland) und Tirol (Österreich)." },
-        { id: "innsbruck", name: "Tirol / Innsbruck", country: "A · Österreich", x: 204, y: 376, ref: "KB 10c (S. 50)", title: "Almabtrieb in Tirol", desc: "Traditionelles Fest im Herbst in den österreichischen Alpen, wenn die geschmückten Kühe von den Bergen ins Tal kommen." },
-        { id: "wien", name: "Wien", country: "A · Hauptstadt", x: 344, y: 350, ref: "D-A-CH Kultur", title: "Donauinselfest & „Servus“", desc: "Österreichs Hauptstadt an der Donau — bekannt für klassische Musik, Kaffeehauskultur und eines der größten Open-Air-Feste Europas." },
-        { id: "zuerich", name: "Zürich", country: "CH · Schweiz", x: 112, y: 368, ref: "KB 10c", title: "Street Parade & „Grüezi!“", desc: "Typische Begrüßung in der Deutschschweiz („Grüezi!“). Größte Stadt der Schweiz am Zürichsee." }
-      ];
-      const activePin = DACH_PINS.find(p => p.id === genState.selectedPin) || DACH_PINS[0];
+      const DACH_PINS = host.DATA.extraMedia?.dachPins || [];
+      const activePin = DACH_PINS.find(p => p.id === genState.selectedPin) || DACH_PINS[0] || { id: "", name: "", country: "", x: 0, y: 0, ref: "", title: "", desc: "" };
       contentHtml = `
         <div class="al-dach-wrap">
           <div class="al-dach-map-box">
@@ -1558,11 +1555,7 @@
         ["Entschuldigung, ich habe das nicht verstanden.", "Sorry, I didn't understand that."],
         ["Können wir das zusammen machen?", "Can we do this together?"]
       ];
-      const dach = [
-        ["Kieler Woche (D)", "Das größte Segelfest der Welt im Norden Deutschlands (Ende Juni in Kiel)."],
-        ["Almabtrieb in Tirol (A)", "Traditionelles Fest im Herbst in Österreich, wenn die Kühe geschmückt ins Tal kommen."],
-        ["Grüezi / Servus / Moin", "Typische Begrüßungen in der Schweiz (Grüezi), Süddeutschland/Österreich (Servus) und Norddeutschland (Moin)."]
-      ];
+      const dach = chapterMedia().dachFacts || []; // [title, text] pairs from the chapter data
       contentHtml = `
         <div class="al-gen-card">
           <div class="al-gen-card-head"><strong>💬 Kurssprache im Unterricht</strong></div>
@@ -1572,21 +1565,21 @@
               <span><strong>${esc(de)}</strong> <span style="color:var(--shell-muted);">— ${esc(en)}</span></span>
             </div>`).join("")}
         </div>
-        <div class="al-gen-card">
-          <div class="al-gen-card-head"><strong>🗺️ D-A-CH Landeskunde · Kapitel 4</strong></div>
+        ${dach.length ? `<div class="al-gen-card">
+          <div class="al-gen-card-head"><strong>🗺️ D-A-CH Landeskunde · Kapitel ${NR}</strong></div>
           ${dach.map(([title, desc]) => `
             <div class="t-line" data-gen-speak="${esc(title + ". " + desc)}">
               <span class="t-sp">🔊</span>
               <span><strong>${esc(title)}:</strong> ${esc(desc)}</span>
             </div>`).join("")}
-        </div>
+        </div>` : ""}
       `;
     }
 
     modal.innerHTML = `
       <div class="al-ex-dialog" style="max-width:920px;height:min(88vh,780px);">
         <div class="al-ex-head">
-          <strong style="font-size:16px;">Allgemeine Medien · Kapitel 4</strong>
+          <strong style="font-size:16px;">Allgemeine Medien · Kapitel ${NR}</strong>
           <div style="display:flex;align-items:center;gap:8px;">
             <input type="search" id="alGenSearchInp" class="v2-search-input" style="width:220px;" value="${esc(genState.query)}" placeholder="Suchen ..." />
             <button type="button" class="al-ad-btn" id="alGenPrintBtn" title="Als PDF / Druckansicht exportieren">🖨️ Drucken / PDF</button>
@@ -1594,7 +1587,7 @@
           </div>
         </div>
         <div class="al-gen-tabs">
-          ${[["online", "🌐 Onlineübungen (4)"], ["zusatz", "✨ Zusatz & Clips"], ["transcripts", "Transkripte"], ["solutions", "Lösungen"], ["glossary", "Kapitelwortschatz (124)"], ["kurssprache", "Kurssprache & Infos"], ["dach", "🗺️ D-A-CH Karte"]].map(([k, lbl]) =>
+          ${[["online", `🌐 Onlineübungen (${(DATA.onlineExercises || []).length})`], ["zusatz", "✨ Zusatz & Clips"], ["transcripts", "Transkripte"], ["solutions", "Lösungen"], ["glossary", `Kapitelwortschatz (${(DATA.vocabData || []).length})`], ["kurssprache", "Kurssprache & Infos"], ["dach", "🗺️ D-A-CH Karte"]].filter(([k]) => k !== "dach" || (chapterMedia().dachPins || []).length).map(([k, lbl]) =>
             `<button type="button" class="al-sb-tab ${genState.tab === k ? "active" : ""}" data-gen-tab="${k}">${lbl}</button>`
           ).join("")}
         </div>
@@ -1815,7 +1808,8 @@
       const mid = b.getAttribute("data-open-ws-mod");
       genState.open = false;
       renderGeneralModal();
-      openVocabTab(mid === "ws_kb1c" ? "kb1c_pics" : "ub12a_opp");
+      const wsMod = (chapterMedia().wortschatzModules || []).find(x => x.id === mid) || {};
+      openVocabTab((wsMod.deck || (mid === "ws_kb1c" ? "pics" : "opposites")) === "pics" ? "kb1c_pics" : "ub12a_opp");
     }));
     if (genState.tab === "transcripts") {
       host.syncTranscriptHighlight?.();
@@ -2228,8 +2222,8 @@
       return;
     }
     if ("serviceWorker" in navigator && navigator.serviceWorker.controller) {
-      navigator.serviceWorker.controller.postMessage({ type: "CACHE_KAP4" });
-      showToast("Kapitel 4 wird für die Offline-Nutzung gespeichert ✓");
+      navigator.serviceWorker.controller.postMessage({ type: "CACHE_CHAPTER", nr: NR });
+      showToast(`Kapitel ${NR} wird für die Offline-Nutzung gespeichert ✓`);
     } else {
       showToast("Offline-Cache aktiv, sobald die Seite über HTTPS/HTTP geladen ist.");
     }

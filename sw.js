@@ -1,4 +1,4 @@
-const CACHE_NAME = "netzwerk-a2-v2-12";
+const CACHE_NAME = "netzwerk-a2-v2-13";
 const CORE_ASSETS = [
   "./index.html",
   "./shared/chapters_meta.js",
@@ -11,6 +11,7 @@ const CORE_ASSETS = [
   "./shared/book-annotations.js",
   "./shared/book-studio-addons.js",
   "./shared/kap4-book-data.js",
+  "./shared/pages/kap4-pages.js",
   "./shared/notes/elhalawany-a2-kap4.js",
   "./shared/teacher-notes.js",
   "./shared/cloud_config.js",
@@ -35,7 +36,8 @@ self.addEventListener("activate", (e) => {
 });
 
 self.addEventListener("message", (e) => {
-  if (e.data && e.data.type === "CACHE_KAP4") {
+  // "CACHE_CHAPTER" is sent by the "Offline speichern" button of any chapter (old name: CACHE_KAP4)
+  if (e.data && (e.data.type === "CACHE_CHAPTER" || e.data.type === "CACHE_KAP4")) {
     caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS).catch(() => {}));
   }
 });
