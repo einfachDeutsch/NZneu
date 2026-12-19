@@ -4,9 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#005F7F" />
-  <title>Netzwerk neu A2 · Kapitel 4 — Digital Edition (New Version)</title>
+  <title>Netzwerk neu A2 · Kapitel 4 — Digital Edition</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="stylesheet" href="shared/book-view.css" />
+  <link rel="stylesheet" href="shared/review-mode.css" />
 </head>
 <body>
   <div class="al-app" id="alApp">
@@ -66,9 +67,9 @@
         </button>
 
         <div class="al-sb-tabs" role="tablist">
-          <button type="button" class="al-sb-tab active" data-sb-tab="chapters">Chapters</button>
-          <button type="button" class="al-sb-tab" data-sb-tab="media">Media</button>
-          <button type="button" class="al-sb-tab" data-sb-tab="filters">Filters</button>
+          <button type="button" class="al-sb-tab active" data-sb-tab="chapters">Kapitel</button>
+          <button type="button" class="al-sb-tab" data-sb-tab="media">Medien</button>
+          <button type="button" class="al-sb-tab" data-sb-tab="filters">Filter</button>
         </div>
 
         <div class="al-sb-body" id="alSidebarBody"></div>
@@ -84,12 +85,16 @@
       <header class="al-teal-bar">
         <div class="al-teal-left">
           <span class="al-brand-title">Netzwerk neu A2 · Kapitel 4</span>
+          <div class="al-teal-seg al-mode-seg" role="group" aria-label="Lernmodus wählen">
+            <button type="button" class="al-teal-seg-btn active" data-study-mode="study" aria-pressed="true" title="Aufgabe für Aufgabe im Buch lernen (Audio, Video, Notizen)">Lernen</button>
+            <button type="button" class="al-teal-seg-btn" data-study-mode="review" aria-pressed="false" title="Das Wichtigste des Kapitels wiederholen">Wiederholen</button>
+          </div>
           <div class="al-teal-seg" role="group" aria-label="Buchquelle wählen">
             <button type="button" class="al-teal-seg-btn active" data-src-mode="KB">Nur KB</button>
             <button type="button" class="al-teal-seg-btn" data-src-mode="UB">Nur ÜB</button>
             <button type="button" class="al-teal-seg-btn" data-src-mode="ALL">KB + ÜB</button>
           </div>
-          <a class="al-teal-btn" href="Kapitel 4.html" title="Zur klassischen Ansicht wechseln">Old Version</a>
+          <a class="al-teal-btn" href="Kapitel 4.html" title="Zur klassischen Ansicht wechseln">Klassische Ansicht</a>
         </div>
         <div class="al-teal-right">
           <button type="button" class="al-teal-btn active" id="toggleToolsBtn" title="Direkte Prüfleisten auf der Buchseite ein-/ausblenden">Hilfen</button>
@@ -97,6 +102,9 @@
           <button type="button" class="cloud-pill-btn" id="cloudAuthBtn"></button>
         </div>
       </header>
+
+      <!-- Wiederholen-Modus: kompakte Kapitel-Wiederholung (shared/review-mode.js) -->
+      <section class="rv-root" id="alReview" aria-label="Kapitel wiederholen" hidden></section>
 
       <!-- Row 2: White Document Viewer Toolbar -->
       <div class="al-doc-toolbar" id="alDocToolbar">
@@ -106,6 +114,9 @@
 
       <!-- Conditional Sub-Bar (Search / View Selector) -->
       <div class="al-cond-subbar hidden" id="alCondSubbar"></div>
+
+      <!-- Current-task bar: which task is in view + quick actions (study flow) -->
+      <div class="al-task-bar hidden" id="alTaskBar" aria-live="polite"></div>
 
       <!-- Scrollable Book Canvas + Floating Orange Stack -->
       <div class="al-canvas-stage">
@@ -162,7 +173,7 @@
         </div>
       </aside>
     </div>
-    <button type="button" class="al-right-reopen hidden" id="alRightReopen" title="Werkzeugleiste einblenden">‹</button>
+    <button type="button" class="al-right-reopen hidden" id="alRightReopen" title="Zeichenwerkzeuge einblenden" aria-label="Zeichenwerkzeuge einblenden"><svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
   </div>
 
   <!-- Allango Focused Exercise Dialog & Minimized Bar -->
@@ -198,7 +209,7 @@
         <button type="button" class="al-tb-icon-btn" id="closeSettingsBtn" aria-label="Schließen">✕</button>
       </div>
       <p style="font-size:13px;color:var(--shell-muted);margin-top:0;">
-        Ihr Lernstand wird automatisch zwischen der <strong>New Version</strong> und der <strong>Old Version</strong> geteilt und im Browser gespeichert.
+        Ihr Lernstand wird automatisch zwischen der <strong>Digital Edition</strong> und der <strong>klassischen Ansicht</strong> geteilt und im Browser gespeichert.
       </p>
       <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;padding:10px;border:1px solid var(--shell-border);border-radius:8px;background:var(--shell-surface-alt);">
         <label class="al-radio-lbl" style="font-size:12.5px;"><input type="checkbox" id="setStrictTries" checked> 3-Versuche-Modus in Übungen (Lösung nach 3 Versuchen)</label>
@@ -230,6 +241,10 @@
   <script src="shared/kap4-book-data.js"></script>
   <script src="shared/book-annotations.js"></script>
   <script src="shared/book-studio-addons.js"></script>
+  <script src="shared/notes/elhalawany-a2-kap4.js"></script>
+  <script src="shared/teacher-notes.js"></script>
   <script src="shared/book-view.js"></script>
+  <script src="shared/tests/kap4-test.js"></script>
+  <script src="shared/review-mode.js"></script>
 </body>
 </html>

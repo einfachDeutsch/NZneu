@@ -53,7 +53,8 @@
     condBar: null, // null | "search" | "view" | "version"
     moreOpen: false,
     fabOpen: null, // null | "audio" | "video" | "exercises" | "vocab" | "refs"
-    audioMaximized: false
+    audioMaximized: false,
+    readMode: false // Lesemodus: tasks of the visible page(s) as natural-size cards, drawing layer off
   });
 
   function loadJson(key, fallbackFn) {
@@ -806,6 +807,7 @@
         <button type="button" class="kp-tool-btn is-hw ${isHw ? "active" : ""}" data-hw-task="${escapeHtml(task.id)}" title="Hausaufgabe">${ico("bookmark", 11)}</button>
         ${task.grammarId ? `<button type="button" class="kp-tool-btn" data-open-grammar="${escapeHtml(task.grammarId)}" title="Grammatik">G</button>` : ""}
         ${task.redemittelId ? `<button type="button" class="kp-tool-btn" data-open-rede="${escapeHtml(task.redemittelId)}" title="Redemittel">${ico("chat", 11)}</button>` : ""}
+        ${window.TeacherNotes ? window.TeacherNotes.buttonHtml(task.id) : ""}
         ${scorePill}
       </div>
       ${solHtml}
@@ -2893,7 +2895,12 @@
     if (!outer || !inner) return;
     const layout = resolveBookLayout();
     const baseW = layout === "spread" ? 1520 : 760;
-    const availW = Math.max(300, (canvas ? canvas.clientWidth : document.documentElement.clientWidth) - 86);
+    let gutter = 86;
+    if (canvas) {
+      const cs = getComputedStyle(canvas);
+      gutter = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0) + 2;
+    }
+    const availW = Math.max(300, (canvas ? canvas.clientWidth : document.documentElement.clientWidth) - gutter);
     const scale = ui.zoomMode === "fit" ? Math.min(1.04, availW / baseW) : Number(ui.zoomMode);
     inner.style.width = `${baseW}px`;
     inner.style.transform = `scale(${scale})`;
@@ -3156,6 +3163,7 @@
       const curKey = `page:${ui.sourceMode}:${cur}`;
       const isPageBm = window.BookStudioAddons?.isBookmarked(curKey);
       right.innerHTML = `
+        <button type="button" class="al-read-toggle ${ui.readMode ? "active" : ""}" data-read-toggle aria-pressed="${ui.readMode ? "true" : "false"}" title="${ui.readMode ? "Zurück zur Buchseite (mit Zeichnungen)" : "Lesemodus: Aufgaben in normaler Größe"}">${ico(ui.readMode ? "book" : "list", 15)}<span>${ui.readMode ? "Buchseite" : "Lesemodus"}</span></button>
         <button type="button" class="al-tb-icon-btn ${ui.condBar === "search" ? "active" : ""}" data-cond-toggle="search" title="Im Kapitel suchen (Ctrl+K)">${ico("search", 16)}</button>
         <button type="button" class="al-tb-icon-btn ${ui.condBar === "view" ? "active" : ""}" data-cond-toggle="view" title="Seitenansicht (Einzel / Doppel / Auto)">${ico("spread", 16)}</button>
         <button type="button" class="al-tb-icon-btn ${ui.condBar === "version" ? "active" : ""}" id="alVersionBtn" data-cond-toggle="version" title="Notiz-Versionen anzeigen/wechseln">${ico("version", 16)}</button>
@@ -3474,6 +3482,7 @@
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <button type="button" class="al-ad-btn" id="alExSolBtn" ${solLocked ? `disabled title="Lösung wird nach 3 Versuchen freigeschaltet"` : ""}>${ico("bulb", 13)} ${solOpen ? "Lösung ausblenden" : "Lösung"}</button>
             <button type="button" class="al-ad-btn" id="alExResetBtn">${ico("rotate", 13)} Zurücksetzen</button>
+            ${window.TeacherNotes && window.TeacherNotes.count(t.id) ? `<button type="button" class="al-ad-btn tn-btn" data-tnotes-task="${escapeHtml(t.id)}">Notizen · ${window.TeacherNotes.count(t.id)}</button>` : ""}
             <button type="button" class="al-ad-btn ${ui.strictTries ? "is-active-chip" : ""}" id="alExStrictToggle" title="3-Versuche-Modus umschalten">3-Versuche: ${ui.strictTries ? "An" : "Aus"}</button>
             ${chk ? `<span class="kp-score-pill ${chk.solved ? "ok" : "partial"}">${t.type === "writing" ? (chk.solved ? "✓ Erledigt" : "Min. 15 Zeichen") : `${chk.right} / ${chk.total} richtig`}</span>` : ""}
           </div>
@@ -3608,9 +3617,66 @@
     updateAudioDockTime();
   }
 
+  function cutoutCardHtml(t) {
+    const fn = R[t.id];
+    const inner = fn ? fn(t, { mode: "cutout", pageNum: t.bookPage }) : "";
+    const srcCls = t.source === "ÜB" ? "ub" : "kb";
+    const srcName = t.source === "ÜB" ? "Übungsbuch" : "Kursbuch";
+    const isSolved = Boolean(state.checked[t.id]?.solved);
+    return `
+            <article class="bk-cutout-card is-${srcCls} ${isSolved ? "is-solved" : ""}" id="cutout-${escapeHtml(t.id)}">
+              <div class="bk-cutout-ribbon">
+                <span class="bk-src-tag ${srcCls}">${srcName} · S. ${t.bookPage || "?"} · ${escapeHtml(t.badge)}</span>
+                <button type="button" class="bk-jump-page-btn" data-jump-book="${t.source === "ÜB" ? "UB" : "KB"}" data-jump-p="${t.bookPage}">Im Buch öffnen →</button>
+              </div>
+              ${inner}
+            </article>`;
+  }
+
+  // Lesemodus: the visible page's tasks reflow at natural size. The drawing layer is not mounted here,
+  // so drawings/notes keep their exact place on the fixed 760px book page and reappear in the book view.
+  function renderReadMode(ws) {
+    const visible = getVisiblePagesMeta();
+    const pagesLbl = visible.map(m => m.page).join("–");
+    const srcName = ui.sourceMode === "UB" ? "Übungsbuch" : "Kursbuch";
+    const tasks = visible.flatMap(m => m.tasks || []).map(id => DATA.tasksById[id]).filter(Boolean);
+    const cards = tasks.map(cutoutCardHtml);
+    if (!cards.length) cards.push(`<div class="bk-cutout-card al-read-empty">Auf dieser Seite gibt es keine Aufgaben. <button type="button" class="al-read-exit-btn" data-read-toggle>Buchseite anzeigen</button></div>`);
+    ws.innerHTML = `
+      <div class="v2-combined-wrap is-read-mode">
+        <div class="al-read-head">
+          <div>
+            <div class="al-read-title">Lesemodus · ${srcName} S. ${escapeHtml(pagesLbl)}</div>
+            <div class="al-read-sub">Aufgaben in normaler Größe. Zeichnen ist hier aus – deine Zeichnungen bleiben auf der Buchseite gespeichert.</div>
+          </div>
+          <button type="button" class="al-read-exit-btn" data-read-toggle>${ico("book", 15)} Buchseite</button>
+        </div>
+        ${cards.join("")}
+      </div>
+      ${pageEndNavHtml()}`;
+    bindInteractiveHandlers(ws);
+    applySearchHighlights(ws, searchHighlightQuery);
+    updateTaskBar();
+  }
+
+  function setReadMode(on) {
+    ui.readMode = Boolean(on);
+    if (ui.readMode && window.BookAnnotations && window.BookAnnotations.getTool() !== "cursor") window.BookAnnotations.setTool("cursor");
+    saveUi();
+    const tid = taskBarState.current;
+    renderAll();
+    if (tid) requestAnimationFrame(() => requestAnimationFrame(() => scrollToTask(tid, false)));
+    else scrollCanvasTop();
+  }
+
   function renderWorkspace() {
     const ws = document.getElementById("v2Workspace");
     if (!ws) return;
+    document.body.classList.toggle("read-mode", Boolean(ui.readMode) && ui.sourceMode !== "ALL");
+    if (ui.sourceMode !== "ALL" && ui.readMode) {
+      renderReadMode(ws);
+      return;
+    }
     if (ui.sourceMode !== "ALL") {
       const pages = getPagesList();
       const cur = getCurrentPageNum();
@@ -3634,10 +3700,11 @@
             </div>
           </div>`;
       }
+      ws.insertAdjacentHTML("beforeend", pageEndNavHtml());
       bindInteractiveHandlers(ws);
       if (window.BookAnnotations) window.BookAnnotations.mountPages(ws);
       applySearchHighlights(ws, searchHighlightQuery);
-      requestAnimationFrame(applyScale);
+      requestAnimationFrame(() => { applyScale(); updateTaskBar(); });
     } else {
       const cards = [];
       DATA.modules.forEach(mod => {
@@ -3649,21 +3716,7 @@
         });
         if (!modTasks.length) return;
         cards.push(`<div style="font-weight:800;font-size:15px;color:var(--primary-dark);padding:6px 4px 0;">${escapeHtml(mod.title)}</div>`);
-        modTasks.forEach(t => {
-          const fn = R[t.id];
-          const inner = fn ? fn(t, { mode: "cutout", pageNum: t.bookPage }) : "";
-          const srcCls = t.source === "ÜB" ? "ub" : "kb";
-          const srcName = t.source === "ÜB" ? "Übungsbuch" : "Kursbuch";
-          const isSolved = Boolean(state.checked[t.id]?.solved);
-          cards.push(`
-            <article class="bk-cutout-card is-${srcCls} ${isSolved ? "is-solved" : ""}" id="cutout-${escapeHtml(t.id)}">
-              <div class="bk-cutout-ribbon">
-                <span class="bk-src-tag ${srcCls}">${srcName} · S. ${t.bookPage || "?"} · ${escapeHtml(t.badge)}</span>
-                <button type="button" class="bk-jump-page-btn" data-jump-book="${t.source === "ÜB" ? "UB" : "KB"}" data-jump-p="${t.bookPage}">Im Buch öffnen →</button>
-              </div>
-              ${inner}
-            </article>`);
-        });
+        modTasks.forEach(t => cards.push(cutoutCardHtml(t)));
       });
       if (!cards.length) {
         cards.push(`<div class="bk-cutout-card" style="text-align:center;padding:28px;color:#64748b;">Keine Aufgaben für diesen Filter gefunden.</div>`);
@@ -3671,6 +3724,7 @@
       ws.innerHTML = `<div class="v2-combined-wrap">${cards.join("")}</div>`;
       bindInteractiveHandlers(ws);
       applySearchHighlights(ws, searchHighlightQuery);
+      updateTaskBar();
     }
   }
 
@@ -3910,6 +3964,7 @@
     root.querySelectorAll("[data-jump-book]").forEach(btn => {
       btn.addEventListener("click", () => {
         ui.sourceMode = btn.getAttribute("data-jump-book");
+        ui.readMode = false;
         setCurrentPageNum(Number(btn.getAttribute("data-jump-p")));
         renderAll();
       });
@@ -4846,8 +4901,221 @@
     } catch { /* ignore */ }
   }
 
+  // ---------------- Study flow: page-end navigation, current-task bar, task stepping ----------------
+  function pageStepTarget(delta) {
+    const pages = getPagesList();
+    const cur = getCurrentPageNum();
+    const step = resolveBookLayout() === "spread" ? 2 : 1;
+    const idx = Math.max(0, pages.findIndex(m => m.page === cur));
+    const nextIdx = Math.max(0, Math.min(pages.length - 1, idx + delta * step));
+    return nextIdx === idx ? null : pages[nextIdx];
+  }
+
+  function pageLabel(meta) {
+    if (!meta) return "";
+    if (resolveBookLayout() !== "spread") return `S. ${meta.page}`;
+    const sp = getSpreads().find(s => s.some(m => m.page === meta.page));
+    return sp && sp.length === 2 ? `S. ${sp[0].page}–${sp[1].page}` : `S. ${meta.page}`;
+  }
+
+  function pageEndNavHtml() {
+    const prev = pageStepTarget(-1);
+    const next = pageStepTarget(1);
+    if (!prev && !next) return "";
+    return `
+      <nav class="al-page-end-nav" aria-label="Seitennavigation">
+        ${prev ? `<button type="button" class="al-pen-btn is-prev" data-pen-step="-1">${ico("chevL", 16)} ${escapeHtml(pageLabel(prev))}</button>` : "<span></span>"}
+        ${next ? `<button type="button" class="al-pen-btn is-next" data-pen-step="1">Weiter zu ${escapeHtml(pageLabel(next))} ${ico("chevR", 16)}</button>` : `<span class="al-pen-done">Ende des ${ui.sourceMode === "UB" ? "Übungsbuch" : "Kursbuch"}-Kapitels ✓</span>`}
+      </nav>`;
+  }
+
+  function scrollCanvasTop() {
+    const c = document.getElementById("alCanvas");
+    if (c) c.scrollTop = 0;
+  }
+
+  function stepPage(delta) {
+    if (ui.sourceMode === "ALL") return;
+    const target = pageStepTarget(delta);
+    if (!target) return;
+    setCurrentPageNum(target.page);
+    ui.fabOpen = null;
+    renderAll();
+    scrollCanvasTop();
+  }
+
+  function taskSequence() {
+    if (ui.sourceMode === "ALL") {
+      return DATA.modules.flatMap(m => m.tasks.map(t => t.id)).filter(id => document.getElementById(`cutout-${id}`));
+    }
+    return getPagesList().flatMap(m => m.tasks || []).filter(id => DATA.tasksById[id]);
+  }
+
+  function taskElement(tid) {
+    return document.getElementById(`ex-${tid}`) || document.getElementById(`cutout-${tid}`);
+  }
+
+  function scrollToTask(tid, smooth) {
+    const el = taskElement(tid);
+    const canvas = document.getElementById("alCanvas");
+    if (!el || !canvas) return false;
+    const top = el.getBoundingClientRect().top - canvas.getBoundingClientRect().top + canvas.scrollTop - 10;
+    canvas.scrollTo({ top: Math.max(0, top), behavior: smooth ? "smooth" : "auto" });
+    taskBarState.current = tid;
+    taskBarState.lockUntil = Date.now() + 900; // ignore the scroll events of this jump
+    renderTaskBar();
+    return true;
+  }
+
+  // Go to any task of the chapter: switches book/page if needed, then scrolls to it.
+  function goToTask(tid, opts = {}) {
+    const t = DATA.tasksById[tid];
+    if (!t) return;
+    if (!taskElement(tid)) {
+      const src = t.source === "ÜB" || t.source === "UB" ? "UB" : "KB";
+      if (ui.sourceMode !== "ALL") ui.sourceMode = src;
+      const pages = getPagesList();
+      const meta = pages.find(m => (m.tasks || []).includes(tid));
+      if (ui.sourceMode !== "ALL" && meta) setCurrentPageNum(meta.page);
+      ui.fabOpen = null;
+      saveUi();
+      renderAll();
+    }
+    requestAnimationFrame(() => requestAnimationFrame(() => scrollToTask(tid, opts.smooth !== false)));
+    if (opts.followNotes !== false && window.TeacherNotes?.isOpen?.()) window.TeacherNotes.open(tid, { keepScroll: true });
+  }
+
+  const taskBarState = { current: null, firstBelow: null, lockUntil: 0 };
+
+  function detectCurrentTask() {
+    const canvas = document.getElementById("alCanvas");
+    const ws = document.getElementById("v2Workspace");
+    if (!canvas || !ws) return;
+    const cTop = canvas.getBoundingClientRect().top;
+    const line = cTop + Math.min(160, canvas.clientHeight * 0.3);
+    const els = [...ws.querySelectorAll(".kp-ex[data-ex-id], .bk-cutout-card[id^='cutout-']")];
+    let cur = null;
+    let firstBelow = null;
+    for (const el of els) {
+      const r = el.getBoundingClientRect();
+      const id = el.getAttribute("data-ex-id") || el.id.replace(/^cutout-/, "");
+      if (r.top <= line && r.bottom > cTop + 40) cur = id;
+      if (!firstBelow && r.top > line) firstBelow = id;
+    }
+    // Short pages can't scroll a task up to the reading line: a task in the upper part of the view counts as current.
+    if (!cur && firstBelow) {
+      const fb = taskElement(firstBelow);
+      const cRect = canvas.getBoundingClientRect();
+      const atEnd = canvas.scrollTop + canvas.clientHeight >= canvas.scrollHeight - 4;
+      if (fb && (atEnd || fb.getBoundingClientRect().top < cRect.top + cRect.height * 0.55) && canvas.scrollTop > 20) cur = firstBelow;
+    }
+    if (taskBarState.lockUntil > Date.now() && taskBarState.current && taskElement(taskBarState.current)) return;
+    taskBarState.current = cur;
+    taskBarState.firstBelow = cur ? null : firstBelow;
+  }
+
+  function renderTaskBar() {
+    const bar = document.getElementById("alTaskBar");
+    if (!bar) return;
+    const tid = taskBarState.current;
+    const seq = taskSequence();
+    if (!tid) {
+      const nextId = taskBarState.firstBelow;
+      if (!nextId || !DATA.tasksById[nextId]) { bar.classList.add("hidden"); bar.innerHTML = ""; return; }
+      const nt = DATA.tasksById[nextId];
+      bar.classList.remove("hidden");
+      bar.innerHTML = `
+        <span class="al-tbar-hint">Aufgaben auf dieser Seite</span>
+        <button type="button" class="al-tbar-go" data-tbar-goto="${escapeHtml(nextId)}">Zur Aufgabe ${escapeHtml(String(nt.badge || nextId).split("·")[0].trim())} ↓</button>`;
+      return;
+    }
+    const t = DATA.tasksById[tid];
+    if (!t) { bar.classList.add("hidden"); return; }
+    const i = seq.indexOf(tid);
+    const prevId = i > 0 ? seq[i - 1] : null;
+    const nextId = i >= 0 && i < seq.length - 1 ? seq[i + 1] : null;
+    const chk = state.checked[tid];
+    const solOpen = Boolean(state.shownSol[tid]);
+    const nNotes = window.TeacherNotes ? window.TeacherNotes.count(tid) : 0;
+    const badge = String(t.badge || tid).split("·")[0].trim();
+    bar.classList.remove("hidden");
+    bar.innerHTML = `
+      <button type="button" class="al-tbar-nav" data-tbar-goto="${escapeHtml(prevId || "")}" ${prevId ? "" : "disabled"} title="Vorherige Aufgabe" aria-label="Vorherige Aufgabe">${ico("chevL", 16)}</button>
+      <div class="al-tbar-info">
+        <span class="al-tbar-badge">${escapeHtml(badge)}</span>
+        <span class="al-tbar-title">${escapeHtml(t.title || "")}</span>
+        ${chk ? `<span class="kp-score-pill ${chk.solved ? "ok" : "partial"}">${t.type === "writing" ? (chk.solved ? "✓" : "…") : `${chk.right}/${chk.total}`}</span>` : ""}
+        <span class="al-tbar-count">${i + 1} / ${seq.length}</span>
+      </div>
+      <div class="al-tbar-acts">
+        ${ui.sourceMode !== "ALL" ? `<button type="button" class="al-tbar-btn is-check" data-tbar-act="check">${ico("check", 13)} Prüfen</button>
+        <button type="button" class="al-tbar-btn" data-tbar-act="sol">${ico("bulb", 13)} ${solOpen ? "Ausblenden" : "Lösung"}</button>` : ""}
+        ${nNotes ? `<button type="button" class="al-tbar-btn is-notes" data-tbar-act="notes">Notizen · ${nNotes}</button>` : ""}
+      </div>
+      <button type="button" class="al-tbar-nav" data-tbar-goto="${escapeHtml(nextId || "")}" ${nextId ? "" : "disabled"} title="Nächste Aufgabe" aria-label="Nächste Aufgabe">${ico("chevR", 16)}</button>`;
+  }
+
+  function updateTaskBar() {
+    detectCurrentTask();
+    renderTaskBar();
+  }
+
+  {
+    const canvasForBar = document.getElementById("alCanvas");
+    let tbRaf = 0;
+    canvasForBar?.addEventListener("scroll", () => {
+      if (tbRaf) return;
+      tbRaf = requestAnimationFrame(() => {
+        tbRaf = 0;
+        const before = taskBarState.current + "|" + taskBarState.firstBelow;
+        detectCurrentTask();
+        if (before !== taskBarState.current + "|" + taskBarState.firstBelow) renderTaskBar();
+      });
+    }, { passive: true });
+
+    canvasForBar?.addEventListener("click", (e) => {
+      const pen = e.target.closest("[data-pen-step]");
+      if (pen) stepPage(Number(pen.getAttribute("data-pen-step")));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("[data-read-toggle]")) return;
+      setReadMode(!ui.readMode);
+    });
+
+    // Keep the bar's score/solution label in sync after in-page Prüfen / Lösung clicks.
+    document.getElementById("v2Workspace")?.addEventListener("click", (e) => {
+      if (e.target.closest("[data-check-task], [data-sol-task], [data-reset-task]")) setTimeout(renderTaskBar, 60);
+    });
+
+    document.getElementById("alTaskBar")?.addEventListener("click", (e) => {
+      const go = e.target.closest("[data-tbar-goto]");
+      if (go) {
+        const id = go.getAttribute("data-tbar-goto");
+        if (id) goToTask(id);
+        return;
+      }
+      const act = e.target.closest("[data-tbar-act]")?.getAttribute("data-tbar-act");
+      const tid = taskBarState.current;
+      if (!act || !tid) return;
+      const el = taskElement(tid);
+      if (act === "notes") { window.TeacherNotes?.open(tid); return; }
+      const sel = act === "check" ? `[data-check-task="${CSS.escape(tid)}"]` : `[data-sol-task="${CSS.escape(tid)}"]`;
+      const btn = el?.querySelector(sel);
+      if (btn) {
+        btn.click();
+        setTimeout(() => { scrollToTask(tid, false); }, 80);
+      }
+    });
+  }
+
   window.BookStudioHost = {
     DATA,
+    goToTask,
+    stepPage,
+    setReadMode,
+    isReadMode: () => Boolean(ui.readMode) && ui.sourceMode !== "ALL",
+    updateTaskBar,
     getState: () => state,
     saveState,
     getUi: () => ui,
@@ -4892,6 +5160,9 @@
 
   if (window.innerWidth <= 900) {
     ui.sidebarOpen = false;
+  }
+  if (window.innerWidth <= 900 || (window.matchMedia?.("(pointer: coarse)").matches && window.innerWidth < 1280)) {
+    ui.rightRailOpen = false;
   }
 
   applyUrlParamsOnInit();

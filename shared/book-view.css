@@ -2927,3 +2927,209 @@ mark.al-search-hl {
     margin-bottom: 12px;
   }
 }
+
+/* ===== Teacher notes (Unterrichtsnotizen) · shared/teacher-notes.js ===== */
+.kp-tool-btn.tn-btn { border-color: #e2962f; background: #fff4e3; color: #6b3f00; }
+.kp-tool-btn.tn-btn:hover, .kp-tool-btn.tn-btn.is-open { background: #f2a33a; color: #1f1300; }
+.tn-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 1200;
+  width: min(440px, 100vw); display: flex; flex-direction: column;
+  background: var(--surface, #fbfcfc); color: var(--text, #14212b);
+  border-left: 1px solid #dde4e5; box-shadow: -10px 0 30px rgba(15, 30, 40, .14);
+  font-size: 14px; line-height: 1.5;
+}
+.tn-drawer[hidden] { display: none; }
+.tn-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 16px 18px 12px; border-bottom: 1px solid #e3eaea; }
+.tn-eyebrow { font-size: 12px; font-weight: 700; color: var(--primary, #005F7F); }
+.tn-title { font-size: 20px; font-weight: 800; line-height: 1.2; }
+.tn-sub { font-size: 12.5px; color: #5d6b73; margin-top: 3px; }
+.tn-close { flex: none; width: 36px; height: 36px; border: 1px solid #d6dfe0; border-radius: 8px; background: #fff; cursor: pointer; font-size: 15px; color: inherit; }
+.tn-body { flex: 1; overflow-y: auto; padding: 14px 18px; display: flex; flex-direction: column; gap: 12px; }
+.tn-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 18px; border-top: 1px solid #e3eaea; font-size: 12px; color: #5d6b73; }
+.tn-all-btn { border: 0; background: none; color: var(--primary, #005F7F); font-weight: 700; cursor: pointer; padding: 6px 0; font-size: 13px; }
+.tn-group { font-size: 12px; font-weight: 800; color: #5d6b73; margin-top: 6px; }
+.tn-card { background: #fff; border: 1px solid #e3eaea; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.tn-kind { font-size: 11px; font-weight: 800; color: var(--primary, #005F7F); }
+.tn-card-title { margin: 0; font-size: 15px; font-weight: 800; }
+.tn-merke { background: #fff6e8; border-radius: 8px; padding: 9px 11px; font-size: 13.5px; }
+.tn-tip { background: #eef6f5; border-radius: 8px; padding: 8px 11px; font-size: 13px; }
+.tn-lines { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 3px; }
+.tn-para { margin: 0; }
+.tn-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tn-chip { padding: 3px 9px; border-radius: 6px; background: #f1f4f5; font-size: 13px; }
+.tn-chip.is-der { background: #e7f0fb; } .tn-chip.is-der b { color: #1f5fae; }
+.tn-chip.is-die { background: #fbe9e7; } .tn-chip.is-die b { color: #b23a2a; }
+.tn-chip.is-das { background: #e9f5ec; } .tn-chip.is-das b { color: #2b7a3d; }
+.tn-table-wrap { overflow-x: auto; border: 1px solid #e3eaea; border-radius: 8px; }
+.tn-table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+.tn-table th { background: #eef6f5; text-align: left; padding: 6px 8px; font-weight: 700; white-space: nowrap; }
+.tn-table td { padding: 6px 8px; border-top: 1px solid #e3eaea; vertical-align: top; }
+.tn-dialog { display: flex; flex-direction: column; gap: 5px; }
+.tn-bubble { max-width: 85%; padding: 6px 10px; font-size: 13.5px; }
+.tn-bubble.is-q { align-self: flex-start; background: #eef2f3; border-radius: 10px 10px 10px 2px; }
+.tn-bubble.is-a { align-self: flex-end; background: #e3f2f0; border-radius: 10px 10px 2px 10px; }
+.tn-letter { white-space: pre-line; font-family: Georgia, "Times New Roman", serif; background: #f7f9f9; border-radius: 8px; padding: 10px 12px; }
+.tn-questions summary { cursor: pointer; font-weight: 700; color: var(--primary, #005F7F); }
+.tn-questions ol { margin: 6px 0 0; padding-left: 20px; }
+.tn-links { display: flex; flex-direction: column; gap: 6px; }
+.tn-link { display: flex; justify-content: space-between; gap: 10px; padding: 8px 10px; border: 1px solid #cfe1df; border-radius: 8px; text-decoration: none; color: inherit; font-size: 13px; }
+.tn-link:hover { background: #eef6f5; }
+.tn-link-src { color: var(--primary, #005F7F); font-weight: 700; white-space: nowrap; }
+.tn-sol-btn { align-self: flex-start; min-height: 32px; padding: 4px 12px; border: 1px solid #cfe1df; border-radius: 6px; background: #fff; color: var(--primary, #005F7F); font-weight: 700; cursor: pointer; }
+.tn-sol { background: #f7f9f9; border-radius: 8px; padding: 8px 10px; }
+.tn-also { font-size: 12px; color: #5d6b73; }
+.tn-also-btn { border: 1px solid #d6dfe0; background: #fff; border-radius: 5px; padding: 1px 6px; font-size: 11.5px; cursor: pointer; color: inherit; }
+.tn-empty { color: #5d6b73; }
+html[data-theme="dark"] .tn-drawer { background: #0f1b22; color: #e3eaee; border-left-color: #24343d; }
+html[data-theme="dark"] .tn-card, html[data-theme="dark"] .tn-close, html[data-theme="dark"] .tn-sol-btn, html[data-theme="dark"] .tn-also-btn { background: #15242c; border-color: #24343d; color: #e3eaee; }
+html[data-theme="dark"] .tn-merke { background: #3a2c14; } html[data-theme="dark"] .tn-tip, html[data-theme="dark"] .tn-table th { background: #143240; }
+html[data-theme="dark"] .tn-chip, html[data-theme="dark"] .tn-letter, html[data-theme="dark"] .tn-sol, html[data-theme="dark"] .tn-bubble.is-q { background: #1c2d36; }
+html[data-theme="dark"] .tn-bubble.is-a { background: #143240; }
+html[data-theme="dark"] .tn-chip.is-der { background: #172a44; } html[data-theme="dark"] .tn-chip.is-die { background: #3a1d1a; } html[data-theme="dark"] .tn-chip.is-das { background: #183323; }
+html[data-theme="dark"] .tn-chip b { color: inherit !important; }
+html[data-theme="dark"] .tn-table td, html[data-theme="dark"] .tn-head, html[data-theme="dark"] .tn-foot, html[data-theme="dark"] .tn-table-wrap { border-color: #24343d; }
+html[data-theme="dark"] .tn-sub, html[data-theme="dark"] .tn-foot, html[data-theme="dark"] .tn-also, html[data-theme="dark"] .tn-group { color: #9fb0b8; }
+@media print { .tn-drawer, .tn-btn { display: none !important; } }
+/* Notes drawer layout.
+   Side panel (landscape / laptop): the app shrinks to make room, the chapter sidebar folds (teacher-notes.js), the book re-fits.
+   Bottom sheet (portrait tablet / narrow): the book stays full width above the sheet. Keep the media query in sync with teacher-notes.js. */
+:root { --tn-w: clamp(340px, 32vw, 440px); --tn-sheet-h: 46vh; }
+.tn-drawer { width: var(--tn-w); }
+body.tn-drawer-open .al-app { width: calc(100vw - var(--tn-w)); }
+.tn-grip { display: none; }
+.tn-navrow { display: flex; justify-content: space-between; gap: 8px; padding: 8px 18px; border-bottom: 1px solid #e3eaea; }
+.tn-nav-btn { min-height: 34px; padding: 4px 12px; border: 1px solid #d6dfe0; border-radius: 8px; background: #fff; color: var(--primary, #005F7F); font-weight: 700; font-size: 13px; cursor: pointer; }
+.tn-nav-btn:hover { background: #eef6f5; }
+html[data-theme="dark"] .tn-nav-btn { background: #15242c; border-color: #24343d; color: #9fd3e6; }
+html[data-theme="dark"] .tn-navrow { border-color: #24343d; }
+@media (max-width: 999px), (orientation: portrait) and (max-width: 1100px) {
+  .tn-drawer {
+    top: auto; left: 0; right: 0; bottom: 0; width: 100%; height: var(--tn-sheet-h);
+    border-left: 0; border-top: 1px solid #dde4e5; border-radius: 14px 14px 0 0;
+    box-shadow: 0 -10px 30px rgba(15, 30, 40, .16);
+  }
+  .tn-drawer.is-expanded { height: 86vh; }
+  body.tn-drawer-open .al-app { width: 100vw; height: calc(100vh - var(--tn-sheet-h)); }
+  body.tn-drawer-open.tn-sheet-expanded .al-app { height: 14vh; }
+  .tn-grip { display: flex; justify-content: center; align-items: center; width: 100%; height: 22px; border: 0; background: none; cursor: pointer; padding: 0; flex: none; }
+  .tn-grip span { width: 44px; height: 5px; border-radius: 3px; background: #c5d0d2; }
+  .tn-head { padding-top: 2px; }
+  .tn-title { font-size: 18px; }
+  .al-right-reopen { bottom: 14px; }
+  body.tn-drawer-open .al-right-reopen { bottom: calc(var(--tn-sheet-h) + 10px); }
+}
+
+/* ===== Study flow (current-task bar, page-end navigation, touch sizing) ===== */
+.al-task-bar {
+  display: flex; align-items: center; gap: 8px; padding: 5px 10px; min-height: 40px;
+  background: var(--shell-surface); border-bottom: 1px solid var(--shell-border); flex-shrink: 0;
+}
+.al-task-bar.hidden { display: none; }
+.al-tbar-info { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; }
+.al-tbar-badge { flex: none; font-weight: 800; font-size: 13px; color: #fff; background: var(--al-teal, #005F7F); border-radius: 6px; padding: 2px 8px; }
+.al-tbar-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 600; color: var(--shell-text); }
+.al-tbar-count { flex: none; font-size: 11.5px; font-weight: 700; color: var(--shell-muted); }
+.al-tbar-acts { display: flex; gap: 6px; flex: none; }
+.al-tbar-btn {
+  min-height: 32px; padding: 4px 11px; border-radius: 7px; border: 1px solid var(--shell-border);
+  background: var(--shell-surface-alt); color: var(--shell-text); font-weight: 700; font-size: 12.5px;
+  display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+}
+.al-tbar-btn.is-check { background: #eef5e3; border-color: #9ccb4b; color: #3f6212; }
+.al-tbar-btn.is-notes { background: #fff4e3; border-color: #e2962f; color: #6b3f00; }
+.al-tbar-nav {
+  flex: none; width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--shell-border);
+  background: var(--shell-surface); color: var(--shell-text); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.al-tbar-nav:disabled { opacity: .35; cursor: default; }
+.al-tbar-hint { flex: 1; font-size: 12.5px; font-weight: 700; color: var(--shell-muted); }
+.al-tbar-go { min-height: 32px; padding: 4px 14px; border-radius: 7px; border: 0; background: var(--al-teal, #005F7F); color: #fff; font-weight: 800; font-size: 13px; cursor: pointer; }
+html[data-theme="dark"] .al-tbar-btn.is-check { background: #1f3315; border-color: #4d7a1f; color: #cde8a8; }
+html[data-theme="dark"] .al-tbar-btn.is-notes { background: #3a2c14; border-color: #8a5a1a; color: #f6d9a8; }
+
+.al-page-end-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; max-width: 760px; margin: 22px auto 0; }
+.al-pen-btn {
+  min-height: 44px; padding: 8px 18px; border-radius: 10px; border: 1px solid var(--shell-border);
+  background: var(--shell-surface); color: var(--shell-text); font-weight: 700; font-size: 14px;
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+}
+.al-pen-btn.is-next { background: var(--al-teal, #005F7F); border-color: transparent; color: #fff; }
+.al-pen-done { font-weight: 700; color: var(--shell-muted); }
+
+/* Narrow screens: less gutter around the page, so "Fit" keeps the page near 100%. */
+@media (max-width: 1100px) {
+  .al-canvas { padding: 12px 54px 96px 10px; }
+  .al-fab-btn { width: 40px; height: 40px; }
+}
+@media (max-width: 900px) {
+  #zoomOutBtn, #zoomInBtn, #alFullscreenBtn { display: none; }
+  .al-tbar-title { display: none; }
+}
+@media (max-width: 700px) {
+  .al-tbar-count { display: none; }
+}
+/* The drawing rail folds into one pen button; make that button easy to hit. */
+.al-right-reopen { width: 44px; height: 44px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; right: 10px; }
+
+/* Touch devices: finger-sized controls inside the page and in the toolbars. */
+@media (pointer: coarse) {
+  .kp-ex-tools { gap: 6px; }
+  .kp-tool-btn { min-height: 32px; padding: 4px 11px; font-size: 12px; border-radius: 7px; }
+  .al-tb-icon-btn { min-width: 40px; min-height: 40px; }
+  .al-tbar-btn { min-height: 40px; }
+  .al-tbar-nav { width: 40px; height: 40px; }
+  .al-annot-btn { width: 40px; height: 40px; }
+  .al-kb1c-word { padding: 6px 8px; }
+}
+/* While the notes side panel is open the header is narrower: drop the long title, keep labels on one line. */
+body.tn-drawer-open .al-brand-title { display: none; }
+#alTbLeft > span { white-space: nowrap; }
+body.tn-drawer-open .al-right-reopen { right: calc(var(--tn-w) + 10px); }
+@media (max-width: 999px), (orientation: portrait) and (max-width: 1100px) {
+  body.tn-drawer-open .al-right-reopen { right: 10px; }
+}
+body.tn-drawer-open #zoomOutBtn, body.tn-drawer-open #zoomInBtn, body.tn-drawer-open #alFullscreenBtn { display: none; }
+
+/* ===== Lesemodus (reading mode): tasks of the visible page as natural-size cards ===== */
+.al-read-toggle {
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; margin-right: 4px;
+  border-radius: 8px; border: 1px solid var(--al-teal, #005F7F); background: var(--shell-surface);
+  color: var(--al-teal, #005F7F); font-weight: 800; font-size: 12.5px; cursor: pointer; white-space: nowrap;
+}
+.al-read-toggle.active { background: var(--al-teal, #005F7F); color: #fff; }
+.v2-combined-wrap.is-read-mode { max-width: 900px; margin: 0 auto; }
+.al-read-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 10px 14px; border-radius: 10px; background: var(--shell-surface); border: 1px solid var(--shell-border);
+}
+.al-read-title { font-weight: 800; font-size: 15px; color: var(--shell-text); }
+.al-read-sub { font-size: 12.5px; color: var(--shell-muted); margin-top: 2px; }
+.al-read-exit-btn {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 14px;
+  border-radius: 8px; border: 1px solid var(--shell-border); background: var(--shell-surface-alt);
+  color: var(--shell-text); font-weight: 700; font-size: 13px; cursor: pointer;
+}
+.al-read-empty { text-align: center; padding: 28px; color: #64748b; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+/* Bigger reading size; cards reflow to the available width. */
+.is-read-mode .bk-cutout-card { font-size: 15px; line-height: 1.5; padding: 12px 22px 16px 18px; }
+@media (pointer: coarse) { .is-read-mode .bk-cutout-card { zoom: 1.12; } }
+.is-read-mode .bk-cutout-card img { max-width: 100%; }
+/* No drawing in Lesemodus: the drawing rail and its pen button are hidden. */
+body.read-mode .al-right-rail-wrap, body.read-mode .al-right-reopen, body.read-mode .al-annot-popover { display: none !important; }
+@media (max-width: 700px) { .al-read-toggle span { display: none; } .al-read-head { flex-direction: column; align-items: flex-start; } }
+@media (max-width: 1280px) { #zoomOutBtn, #zoomInBtn { display: none; } }
+@media (max-width: 1280px) { .al-brand-title { display: none; } }
+/* Narrow tablets: keep the teal header and the page toolbar on one line. */
+@media (max-width: 900px) {
+  .cloud-pill-btn { font-size: 0; gap: 0; padding-left: 9px; padding-right: 9px; }
+  .al-teal-seg-btn { padding-left: 9px; padding-right: 9px; }
+}
+@media (max-width: 800px) {
+  #alTbLeft > span { display: none; }
+  .al-read-toggle span { display: none; }
+}
+@media (max-width: 800px) {
+  .al-teal-bar { padding-left: 8px; padding-right: 8px; }
+  .al-teal-left, .al-teal-right { gap: 6px; }
+  .al-teal-btn { padding-left: 9px; padding-right: 9px; }
+}

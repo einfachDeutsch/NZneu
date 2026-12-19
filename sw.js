@@ -1,11 +1,16 @@
-const CACHE_NAME = "netzwerk-a2-v2-3";
+const CACHE_NAME = "netzwerk-a2-v2-7";
 const CORE_ASSETS = [
   "./Kapitel%204%20v2.html",
   "./shared/book-view.css",
+  "./shared/review-mode.css",
+  "./shared/review-mode.js",
+  "./shared/tests/kap4-test.js",
   "./shared/book-view.js",
   "./shared/book-annotations.js",
   "./shared/book-studio-addons.js",
   "./shared/kap4-book-data.js",
+  "./shared/notes/elhalawany-a2-kap4.js",
+  "./shared/teacher-notes.js",
   "./shared/cloud_config.js",
   "./shared/cloud_sync.js"
 ];
