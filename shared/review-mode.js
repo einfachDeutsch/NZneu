@@ -333,9 +333,19 @@
     const body = (RENDER[rv.section] || zieleHtml)();
     const scrollEl = root.querySelector(".rv-main");
     const keep = scrollEl ? scrollEl.scrollTop : 0;
+    const navKeep = root.querySelector(".rv-nav")?.scrollLeft || 0;
     root.innerHTML = `${navHtml()}<div class="rv-main" tabindex="-1"><div class="rv-inner">${body}</div></div>`;
     if (root._keepScroll) root.querySelector(".rv-main").scrollTop = keep;
     root._keepScroll = false;
+    // Tab-strip layout (portrait tablet): keep the strip where it was and the active section in view.
+    const nav = root.querySelector(".rv-nav");
+    const on = nav?.querySelector(".rv-nav-btn.is-on");
+    if (nav && nav.scrollWidth > nav.clientWidth) {
+      nav.scrollLeft = navKeep;
+      if (on && (on.offsetLeft < nav.scrollLeft || on.offsetLeft + on.offsetWidth > nav.scrollLeft + nav.clientWidth)) {
+        nav.scrollLeft = Math.max(0, on.offsetLeft - 12);
+      }
+    }
   }
 
   // ---------- Mode switch ----------

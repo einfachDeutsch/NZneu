@@ -2976,6 +2976,7 @@
     const chev = document.getElementById("alSbChevron");
     if (sb) sb.classList.toggle("collapsed", !ui.sidebarOpen);
     if (chev) chev.textContent = ui.sidebarOpen ? "‹" : "›";
+    document.body.classList.toggle("sb-open", Boolean(ui.sidebarOpen));
 
     const rr = document.getElementById("alRightRail");
     const reopen = document.getElementById("alRightReopen");
@@ -4034,6 +4035,9 @@
         ui.condBar = ui.condBar === "search" ? null : "search";
         saveUi();
         renderToolbar();
+      } else if (ui.sidebarOpen && ui.sidebarTab === act) {
+        // Tapping the active rail icon again closes the sidebar.
+        closeSidebar();
       } else {
         ui.sidebarOpen = true;
         ui.sidebarTab = act;
@@ -4046,10 +4050,46 @@
     });
   });
 
+  // ---- Sidebar closing: ✕ button, tap outside (overlay mode), swipe left, Esc ----
+  const sidebarIsOverlay = () => window.matchMedia("(max-width: 900px)").matches;
+  function closeSidebar() {
+    if (!ui.sidebarOpen) return;
+    ui.sidebarOpen = false;
+    saveUi();
+    renderHeaderState();
+    setTimeout(applyScale, 210);
+  }
+  {
+    const backdrop = document.createElement("div");
+    backdrop.className = "al-sb-backdrop";
+    backdrop.id = "alSbBackdrop";
+    backdrop.setAttribute("aria-hidden", "true");
+    document.querySelector(".al-sidebar-wrap")?.prepend(backdrop);
+    backdrop.addEventListener("click", closeSidebar);
+    document.getElementById("alSbCloseBtn")?.addEventListener("click", closeSidebar);
+    const sbEl = document.getElementById("alSidebar");
+    let sbTouch = null;
+    sbEl?.addEventListener("touchstart", (e) => {
+      sbTouch = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, ts: Date.now() } : null;
+    }, { passive: true });
+    sbEl?.addEventListener("touchend", (e) => {
+      if (!sbTouch || e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - sbTouch.x;
+      const dy = e.changedTouches[0].clientY - sbTouch.y;
+      const dt = Date.now() - sbTouch.ts;
+      sbTouch = null;
+      if (dx < -60 && Math.abs(dy) < Math.abs(dx) * 0.6 && dt < 700) closeSidebar();
+    }, { passive: true });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && ui.sidebarOpen && sidebarIsOverlay()) closeSidebar();
+    });
+  }
+
   document.getElementById("alSidebarBody")?.addEventListener("click", (e) => {
     const js = e.target.closest("[data-sb-jump-src]");
     if (js) {
       ui.sourceMode = js.getAttribute("data-sb-jump-src");
+      if (sidebarIsOverlay()) ui.sidebarOpen = false; // page picked: get the sidebar out of the way
       setCurrentPageNum(Number(js.getAttribute("data-sb-jump-p")));
       saveUi();
       renderAll();

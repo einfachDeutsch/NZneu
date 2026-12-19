@@ -3133,3 +3133,21 @@ body.read-mode .al-right-rail-wrap, body.read-mode .al-right-reopen, body.read-m
   .al-teal-left, .al-teal-right { gap: 6px; }
   .al-teal-btn { padding-left: 9px; padding-right: 9px; }
 }
+
+/* Sidebar: always an easy way out (✕, tap outside on tablets, swipe left, Esc). */
+.al-sb-header { position: relative; }
+.al-sb-close {
+  position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border-radius: 9px;
+  border: 1px solid var(--shell-border); background: var(--shell-surface); color: var(--shell-text);
+  font-size: 15px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2;
+}
+.al-sb-close:hover { background: var(--shell-surface-alt); color: var(--primary); }
+.al-sb-meta { padding-right: 34px; }
+.al-sb-backdrop { display: none; }
+@media (max-width: 900px) {
+  body.sb-open .al-sb-backdrop {
+    display: block; position: fixed; top: 0; bottom: 0; left: 48px; right: 0; z-index: 74;
+    background: rgba(15, 25, 30, 0.32);
+  }
+}
+@media (pointer: coarse) { .al-sb-close { width: 42px; height: 42px; } }
