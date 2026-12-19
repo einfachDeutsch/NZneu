@@ -500,7 +500,7 @@
         <div class="al-klett-card" id="alKlettPicCard">
           ${!vocabState.picFlipped ? `
             <div class="al-klett-front">
-              <img src="${esc(c.img)}" alt="Bildkarte ${c.nr}" class="al-klett-pic-img" />
+              <img loading="lazy" decoding="async" src="${esc(c.img)}" alt="Bildkarte ${c.nr}" class="al-klett-pic-img" />
               <button type="button" class="al-klett-q-btn" id="alKlettPicFlipBtn" title="Auflösung anzeigen">?</button>
             </div>
           ` : `

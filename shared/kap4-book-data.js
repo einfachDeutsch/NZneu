@@ -609,12 +609,12 @@ const MOD1 = {
       id: "kb_1a", source: "KB", badge: "KB 1a", title: "Fotos beschreiben & Ereignis zuordnen",
       instruction: "Betrachten Sie die sechs Fotos A–F und ordnen Sie jedes Ereignis dem passenden Foto zu.",
       images: [
-        { src: "assets/kap4_v2/kb_1a_A.jpg", caption: "A · Brautpaar", size: "sm" },
-        { src: "assets/kap4_v2/kb_1a_B.jpg", caption: "B · Kollegen & Gebäck", size: "sm" },
-        { src: "assets/kap4_v2/kb_1a_C.jpg", caption: "C · Kind mit Schultüte", size: "sm" },
-        { src: "assets/kap4_v2/kb_1a_D.jpg", caption: "D · Storch & Babykleidung", size: "sm" },
-        { src: "assets/kap4_v2/kb_1a_E.jpg", caption: "E · Marathon-Medaillen", size: "sm" },
-        { src: "assets/kap4_v2/kb_1a_F.jpg", caption: "F · Autoschlüssel & Karte", size: "sm" }
+        { src: "assets/kap4_v2/kb_1a_A.webp", caption: "A · Brautpaar", size: "sm" },
+        { src: "assets/kap4_v2/kb_1a_B.webp", caption: "B · Kollegen & Gebäck", size: "sm" },
+        { src: "assets/kap4_v2/kb_1a_C.webp", caption: "C · Kind mit Schultüte", size: "sm" },
+        { src: "assets/kap4_v2/kb_1a_D.webp", caption: "D · Storch & Babykleidung", size: "sm" },
+        { src: "assets/kap4_v2/kb_1a_E.webp", caption: "E · Marathon-Medaillen", size: "sm" },
+        { src: "assets/kap4_v2/kb_1a_F.webp", caption: "F · Autoschlüssel & Karte", size: "sm" }
       ],
       type: "book-two-col",
       options: ["A", "B", "C", "D", "E", "F"],
@@ -696,11 +696,11 @@ const MOD1 = {
       id: "ub_1a", source: "ÜB", badge: "ÜB 1a", title: "Texte lesen und Fotos A–E zuordnen",
       instruction: "Lesen Sie die fünf kurzen Texte (1–5) und ordnen Sie die Fotos A–E zu.",
       images: [
-        { src: "assets/kap4_v2/ub_1a_A.jpg", caption: "A · Leon ist da!", size: "sm" },
-        { src: "assets/kap4_v2/ub_1a_B.jpg", caption: "B · Hochzeit im Sommer", size: "sm" },
-        { src: "assets/kap4_v2/ub_1a_C.jpg", caption: "C · Endlich mobil!", size: "sm" },
-        { src: "assets/kap4_v2/ub_1a_D.jpg", caption: "D · Geschafft", size: "sm" },
-        { src: "assets/kap4_v2/ub_1a_E.jpg", caption: "E · Mein erster Monat!", size: "sm" }
+        { src: "assets/kap4_v2/ub_1a_A.webp", caption: "A · Leon ist da!", size: "sm" },
+        { src: "assets/kap4_v2/ub_1a_B.webp", caption: "B · Hochzeit im Sommer", size: "sm" },
+        { src: "assets/kap4_v2/ub_1a_C.webp", caption: "C · Endlich mobil!", size: "sm" },
+        { src: "assets/kap4_v2/ub_1a_D.webp", caption: "D · Geschafft", size: "sm" },
+        { src: "assets/kap4_v2/ub_1a_E.webp", caption: "E · Mein erster Monat!", size: "sm" }
       ],
       type: "book-two-col",
       options: ["A", "B", "C", "D", "E"],
@@ -765,11 +765,11 @@ const MOD1 = {
       redemittelId: "r_gefuehle",
       instruction: "Betrachten Sie die fünf Fotos A–E und beschreiben Sie Ihre Gefühle mit den Ausdrücken.",
       images: [
-        { src: "assets/kap4_v2/kb_3a_A.jpg", caption: "A · Prüfungssituation", size: "sm" },
-        { src: "assets/kap4_v2/kb_3a_B.jpg", caption: "B · Party mit Freunden", size: "sm" },
-        { src: "assets/kap4_v2/kb_3a_C.jpg", caption: "C · Horrorfilm schauen", size: "sm" },
-        { src: "assets/kap4_v2/kb_3a_D.jpg", caption: "D · Abschied am Bahnhof", size: "sm" },
-        { src: "assets/kap4_v2/kb_3a_E.jpg", caption: "E · Im Regen warten", size: "sm" }
+        { src: "assets/kap4_v2/kb_3a_A.webp", caption: "A · Prüfungssituation", size: "sm" },
+        { src: "assets/kap4_v2/kb_3a_B.webp", caption: "B · Party mit Freunden", size: "sm" },
+        { src: "assets/kap4_v2/kb_3a_C.webp", caption: "C · Horrorfilm schauen", size: "sm" },
+        { src: "assets/kap4_v2/kb_3a_D.webp", caption: "D · Abschied am Bahnhof", size: "sm" },
+        { src: "assets/kap4_v2/kb_3a_E.webp", caption: "E · Im Regen warten", size: "sm" }
       ],
       stimulusHtml: `<div class="note-box"><strong>Gefühle:</strong> glücklich sein · traurig/unglücklich sein · Angst haben · nervös sein · genervt sein</div>`,
       type: "writing",
@@ -877,9 +877,9 @@ const MOD1 = {
     {
       id: "ub_3b", source: "ÜB", badge: "ÜB 3b", title: "Was ist Glück? Fotos Ralf, Lena, Maria zuordnen",
       images: [
-        { src: "assets/kap4_v2/ub_3b_ralf.jpg", caption: "Ralf", size: "sm" },
-        { src: "assets/kap4_v2/ub_3b_lena.jpg", caption: "Lena", size: "sm" },
-        { src: "assets/kap4_v2/ub_3b_maria.jpg", caption: "Maria", size: "sm" }
+        { src: "assets/kap4_v2/ub_3b_ralf.webp", caption: "Ralf", size: "sm" },
+        { src: "assets/kap4_v2/ub_3b_lena.webp", caption: "Lena", size: "sm" },
+        { src: "assets/kap4_v2/ub_3b_maria.webp", caption: "Maria", size: "sm" }
       ],
       instruction: "Ordnen Sie die Satzanfänge 1–4 den passenden Satzenden A–D zu.",
       type: "book-two-col",
@@ -914,7 +914,7 @@ const MOD1 = {
     {
       id: "ub_3d", source: "ÜB", badge: "ÜB 3d", title: "Viele Fragen: Antworten mit Ja, wenn …",
       grammarId: "g_wenn",
-      sideImg: { src: "assets/kap4_v2/ub_3d_roller.jpg", caption: "ÜB 3d · Gespräch auf der Straße" },
+      sideImg: { src: "assets/kap4_v2/ub_3d_roller.webp", caption: "ÜB 3d · Gespräch auf der Straße" },
       instruction: "Antworten Sie auf die Fragen mit „Ja, wenn …“ und den Wörtern in Klammern.",
       type: "cloze",
       exampleLine: "1. Lernen wir morgen Nachmittag zusammen? (nicht arbeiten müssen) → Ja, wenn ich nicht arbeiten muss.",
@@ -941,7 +941,7 @@ const MOD1 = {
     {
       id: "ub_3f", source: "ÜB", badge: "ÜB 3f", title: "weil, dass oder wenn? Ergänzen Sie",
       grammarId: "g_weil_dass_wenn",
-      sideImg: { src: "assets/kap4_v2/ub_3f_felix.jpg", caption: "ÜB 3f · Felix’ Gefühle" },
+      sideImg: { src: "assets/kap4_v2/ub_3f_felix.webp", caption: "ÜB 3f · Felix’ Gefühle" },
       instruction: "Ergänzen Sie weil, dass oder wenn (Groß-/Kleinschreibung am Satzanfang beachten!).",
       type: "cloze",
       wordBank: ["weil", "dass", "wenn", "Wenn"],
@@ -975,9 +975,9 @@ const MOD2 = {
       id: "kb_4a", source: "KB", badge: "KB 4a", title: "Herzlichen Glückwunsch! Karten A–C den Themen zuordnen",
       redemittelId: "r_glueckwunsch",
       images: [
-        { src: "assets/kap4_v2/kb_4a_A.jpg", caption: "Karte A · Julia & Nils", size: "md" },
-        { src: "assets/kap4_v2/kb_4a_B.jpg", caption: "Karte B · Pia und Jan", size: "md" },
-        { src: "assets/kap4_v2/kb_4a_C.jpg", caption: "Karte C · Liebes Brautpaar", size: "md" }
+        { src: "assets/kap4_v2/kb_4a_A.webp", caption: "Karte A · Julia & Nils", size: "md" },
+        { src: "assets/kap4_v2/kb_4a_B.webp", caption: "Karte B · Pia und Jan", size: "md" },
+        { src: "assets/kap4_v2/kb_4a_C.webp", caption: "Karte C · Liebes Brautpaar", size: "md" }
       ],
       instruction: "Lesen Sie die drei Karten A–C und ordnen Sie sie den Themen 1–4 zu. Welche Karte fehlt?",
       type: "book-horizontal",
@@ -1176,7 +1176,7 @@ const MOD2 = {
     {
       id: "kb_5c", source: "KB", badge: "KB 5c · 🎧 1.32", title: "Zu wem passen die Sätze: Tim (T), Alia (A) oder beide (T/A)?",
       audioId: "kb_1_32",
-      sideImg: { src: "assets/kap4_v2/kb_5c_tim.jpg", caption: "Tim am Telefon (KB 5c)" },
+      sideImg: { src: "assets/kap4_v2/kb_5c_tim.webp", caption: "Tim am Telefon (KB 5c)" },
       instruction: "Hören Sie Track 1.32 noch einmal und kreuzen Sie T, A oder T/A an.",
       type: "book-matrix",
       rowQuestions: true,
@@ -1281,7 +1281,7 @@ const MOD2 = {
     {
       id: "ub_6b", source: "ÜB", badge: "ÜB 6b", title: "Reflexivpronomen im Dialog ergänzen",
       grammarId: "g_reflexiv",
-      sideImg: { src: "assets/kap4_v2/ub_6b_friends.jpg", caption: "ÜB 6b · Gespräch auf dem Sofa" },
+      sideImg: { src: "assets/kap4_v2/ub_6b_friends.webp", caption: "ÜB 6b · Gespräch auf dem Sofa" },
       instruction: "Ergänzen Sie das passende Reflexivpronomen (mich, dich, sich, uns, euch).",
       type: "book-dialogue",
       wordBank: ["mich", "dich", "sich", "uns", "euch"],
@@ -1400,8 +1400,8 @@ const MOD3 = {
       id: "kb_8c", source: "KB", badge: "KB 8c · 🎧 1.35", title: "Gespräch schreiben & Gut gesagt: Wie unangenehm!",
       audioId: "kb_1_35", redemittelId: "r_freude_bedauern",
       images: [
-        { src: "assets/kap4_v2/kb_8c_party.jpg", caption: "Situation 1: zu spät sein · ein Geschenk haben · sich freuen", size: "md" },
-        { src: "assets/kap4_v2/kb_8c_glas.jpg", caption: "Situation 2: Glas auf den Teppich fallen · alles sauber machen · peinlich sein", size: "md" }
+        { src: "assets/kap4_v2/kb_8c_party.webp", caption: "Situation 1: zu spät sein · ein Geschenk haben · sich freuen", size: "md" },
+        { src: "assets/kap4_v2/kb_8c_glas.webp", caption: "Situation 2: Glas auf den Teppich fallen · alles sauber machen · peinlich sein", size: "md" }
       ],
       instruction: "Wählen Sie eine der beiden Situationen und schreiben Sie einen kurzen Dialog mit Ausdrücken aus 8b und „Gut gesagt“ (1.35).",
       type: "writing",
@@ -1542,11 +1542,11 @@ const MOD3 = {
       id: "kb_10a", source: "KB", badge: "KB 10a", title: "Ein Fest im Norden: Kieler Woche — Fotos zuordnen",
       redemittelId: "r_veranstaltung",
       images: [
-        { src: "assets/kap4_v2/kb_10a_A.jpg", caption: "A · Feuerwerk", size: "sm" },
-        { src: "assets/kap4_v2/kb_10a_B.jpg", caption: "B · Segelregatta", size: "sm" },
-        { src: "assets/kap4_v2/kb_10a_C.jpg", caption: "C · Musikkonzert", size: "sm" },
-        { src: "assets/kap4_v2/kb_10a_D.jpg", caption: "D · Alte Schiffe", size: "sm" },
-        { src: "assets/kap4_v2/kb_10a_E.jpg", caption: "E · Spezialitäten", size: "sm" }
+        { src: "assets/kap4_v2/kb_10a_A.webp", caption: "A · Feuerwerk", size: "sm" },
+        { src: "assets/kap4_v2/kb_10a_B.webp", caption: "B · Segelregatta", size: "sm" },
+        { src: "assets/kap4_v2/kb_10a_C.webp", caption: "C · Musikkonzert", size: "sm" },
+        { src: "assets/kap4_v2/kb_10a_D.webp", caption: "D · Alte Schiffe", size: "sm" },
+        { src: "assets/kap4_v2/kb_10a_E.webp", caption: "E · Spezialitäten", size: "sm" }
       ],
       stimulusHtml: `<div class="note-box"><strong>Kieler Woche:</strong> Jedes Jahr im Juni findet in Norddeutschland die <em>Kieler Woche</em> statt. Sie ist weltweit bekannt und ca. drei Millionen Besucher kommen zu diesem Ereignis nach Kiel.</div>`,
       instruction: "Lesen Sie die fünf Abschnitte der Homepage und ordnen Sie jeweils das passende Foto (A–E) zu.",
@@ -1597,7 +1597,7 @@ const MOD3 = {
     {
       id: "ub_10a", source: "ÜB", badge: "ÜB 10a · 🎧 1.38", title: "Ein Fest im Süden: Der Almabtrieb",
       audioId: "ub_1_38",
-      images: [{ src: "assets/kap4_v2/ub_10a_almabtrieb.jpg", caption: "ÜB 10a · Auf zum Almabtrieb (Kühe, Glocken, Musik & regionale Gerichte)", size: "lg" }],
+      images: [{ src: "assets/kap4_v2/ub_10a_almabtrieb.webp", caption: "ÜB 10a · Auf zum Almabtrieb (Kühe, Glocken, Musik & regionale Gerichte)", size: "lg" }],
       instruction: "Lesen Sie die Anzeige und hören Sie Track 1.38. Was feiert man beim Almabtrieb und warum?",
       type: "choice",
       items: [
@@ -1645,11 +1645,11 @@ const MOD4 = {
       instruction: "Lesen Sie beide Blogbeiträge. Wo ist die Person? Was macht sie dort? Was gefällt ihr (nicht)?",
       stimulusHtml: `<div class="two-col-ref">
         <div class="bk-clearfix">
-          <img class="bk-inline-portrait left zoomable-img" src="assets/kap4_v2/kb_11a_paula.jpg" alt="Paula (KB 11a)" />
+          <img loading="lazy" decoding="async" class="bk-inline-portrait left zoomable-img" src="assets/kap4_v2/kb_11a_paula.webp" alt="Paula (KB 11a)" />
           <strong>Paula, 29 Jahre:</strong> Ich wollte schon lange ins Ausland und jetzt bin ich seit zwei Monaten in Argentinien. Es ist echt aufregend. Ich arbeite in einer Sprachschule und unterrichte Deutsch. Die Arbeit macht viel Spaß. Im Kurs ist es oft lustig und wir sprechen viel. Manchmal vermisse ich meine Familie in Deutschland, besonders wenn jemand Geburtstag hat und ich nicht dabei sein kann. Aber ich habe auch hier schnell Freunde gefunden. Wenn ich sie treffe, ist meistens niemand pünktlich … nur ich! Am Anfang war ich sauer, aber jetzt ist es schon normal für mich. Jetzt komme ich auch einfach später. Meine Freunde treffen sich meistens ziemlich spät, um 22 Uhr oder noch später. Sie erzählen viel und fragen auch nach Deutschland und Europa. Und ich freue mich, dass mein Spanisch viel besser geworden ist, das ist super! Auch an die andere Währung habe ich mich inzwischen gewöhnt. Musik ist hier sehr wichtig, aber zum Glück nicht nur Tango-Musik. Ich habe gedacht, alle hören immer Tango und können super Tango tanzen, aber das stimmt nicht. Alle gehen gern in Clubs und tanzen auch ganz „normal“. Da kann ich zum Glück auch mitmachen!
         </div>
         <div class="bk-clearfix">
-          <img class="bk-inline-portrait left zoomable-img" src="assets/kap4_v2/kb_11a_chandan.jpg" alt="Chandan (KB 11a)" />
+          <img loading="lazy" decoding="async" class="bk-inline-portrait left zoomable-img" src="assets/kap4_v2/kb_11a_chandan.webp" alt="Chandan (KB 11a)" />
           <strong>Chandan, 25 Jahre:</strong> Ich komme aus Indien und bin seit dem Frühjahr in Kiel. Am Anfang war ich überrascht, dass manche Sachen so einfach sind, z. B. die Anmeldung an der Uni oder im Wohnheim. Die Mitarbeiter waren freundlich und hilfsbereit und nirgends musste ich lange warten. Man sagt, dass die Deutschen so genau und ordentlich sind. Das stimmt sicher nicht immer, aber im Verkehr ist es richtig. Wenn der Bus um 9:12 Uhr abfahren soll, dann fährt er (meistens) auch um 9:12 Uhr ab. Das Leben hier gefällt mir eigentlich sehr gut. Am Anfang habe ich mich etwas fremd gefühlt und habe meine Freunde vermisst, aber jetzt fühle ich mich wohl. Die Studenten sind nett und ich habe neue Freunde gefunden. Sie haben mir schon viel gezeigt und finden es nicht schlimm, wenn ich etwas nicht verstehe. Wenn meine Freunde Partys machen, bringt jeder etwas zu essen mit. So ist eine Party billiger, denn als Studenten haben wir natürlich nicht viel Geld. Aber wenn ich Freunde einlade, dann möchte ich ihnen etwas anbieten, weil sie meine Gäste sind!
         </div>
       </div>`,
@@ -1712,8 +1712,8 @@ const MOD4 = {
     {
       id: "ub_11", source: "ÜB", badge: "ÜB 11", title: "Sätze zu den Blogeinträgen (Paula & Chandan) zuordnen",
       images: [
-        { src: "assets/kap4_v2/kb_11a_paula.jpg", caption: "Paula (Argentinien)", size: "sm" },
-        { src: "assets/kap4_v2/kb_11a_chandan.jpg", caption: "Chandan (Kiel)", size: "sm" }
+        { src: "assets/kap4_v2/kb_11a_paula.webp", caption: "Paula (Argentinien)", size: "sm" },
+        { src: "assets/kap4_v2/kb_11a_chandan.webp", caption: "Chandan (Kiel)", size: "sm" }
       ],
       instruction: "Ordnen Sie die Satzanfänge 2–8 den passenden Enden A–H zu (1D als Beispiel).",
       type: "book-two-col",
@@ -1785,7 +1785,7 @@ const MOD5 = {
     {
       id: "kb_13a", source: "KB", badge: "KB 13a · 🎬 Szene 9", title: "Schlechte Laune: Was machen die WG-Bewohner auf dem Bild?",
       videoId: "vid_9",
-      sideImg: { src: "assets/kap4_v2/kb_13a_wg.jpg", caption: "KB 13a · Die Netzwerk-WG" },
+      sideImg: { src: "assets/kap4_v2/kb_13a_wg.webp", caption: "KB 13a · Die Netzwerk-WG" },
       instruction: "Sehen Sie das Bild an und beschreiben Sie, was Anna, Luca, Bea und Max gerade machen.",
       type: "writing",
       promptText: "Anna putzt im Wohnzimmer. Luca ... Bea ... Max ...",
@@ -1809,7 +1809,7 @@ const MOD5 = {
     {
       id: "kb_13c", source: "KB", badge: "KB 13c · 🎬 Szene 9", title: "Detailfragen zu Szene 9 beantworten",
       videoId: "vid_9",
-      sideImg: { src: "assets/kap4_v2/kb_13c_wg.jpg", caption: "KB 13c · Gespräch im Wohnzimmer" },
+      sideImg: { src: "assets/kap4_v2/kb_13c_wg.webp", caption: "KB 13c · Gespräch im Wohnzimmer" },
       instruction: "Beantworten Sie die fünf Fragen zu Szene 9.",
       type: "choice",
       items: [
@@ -1884,10 +1884,10 @@ const MOD5 = {
       id: "kb_14b", source: "KB", badge: "KB 14b · 🎬 Szene 10", title: "Wer sagt was? Sprecher zuordnen & Dialog ordnen",
       videoId: "vid_10",
       images: [
-        { src: "assets/kap4_v2/kb_14b_luca.jpg", caption: "Luca", size: "sm" },
-        { src: "assets/kap4_v2/kb_14b_bea.jpg", caption: "Bea", size: "sm" },
-        { src: "assets/kap4_v2/kb_14b_anna.jpg", caption: "Anna", size: "sm" },
-        { src: "assets/kap4_v2/kb_14b_max.jpg", caption: "Max", size: "sm" }
+        { src: "assets/kap4_v2/kb_14b_luca.webp", caption: "Luca", size: "sm" },
+        { src: "assets/kap4_v2/kb_14b_bea.webp", caption: "Bea", size: "sm" },
+        { src: "assets/kap4_v2/kb_14b_anna.webp", caption: "Anna", size: "sm" },
+        { src: "assets/kap4_v2/kb_14b_max.webp", caption: "Max", size: "sm" }
       ],
       instruction: "Ordnen Sie jeder Aussage A–D die Position (1–4) im Dialog und den richtigen Namen (Max, Bea, Anna, Luca) zu.",
       type: "cloze",
@@ -2321,24 +2321,24 @@ const VOCAB_DATA = [
       { id: "ws_ub12a", title: "Wortschatz üben · ÜB Kap. 4, Aufg. 12a", detail: "20 Wortkarten („Wie heißt das Gegenteil?“ z. B. teuer / billig · Klett Originaldeck)", src: "UB", page: 54, allangoUrl: "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=126&id=978-3-12-607162-8%2F1956toc20187&type=html" }
     ],
     kb1cPictureDeck: [
-      { nr: 1, img: "assets/kap4_v2/ws_kb1c/card_01.jpg", de: "das Baby, -s", speak: "das Baby, die Babys", en: "baby", ar: "الطفل الرضيع" },
-      { nr: 2, img: "assets/kap4_v2/ws_kb1c/card_02.jpg", de: "der Ring, -e", speak: "der Ring, die Ringe", en: "ring", ar: "الخاتم" },
-      { nr: 3, img: "assets/kap4_v2/ws_kb1c/card_03.jpg", de: "der Führerschein, -e", speak: "der Führerschein, die Führerscheine", en: "driver's license", ar: "رخصة القيادة" },
-      { nr: 4, img: "assets/kap4_v2/ws_kb1c/card_04.jpg", de: "die Hochzeit, -en", speak: "die Hochzeit, die Hochzeiten", en: "wedding", ar: "حفل الزفاف" },
-      { nr: 5, img: "assets/kap4_v2/ws_kb1c/card_05.jpg", de: "das Gebäck, -e", speak: "das Gebäck, die Gebäcke", en: "pastries / baked goods", ar: "المخبوزات / الحلويات" },
-      { nr: 6, img: "assets/kap4_v2/ws_kb1c/card_06.jpg", de: "die Geburt, -en", speak: "die Geburt, die Geburten", en: "birth", ar: "الولادة / الميلاد" },
-      { nr: 7, img: "assets/kap4_v2/ws_kb1c/card_07.jpg", de: "gratulieren\ner/sie gratuliert, hat gratuliert", speak: "gratulieren, er gratuliert, hat gratuliert", en: "to congratulate", ar: "يهنئ" },
-      { nr: 8, img: "assets/kap4_v2/ws_kb1c/card_08.jpg", de: "die Medaille, -n", speak: "die Medaille, die Medaillen", en: "medal", ar: "الميدالية" },
-      { nr: 9, img: "assets/kap4_v2/ws_kb1c/card_09.jpg", de: "die Überraschung, -en", speak: "die Überraschung, die Überraschungen", en: "surprise", ar: "المفاجأة" },
-      { nr: 10, img: "assets/kap4_v2/ws_kb1c/card_10.jpg", de: "das Getränk, -e", speak: "das Getränk, die Getränke", en: "drink / beverage", ar: "المشروب" },
-      { nr: 11, img: "assets/kap4_v2/ws_kb1c/card_11.jpg", de: "das Paar, -e", speak: "das Paar, die Paare", en: "couple / pair", ar: "الزوجان / الثنائي" },
-      { nr: 12, img: "assets/kap4_v2/ws_kb1c/card_12.jpg", de: "schmücken\ner/sie schmückt, hat geschmückt", speak: "schmücken, er schmückt, hat geschmückt", en: "to decorate", ar: "يزين" },
-      { nr: 13, img: "assets/kap4_v2/ws_kb1c/card_13.jpg", de: "der Schulranzen, -", speak: "der Schulranzen, die Schulranzen", en: "schoolbag / satchel", ar: "الحقيبة المدرسية" },
-      { nr: 14, img: "assets/kap4_v2/ws_kb1c/card_14.jpg", de: "gewinnen\ner/sie gewinnt, hat gewonnen", speak: "gewinnen, er gewinnt, hat gewonnen", en: "to win", ar: "يفوز" },
-      { nr: 15, img: "assets/kap4_v2/ws_kb1c/card_15.jpg", de: "die Schultüte, -n", speak: "die Schultüte, die Schultüten", en: "first-day-of-school cone", ar: "قرطاس أول يوم دراسي" },
-      { nr: 16, img: "assets/kap4_v2/ws_kb1c/card_16.jpg", de: "der Sieg, -e", speak: "der Sieg, die Siege", en: "victory / win", ar: "الفوز / النصر" },
-      { nr: 17, img: "assets/kap4_v2/ws_kb1c/card_17.jpg", de: "das Auto, -s", speak: "das Auto, die Autos", en: "car", ar: "السيارة" },
-      { nr: 18, img: "assets/kap4_v2/ws_kb1c/card_18.jpg", de: "der Storch, \"-e", speak: "der Storch, die Störche", en: "stork", ar: "طائر اللقلق" }
+      { nr: 1, img: "assets/kap4_v2/ws_kb1c/card_01.webp", de: "das Baby, -s", speak: "das Baby, die Babys", en: "baby", ar: "الطفل الرضيع" },
+      { nr: 2, img: "assets/kap4_v2/ws_kb1c/card_02.webp", de: "der Ring, -e", speak: "der Ring, die Ringe", en: "ring", ar: "الخاتم" },
+      { nr: 3, img: "assets/kap4_v2/ws_kb1c/card_03.webp", de: "der Führerschein, -e", speak: "der Führerschein, die Führerscheine", en: "driver's license", ar: "رخصة القيادة" },
+      { nr: 4, img: "assets/kap4_v2/ws_kb1c/card_04.webp", de: "die Hochzeit, -en", speak: "die Hochzeit, die Hochzeiten", en: "wedding", ar: "حفل الزفاف" },
+      { nr: 5, img: "assets/kap4_v2/ws_kb1c/card_05.webp", de: "das Gebäck, -e", speak: "das Gebäck, die Gebäcke", en: "pastries / baked goods", ar: "المخبوزات / الحلويات" },
+      { nr: 6, img: "assets/kap4_v2/ws_kb1c/card_06.webp", de: "die Geburt, -en", speak: "die Geburt, die Geburten", en: "birth", ar: "الولادة / الميلاد" },
+      { nr: 7, img: "assets/kap4_v2/ws_kb1c/card_07.webp", de: "gratulieren\ner/sie gratuliert, hat gratuliert", speak: "gratulieren, er gratuliert, hat gratuliert", en: "to congratulate", ar: "يهنئ" },
+      { nr: 8, img: "assets/kap4_v2/ws_kb1c/card_08.webp", de: "die Medaille, -n", speak: "die Medaille, die Medaillen", en: "medal", ar: "الميدالية" },
+      { nr: 9, img: "assets/kap4_v2/ws_kb1c/card_09.webp", de: "die Überraschung, -en", speak: "die Überraschung, die Überraschungen", en: "surprise", ar: "المفاجأة" },
+      { nr: 10, img: "assets/kap4_v2/ws_kb1c/card_10.webp", de: "das Getränk, -e", speak: "das Getränk, die Getränke", en: "drink / beverage", ar: "المشروب" },
+      { nr: 11, img: "assets/kap4_v2/ws_kb1c/card_11.webp", de: "das Paar, -e", speak: "das Paar, die Paare", en: "couple / pair", ar: "الزوجان / الثنائي" },
+      { nr: 12, img: "assets/kap4_v2/ws_kb1c/card_12.webp", de: "schmücken\ner/sie schmückt, hat geschmückt", speak: "schmücken, er schmückt, hat geschmückt", en: "to decorate", ar: "يزين" },
+      { nr: 13, img: "assets/kap4_v2/ws_kb1c/card_13.webp", de: "der Schulranzen, -", speak: "der Schulranzen, die Schulranzen", en: "schoolbag / satchel", ar: "الحقيبة المدرسية" },
+      { nr: 14, img: "assets/kap4_v2/ws_kb1c/card_14.webp", de: "gewinnen\ner/sie gewinnt, hat gewonnen", speak: "gewinnen, er gewinnt, hat gewonnen", en: "to win", ar: "يفوز" },
+      { nr: 15, img: "assets/kap4_v2/ws_kb1c/card_15.webp", de: "die Schultüte, -n", speak: "die Schultüte, die Schultüten", en: "first-day-of-school cone", ar: "قرطاس أول يوم دراسي" },
+      { nr: 16, img: "assets/kap4_v2/ws_kb1c/card_16.webp", de: "der Sieg, -e", speak: "der Sieg, die Siege", en: "victory / win", ar: "الفوز / النصر" },
+      { nr: 17, img: "assets/kap4_v2/ws_kb1c/card_17.webp", de: "das Auto, -s", speak: "das Auto, die Autos", en: "car", ar: "السيارة" },
+      { nr: 18, img: "assets/kap4_v2/ws_kb1c/card_18.webp", de: "der Storch, \"-e", speak: "der Storch, die Störche", en: "stork", ar: "طائر اللقلق" }
     ],
     ub12aGegenteilDeck: [
       { nr: 1, front: "teuer", prompt: "Wie heißt das Gegenteil?", back: "billig", speak: "teuer, billig", en: "expensive ↔ cheap", ar: "غالي ↔ رخيص" },

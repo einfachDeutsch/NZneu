@@ -855,12 +855,12 @@
     ];
     const cutoutPhotos = ctx.mode === "cutout" ? `
       <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:8px;">
-        <div class="kp-collage-tile" style="height:215px;"><img class="zoomable-img" src="assets/kap4_v2/kb_1a_A.jpg" alt="Foto A" style="object-position:top;" />${wordStripHtml("A", ["die Ringe","das Fest","das Paar","das Brautkleid","glücklich","lieben"], "kb_1c")}</div>
-        <div class="kp-collage-tile" style="height:215px;"><img class="zoomable-img" src="assets/kap4_v2/kb_1a_B.jpg" alt="Foto B" />${wordStripHtml("B", ["die Firma","die Getränke","die Kollegen","das Gebäck","kennenlernen"], "kb_1c")}</div>
-        <div class="kp-collage-tile" style="height:215px;"><img class="zoomable-img" src="assets/kap4_v2/kb_1a_C.jpg" alt="Foto C" style="object-position:50% 8%;" />${wordStripHtml("C", ["die Schultüte","die Überraschung","der Schulranzen","aufgeregt sein","beginnen"], "kb_1c")}</div>
-        <div class="kp-collage-tile" style="height:215px;"><img class="zoomable-img" src="assets/kap4_v2/kb_1a_D.jpg" alt="Foto D" />${wordStripHtml("D", ["das Baby","die Babykleidung","süß","gratulieren","der Storch","schmücken"], "kb_1c")}</div>
-        <div class="kp-collage-tile" style="height:210px;"><img class="zoomable-img" src="assets/kap4_v2/kb_1a_E.jpg" alt="Foto E" />${wordStripHtml("E", ["die Medaille","die Siegerin","der Marathon","stolz sein","laufen","gewinnen"], "kb_1c")}</div>
-        <div class="kp-collage-tile" style="height:210px;"><img class="zoomable-img" src="assets/kap4_v2/kb_1a_F.jpg" alt="Foto F" />${wordStripHtml("F", ["das Auto","der Führerschein","nervös sein","die Prüfung bestehen"], "kb_1c")}</div>
+        <div class="kp-collage-tile" style="height:215px;"><img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/kb_1a_A.webp" alt="Foto A" style="object-position:top;" />${wordStripHtml("A", ["die Ringe","das Fest","das Paar","das Brautkleid","glücklich","lieben"], "kb_1c")}</div>
+        <div class="kp-collage-tile" style="height:215px;"><img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/kb_1a_B.webp" alt="Foto B" />${wordStripHtml("B", ["die Firma","die Getränke","die Kollegen","das Gebäck","kennenlernen"], "kb_1c")}</div>
+        <div class="kp-collage-tile" style="height:215px;"><img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/kb_1a_C.webp" alt="Foto C" style="object-position:50% 8%;" />${wordStripHtml("C", ["die Schultüte","die Überraschung","der Schulranzen","aufgeregt sein","beginnen"], "kb_1c")}</div>
+        <div class="kp-collage-tile" style="height:215px;"><img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/kb_1a_D.webp" alt="Foto D" />${wordStripHtml("D", ["das Baby","die Babykleidung","süß","gratulieren","der Storch","schmücken"], "kb_1c")}</div>
+        <div class="kp-collage-tile" style="height:210px;"><img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/kb_1a_E.webp" alt="Foto E" />${wordStripHtml("E", ["die Medaille","die Siegerin","der Marathon","stolz sein","laufen","gewinnen"], "kb_1c")}</div>
+        <div class="kp-collage-tile" style="height:210px;"><img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/kb_1a_F.webp" alt="Foto F" />${wordStripHtml("F", ["das Auto","der Führerschein","nervös sein","die Prüfung bestehen"], "kb_1c")}</div>
       </div>` : "";
     const grid = `<div style="display:flex;flex-wrap:wrap;gap:6px 14px;margin:5px 0;">
       ${events.map(ev => {
@@ -970,14 +970,14 @@
           </div>
         </div>
         <div class="kp-collage-tile" style="width:128px;height:112px;flex-shrink:0;">
-          <img class="zoomable-img" src="assets/kap4_v2/kb_3a_D.jpg" alt="Foto D" />
+          <img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/kb_3a_D.webp" alt="Foto D" />
           <span class="kp-letter-tag" style="top:auto;bottom:4px;left:4px;">D</span>
         </div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr 0.95fr;gap:6px;margin:6px 0;">
-        ${[["A","kb_3a_A.jpg"],["B","kb_3a_B.jpg"],["C","kb_3a_C.jpg"],["E","kb_3a_E.jpg"]].map(([lt, fn]) => `
+        ${[["A","kb_3a_A.webp"],["B","kb_3a_B.webp"],["C","kb_3a_C.webp"],["E","kb_3a_E.webp"]].map(([lt, fn]) => `
           <div class="kp-collage-tile" style="height:108px;">
-            <img class="zoomable-img" src="assets/kap4_v2/${fn}" alt="Foto ${lt}" />
+            <img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/${fn}" alt="Foto ${lt}" />
             <span class="kp-letter-tag" style="top:auto;bottom:4px;left:4px;">${lt}</span>
           </div>`).join("")}
       </div>
@@ -1086,9 +1086,9 @@
         ${t.items.map((it, i) => `<div>${escapeHtml(it.label.replace(/^(\d+\.\s*)/, "$1"))} → ${selectBlankHtml(t.id, i, opts, ans[i], chk?.perItem?.[i], it.ans)}</div>`).join("")}
       </div>
       <div style="display:grid;grid-template-columns:1.05fr 0.92fr 1fr;gap:8px;">
-        ${[["A","kb_4a_A.jpg","Karte A · Julia & Nils"],["B","kb_4a_B.jpg","Karte B · Pia und Jan"],["C","kb_4a_C.jpg","Karte C · Liebes Brautpaar"]].map(([lt, fn, cap]) => `
+        ${[["A","kb_4a_A.webp","Karte A · Julia & Nils"],["B","kb_4a_B.webp","Karte B · Pia und Jan"],["C","kb_4a_C.webp","Karte C · Liebes Brautpaar"]].map(([lt, fn, cap]) => `
           <div style="border:1px solid #cbd5e1;background:#fff;">
-            <img class="zoomable-img" src="assets/kap4_v2/${fn}" alt="${escapeHtml(cap)}" style="width:100%;height:215px;object-fit:contain;background:#fff;display:block;cursor:zoom-in;" />
+            <img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/${fn}" alt="${escapeHtml(cap)}" style="width:100%;height:215px;object-fit:contain;background:#fff;display:block;cursor:zoom-in;" />
           </div>`).join("")}
       </div>
     `);
@@ -1191,7 +1191,7 @@
               <span>${escapeHtml(r.label)}</span>
             </div>`).join("")}
         </div>
-        <img class="zoomable-img" src="assets/kap4_v2/kb_5c_tim.jpg" alt="Tim am Telefon" style="width:105px;height:145px;object-fit:contain;flex-shrink:0;cursor:zoom-in;" />
+        <img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/kb_5c_tim.webp" alt="Tim am Telefon" style="width:105px;height:145px;object-fit:contain;flex-shrink:0;cursor:zoom-in;" />
       </div>
     `);
   };
@@ -1317,11 +1317,11 @@
     <div class="kp-head"><span class="kp-num-sub">c</span><span class="kp-instr">Arbeiten Sie zu zweit. Wählen Sie eine Situation und schreiben Sie ein Gespräch. Verwenden Sie die Ausdrücke aus 8b. Spielen Sie dann Ihr Gespräch im Kurs vor.</span></div>
     <div style="display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:8px;align-items:start;margin-top:4px;">
       <div>
-        <img class="zoomable-img" src="assets/kap4_v2/kb_8c_party.jpg" alt="Situation 1" style="width:100%;height:100px;object-fit:cover;cursor:zoom-in;" />
+        <img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/kb_8c_party.webp" alt="Situation 1" style="width:100%;height:100px;object-fit:cover;cursor:zoom-in;" />
         <div style="font-size:10.8px;color:#334155;">zu spät sein | ein Geschenk haben | sich freuen</div>
       </div>
       <div>
-        <img class="zoomable-img" src="assets/kap4_v2/kb_8c_glas.jpg" alt="Situation 2" style="width:100%;height:100px;object-fit:cover;cursor:zoom-in;" />
+        <img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/kb_8c_glas.webp" alt="Situation 2" style="width:100%;height:100px;object-fit:cover;cursor:zoom-in;" />
         <div style="font-size:10.8px;color:#334155;">Glas auf den Teppich fallen | alles sauber machen | peinlich sein</div>
       </div>
       <div class="kp-gut-box" style="margin:6px 0 0;">
@@ -1403,7 +1403,7 @@
         <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:8px;">
           ${["A","B","C","D","E"].map(lt => `
             <div class="kp-collage-tile" style="height:105px;">
-              <img class="zoomable-img" src="assets/kap4_v2/kb_10a_${lt}.jpg" alt="Kieler Woche ${lt}" />
+              <img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/kb_10a_${lt}.webp" alt="Kieler Woche ${lt}" />
               <span class="kp-letter-tag" style="top:auto;bottom:3px;left:3px;">${lt}</span>
             </div>`).join("")}
         </div>
@@ -1467,7 +1467,7 @@
       <div class="kp-win" style="font-size:11.5px;line-height:1.44;padding:12px 28px 12px 14px;">
         <span class="kp-win-x">×</span>
         <div style="position:relative;margin-bottom:12px;">
-          <img class="zoomable-img" src="assets/kap4_v2/kb_11a_paula.jpg" alt="Paula" style="float:left;width:128px;height:136px;object-fit:cover;margin:0 12px 6px 0;cursor:zoom-in;" />
+          <img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/kb_11a_paula.webp" alt="Paula" style="float:left;width:128px;height:136px;object-fit:cover;margin:0 12px 6px 0;cursor:zoom-in;" />
           <strong>Paula, 29 Jahre</strong> &nbsp; Ich wollte schon lange ins Ausland und jetzt bin ich seit zwei Monaten in Argentinien. Es ist echt aufregend. Ich arbeite in einer Sprachschule und unterrichte Deutsch. Die Arbeit macht viel Spaß. Im Kurs ist es oft lustig und wir sprechen viel. Manchmal vermisse ich meine Familie in Deutschland, besonders wenn jemand Geburtstag hat und ich nicht dabei sein kann. Aber ich habe auch hier schnell Freunde gefunden. Wenn ich sie treffe, ist meistens niemand pünktlich … nur ich! Am Anfang war ich sauer, aber jetzt ist es schon normal für mich. Jetzt komme ich auch einfach später. Meine Freunde treffen sich meistens ziemlich spät, um 22 Uhr oder noch später. Sie erzählen viel und fragen auch nach Deutschland und Europa. Und ich freue mich, dass mein Spanisch viel besser geworden ist, das ist super! Auch an die andere Währung habe ich mich inzwischen gewöhnt. Musik ist hier sehr wichtig, aber zum Glück nicht nur Tango-Musik. Ich habe gedacht, alle hören immer Tango und können super Tango tanzen, aber das stimmt nicht. Alle gehen gern in Clubs und tanzen auch ganz „normal“. Da kann ich zum Glück auch mitmachen! 😊
           <div style="clear:both;"></div>
           <span style="position:absolute;right:-20px;top:52px;font-size:9.5px;color:#94a3b8;">5</span>
@@ -1475,7 +1475,7 @@
           <span style="position:absolute;right:-20px;top:180px;font-size:9.5px;color:#94a3b8;">15</span>
         </div>
         <div style="position:relative;">
-          <img class="zoomable-img" src="assets/kap4_v2/kb_11a_chandan.jpg" alt="Chandan" style="float:left;width:128px;height:136px;object-fit:cover;margin:0 12px 6px 0;cursor:zoom-in;" />
+          <img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/kb_11a_chandan.webp" alt="Chandan" style="float:left;width:128px;height:136px;object-fit:cover;margin:0 12px 6px 0;cursor:zoom-in;" />
           <strong>Chandan, 25 Jahre</strong> &nbsp; Ich komme aus Indien und bin seit dem Frühjahr in Kiel. Am Anfang war ich überrascht, dass manche Sachen so einfach sind, z. B. die Anmeldung an der Uni oder im Wohnheim. Die Mitarbeiter waren freundlich und hilfsbereit und nirgends musste ich lange warten. Man sagt, dass die Deutschen so genau und ordentlich sind. Das stimmt sicher nicht immer, aber im Verkehr ist es richtig. Wenn der Bus um 9:12 Uhr abfahren soll, dann fährt er (meistens) auch um 9:12 Uhr ab. 😊<br>
           Das Leben hier gefällt mir eigentlich sehr gut. Am Anfang habe ich mich etwas fremd gefühlt und habe meine Freunde vermisst, aber jetzt fühle ich mich wohl. Die Studenten sind nett und ich habe neue Freunde gefunden. Sie haben mir schon viel gezeigt und finden es nicht schlimm, wenn ich etwas nicht verstehe. Wenn meine Freunde Partys machen, bringt jeder etwas zu essen mit. So ist eine Party billiger, denn als Studenten haben wir natürlich nicht viel Geld. Aber wenn ich Freunde einlade, dann möchte ich ihnen etwas anbieten, weil sie meine Gäste sind!
           <div style="clear:both;"></div>
@@ -1531,7 +1531,7 @@
         <div class="kp-head"><span class="kp-num-main">13</span><span class="kp-num-sub">a</span><span class="kp-instr"><em>Schlechte Laune.</em> Sehen Sie das Bild an. Was machen die WG-Bewohner?</span></div>
         ${writingPadHtml(t.id, 2, t.promptText)}
       </div>
-      <img class="zoomable-img" src="assets/kap4_v2/kb_13a_wg.jpg" alt="WG Szene 9" style="width:170px;height:120px;object-fit:cover;flex-shrink:0;cursor:zoom-in;" />
+      <img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/kb_13a_wg.webp" alt="WG Szene 9" style="width:170px;height:120px;object-fit:cover;flex-shrink:0;cursor:zoom-in;" />
     </div>
   `);
 
@@ -1568,7 +1568,7 @@
             </div>`;
           }).join("")}
         </div>
-        <img class="zoomable-img" src="assets/kap4_v2/kb_13c_wg.jpg" alt="WG Gespräch" style="width:170px;height:125px;object-fit:cover;flex-shrink:0;cursor:zoom-in;" />
+        <img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/kb_13c_wg.webp" alt="WG Gespräch" style="width:170px;height:125px;object-fit:cover;flex-shrink:0;cursor:zoom-in;" />
       </div>
     `);
   };
@@ -1609,8 +1609,8 @@
       <div class="kp-head"><span class="kp-num-sub">b</span><span class="kp-instr">Wer sagt was? Ordnen Sie zu und bringen Sie den Dialog dann in die richtige Reihenfolge.</span></div>
       <div style="display:grid;grid-template-columns:110px 1fr 110px;gap:10px;align-items:center;margin-top:4px;">
         <div style="display:flex;flex-direction:column;gap:6px;">
-          <img class="zoomable-img" src="assets/kap4_v2/kb_14b_luca.jpg" alt="Luca" style="width:100%;height:78px;object-fit:cover;cursor:zoom-in;" />
-          <img class="zoomable-img" src="assets/kap4_v2/kb_14b_bea.jpg" alt="Bea" style="width:100%;height:78px;object-fit:cover;cursor:zoom-in;" />
+          <img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/kb_14b_luca.webp" alt="Luca" style="width:100%;height:78px;object-fit:cover;cursor:zoom-in;" />
+          <img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/kb_14b_bea.webp" alt="Bea" style="width:100%;height:78px;object-fit:cover;cursor:zoom-in;" />
         </div>
         <div style="font-size:11.2px;line-height:1.45;">
           ${lines.map(l => `
@@ -1621,8 +1621,8 @@
             </div>`).join("")}
         </div>
         <div style="display:flex;flex-direction:column;gap:6px;">
-          <img class="zoomable-img" src="assets/kap4_v2/kb_14b_anna.jpg" alt="Anna" style="width:100%;height:78px;object-fit:cover;cursor:zoom-in;" />
-          <img class="zoomable-img" src="assets/kap4_v2/kb_14b_max.jpg" alt="Max" style="width:100%;height:78px;object-fit:cover;cursor:zoom-in;" />
+          <img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/kb_14b_anna.webp" alt="Anna" style="width:100%;height:78px;object-fit:cover;cursor:zoom-in;" />
+          <img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/kb_14b_max.webp" alt="Max" style="width:100%;height:78px;object-fit:cover;cursor:zoom-in;" />
         </div>
       </div>
     `);
@@ -1683,7 +1683,7 @@
     const circle = (lt, cap, fn) => `
       <div style="display:inline-flex;flex-direction:column;align-items:center;position:relative;">
         <div style="width:128px;height:128px;border-radius:50%;overflow:hidden;border:1.5px solid #64748b;background:#fff;position:relative;">
-          <img class="zoomable-img" src="assets/kap4_v2/${fn}" alt="${escapeHtml(cap)}" style="width:100%;height:100%;object-fit:cover;transform:scale(1.06);cursor:zoom-in;" />
+          <img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/${fn}" alt="${escapeHtml(cap)}" style="width:100%;height:100%;object-fit:cover;transform:scale(1.06);cursor:zoom-in;" />
         </div>
         <span class="kp-letter-tag" style="top:auto;bottom:18px;left:6px;">${lt}</span>
         <div style="font-size:11px;margin-top:3px;">${escapeHtml(cap)}</div>
@@ -1702,19 +1702,19 @@
         </div>
       </div>
       <div style="display:grid;grid-template-columns:0.38fr 1.1fr 0.55fr;gap:10px;align-items:center;margin-top:8px;">
-        ${circle("A", "Leon ist da!", "ub_1a_A.jpg")}
+        ${circle("A", "Leon ist da!", "ub_1a_A.webp")}
         <div style="border:1px solid #94a3b8;background:#fff;font-size:11.2px;">
           <div style="background:#94a3b8;color:#fff;padding:3px 8px;font-weight:700;display:flex;justify-content:space-between;"><span>← &nbsp; Otto</span><span>📹 📞 ⋮</span></div>
           <div style="padding:7px 9px;">Dritter Platz!!! Gestern bin ich beim Stadt-Marathon mitgelaufen und ich habe eine Medaille bekommen! Nächstes Jahr versuche ich es wieder. Vielleicht werde ich dann Erster. 😊<br>${boxPick(2)}</div>
         </div>
-        ${circle("D", "Geschafft 😊", "ub_1a_D.jpg")}
+        ${circle("D", "Geschafft 😊", "ub_1a_D.webp")}
       </div>
       <div style="display:grid;grid-template-columns:0.65fr 0.65fr 1fr;gap:10px;align-items:center;margin-top:8px;">
         <div style="display:flex;flex-direction:column;gap:8px;align-items:center;">
-          ${circle("B", "Hochzeit im Sommer", "ub_1a_B.jpg")}
+          ${circle("B", "Hochzeit im Sommer", "ub_1a_B.webp")}
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;align-items:center;">
-          ${circle("C", "Endlich mobil!", "ub_1a_C.jpg")}
+          ${circle("C", "Endlich mobil!", "ub_1a_C.webp")}
           <div style="border:1px solid #cbd5e1;padding:6px 8px;font-size:11px;background-image:linear-gradient(#e2e8f0 1px,transparent 1px),linear-gradient(90deg,#e2e8f0 1px,transparent 1px);background-size:10px 10px;">
             <span class="kp-blue-ink" style="font-size:10.8px;">Nun bin ich vier Wochen hier! Alle sind nett und helfen mir. Heute habe ich für die Kollegen eine Feier gemacht.</span><br>${boxPick(3)}
           </div>
@@ -1723,7 +1723,7 @@
           <div style="border:1px solid #cbd5e1;background:#fff;padding:8px 10px;transform:rotate(-1.8deg);box-shadow:0 2px 6px rgba(0,0,0,0.08);">
             <span class="kp-blue-ink" style="font-size:10.6px;line-height:1.35;">Liebe Freunde, vielen Dank für die vielen Glückwünsche und Geschenke zur Geburt von Leon! Wir drei haben uns sehr, sehr, sehr gefreut!!! Die Sachen sind so schön, danke!</span><br>${boxPick(4)}
           </div>
-          ${circle("E", "Mein erster Monat!", "ub_1a_E.jpg")}
+          ${circle("E", "Mein erster Monat!", "ub_1a_E.webp")}
         </div>
       </div>
     `);
@@ -1870,9 +1870,9 @@
     return wrapEx(t.id, "", `
       <div class="kp-head"><span class="kp-num-sub">b</span><span class="kp-instr">Was ist Glück? Sehen Sie die Fotos an und ordnen Sie zu.</span></div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 8px;">
-        ${[["Ralf","ub_3b_ralf.jpg"],["Lena","ub_3b_lena.jpg"],["Maria","ub_3b_maria.jpg"]].map(([n, fn]) => `
+        ${[["Ralf","ub_3b_ralf.webp"],["Lena","ub_3b_lena.webp"],["Maria","ub_3b_maria.webp"]].map(([n, fn]) => `
           <div>
-            <img class="zoomable-img" src="assets/kap4_v2/${fn}" alt="${n}" style="width:100%;height:142px;object-fit:cover;display:block;cursor:zoom-in;" />
+            <img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/${fn}" alt="${n}" style="width:100%;height:142px;object-fit:cover;display:block;cursor:zoom-in;" />
             <div style="font-weight:700;font-size:11.5px;margin-top:3px;">${n}</div>
           </div>`).join("")}
       </div>
@@ -1911,7 +1911,7 @@
           </div>
           ${t.items.map((it, i) => `<div style="margin-bottom:7px;">${escapeHtml(it.pre.replace(/\s*→\s*$/, ""))}<br>${blankHtml(t.id, i, ans[i], "full", "", chk?.perItem?.[i], it.ans)}</div>`).join("")}
         </div>
-        <img class="zoomable-img" src="assets/kap4_v2/ub_3d_roller.jpg" alt="Gespräch auf der Straße" style="width:175px;object-fit:contain;flex-shrink:0;cursor:zoom-in;" />
+        <img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/ub_3d_roller.webp" alt="Gespräch auf der Straße" style="width:175px;object-fit:contain;flex-shrink:0;cursor:zoom-in;" />
       </div>
     `);
   };
@@ -1939,7 +1939,7 @@
         <div style="flex:1;font-size:11.6px;line-height:1.8;">
           ${t.items.map((it, i) => `<div>${escapeHtml(it.pre)}${blankHtml(t.id, i, ans[i], "sm", "", chk?.perItem?.[i], it.ans)}${escapeHtml(it.post)}</div>`).join("")}
         </div>
-        <img class="zoomable-img" src="assets/kap4_v2/ub_3f_felix.jpg" alt="Felix Emotionen" style="width:185px;object-fit:contain;flex-shrink:0;cursor:zoom-in;" />
+        <img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/ub_3f_felix.webp" alt="Felix Emotionen" style="width:185px;object-fit:contain;flex-shrink:0;cursor:zoom-in;" />
       </div>
     `);
   };
@@ -2083,7 +2083,7 @@
             return `<div style="margin-bottom:2px;"><strong>${escapeHtml(l.sp)}</strong> ${html}</div>`;
           }).join("")}
         </div>
-        <img class="zoomable-img" src="assets/kap4_v2/ub_6b_friends.jpg" alt="Freunde auf dem Sofa" style="width:100%;height:168px;object-fit:cover;cursor:zoom-in;" />
+        <img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/ub_6b_friends.webp" alt="Freunde auf dem Sofa" style="width:100%;height:168px;object-fit:cover;cursor:zoom-in;" />
       </div>
     `);
   };
@@ -2208,7 +2208,7 @@
             <div><em>„Almabtrieb“, „Viehscheid“ oder „Alpabzug“</em> – egal, wie man es nennt, es ist ein Erlebnis:<br>Im Sommer sind die Kühe in den Bergen auf der Alm. Im Herbst kommen sie wieder zurück ins Dorf.</div>
             <div>Begrüßen Sie mit uns die Kühe, wenn sie von der Alm zurückkommen. Wenn der Sommer in den Bergen gut war, tragen die Kühe Blumen und Glocken. Das ist jedes Jahr im September ein Fest!</div>
           </div>
-          <img class="zoomable-img" src="assets/kap4_v2/ub_10a_almabtrieb.jpg" alt="Almabtrieb Collage" style="width:100%;height:auto;display:block;cursor:zoom-in;" />
+          <img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/ub_10a_almabtrieb.webp" alt="Almabtrieb Collage" style="width:100%;height:auto;display:block;cursor:zoom-in;" />
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px;font-size:12px;">
             <div style="color:#2c5282;font-size:15px;">Wir freuen uns auf Ihren Besuch!</div>
             <div>Hören Sie <button type="button" style="border:none;background:none;padding:0;color:#2563eb;text-decoration:underline;font-weight:700;" data-play-tracks="ub_1_38">hier</button> mehr zum Thema.</div>
@@ -2251,8 +2251,8 @@
       ${wrapEx(t.id, "", `
         <div class="kp-head"><span class="kp-num-main">11</span><span class="kp-instr">Lesen Sie die Blogeinträge im Kursbuch, Aufgabe 11a noch einmal. Ordnen Sie zu.</span></div>
         <div style="display:flex;justify-content:space-around;margin:8px 0 12px;">
-          <img class="zoomable-img" src="assets/kap4_v2/kb_11a_paula.jpg" alt="Paula" style="width:142px;height:142px;border-radius:50%;object-fit:cover;cursor:zoom-in;" />
-          <img class="zoomable-img" src="assets/kap4_v2/kb_11a_chandan.jpg" alt="Chandan" style="width:142px;height:142px;border-radius:50%;object-fit:cover;cursor:zoom-in;" />
+          <img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/kb_11a_paula.webp" alt="Paula" style="width:142px;height:142px;border-radius:50%;object-fit:cover;cursor:zoom-in;" />
+          <img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/kb_11a_chandan.webp" alt="Chandan" style="width:142px;height:142px;border-radius:50%;object-fit:cover;cursor:zoom-in;" />
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:11.4px;line-height:1.55;">
           <div>
@@ -2434,16 +2434,16 @@
         </div>
         <div style="display:grid;grid-template-columns:1.22fr 1fr;gap:8px;margin:8px -12px 10px;">
           <div class="kp-collage-tile" style="height:495px;">
-            <img class="zoomable-img" src="assets/kap4_v2/kb_1a_A.jpg" alt="Foto A" style="object-position:top;" />
+            <img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/kb_1a_A.webp" alt="Foto A" style="object-position:top;" />
             ${wordStripHtml("A", ["die Ringe","das Fest","das Paar","das Brautkleid","glücklich","lieben"], "kb_1c")}
           </div>
           <div style="display:flex;flex-direction:column;gap:8px;">
             <div class="kp-collage-tile" style="height:244px;">
-              <img class="zoomable-img" src="assets/kap4_v2/kb_1a_B.jpg" alt="Foto B" />
+              <img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/kb_1a_B.webp" alt="Foto B" />
               ${wordStripHtml("B", ["die Firma","die Getränke","die Kollegen","das Gebäck","kennenlernen"], "kb_1c")}
             </div>
             <div class="kp-collage-tile" style="height:243px;">
-              <img class="zoomable-img" src="assets/kap4_v2/kb_1a_C.jpg" alt="Foto C" style="object-position:top;" />
+              <img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/kb_1a_C.webp" alt="Foto C" style="object-position:top;" />
               ${wordStripHtml("C", ["die Schultüte","die Überraschung","der Schulranzen","aufgeregt sein","beginnen"], "kb_1c")}
             </div>
           </div>
@@ -2461,18 +2461,18 @@
         <div class="kp-cover-right-top"></div>
         <div style="display:grid;grid-template-columns:1fr 118px;gap:0;margin:8px -32px 8px -12px;">
           <div class="kp-collage-tile" style="height:316px;">
-            <img class="zoomable-img" src="assets/kap4_v2/kb_1a_D.jpg" alt="Foto D" />
+            <img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/kb_1a_D.webp" alt="Foto D" />
             ${wordStripHtml("D", ["das Baby","die Babykleidung","süß","gratulieren","der Storch","schmücken"], "kb_1c")}
           </div>
           <div class="kp-cover-num-card" style="height:316px;">4</div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 -12px 14px;">
           <div class="kp-collage-tile" style="height:245px;">
-            <img class="zoomable-img" src="assets/kap4_v2/kb_1a_E.jpg" alt="Foto E" />
+            <img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/kb_1a_E.webp" alt="Foto E" />
             ${wordStripHtml("E", ["die Medaille","die Siegerin","der Marathon","stolz sein","laufen","gewinnen"], "kb_1c")}
           </div>
           <div class="kp-collage-tile" style="height:245px;">
-            <img class="zoomable-img" src="assets/kap4_v2/kb_1a_F.jpg" alt="Foto F" />
+            <img loading="lazy" decoding="async" class="zoomable-img" src="assets/kap4_v2/kb_1a_F.webp" alt="Foto F" />
             ${wordStripHtml("F", ["das Auto","der Führerschein","nervös sein","die Prüfung bestehen"], "kb_1c")}
           </div>
         </div>

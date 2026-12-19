@@ -1,4 +1,4 @@
-const CACHE_NAME = "netzwerk-a2-v2-2";
+const CACHE_NAME = "netzwerk-a2-v2-3";
 const CORE_ASSETS = [
   "./Kapitel%204%20v2.html",
   "./shared/book-view.css",
@@ -9,6 +9,7 @@ const CORE_ASSETS = [
   "./shared/cloud_config.js",
   "./shared/cloud_sync.js"
 ];
+const IMAGE_RE = /\/assets\/.+\.(webp|jpg|jpeg|png|svg)$/i;
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
@@ -18,7 +19,12 @@ self.addEventListener("install", (e) => {
 });
 
 self.addEventListener("activate", (e) => {
-  e.waitUntil(self.clients.claim());
+  // Drop caches from older versions so a CACHE_NAME bump really refreshes everything.
+  e.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("netzwerk-a2-") && k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
 });
 
 self.addEventListener("message", (e) => {
@@ -27,20 +33,39 @@ self.addEventListener("message", (e) => {
   }
 });
 
+function putInCache(request, res) {
+  if (res && res.ok && res.status === 200) {
+    const copy = res.clone();
+    caches.open(CACHE_NAME).then((c) => c.put(request, copy).catch(() => {}));
+  }
+  return res;
+}
+
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
   if (url.hostname === "127.0.0.1" || url.hostname === "localhost") return;
+
+  // Book images rarely change: answer from cache at once, refresh it in the background.
+  if (IMAGE_RE.test(url.pathname)) {
+    e.respondWith(
+      caches.match(e.request).then((cached) => {
+        const network = fetch(e.request).then((res) => putInCache(e.request, res));
+        if (cached) {
+          e.waitUntil(network.catch(() => {}));
+          return cached;
+        }
+        return network;
+      })
+    );
+    return;
+  }
+
+  // HTML / JS / CSS / audio: network first so updates show up right away, cache as offline fallback.
   e.respondWith(
     fetch(e.request)
-      .then((res) => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(e.request, copy).catch(() => {}));
-        }
-        return res;
-      })
+      .then((res) => putInCache(e.request, res))
       .catch(() => caches.match(e.request))
   );
 });

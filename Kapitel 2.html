@@ -595,8 +595,8 @@ const MOD1 = {
       instruction: "Betrachten Sie das große Klassentreffen-Bild (KB S. 18–19) und beschreiben Sie, was die Personen gerade tun.",
       type: "writing",
       images: [
-        { src: "assets/kap2/kb_1a_party_left.jpg", caption: "KB 1a · Klassentreffen „5 Jahre Abi“ (linke Seite)", size: "lg" },
-        { src: "assets/kap2/kb_1a_party_right.jpg", caption: "KB 1a · Klassentreffen (rechte Seite)", size: "lg" }
+        { src: "assets/kap2/kb_1a_party_left.webp", caption: "KB 1a · Klassentreffen „5 Jahre Abi“ (linke Seite)", size: "lg" },
+        { src: "assets/kap2/kb_1a_party_right.webp", caption: "KB 1a · Klassentreffen (rechte Seite)", size: "lg" }
       ],
       promptText: "Ein paar Leute tanzen. Eine Frau telefoniert. Am Buffet ...",
       solutionText: "KB 1a Beispiele:\n• Die Leute sprechen in Gruppen oder zu zweit.\n• Sie holen Essen am Buffet und trinken etwas.\n• Ein Mann zeigt Fotos auf dem Smartphone.\n• Eine Frau langweilt sich; eine Frau hebt heruntergefallenes Essen auf.\n• Ein paar Leute tanzen; an einer Tafel hängen viele Zettel."
@@ -670,9 +670,9 @@ const MOD1 = {
       instruction: "Ordnen Sie jedes Wort einem passenden Bereich zu (bei manchen Wörtern wie „die Note“ oder „das Zeugnis“ gelten mehrere Bereiche als richtig!).",
       type: "matching",
       images: [
-        { src: "assets/kap2/ub_1a_schule.jpg", caption: "Schule", size: "sm" },
-        { src: "assets/kap2/ub_1a_studium.jpg", caption: "Studium", size: "sm" },
-        { src: "assets/kap2/ub_1a_beruf.jpg", caption: "Ausbildung/Beruf", size: "sm" }
+        { src: "assets/kap2/ub_1a_schule.webp", caption: "Schule", size: "sm" },
+        { src: "assets/kap2/ub_1a_studium.webp", caption: "Studium", size: "sm" },
+        { src: "assets/kap2/ub_1a_beruf.webp", caption: "Ausbildung/Beruf", size: "sm" }
       ],
       exampleLine: "der Lehrer / die Lehrerin → Schule",
       options: ["Schule", "Studium", "Ausbildung/Beruf"],
@@ -699,7 +699,7 @@ const MOD1 = {
     },
     {
       id: "ub_1b", source: "ÜB", badge: "ÜB 1b", title: "Schule – und dann? Ordnen Sie Lucas Text zu.",
-      sideImg: { src: "assets/kap2/ub_1b_luca.jpg", caption: "ÜB 1b · Luca Baltini" },
+      sideImg: { src: "assets/kap2/ub_1b_luca.webp", caption: "ÜB 1b · Luca Baltini" },
       instruction: "Verbinden Sie die Satzanfänge 2–7 mit den passenden Enden A–G.",
       type: "book-two-col",
       exampleLine: "1. Nach der Schule habe ich → E (in einem Café als Kellner gejobbt.)",
@@ -732,7 +732,7 @@ const MOD1 = {
     },
     {
       id: "ub_2", source: "ÜB", badge: "ÜB 2", title: "Lesen Sie das Interview mit Marie Kellermann. Formulieren Sie die passenden Fragen.",
-      images: [{ src: "assets/kap2/ub_2_marie.jpg", caption: "ÜB 2 · Marie Kellermann", size: "sm" }],
+      images: [{ src: "assets/kap2/ub_2_marie.webp", caption: "ÜB 2 · Marie Kellermann", size: "sm" }],
       instruction: "Ergänzen Sie die passenden Interviewfragen 1–4 zu Maries Antworten.",
       type: "cloze",
       items: [
@@ -754,7 +754,7 @@ const MOD2 = {
   tasks: [
     {
       id: "kb_3a", source: "KB", badge: "KB 3a", title: "Erinnerungen an die Schule: Je zwei Einträge auf der Schulplattform passen zusammen.",
-      images: [{ src: "assets/kap2/kb_3a_plattform.jpg", caption: "KB 3a · Schulplattform (Einträge 1–4 & A–D)", size: "lg" }],
+      images: [{ src: "assets/kap2/kb_3a_plattform.webp", caption: "KB 3a · Schulplattform (Einträge 1–4 & A–D)", size: "lg" }],
       instruction: "Lesen Sie die Einträge 1–4 und A–D auf der Schulplattform (im Bild oben) und ordnen Sie jedem Eintrag 1–4 die passende Antwort A–D zu.",
       type: "book-two-col",
       options: ["A", "B", "C", "D"],
@@ -821,7 +821,7 @@ const MOD2 = {
     {
       id: "kb_4b_c", source: "KB", badge: "KB 4b–c · 🎧 1.13", title: "Umfrage im Kurs & Gut gesagt: Sie sind überrascht",
       audioId: "kb_1_13", redemittelId: "schulzeit",
-      images: [{ src: "assets/kap2/kb_4b_cartoon.jpg", caption: "KB 4b–c · Über die Schulzeit berichten", size: "sm" }],
+      images: [{ src: "assets/kap2/kb_4b_cartoon.webp", caption: "KB 4b–c · Über die Schulzeit berichten", size: "sm" }],
       instruction: "Hören Sie KB 1.13 (Reaktionen der Überraschung) und notieren Sie zwei bis drei überraschende Ergebnisse über die Schulzeit Ihrer Mitschüler oder Ihrer eigenen Schulzeit.",
       type: "writing",
       promptText: "Ayaka musste nicht viele Hausaufgaben machen. – Echt? / Ach, nee! / Ehrlich? / Ach, komm!",
@@ -929,8 +929,8 @@ const MOD2 = {
       id: "ub_3e", source: "ÜB", badge: "ÜB 3e", title: "Schule früher – und heute? Sätze mit Modalverben im Präsens schreiben",
       grammarId: "modal_praet",
       images: [
-        { src: "assets/kap2/ub_3e_kind.jpg", caption: "Früher", size: "sm" },
-        { src: "assets/kap2/ub_3e_frau.jpg", caption: "Heute", size: "sm" }
+        { src: "assets/kap2/ub_3e_kind.webp", caption: "Früher", size: "sm" },
+        { src: "assets/kap2/ub_3e_frau.webp", caption: "Heute", size: "sm" }
       ],
       instruction: "Lesen Sie die Aussagen aus der Schulzeit früher und formulieren Sie passende Sätze über die Schule heute mit Modalverben im Präsens.",
       type: "cloze",
@@ -1002,7 +1002,7 @@ const MOD2 = {
       dialogueCols: [
         {
           heading: "Szene 1 · Hausaufgaben & Schwimmbad",
-          img: { src: "assets/kap2/ub_4b_comic1.jpg", caption: "Szene 1" },
+          img: { src: "assets/kap2/ub_4b_comic1.webp", caption: "Szene 1" },
           lines: [
             { sp: "○", parts: [{ blank: 0, num: "1. " }, " (müssen) ihr noch Hausaufgaben machen?"] },
             { sp: "●", parts: ["Nein, wir sind fertig. ", { blank: 1, num: "2. " }, " (dürfen) wir jetzt schwimmen gehen?"] }
@@ -1010,7 +1010,7 @@ const MOD2 = {
         },
         {
           heading: "Szene 2 · Gestern Abend",
-          img: { src: "assets/kap2/ub_4b_comic2.jpg", caption: "Szene 2" },
+          img: { src: "assets/kap2/ub_4b_comic2.webp", caption: "Szene 2" },
           lines: [
             { sp: "○", parts: ["Warum ", { blank: 2, num: "3. " }, " (können) du gestern nicht lernen?"] },
             { sp: "●", parts: ["Ich ", { blank: 3, num: "4. " }, " (wollen) lernen, aber ich war so müde."] }
@@ -1018,7 +1018,7 @@ const MOD2 = {
         },
         {
           heading: "Szene 3 · Beim Arzt",
-          img: { src: "assets/kap2/ub_4b_comic3.jpg", caption: "Szene 3" },
+          img: { src: "assets/kap2/ub_4b_comic3.webp", caption: "Szene 3" },
           lines: [
             { sp: "○", parts: ["Warum waren Sie gestern nicht im Unterricht?"] },
             { sp: "●", parts: ["Entschuldigung, ich ", { blank: 4, num: "5. " }, " (können) nicht kommen. Ich ", { blank: 5, num: "6. " }, " (müssen) zum Arzt gehen. Er hat gesagt, ich ", { blank: 6, num: "7. " }, " (soll) zu Hause bleiben."] }
@@ -1101,9 +1101,9 @@ const MOD3 = {
       instruction: "Ordnen Sie alle acht Ausdrücke dem passenden Foto A (FSJ), B (Gärtnerin) oder C (Studium) zu.",
       type: "book-horizontal",
       images: [
-        { src: "assets/kap2/kb_7a_a.jpg", caption: "Foto A · 19, macht ein FSJ", size: "sm" },
-        { src: "assets/kap2/kb_7a_b.jpg", caption: "Foto B · 17, Ausbildung zur Gärtnerin", size: "sm" },
-        { src: "assets/kap2/kb_7a_c.jpg", caption: "Foto C · 21, studiert Jura", size: "sm" }
+        { src: "assets/kap2/kb_7a_a.webp", caption: "Foto A · 19, macht ein FSJ", size: "sm" },
+        { src: "assets/kap2/kb_7a_b.webp", caption: "Foto B · 17, Ausbildung zur Gärtnerin", size: "sm" },
+        { src: "assets/kap2/kb_7a_c.webp", caption: "Foto C · 21, studiert Jura", size: "sm" }
       ],
       exampleLine: "einen Beruf / ein Handwerk lernen → B",
       options: ["A", "B", "C"],
@@ -1168,7 +1168,7 @@ const MOD3 = {
     {
       id: "kb_7e", source: "KB", badge: "KB 7e", title: "Mit wem machen Sie das? Fragen und Antworten mit „mit“ (+ Dativ)",
       grammarId: "poss_dativ",
-      images: [{ src: "assets/kap2/kb_7e_kartenspiel.jpg", caption: "KB 7e · Kartenspiel mit „mit“ + Dativ", size: "md" }],
+      images: [{ src: "assets/kap2/kb_7e_kartenspiel.webp", caption: "KB 7e · Kartenspiel mit „mit“ + Dativ", size: "md" }],
       instruction: "Schreiben Sie zwei eigene Fragen mit „mit wem“ und beantworten Sie diese im Dativ (mit mein-/dein-/sein-/ihr-).",
       type: "writing",
       promptText: "Mit wem gehst du ins Kino? – Mit meiner Freundin. / Mit wem geht er? – Mit seiner Freundin.",
@@ -1305,7 +1305,7 @@ const MOD3 = {
     {
       id: "ub_7d", source: "ÜB", badge: "ÜB 7d", title: "Akkusativ oder Dativ? Ergänzen Sie die Endungen.",
       grammarId: "artikel_kasus",
-      sideImg: { src: "assets/kap2/ub_7d_bib.jpg", caption: "ÜB 7d · In der Bibliothek" },
+      sideImg: { src: "assets/kap2/ub_7d_bib.webp", caption: "ÜB 7d · In der Bibliothek" },
       instruction: "Ergänzen Sie die vollständigen Artikelwörter (oder Endungen) in Tommys Geschichte 1–5.",
       type: "book-flow",
       flowParts: [
@@ -1384,7 +1384,7 @@ const MOD3 = {
     {
       id: "ub_8b", source: "ÜB", badge: "ÜB 8b · 🎧 1.14", title: "Lesen Sie die fünf Aussagen, hören Sie zu und reagieren Sie mit einem Satz aus 8a.",
       audioId: "ub_1_14", redemittelId: "meinung",
-      sideImg: { src: "assets/kap2/ub_8b_telefon.jpg", caption: "ÜB 8b · Reagieren" },
+      sideImg: { src: "assets/kap2/ub_8b_telefon.webp", caption: "ÜB 8b · Reagieren" },
       instruction: "Hören Sie Track ÜB 1.14 und formulieren Sie zu mindestens zwei Aussagen Ihre eigene Reaktion mit Redemitteln aus 8a.",
       type: "writing",
       stimulusHtml: `
@@ -1428,8 +1428,8 @@ const MOD3 = {
       instruction: "Ergänzen Sie beide Texte (A und B) mit den zehn Wörtern aus dem Kasten.",
       type: "book-flow",
       images: [
-        { src: "assets/kap2/ub_10_uni.jpg", caption: "Text A · Universität Bonn", size: "sm" },
-        { src: "assets/kap2/ub_10_hotel.jpg", caption: "Text B · Ausbildung im Hotel", size: "sm" }
+        { src: "assets/kap2/ub_10_uni.webp", caption: "Text A · Universität Bonn", size: "sm" },
+        { src: "assets/kap2/ub_10_hotel.webp", caption: "Text B · Ausbildung im Hotel", size: "sm" }
       ],
       wordBank: ["Deutschland", "Jahren", "bekannt", "studieren", "Studenten", "dauert", "Prüfungen", "Mitarbeiter", "beliebt", "mir"],
       flowParts: [
@@ -1453,7 +1453,7 @@ const MOD4 = {
   tasks: [
     {
       id: "kb_11a", source: "KB", badge: "KB 11a", title: "Das Schulsystem in Hessen: Welche Schultypen gibt es? Wie lange dauern sie? Welchen Abschluss macht man?",
-      images: [{ src: "assets/kap2/kb_11a_schulgrafik.jpg", caption: "KB 11a · Das Schulsystem in Hessen", size: "lg" }],
+      images: [{ src: "assets/kap2/kb_11a_schulgrafik.webp", caption: "KB 11a · Das Schulsystem in Hessen", size: "lg" }],
       instruction: "Betrachten Sie die Grafik „Das Schulsystem in Hessen“ und beantworten Sie die vier Kontrollfragen.",
       type: "choice",
       items: [
@@ -1469,10 +1469,10 @@ const MOD4 = {
       instruction: "Lesen Sie die Steckbriefe der vier jungen Leute und ergänzen Sie die passenden Angaben in den Lücken.",
       type: "book-pair-2col",
       images: [
-        { src: "assets/kap2/kb_11_sebastian.jpg", caption: "Sebastian Lamm", size: "sm" },
-        { src: "assets/kap2/kb_11_vanessa.jpg", caption: "Vanessa Freytag", size: "sm" },
-        { src: "assets/kap2/kb_11_defne.jpg", caption: "Defne Yilmaz", size: "sm" },
-        { src: "assets/kap2/kb_11_darian.jpg", caption: "Darian Kulprin", size: "sm" }
+        { src: "assets/kap2/kb_11_sebastian.webp", caption: "Sebastian Lamm", size: "sm" },
+        { src: "assets/kap2/kb_11_vanessa.webp", caption: "Vanessa Freytag", size: "sm" },
+        { src: "assets/kap2/kb_11_defne.webp", caption: "Defne Yilmaz", size: "sm" },
+        { src: "assets/kap2/kb_11_darian.webp", caption: "Darian Kulprin", size: "sm" }
       ],
       stimulusHtml: `
         <div class="two-col-ref">
@@ -1523,8 +1523,8 @@ const MOD4 = {
       id: "ub_11b", source: "ÜB", badge: "ÜB 11b · 🎧 1.15", title: "Der letzte Schultag: Was sagen Marcel Schneider und Julia Schmidt? (richtig/falsch)",
       audioId: "ub_1_15",
       images: [
-        { src: "assets/kap2/ub_11b_marcel.jpg", caption: "Marcel Schneider", size: "sm" },
-        { src: "assets/kap2/ub_11b_julia.jpg", caption: "Julia Schmidt", size: "sm" }
+        { src: "assets/kap2/ub_11b_marcel.webp", caption: "Marcel Schneider", size: "sm" },
+        { src: "assets/kap2/ub_11b_julia.webp", caption: "Julia Schmidt", size: "sm" }
       ],
       instruction: "Hören Sie ÜB 1.15 und kreuzen Sie für alle zehn Aussagen an: richtig oder falsch?",
       type: "tf",
@@ -1552,7 +1552,7 @@ const MOD4 = {
     },
     {
       id: "ub_11d", source: "ÜB", badge: "ÜB 11d", title: "Schüler und ihre Schulzeit: Welches Verb passt nicht?",
-      images: [{ src: "assets/kap2/ub_11d_schueler.jpg", caption: "ÜB 11d · Schüler und ihre Schulzeit", size: "md" }],
+      images: [{ src: "assets/kap2/ub_11d_schueler.webp", caption: "ÜB 11d · Schüler und ihre Schulzeit", size: "md" }],
       instruction: "Wählen Sie in jedem Satz (2–7) das eine Verb aus, das hier NICHT passt.",
       type: "choice",
       exampleLine: "1. Theresa hat in der Schule meistens gute Noten (bekommen – gehabt – studiert) → studiert passt nicht!",
@@ -1568,7 +1568,7 @@ const MOD4 = {
     },
     {
       id: "ub_12a", source: "ÜB", badge: "ÜB 12a", title: "„Von Schule zu Schule“ (Lena Richter): Ordnen Sie die Abschnitte A–E in die richtige Reihenfolge.",
-      sideImg: { src: "assets/kap2/ub_12a_aerztin.jpg", caption: "ÜB 12a · Ärztin Lena Richter" },
+      sideImg: { src: "assets/kap2/ub_12a_aerztin.webp", caption: "ÜB 12a · Ärztin Lena Richter" },
       instruction: "Bringen Sie die fünf Textabschnitte (A–E) der Reportage über Lena Richters Schulzeit in die richtige Lesereihenfolge (1–5).",
       type: "book-two-col",
       options: ["1", "2", "3", "4", "5"],
@@ -1621,7 +1621,7 @@ const MOD5 = {
     {
       id: "kb_13a", source: "KB", badge: "KB 13a · 🎬 Szene 4", title: "Das Schulprojekt: Ordnen Sie die Sätze den Fotos A–E zu.",
       videoId: "vid_4",
-      images: [{ src: "assets/kap2/kb_13a_fotos.jpg", caption: "KB 13a · Fotos A–E aus Video-Szene 4", size: "lg" }],
+      images: [{ src: "assets/kap2/kb_13a_fotos.webp", caption: "KB 13a · Fotos A–E aus Video-Szene 4", size: "lg" }],
       instruction: "Betrachten Sie die fünf Standbilder A–E aus Szene 4 und ordnen Sie jedem Satz den passenden Buchstaben zu.",
       type: "book-two-col",
       options: ["A", "B", "C", "D", "E"],
@@ -1687,8 +1687,8 @@ const MOD5 = {
       id: "kb_14b", source: "KB", badge: "KB 14b · 🎬 Szene 5", title: "Ordnen Sie die Gespräche A und B aus Szene 5 in die richtige Reihenfolge (1–5).",
       videoId: "vid_5",
       images: [
-        { src: "assets/kap2/kb_14b_junge.jpg", caption: "KB 14b · Gespräch A (Schüler)", size: "sm" },
-        { src: "assets/kap2/kb_14b_maedchen.jpg", caption: "KB 14b · Gespräch B (Schülerin)", size: "sm" }
+        { src: "assets/kap2/kb_14b_junge.webp", caption: "KB 14b · Gespräch A (Schüler)", size: "sm" },
+        { src: "assets/kap2/kb_14b_maedchen.webp", caption: "KB 14b · Gespräch B (Schülerin)", size: "sm" }
       ],
       instruction: "Nummerieren Sie in Gespräch A und Gespräch B alle fünf Sätze von 1 bis 5.",
       type: "book-order-dialog",
