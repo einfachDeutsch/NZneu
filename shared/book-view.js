@@ -56,7 +56,8 @@
     audioMaximized: false,
     readMode: false, // Lesemodus: tasks of the visible page(s) as natural-size cards, drawing layer off
     readModeUserSet: false, // true once the student switched Lesemodus by hand (phones then keep that choice)
-    lastTask: null // { id, ts }: the task the student worked on last ("Weiter, wo ich war")
+    lastTask: null, // { id, ts }: the task the student worked on last ("Weiter, wo ich war")
+    readHintSeen: 0 // how often the Lesemodus explanation was shown (after 2x only a slim line)
   });
 
   function loadJson(key, fallbackFn) {
@@ -3665,9 +3666,11 @@
     const tasks = visible.flatMap(m => m.tasks || []).map(id => DATA.tasksById[id]).filter(Boolean);
     const cards = tasks.map(cutoutCardHtml);
     if (!cards.length) cards.push(`<div class="bk-cutout-card al-read-empty">Auf dieser Seite gibt es keine Aufgaben. <button type="button" class="al-read-exit-btn" data-read-toggle>Buchseite anzeigen</button></div>`);
+    const slim = (ui.readHintSeen || 0) >= 2;
+    if (!slim && !renderReadMode._counted) { ui.readHintSeen = (ui.readHintSeen || 0) + 1; renderReadMode._counted = true; saveUi(); }
     ws.innerHTML = `
       <div class="v2-combined-wrap is-read-mode">
-        <div class="al-read-head">
+        <div class="al-read-head ${slim ? "is-slim" : ""}">
           <div>
             <div class="al-read-title">Lesemodus · ${srcName} S. ${escapeHtml(pagesLbl)}</div>
             <div class="al-read-sub">Aufgaben in normaler Größe. Zeichnen ist hier aus – deine Zeichnungen bleiben auf der Buchseite gespeichert.</div>
