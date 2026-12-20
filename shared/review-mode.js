@@ -116,6 +116,10 @@
           ${(g.rows || []).map(r => `<tr>${r.map((c, i) => i === 0 ? `<td class="rv-td-key">${esc(c)}</td>` : `<td><button type="button" class="rv-say" data-rv-say="${esc(c)}">${esc(c)}</button></td>`).join("")}</tr>`).join("")}
         </tbody></table></div>
         ${(g.notes || []).map(n => `<div class="rv-merke"><b>Merke:</b> ${esc(n)}</div>`).join("")}
+        ${(g.anhang || []).length ? `<details style="margin-top:10px;">
+          <summary style="cursor:pointer;font-weight:700;">📖 Im Buch: Grammatikübersicht (Anhang S. ${g.anhang.map(a => a.page).join(", ")})</summary>
+          ${g.anhang.map(a => `<img loading="lazy" decoding="async" src="${esc(a.img)}" alt="Kursbuch Anhang S. ${a.page}" style="display:block;width:100%;margin-top:8px;border-radius:6px;">`).join("")}
+        </details>` : ""}
         ${bookLinks(tasksWith("grammarId", g.id))}
       </section>`).join("")}`;
   }

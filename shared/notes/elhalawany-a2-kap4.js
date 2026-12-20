@@ -1,5 +1,5 @@
 /* Unterrichtsnotizen von Herrn Khaled ElHalawany · Netzwerk neu A2 · Kapitel 4
-   Quelle: ElHalawany Material/A1/A2/Kapitel 4.docx · jeder Block ist über "tasks" mit Aufgaben-IDs aus kap4-book-data.js verknüpft. */
+   Quelle: Sources/ElHalawany Material/A2/Kapitel 4.docx · jeder Block ist über "tasks" mit Aufgaben-IDs aus kap4-book-data.js verknüpft. */
 window.TEACHER_NOTES = window.TEACHER_NOTES || {};
 window.TEACHER_NOTES["kap4"] = {
  "id": "elhalawany-a2-kap4",

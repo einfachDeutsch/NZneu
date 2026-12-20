@@ -16,6 +16,15 @@
   const oppDeck = () => chapterMedia().oppositeDeck || chapterMedia().ub12aGegenteilDeck || [];
   const picInfo = () => chapterMedia().pictureDeckInfo || {};
   const oppInfo = () => chapterMedia().oppositeDeckInfo || {};
+  // Further Klett "Wortschatz üben" decks (any number per chapter); each opens as tab "deck:<id>"
+  const klettDecks = () => chapterMedia().klettDecks || [];
+  const findKlettDeck = (tab) => (tab && tab.startsWith("deck:")) ? klettDecks().find(d => d.id === tab.slice(5)) || null : null;
+  // The deck shown by the picture-card player: a "deck:<id>" tab or the classic KB 1c picture deck
+  const activePicDeck = (tab) => {
+    const kd = findKlettDeck(tab);
+    if (kd) return { cards: kd.cards || [], info: kd };
+    return { cards: picDeck(), info: { ...picInfo(), allangoUrl: chapterMedia().wortschatzModules?.[0]?.allangoUrl } };
+  };
   let host = null;
   let listStore = loadListStore();
   let extraStore = loadExtraStore();
@@ -293,7 +302,10 @@
 
   function openVocabTab(tabName) {
     const all = host.DATA.vocabData || [];
-    const lbl = tabName === "kb1c_pics"
+    const kd = findKlettDeck(tabName);
+    const lbl = kd
+      ? `Klett Wortschatz üben · ${kd.ref || ""} (${(kd.cards || []).length} Karten)`
+      : tabName === "kb1c_pics"
       ? `Klett Wortschatz üben · ${picInfo().ref || ""} (${picDeck().length} Bildkarten)`
       : (tabName === "ub12a_opp" ? `Klett Wortschatz üben · ${oppInfo().ref || ""} (${oppDeck().length} Gegenteil-Karten)` : `Kapitel ${NR} (${all.length} Wörter)`);
     openVocabModal(all, lbl, tabName);
@@ -496,30 +508,39 @@
           </div>
         `;
       }
-    } else if (vocabState.tab === "kb1c_pics") {
-      const deck = picDeck();
+    } else if (vocabState.tab === "kb1c_pics" || findKlettDeck(vocabState.tab)) {
+      const { cards: deck, info } = activePicDeck(vocabState.tab);
       const curIdx = Math.max(0, Math.min(deck.length - 1, vocabState.picIdx));
       const c = deck[curIdx];
+      // A card shows a photo (img) or a word on its front (front + optional prompt)
       bodyHtml = c ? `
-        <div class="al-klett-banner"><span>Klett · Netzwerk neu A2, ${esc(picInfo().book || "Kursbuch")}</span> <em>Kapitel ${NR}, Aufgabe ${esc(picInfo().aufgabe || "")}</em></div>
+        <div class="al-klett-banner"><span>Klett · Netzwerk neu A2, ${esc(info.book || "Kursbuch")}</span> <em>Kapitel ${NR}, Aufgabe ${esc(info.aufgabe || "")}</em></div>
         <div class="al-voc-bar">
-          <span class="al-voc-stat">Bildkarte ${c.nr} / ${deck.length}</span>
-          <a href="${esc(host.DATA.extraMedia?.wortschatzModules?.[0]?.allangoUrl || "#")}" target="_blank" rel="noopener" class="al-ad-btn" style="text-decoration:none;">↗ Allango Original</a>
+          <span class="al-voc-stat">Karte ${c.nr} / ${deck.length}</span>
+          <a href="${esc(info.allangoUrl || "#")}" target="_blank" rel="noopener" class="al-ad-btn" style="text-decoration:none;">↗ Allango Original</a>
         </div>
         <div class="al-klett-card" id="alKlettPicCard">
-          ${!vocabState.picFlipped ? `
+          ${!vocabState.picFlipped ? (c.img ? `
             <div class="al-klett-front">
               <img loading="lazy" decoding="async" src="${esc(c.img)}" alt="Bildkarte ${c.nr}" class="al-klett-pic-img" />
+              ${c.prompt || info.prompt ? `<div class="al-klett-opp-prompt">${esc(c.prompt || info.prompt)}</div>` : ""}
               <button type="button" class="al-klett-q-btn" id="alKlettPicFlipBtn" title="Auflösung anzeigen">?</button>
             </div>
           ` : `
+            <div class="al-klett-front" style="padding:28px 16px;">
+              <div class="al-klett-opp-word">${esc(c.front)}</div>
+              ${c.prompt || info.prompt ? `<div class="al-klett-opp-prompt">${esc(c.prompt || info.prompt)}</div>` : ""}
+              <button type="button" class="al-klett-q-btn" id="alKlettPicFlipBtn" title="Auflösung anzeigen">?</button>
+            </div>
+          `) : `
             <div class="al-klett-back">
-              <div class="al-klett-back-de">${esc(c.de)}</div>
+              ${c.img || !c.front ? "" : `<div style="font-size:12px;color:var(--shell-muted);margin-bottom:4px;">${esc(c.front)}</div>`}
+              <div class="al-klett-back-de" style="white-space:pre-line;">${esc(c.de)}</div>
               <button type="button" class="al-ad-btn" data-voc-speak="${esc(c.speak || c.de)}">🔊 Anhören</button>
-              <div style="margin-top:8px;font-size:15px;font-weight:700;color:var(--al-teal);">${esc(c.en)}</div>
+              ${c.en ? `<div style="margin-top:8px;font-size:15px;font-weight:700;color:var(--al-teal);">${esc(c.en)}</div>` : ""}
               ${showAr && c.ar ? `<div class="al-voc-ar" dir="rtl" style="font-size:16px;">${esc(c.ar)}</div>` : ""}
               <div style="display:flex;gap:10px;align-items:center;margin-top:12px;">
-                <button type="button" class="al-ad-btn" id="alKlettPicBackFlip">🖼️ Bild zeigen</button>
+                <button type="button" class="al-ad-btn" id="alKlettPicBackFlip">${c.img ? "🖼️ Bild zeigen" : "↺ Frage"}</button>
                 <button type="button" class="al-klett-next-btn" id="alKlettPicNextCircle" title="Nächste Karte">→</button>
               </div>
             </div>
@@ -596,6 +617,7 @@
           <button type="button" class="al-sb-tab ${vocabState.tab === "write" ? "active" : ""}" data-voc-tab="write">Schreiben</button>
           ${picDeck().length ? `<button type="button" class="al-sb-tab ${vocabState.tab === "kb1c_pics" ? "active" : ""}" data-voc-tab="kb1c_pics">🖼️ Bildkarten (${picDeck().length})</button>` : ""}
           ${oppDeck().length ? `<button type="button" class="al-sb-tab ${vocabState.tab === "ub12a_opp" ? "active" : ""}" data-voc-tab="ub12a_opp">↔️ Gegenteil (${oppDeck().length})</button>` : ""}
+          ${klettDecks().map(d => `<button type="button" class="al-sb-tab ${vocabState.tab === "deck:" + d.id ? "active" : ""}" data-voc-tab="deck:${esc(d.id)}" title="Klett Wortschatz üben · ${esc(d.ref || "")}">${esc(d.tabLabel || d.ref || d.id)} (${(d.cards || []).length})</button>`).join("")}
         </div>
         <div class="al-ex-answer-zone" style="padding:18px 22px;overflow-y:auto;">
           ${bodyHtml}
@@ -626,7 +648,10 @@
       renderVocabModal();
     });
     modal.querySelectorAll("[data-voc-tab]").forEach(b => b.addEventListener("click", () => {
-      vocabState.tab = b.getAttribute("data-voc-tab");
+      const nextTab = b.getAttribute("data-voc-tab");
+      // the picture-card player is shared by several decks: start a newly picked deck at card 1
+      if (nextTab !== vocabState.tab) { vocabState.picIdx = 0; vocabState.picFlipped = false; }
+      vocabState.tab = nextTab;
       renderVocabModal();
     }));
     modal.querySelectorAll("[data-voc-speak]").forEach(b => b.addEventListener("click", (e) => {
@@ -786,7 +811,7 @@
       renderVocabModal();
     });
     // KB 1c Picture Cards (18) & UB 12a Gegenteil Cards (20) handlers
-    const picDeckLen = picDeck().length || 1;
+    const picDeckLen = activePicDeck(vocabState.tab).cards.length || 1;
     const togglePic = () => { vocabState.picFlipped = !vocabState.picFlipped; renderVocabModal(); };
     const nextPic = () => { vocabState.picIdx = (vocabState.picIdx + 1) % picDeckLen; vocabState.picFlipped = false; renderVocabModal(); };
     const prevPic = () => { vocabState.picIdx = (vocabState.picIdx - 1 + picDeckLen) % picDeckLen; vocabState.picFlipped = false; renderVocabModal(); };
@@ -1309,16 +1334,22 @@
         <div class="al-gen-card al-verlags-box">
           <div class="al-gen-card-head">
             <div>
-              <div style="font-size:11px;font-weight:800;color:var(--al-teal);">allango Verlagsliste · Bonus-Videoaktivität</div>
-              <strong style="font-size:15px;">🎬 ${esc(vl.title)} — ${esc(vl.subtitle)}</strong>
+              <div style="font-size:11px;font-weight:800;color:var(--al-teal);">allango Verlagsliste · ${vl.youtubeId ? "Bonus-Videoaktivität" : "Bonus-Aktivität mit Internetseite"}</div>
+              <strong style="font-size:15px;">${vl.youtubeId ? "🎬" : "🌐"} ${esc(vl.title)} — ${esc(vl.subtitle)}</strong>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <a href="${esc(vl.youtubeUrl)}" target="_blank" rel="noopener" class="al-ad-btn" style="text-decoration:none;">↗ Auf YouTube</a>
+              ${vl.youtubeUrl ? `<a href="${esc(vl.youtubeUrl)}" target="_blank" rel="noopener" class="al-ad-btn" style="text-decoration:none;">↗ Auf YouTube</a>` : ""}
               <a href="${esc(vl.allangoListUrl)}" target="_blank" rel="noopener" class="al-ad-btn" style="text-decoration:none;">↗ Verlagsliste</a>
             </div>
           </div>
           <div style="margin:8px 0 12px;">
-            ${genState.ytLoaded
+            ${!vl.youtubeId
+              ? `<div class="al-yt-placeholder">
+                   <div style="font-size:14px;font-weight:800;margin-bottom:4px;">${esc(vl.linkTitle || vl.subtitle)}</div>
+                   <div style="font-size:12px;opacity:.85;margin-bottom:10px;">${esc(vl.linkNote || "Die Seite öffnet sich in einem neuen Tab (Internetverbindung erforderlich).")}</div>
+                   <a href="${esc(vl.linkUrl)}" target="_blank" rel="noopener" class="al-btn-teal" style="text-decoration:none;display:inline-block;">↗ Seite öffnen</a>
+                 </div>`
+            : genState.ytLoaded
               ? `<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;background:#000;">
                    <iframe src="https://www.youtube-nocookie.com/embed/${esc(vl.youtubeId)}?autoplay=1" title="${esc(vl.subtitle)}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                  </div>`
@@ -1340,8 +1371,8 @@
               </div>
             `).join("")}
           </div>
-          <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Ihre Notizen zu Aufgabe 2–4:</label>
-          <textarea id="alVerlagsNotes" class="kp-write-pad" rows="3" placeholder="Notieren Sie hier Ihre Antworten zum Video ...">${esc(extraStore.verlagsNotes || "")}</textarea>
+          <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">${esc(vl.notesLabel || "Ihre Notizen zu Aufgabe 2–4:")}</label>
+          <textarea id="alVerlagsNotes" class="kp-write-pad" rows="3" placeholder="${esc(vl.notesPlaceholder || "Notieren Sie hier Ihre Antworten zum Video ...")}">${esc(extraStore.verlagsNotes || "")}</textarea>
         </div>` : ""}
 
         ${clips.length ? `<div class="al-gen-card">
@@ -1389,7 +1420,7 @@
                   <div style="font-size:11.5px;color:var(--shell-muted);">${esc(m.detail)}</div>
                 </div>
                 <div style="display:flex;gap:6px;flex-shrink:0;">
-                  ${m.deck || m.id === "ws_kb1c" || m.id === "ws_ub12a" ? `<button type="button" class="al-ad-btn" data-open-ws-mod="${esc(m.id)}">🎯 Hier üben</button>` : ""}
+                  ${m.deck || m.id === "ws_kb1c" || m.id === "ws_ub12a" || findKlettDeck("deck:" + m.id) ? `<button type="button" class="al-ad-btn" data-open-ws-mod="${esc(m.id)}">🎯 Hier üben</button>` : ""}
                   ${m.allangoUrl ? `<a href="${esc(m.allangoUrl)}" target="_blank" rel="noopener" class="al-ad-btn" style="text-decoration:none;">↗ Allango</a>` : ""}
                 </div>
               </div>
@@ -1812,6 +1843,7 @@
       genState.open = false;
       renderGeneralModal();
       const wsMod = (chapterMedia().wortschatzModules || []).find(x => x.id === mid) || {};
+      if (findKlettDeck("deck:" + mid)) { openVocabTab("deck:" + mid); return; }
       openVocabTab((wsMod.deck || (mid === "ws_kb1c" ? "pics" : "opposites")) === "pics" ? "kb1c_pics" : "ub12a_opp");
     }));
     if (genState.tab === "transcripts") {

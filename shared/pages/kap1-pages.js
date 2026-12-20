@@ -279,25 +279,98 @@
     }
 
     // The task as a cut-out of its book page (exercise window, Lesemodus): same fields, bigger.
-    function cutoutHtml(tid) {
+    // withFields=false: the printed excerpt only (for the phone card's "Buchausschnitt"), readable size, scrolls sideways.
+    function cutoutHtml(tid, withFields = true) {
       const reg = (FX.regions || {})[tid];
       if (!reg) return "";
       const [key, y0, y1] = reg;
       const h = (y1 - y0) * PT;
       return `
-        <div class="k1-cut" data-k1-cut style="height:${h.toFixed(0)}px;">
+        <div class="k1-cut${withFields ? "" : " is-peek"}" data-k1-cut${withFields ? "" : ` data-k1-zmin="0.85"`} style="height:${h.toFixed(0)}px;">
           <div class="k1-cut-in bk-page k1-fx" style="height:${h.toFixed(0)}px;">
             <img class="k1-fx-bg" src="${bgFile(key)}" alt="" style="top:${(-y0 * PT).toFixed(1)}px;height:${PAGE_H}px;" draggable="false" />
             <div class="k1-fx-text" lang="de" style="top:${(-y0 * PT).toFixed(1)}px;">${textLayerHtml(key.split("_")[1])}</div>
-            ${fieldsHtml(key, tid, y0)}
+            ${withFields ? fieldsHtml(key, tid, y0) : ""}
           </div>
         </div>`;
     }
 
+    // ---- Phone card: the same answers as the page fields (same task / item index), as normal-size form rows ----
+    const FIELDS_BY_TASK = {};
+    Object.values(FX.fields || {}).forEach(list => list.forEach(f => {
+      if (f[2] === "lab") return;
+      const m = FIELDS_BY_TASK[f[0]] = FIELDS_BY_TASK[f[0]] || {};
+      (m[f[1]] = m[f[1]] || []).push(f);
+    }));
+    const isNarrow = () => window.matchMedia("(max-width: 640px)").matches;
+    const openPeeks = new Set();
+
+    function textFieldHtml(t, idx, fl) {
+      const tid = t.id;
+      const ans = kit.getTaskAnswerMap(tid);
+      const cur = ans[idx] || "";
+      const res = resFor(tid, idx);
+      const kind = fl.length ? fl[0][2] : "in";
+      const lab = `${t.badge || tid}, ${idx + 1}`;
+      const btn = (val, text, attr) => `<button type="button" class="k1-tc-opt${cur === val ? " is-on" + (res ? " " + res : "") : ""}" ${attr} aria-pressed="${cur === val}">${esc(text)}</button>`;
+      if (kind === "pick" || kind === "cyc") {
+        const vals = kind === "pick" ? [...new Set(fl.map(f => f[7]))] : String(fl[0][7] || "").split("|");
+        return `<div class="k1-tc-opts">${vals.map(v => btn(v, v, `data-choice-task="${esc(tid)}" data-item-idx="${idx}" data-choice-val="${esc(v)}"`)).join("")}</div>`;
+      }
+      if (kind === "tick") {
+        const on = cur === "x";
+        const r = (kit.state.checked[tid] || {}).perItem;
+        const st = r && r[idx] ? (r[idx].ok ? " is-right" : " is-wrong") : "";
+        return `<button type="button" class="k1-tc-tick${on ? " is-on" : ""}${st}" data-k1-tick="${esc(tid)}" data-item-idx="${idx}" aria-pressed="${on}" aria-label="${esc(lab)}"></button>`;
+      }
+      const opts = kind === "sel" ? itemOpts(t, idx) : null;
+      if (opts && opts.length) {
+        const o = [`<option value="">– wählen –</option>`].concat(opts.map(v => `<option value="${esc(v)}"${cur === v ? " selected" : ""}>${esc(v)}</option>`)).join("");
+        return `<select class="k1-tc-in ${res}" data-task-input="${esc(tid)}" data-item-idx="${idx}" aria-label="${esc(lab)}">${o}</select>`;
+      }
+      const ph = fl.length && fl[0][7] && kind !== "sel" ? fl[0][7] : "";
+      if (kind === "ta") return `<textarea class="k1-tc-in is-ta ${res}" rows="2" data-task-input="${esc(tid)}" data-item-idx="${idx}" aria-label="${esc(lab)}" spellcheck="false"${ph ? ` placeholder="${esc(ph)}"` : ""}>${esc(cur)}</textarea>`;
+      return `<input type="text" class="k1-tc-in ${res}" value="${esc(cur)}" data-task-input="${esc(tid)}" data-item-idx="${idx}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(lab)}"${ph ? ` placeholder="${esc(ph)}"` : ""} />`;
+    }
+
+    function textCardHtml(t) {
+      const fx = FIELDS_BY_TASK[t.id] || {};
+      const hasWrite = Object.values(fx).some(fl => fl.some(f => f[2] === "w"));
+      if (hasWrite || t.type === "writing") {
+        const v = typeof kit.state.answers[t.id] === "string" ? kit.state.answers[t.id] : "";
+        return `<textarea class="k1-tc-in is-write" rows="6" data-writing-task="${esc(t.id)}" aria-label="${esc(t.title || t.id)}" spellcheck="false" placeholder="Schreiben Sie hier Ihre Antwort …">${esc(v)}</textarea>`;
+      }
+      if (t.type !== "k1fx" || !Array.isArray(t.items) || !t.items.length) return "";
+      const rows = t.items.map((it, i) => {
+        const q = String(it.q || it.label || it.pre || "").trim();
+        return `<li class="k1-tc-row"><span class="k1-tc-q">${esc(q || String(i + 1))}</span><span class="k1-tc-f">${textFieldHtml(t, i, fx[i] || [])}</span></li>`;
+      }).join("");
+      return `<ol class="k1-tc-list">${rows}</ol>`;
+    }
+
+    function peekHtml(tid) {
+      if (!(FX.regions || {})[tid]) return "";
+      return `<details class="k1-tc-peek" data-k1-peek="${esc(tid)}"${openPeeks.has(tid) ? " open" : ""}>
+          <summary>📖 Buchausschnitt ansehen</summary>
+          <div class="k1-tc-peek-scroll">${cutoutHtml(tid, false)}</div>
+        </details>`;
+    }
+
     const R = {};
     Object.keys(FX.regions || {}).forEach(tid => {
-      R[tid] = (t) => kit.wrapEx(tid, `<span class="kp-num">${esc(String(t.badge || "").replace(/^(KB|ÜB)\s*/, "").replace(/\s*·.*$/, ""))}</span>`,
-        `<div class="kp-head"><span class="kp-instr">${esc(t.instruction || t.title || "")}</span></div>${cutoutHtml(tid)}`);
+      R[tid] = (t, ctx) => {
+        // audio of the task next to its number (the printed speaker icons only exist on the full page)
+        const audios = [...new Set([t.audioId, t.audioId2].concat(t.audioIds || []).filter(id => id && DATA.audioTracks[id]))];
+        const audioBtn = audios.length && kit.audioTriggerHtml ? kit.audioTriggerHtml(audios, audios.map(id => DATA.audioTracks[id].code).join(" · ")) : "";
+        const margin = `<span class="kp-num">${esc(String(t.badge || "").replace(/^(KB|ÜB)\s*/, "").replace(/\s*·.*$/, ""))}</span>${audioBtn}`;
+        const head = `<div class="kp-head"><span class="kp-instr">${esc(t.instruction || t.title || "")}</span></div>`;
+        // Lesemodus on a phone: the cut-out would shrink to ~45 % (unreadable) – show form rows + the excerpt on demand.
+        if (ctx && ctx.mode === "cutout" && isNarrow()) {
+          const tc = textCardHtml(t);
+          if (tc) return kit.wrapEx(tid, margin, `${head}<div class="k1-tc">${tc}</div>${peekHtml(tid)}`);
+        }
+        return kit.wrapEx(tid, margin, `${head}${cutoutHtml(tid)}`);
+      };
     });
 
     // The browser's font is a little wider or narrower than the book's: stretch every
@@ -345,14 +418,24 @@
     }
 
     // cut-outs are 760 px wide like the page: shrink them to the card / window width
+    function fitCut(c) {
+      const inner = c.firstElementChild;
+      const zmin = parseFloat(c.getAttribute("data-k1-zmin")) || 0;
+      // a readable minimum size (phone excerpt): the excerpt keeps it and its box scrolls sideways
+      const w = zmin ? (c.parentElement ? c.parentElement.clientWidth : 0) : c.clientWidth;
+      if (!inner || !w) return;
+      const s = Math.max(zmin, Math.min(1.15, w / 760));
+      if (inner.style.zoom === s.toFixed(3)) return;
+      inner.style.zoom = s.toFixed(3);
+      if (zmin) c.style.width = (760 * s).toFixed(0) + "px";
+      c.style.height = (parseFloat(inner.style.height) * s).toFixed(0) + "px";
+    }
+    // the card can still change width after the first layout (side panels, rotation): keep refitting
+    const cutObserver = window.ResizeObserver ? new ResizeObserver(entries => entries.forEach(en => en.target.isConnected ? fitCut(en.target) : cutObserver.unobserve(en.target))) : null;
     function fitCuts(root) {
       root.querySelectorAll("[data-k1-cut]").forEach(c => {
-        const inner = c.firstElementChild;
-        const w = c.clientWidth;
-        if (!inner || !w) return;
-        const s = Math.min(1.15, w / 760);
-        inner.style.zoom = s.toFixed(3);
-        c.style.height = (parseFloat(inner.style.height) * s).toFixed(0) + "px";
+        fitCut(c);
+        if (cutObserver && !c.__k1Obs) { c.__k1Obs = true; cutObserver.observe(c); }
       });
     }
 
@@ -384,6 +467,12 @@
           btn.className = "k1-cyc" + (oi >= 0 ? " k1-cyc-" + oi : "");
           if (oi >= 0) btn.setAttribute("data-short", next.replace(/^wie /, "")); else btn.removeAttribute("data-short");
           if (api && api.saveState) api.saveState();
+        });
+      });
+      root.querySelectorAll("[data-k1-peek]").forEach(d => {
+        d.addEventListener("toggle", () => {
+          const tid = d.getAttribute("data-k1-peek");
+          if (d.open) { openPeeks.add(tid); fitCuts(d); scheduleFit(d); } else openPeeks.delete(tid);
         });
       });
       root.querySelectorAll("[data-k1-pad-toggle]").forEach(btn => {

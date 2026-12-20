@@ -48,6 +48,7 @@
   const oppDeck = (DATA.extraMedia && (DATA.extraMedia.oppositeDeck || DATA.extraMedia.ub12aGegenteilDeck)) || [];
   const picInfo = (DATA.extraMedia && DATA.extraMedia.pictureDeckInfo) || {};
   const oppInfo = (DATA.extraMedia && DATA.extraMedia.oppositeDeckInfo) || {};
+  const klettDecks = (DATA.extraMedia && DATA.extraMedia.klettDecks) || [];
 
   const defaultState = () => ({
     theme: "light",
@@ -814,6 +815,10 @@
           <tbody>${g.rows.map(r => `<tr>${r.map(c => `<td style="padding:5px;border-bottom:1px solid var(--shell-border);">${escapeHtml(c)}</td>`).join("")}</tr>`).join("")}</tbody>
         </table>
         ${(g.notes || []).map(n => `<div style="font-size:12px;color:var(--shell-muted);margin-top:4px;">• ${escapeHtml(n)}</div>`).join("")}
+        ${(g.anhang || []).length ? `<details style="margin-top:10px;">
+          <summary style="cursor:pointer;font-size:12px;font-weight:700;">📖 Im Buch: Grammatikübersicht (Anhang S. ${g.anhang.map(a => a.page).join(", ")})</summary>
+          ${g.anhang.map(a => `<img loading="lazy" decoding="async" src="${escapeHtml(a.img)}" alt="Kursbuch Anhang S. ${a.page}" style="display:block;width:100%;margin-top:8px;border:1px solid var(--shell-border);border-radius:6px;">`).join("")}
+        </details>` : ""}
       </div>
     `).join("");
     openDrawer(`Grammatik · Kapitel ${NR}`, html);
@@ -875,6 +880,20 @@
   }
 
   let statusMenuFor = null;
+  // "⋯" in a task's tool strip: shows the less-used tools (reset, status, flag, homework). Kept open across re-renders.
+  const toolsMoreOpen = new Set();
+  document.addEventListener("click", e => {
+    const more = e.target.closest("[data-tools-more]");
+    if (!more) return;
+    e.preventDefault(); e.stopPropagation();
+    const tid = more.getAttribute("data-tools-more");
+    const open = !toolsMoreOpen.has(tid);
+    if (open) toolsMoreOpen.add(tid); else toolsMoreOpen.delete(tid);
+    document.querySelectorAll(`[data-tools-more="${CSS.escape(tid)}"]`).forEach(b => {
+      b.setAttribute("aria-expanded", String(open));
+      b.closest(".kp-ex-tools")?.classList.toggle("more-open", open);
+    });
+  }, true);
   document.addEventListener("click", e => {
     if (!statusMenuFor || e.target.closest(".kp-status-menu, [data-status-task]")) return;
     statusMenuFor = null;
@@ -915,13 +934,16 @@
       : "";
 
     return `
-      <div class="kp-ex-tools">
+      <div class="kp-ex-tools${toolsMoreOpen.has(task.id) || stOpen ? " more-open" : ""}">
         <button type="button" class="kp-tool-btn is-check" data-check-task="${escapeHtml(task.id)}">${ico("check", 11)} Prüfen</button>
         <button type="button" class="kp-tool-btn" data-sol-task="${escapeHtml(task.id)}">${ico("bulb", 11)} ${solOpen ? "Ausblenden" : "Lösung"}</button>
+        <span class="kp-tool-more">
         <button type="button" class="kp-tool-btn" data-reset-task="${escapeHtml(task.id)}" title="Zurücksetzen">${ico("rotate", 11)}</button>
         <button type="button" class="kp-tool-btn is-status ${chk && chk.manual ? (chk.solved ? "st-ok" : "st-bad") : ""} ${stOpen ? "active" : ""}" data-status-task="${escapeHtml(task.id)}" title="Status selbst setzen (richtig / falsch)" aria-haspopup="menu" aria-expanded="${stOpen}">±</button>
         <button type="button" class="kp-tool-btn is-flag ${isFlag ? "active" : ""}" data-flag-task="${escapeHtml(task.id)}" title="Markieren">${ico("flag", 11)}</button>
         <button type="button" class="kp-tool-btn is-hw ${isHw ? "active" : ""}" data-hw-task="${escapeHtml(task.id)}" title="Hausaufgabe">${ico("bookmark", 11)}</button>
+        </span>
+        <button type="button" class="kp-tool-btn kp-more-btn" data-tools-more="${escapeHtml(task.id)}" title="Weitere Werkzeuge (Zurücksetzen, Status, Markieren, Hausaufgabe)" aria-expanded="${toolsMoreOpen.has(task.id) || stOpen}">⋯</button>
         ${task.grammarId ? `<button type="button" class="kp-tool-btn" data-open-grammar="${escapeHtml(task.grammarId)}" title="Grammatik">G</button>` : ""}
         ${task.redemittelId ? `<button type="button" class="kp-tool-btn" data-open-rede="${escapeHtml(task.redemittelId)}" title="Redemittel">${ico("chat", 11)}</button>` : ""}
         ${window.TeacherNotes ? window.TeacherNotes.buttonHtml(task.id) : ""}
@@ -1139,7 +1161,9 @@
     if (ui.pageViewMode === "spread") return "spread";
     const canvas = document.getElementById("alCanvas");
     const w = canvas ? canvas.clientWidth : window.innerWidth;
-    return w >= 980 ? "spread" : "single";
+    // Two pages side by side only when both still get a readable size (≈ 85 % of print or more);
+    // on a 1366-px laptop one page at full width is far easier to read and write in.
+    return w >= 1400 ? "spread" : "single";
   }
 
   function fitScale() {
@@ -1393,6 +1417,7 @@
           <button type="button" class="al-media-item" data-open-vocab="page">${ico("vocab", 13)}<span>Karteikarten &amp; Quiz (${pageVocab.length} Wörter)</span></button>
           ${picDeck.length && res.tasks.includes(picInfo.taskId) ? `<button type="button" class="al-media-item" data-open-vocab-tab="kb1c_pics"><span>🖼️</span><span>Klett Bildkarten (${picDeck.length} · ${escapeHtml(picInfo.ref || "")})</span></button>` : ""}
           ${oppDeck.length && res.tasks.includes(oppInfo.taskId) ? `<button type="button" class="al-media-item" data-open-vocab-tab="ub12a_opp"><span>↔️</span><span>Klett Gegenteil-Karten (${oppDeck.length} · ${escapeHtml(oppInfo.ref || "")})</span></button>` : ""}
+          ${klettDecks.filter(d => res.tasks.includes(d.taskId)).map(d => `<button type="button" class="al-media-item" data-open-vocab-tab="deck:${escapeHtml(d.id)}"><span>🃏</span><span>Klett Wortschatz üben (${(d.cards || []).length} · ${escapeHtml(d.ref || "")})</span></button>`).join("")}
         </div>` : ""}
         ${ui.mediaScope === "page" && pageOnline.length ? `<div class="al-media-card">
           <div class="al-media-card-head"><span>🌐 Onlineübungen</span><span>${pageOnline.length}</span></div>
@@ -1441,6 +1466,7 @@
           <button type="button" class="al-media-item" data-open-vocab="all">${ico("vocab", 13)}<span>Wortschatz üben (Flashcards &amp; Quiz)</span></button>
           ${picDeck.length ? `<button type="button" class="al-media-item" data-open-vocab-tab="kb1c_pics"><span>🖼️</span><span>Klett Bildkarten (${picDeck.length} · ${escapeHtml(picInfo.ref || "")})</span></button>` : ""}
           ${oppDeck.length ? `<button type="button" class="al-media-item" data-open-vocab-tab="ub12a_opp"><span>↔️</span><span>Klett Gegenteil-Karten (${oppDeck.length} · ${escapeHtml(oppInfo.ref || "")})</span></button>` : ""}
+          ${klettDecks.map(d => `<button type="button" class="al-media-item" data-open-vocab-tab="deck:${escapeHtml(d.id)}"><span>🃏</span><span>Klett Wortschatz üben (${(d.cards || []).length} · ${escapeHtml(d.ref || "")})</span></button>`).join("")}
           <button type="button" class="al-media-item" data-open-gen="kurssprache">${ico("chat", 13)}<span>Kurssprache &amp; Infos</span></button>
           ${(DATA.extraMedia?.dachPins || []).length ? `<button type="button" class="al-media-item" data-open-gen="dach">${ico("link", 13)}<span>D-A-CH Landkarte (Feste &amp; Orte)</span></button>` : ""}
         </div>
@@ -2814,7 +2840,7 @@
       const rows = [];
       taskHits.forEach(t => rows.push(`<button type="button" class="v2-search-hit" data-search-tid="${escapeHtml(t.id)}"><span><span class="al-search-res-tag">Übung</span><strong>${escapeHtml(t.badge.replace(/\s*·.*$/, ""))}</strong> · ${escapeHtml(t.title)}</span><span style="font-size:11px;color:var(--shell-muted);">${escapeHtml(t.source)} S.${t.bookPage}</span></button>`));
       ouHits.forEach(ex => rows.push(`<button type="button" class="v2-search-hit" data-search-ou="${escapeHtml(ex.id)}"><span><span class="al-search-res-tag">Online</span><strong>Onlineübung ${ex.nr}</strong> · ${escapeHtml(ex.title)} (${escapeHtml(ex.kbRef)})</span><span style="font-size:11px;color:var(--shell-muted);">🌐</span></button>`));
-      if (vlHit) rows.push(`<button type="button" class="v2-search-hit" data-search-zusatz="1"><span><span class="al-search-res-tag">Zusatz</span><strong>${escapeHtml(vlHit.subtitle)}</strong></span><span style="font-size:11px;color:var(--shell-muted);">YouTube</span></button>`);
+      if (vlHit) rows.push(`<button type="button" class="v2-search-hit" data-search-zusatz="1"><span><span class="al-search-res-tag">Zusatz</span><strong>${escapeHtml(vlHit.subtitle)}</strong></span><span style="font-size:11px;color:var(--shell-muted);">${vlHit.youtubeId ? "YouTube" : "Link"}</span></button>`);
       vocHits.forEach(w => rows.push(`<button type="button" class="v2-search-hit" data-search-voc="${escapeHtml(w.id)}"><span><span class="al-search-res-tag">Wort</span><strong>${escapeHtml(w.de)}</strong> — ${escapeHtml(w.en)}${ui.showArabic && w.ar ? ` <span dir="rtl">(${escapeHtml(w.ar)})</span>` : ""}</span><span style="font-size:11px;color:var(--shell-muted);">Wortschatz</span></button>`));
       audHits.forEach(tr => rows.push(`<button type="button" class="v2-search-hit" data-search-aud="${escapeHtml(tr.id)}"><span><span class="al-search-res-tag">Audio</span><strong>${escapeHtml(tr.code)}</strong> · ${escapeHtml(tr.title)}</span><span style="font-size:11px;color:var(--shell-muted);">▶</span></button>`));
       vidHits.forEach(v => rows.push(`<button type="button" class="v2-search-hit" data-search-vid="${escapeHtml(v.id)}"><span><span class="al-search-res-tag">Video</span><strong>${escapeHtml(v.nr)}</strong> · ${escapeHtml(v.title)}</span><span style="font-size:11px;color:var(--shell-muted);">🎬</span></button>`));
@@ -3613,7 +3639,24 @@
       }
       done();
     });
-    setTimeout(() => { if (card.isConnected) done(); }, 15000);
+    // Get out of the way quickly: after 7 s, or as soon as the student starts working (scroll, typing, tapping the page).
+    const autoHide = () => { if (card.isConnected) done(); off(); };
+    const canvasEl = document.getElementById("alCanvas");
+    const off = () => {
+      canvasEl?.removeEventListener("scroll", onScroll, true);
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("keydown", autoHide, true);
+      canvasEl?.removeEventListener("pointerdown", autoHide, true);
+    };
+    let scrolled = 0;
+    const onScroll = () => { if (++scrolled > 3) autoHide(); };
+    setTimeout(() => {
+      canvasEl?.addEventListener("scroll", onScroll, true);
+      window.addEventListener("scroll", onScroll, { passive: true });
+      document.addEventListener("keydown", autoHide, true);
+      canvasEl?.addEventListener("pointerdown", autoHide, true);
+    }, 1200);
+    setTimeout(autoHide, 7000);
   }
 
   // ---------------- Keyboard shortcuts for tasks (laptop) ----------------

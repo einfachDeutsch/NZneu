@@ -78,6 +78,43 @@ select.k1-fx-in { appearance: none; -webkit-appearance: none; cursor: pointer; t
 .k1-cut { position: relative; width: 100%; overflow: hidden; border-radius: 6px; box-shadow: 0 0 0 1px #e2e8f0; background: #fff; }
 .k1-cut-in.bk-page { position: relative; width: 760px; padding: 0; min-height: 0; overflow: hidden; box-shadow: none !important; border: 0 !important; }
 .k1-cut-in .k1-fx-bg { position: absolute; left: 0; width: 760px; height: auto; }
+/* phone Lesemodus: the task as normal-size form rows (same answers as the page fields) */
+.k1-tc { margin: 8px 0 4px; font: 400 15px/1.45 "Segoe UI", Arial, sans-serif; color: #1f2937; }
+.k1-tc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: k1tc; }
+.k1-tc-row { display: grid; gap: 5px; padding-bottom: 10px; border-bottom: 1px dashed #e2e8f0; }
+.k1-tc-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.k1-tc-q { font-weight: 600; font-size: 14.5px; color: #334155; }
+.k1-tc-f { display: block; min-width: 0; }
+.k1-tc-in { box-sizing: border-box; width: 100%; min-height: 44px; padding: 9px 11px; font: 500 16px/1.35 "Segoe UI", Arial, sans-serif; color: #0f172a;
+  background: #f8fbff; border: 1px solid #bfdbfe; border-radius: 10px; outline: none; }
+.k1-tc-in:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, .18); background: #fff; }
+.k1-tc-in.is-ta { resize: vertical; min-height: 64px; }
+.k1-tc-in.is-write { resize: vertical; min-height: 150px; }
+select.k1-tc-in { appearance: auto; }
+.k1-tc-in.is-right { border-color: #22c55e; background: #f0fdf4; }
+.k1-tc-in.is-wrong { border-color: #ef4444; background: #fef2f2; }
+.k1-tc-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.k1-tc-opt { min-height: 42px; padding: 8px 13px; border: 1px solid #cbd5e1; border-radius: 999px; background: #fff; color: #1f2937;
+  font: 500 15px/1.25 "Segoe UI", Arial, sans-serif; cursor: pointer; text-align: left; }
+.k1-tc-opt.is-on { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; font-weight: 700; }
+.k1-tc-opt.is-on.is-right { background: #dcfce7; border-color: #22c55e; color: #166534; }
+.k1-tc-opt.is-on.is-wrong { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+.k1-tc-tick { width: 44px; height: 44px; border: 2px solid #94a3b8; border-radius: 10px; background: #fff; cursor: pointer; position: relative; }
+.k1-tc-tick.is-on { border-color: #2563eb; background: #eff6ff; }
+.k1-tc-tick.is-on::after { content: "✕"; position: absolute; inset: 0; display: grid; place-items: center; font: 700 22px/1 "Segoe Print", "Comic Sans MS", cursive; color: #1e3a8a; }
+.k1-tc-tick.is-right { border-color: #22c55e; } .k1-tc-tick.is-wrong { border-color: #ef4444; }
+.k1-tc-peek { margin: 10px 0 2px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; }
+.k1-tc-peek > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; padding: 0 12px; font: 700 14px/1 "Segoe UI", Arial, sans-serif; color: #0f766e; list-style: none; }
+.k1-tc-peek > summary::-webkit-details-marker { display: none; }
+.k1-tc-peek > summary::after { content: "▾"; margin-left: auto; color: #64748b; }
+.k1-tc-peek[open] > summary::after { content: "▴"; }
+.k1-tc-peek-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-top: 1px solid #e2e8f0; }
+.k1-cut.is-peek { box-shadow: none; border-radius: 0; }
+
+/* the page artwork in a cut-out must keep its print size, or it no longer lines up with the text layer
+   (Lesemodus' generic "img { max-height: 70vh; object-fit: contain }" squeezed long tasks like KB 3a) */
+.is-read-mode .bk-cutout-card .k1-cut-in img.k1-fx-bg,
+.k1-cut-in img.k1-fx-bg { max-height: none !important; max-width: none !important; width: 760px !important; height: 1013px !important; object-fit: fill !important; cursor: default; background: transparent; }
 .k1-cut-in .k1-fx-text { position: absolute; left: 0; right: 0; height: 1013px; }
 
 .k1-fx-check {

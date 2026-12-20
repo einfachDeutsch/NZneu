@@ -585,27 +585,39 @@
     "transcript": [
       {
         "sp": "○",
-        "txt": "Hey, wo wart ihr gestern?"
+        "txt": "Hey, wo wart ihr gestern?",
+        "start": 2.3,
+        "end": 4.7
       },
       {
         "sp": "●",
-        "txt": "Wir waren im Kino. Meine Kollegin hat den Film empfohlen. Sie findet ihn so toll."
+        "txt": "Wir waren im Kino. Meine Kollegin hat den Film empfohlen. Sie findet ihn so toll.",
+        "start": 4.8,
+        "end": 10.3
       },
       {
         "sp": "○",
-        "txt": "Und, hat euch der Film auch gefallen?"
+        "txt": "Und, hat euch der Film auch gefallen?",
+        "start": 10.5,
+        "end": 12.8
       },
       {
         "sp": "△",
-        "txt": "Ja, er war ganz gut."
+        "txt": "Ja, er war ganz gut.",
+        "start": 13,
+        "end": 14.5
       },
       {
         "sp": "○",
-        "txt": "Und wo sind Maike und Leo?"
+        "txt": "Und wo sind Maike und Leo?",
+        "start": 14.6,
+        "end": 16.6
       },
       {
         "sp": "●",
-        "txt": "Ich weiß es nicht. Sie hat mir nichts von ihren Plänen erzählt."
+        "txt": "Ich weiß es nicht. Sie hat mir nichts von ihren Plänen erzählt.",
+        "start": 16.7,
+        "end": 20.4
       }
     ]
   },
@@ -1904,8 +1916,23 @@
   }
 ];
 
-  // Allgemeine Medien: clips overview + Klett "Wortschatz üben" links on Allango
+  // Allgemeine Medien: Verlagsliste, clips overview + Klett "Wortschatz üben" decks (from Allango)
   const EXTRA_MEDIA = {
+  "verlagsliste": {
+    "title": "Kapitel 1: Und was machst du?",
+    "subtitle": "Das letzte Jahr",
+    "linkTitle": "12 Fragen für deinen persönlichen Jahresrückblick",
+    "linkUrl": "https://de.linkedin.com/pulse/12-fragen-f%C3%BCr-deinen-pers%C3%B6nlichen-jahresr%C3%BCckblick-frank-arnold",
+    "linkNote": "Artikel auf LinkedIn (externe Seite, öffnet sich in einem neuen Tab).",
+    "allangoListUrl": "https://www.allango.net/lists/detail/allango/a4666033-1703-4cb9-8151-fa7593f23ebe?shared=true",
+    "notesLabel": "Ihre Antworten zu Aufgabe 2:",
+    "notesPlaceholder": "Was haben Sie letztes Jahr gemacht? Notieren Sie hier Ihre Antworten ...",
+    "prompts": [
+      { "nr": "1.", "txt": "Lesen Sie die 12 Fragen." },
+      { "nr": "2.", "txt": "Was haben Sie letztes Jahr gemacht? Beantworten Sie die Fragen." },
+      { "nr": "3.", "txt": "Vergleichen Sie Ihre Antworten zu zweit." }
+    ]
+  },
   "clipsOverview": [
     {
       "vidId": "vid_1",
@@ -1958,7 +1985,7 @@
       "kbRef": "KB 7b",
       "src": "KB",
       "page": 11,
-      "duration": "",
+      "duration": "02:35",
       "inPdf": false,
       "allangoUrl": "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=11&id=978-3-12-607162-8%2F1057toc20224&type=video"
     }
@@ -1967,7 +1994,7 @@
     {
       "id": "ws_1943toc20174",
       "title": "Wortschatz üben · KB Kap. 1, Aufg. 1c",
-      "detail": "Klett Flipquiz auf Allango",
+      "detail": "17 Wortkarten (Welches Verb passt? z. B. auf dem Land … → leben)",
       "src": "KB",
       "page": 6,
       "allangoUrl": "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=6&id=978-3-12-607162-8%2F1943toc20174&type=html"
@@ -1975,7 +2002,7 @@
     {
       "id": "ws_1944toc20175",
       "title": "Wortschatz üben · KB Kap. 1, Aufg. 4a (Teil 1)",
-      "detail": "Klett Flipquiz auf Allango",
+      "detail": "14 Wortkarten (Wie heißt das Perfekt? abschließen … kommen)",
       "src": "KB",
       "page": 9,
       "allangoUrl": "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=9&id=978-3-12-607162-8%2F1944toc20175&type=html"
@@ -1983,7 +2010,7 @@
     {
       "id": "ws_1945toc20176",
       "title": "Wortschatz üben · KB Kap. 1, Aufg. 4a (Teil 2)",
-      "detail": "Klett Flipquiz auf Allango",
+      "detail": "14 Wortkarten (Wie heißt das Perfekt? leben … ziehen)",
       "src": "KB",
       "page": 9,
       "allangoUrl": "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=9&id=978-3-12-607162-8%2F1945toc20176&type=html"
@@ -1991,10 +2018,110 @@
     {
       "id": "ws_1951toc20182",
       "title": "Wortschatz üben · ÜB Kap. 1, Aufg. 10",
-      "detail": "Klett Flipquiz auf Allango",
+      "detail": "5 Bildkarten (Wie schmeckt das? scharf, süß, sauer, salzig, bitter)",
       "src": "UB",
       "page": 86,
       "allangoUrl": "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=86&id=978-3-12-607162-8%2F1951toc20182&type=html"
+    }
+  ],
+  "klettDecks": [
+    {
+      "id": "ws_1943toc20174",
+      "taskId": "kb_1c",
+      "book": "Kursbuch",
+      "ref": "KB 1c",
+      "aufgabe": "1c",
+      "tabLabel": "KB 1c · Verben",
+      "prompt": "",
+      "allangoUrl": "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=6&id=978-3-12-607162-8%2F1943toc20174&type=html",
+      "cards": [
+        { "nr": 1, "front": "auf dem Land …", "de": "leben", "speak": "auf dem Land leben" },
+        { "nr": 2, "front": "einen Bruder und eine Schwester …", "de": "haben", "speak": "einen Bruder und eine Schwester haben" },
+        { "nr": 3, "front": "Rentner …", "de": "sein", "speak": "Rentner sein" },
+        { "nr": 4, "front": "als Bankkauffrau …", "de": "arbeiten", "speak": "als Bankkauffrau arbeiten" },
+        { "nr": 5, "front": "eine Ausbildung …", "de": "machen", "speak": "eine Ausbildung machen" },
+        { "nr": 6, "front": "Spaß …", "de": "machen", "speak": "Spaß machen" },
+        { "nr": 7, "front": "an der Uni …", "de": "studieren", "speak": "an der Uni studieren" },
+        { "nr": 8, "front": "zwei Muttersprachen …", "de": "haben", "speak": "zwei Muttersprachen haben" },
+        { "nr": 9, "front": "fließend Deutsch …", "de": "sprechen", "speak": "fließend Deutsch sprechen" },
+        { "nr": 10, "front": "im Kurs Englisch …", "de": "lernen", "speak": "im Kurs Englisch lernen" },
+        { "nr": 11, "front": "aus Basel …", "de": "kommen", "speak": "aus Basel kommen" },
+        { "nr": 12, "front": "im Stadtzentrum …", "de": "leben / wohnen", "speak": "im Stadtzentrum leben oder wohnen" },
+        { "nr": 13, "front": "in einem Apartment …", "de": "wohnen", "speak": "in einem Apartment wohnen" },
+        { "nr": 14, "front": "gern Freunde …", "de": "treffen", "speak": "gern Freunde treffen" },
+        { "nr": 15, "front": "Sport …", "de": "machen", "speak": "Sport machen" },
+        { "nr": 16, "front": "Basketball …", "de": "spielen", "speak": "Basketball spielen" },
+        { "nr": 17, "front": "ein Buch …", "de": "lesen", "speak": "ein Buch lesen" }
+      ]
+    },
+    {
+      "id": "ws_1944toc20175",
+      "taskId": "kb_4a",
+      "book": "Kursbuch",
+      "ref": "KB 4a (Teil 1)",
+      "aufgabe": "4a, Teil 1",
+      "tabLabel": "KB 4a · Perfekt 1",
+      "prompt": "Wie heißt das Perfekt?",
+      "allangoUrl": "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=9&id=978-3-12-607162-8%2F1944toc20175&type=html",
+      "cards": [
+        { "nr": 1, "front": "abschließen", "de": "hat abgeschlossen", "speak": "abschließen, hat abgeschlossen" },
+        { "nr": 2, "front": "anfangen", "de": "hat angefangen", "speak": "anfangen, hat angefangen" },
+        { "nr": 3, "front": "beenden", "de": "hat beendet", "speak": "beenden, hat beendet" },
+        { "nr": 4, "front": "beginnen", "de": "hat begonnen", "speak": "beginnen, hat begonnen" },
+        { "nr": 5, "front": "bekommen", "de": "hat bekommen", "speak": "bekommen, hat bekommen" },
+        { "nr": 6, "front": "besuchen", "de": "hat besucht", "speak": "besuchen, hat besucht" },
+        { "nr": 7, "front": "fahren", "de": "ist gefahren", "speak": "fahren, ist gefahren" },
+        { "nr": 8, "front": "feiern", "de": "hat gefeiert", "speak": "feiern, hat gefeiert" },
+        { "nr": 9, "front": "finden", "de": "hat gefunden", "speak": "finden, hat gefunden" },
+        { "nr": 10, "front": "fliegen", "de": "ist geflogen", "speak": "fliegen, ist geflogen" },
+        { "nr": 11, "front": "gefallen", "de": "hat gefallen", "speak": "gefallen, hat gefallen" },
+        { "nr": 12, "front": "heiraten", "de": "hat geheiratet", "speak": "heiraten, hat geheiratet" },
+        { "nr": 13, "front": "kennenlernen", "de": "hat kennengelernt", "speak": "kennenlernen, hat kennengelernt" },
+        { "nr": 14, "front": "kommen", "de": "ist gekommen", "speak": "kommen, ist gekommen" }
+      ]
+    },
+    {
+      "id": "ws_1945toc20176",
+      "taskId": "kb_4a",
+      "book": "Kursbuch",
+      "ref": "KB 4a (Teil 2)",
+      "aufgabe": "4a, Teil 2",
+      "tabLabel": "KB 4a · Perfekt 2",
+      "prompt": "Wie heißt das Perfekt?",
+      "allangoUrl": "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=9&id=978-3-12-607162-8%2F1945toc20176&type=html",
+      "cards": [
+        { "nr": 1, "front": "leben", "de": "hat gelebt", "speak": "leben, hat gelebt" },
+        { "nr": 2, "front": "lernen", "de": "hat gelernt", "speak": "lernen, hat gelernt" },
+        { "nr": 3, "front": "machen", "de": "hat gemacht", "speak": "machen, hat gemacht" },
+        { "nr": 4, "front": "organisieren", "de": "hat organisiert", "speak": "organisieren, hat organisiert" },
+        { "nr": 5, "front": "passieren", "de": "ist passiert", "speak": "passieren, ist passiert" },
+        { "nr": 6, "front": "reisen", "de": "ist gereist", "speak": "reisen, ist gereist" },
+        { "nr": 7, "front": "schreiben", "de": "hat geschrieben", "speak": "schreiben, hat geschrieben" },
+        { "nr": 8, "front": "studieren", "de": "hat studiert", "speak": "studieren, hat studiert" },
+        { "nr": 9, "front": "suchen", "de": "hat gesucht", "speak": "suchen, hat gesucht" },
+        { "nr": 10, "front": "teilnehmen", "de": "hat teilgenommen", "speak": "teilnehmen, hat teilgenommen" },
+        { "nr": 11, "front": "umziehen", "de": "ist umgezogen", "speak": "umziehen, ist umgezogen" },
+        { "nr": 12, "front": "weitersuchen", "de": "hat weitergesucht", "speak": "weitersuchen, hat weitergesucht" },
+        { "nr": 13, "front": "wohnen", "de": "hat gewohnt", "speak": "wohnen, hat gewohnt" },
+        { "nr": 14, "front": "ziehen", "de": "ist gezogen", "speak": "ziehen, ist gezogen" }
+      ]
+    },
+    {
+      "id": "ws_1951toc20182",
+      "taskId": "ub_10",
+      "book": "Übungsbuch",
+      "ref": "ÜB 10",
+      "aufgabe": "10",
+      "tabLabel": "ÜB 10 · Geschmack",
+      "prompt": "",
+      "allangoUrl": "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=86&id=978-3-12-607162-8%2F1951toc20182&type=html",
+      "cards": [
+        { "nr": 1, "img": "assets/kap1_v2/ws_ub10/card_01.jpg", "de": "scharf", "speak": "scharf", "en": "spicy / hot / sharp", "ar": "حاد ؛ حِرّيف ، حار" },
+        { "nr": 2, "img": "assets/kap1_v2/ws_ub10/card_02.jpg", "de": "süß", "speak": "süß", "en": "sweet" },
+        { "nr": 3, "img": "assets/kap1_v2/ws_ub10/card_03.jpg", "de": "sauer", "speak": "sauer", "en": "sour", "ar": "حامض ، مر ، مخلل" },
+        { "nr": 4, "img": "assets/kap1_v2/ws_ub10/card_04.jpg", "de": "salzig", "speak": "salzig", "en": "salty", "ar": "مالح ، مُملح" },
+        { "nr": 5, "img": "assets/kap1_v2/ws_ub10/card_05.jpg", "de": "bitter", "speak": "bitter", "en": "bitter", "ar": "قاسى ، مُر" }
+      ]
     }
   ]
 };
@@ -2002,6 +2129,7 @@
   const GRAMMAR_CARDS = {
   "genitiv": {
     "id": "genitiv",
+    "anhang": [{ "page": 163, "img": "assets/kap1_v2/anhang/Anhang_S163.webp" }],
     "title": "Genitiv: Name + s",
     "subtitle": "Besitz / Zugehörigkeit bei Eigennamen (KB 3b, S. 15)",
     "headers": [
@@ -2037,6 +2165,7 @@
   },
   "perfekt": {
     "id": "perfekt",
+    "anhang": [{ "page": 162, "img": "assets/kap1_v2/anhang/Anhang_S162.webp" }, { "page": 168, "img": "assets/kap1_v2/anhang/Anhang_S168.webp" }, { "page": 169, "img": "assets/kap1_v2/anhang/Anhang_S169.webp" }],
     "title": "Perfekt: Satzklammer & Partizip II",
     "subtitle": "Über Vergangenes berichten (KB 4a, S. 15)",
     "headers": [
@@ -2078,6 +2207,7 @@
   },
   "perfekt_sein": {
     "id": "perfekt_sein",
+    "anhang": [{ "page": 162, "img": "assets/kap1_v2/anhang/Anhang_S162.webp" }, { "page": 168, "img": "assets/kap1_v2/anhang/Anhang_S168.webp" }, { "page": 169, "img": "assets/kap1_v2/anhang/Anhang_S169.webp" }],
     "title": "Perfekt mit sein vs. haben",
     "subtitle": "Bewegung / Zustandswechsel A → B (KB S. 15, ÜB 4d)",
     "headers": [
@@ -2108,6 +2238,7 @@
   },
   "weil": {
     "id": "weil",
+    "anhang": [{ "page": 159, "img": "assets/kap1_v2/anhang/Anhang_S159.webp" }],
     "title": "Nebensatz mit weil vs. denn",
     "subtitle": "Etwas begründen (KB 7a–b, S. 15, ÜB 7g)",
     "headers": [
@@ -5646,14 +5777,16 @@
           },
           {
             "q": "3. das Essen ...",
-            "ans": "A"
+            "ans": "A",
+            "alt": ["B"]
           },
           {
             "q": "4. die Rechnung ...",
-            "ans": "B"
+            "ans": "B",
+            "alt": ["A"]
           }
         ],
-        "solutionText": "ÜB 9b: 1C (reservieren) · 2D (rufen) · 3A (bestellen) · 4B (bezahlen)."
+        "solutionText": "ÜB 9b: 1C (reservieren) · 2D (rufen) · 3A/B (bestellen / bezahlen) · 4B/A (bezahlen / bestellen)."
       },
       {
         "id": "ub_10",
@@ -6120,6 +6253,7 @@
     "de": "geboren",
     "speak": "geboren",
     "en": "born",
+    "ar": "يُولد",
     "ex": "Mein Vater ist in Italien geboren."
   },
   {
@@ -6130,6 +6264,7 @@
     "de": "geschieden",
     "speak": "geschieden",
     "en": "divorced",
+    "ar": "مُطلّق ، مُطلّقة",
     "ex": "Mein Bruder ist geschieden und hat eine Tochter."
   },
   {
@@ -6140,6 +6275,7 @@
     "de": "heiraten",
     "speak": "heiraten",
     "en": "to marry / get married",
+    "ar": "يتزوج",
     "ex": "Im August hat meine Schwester geheiratet."
   },
   {
@@ -6150,6 +6286,7 @@
     "de": "die Hochzeit, -en",
     "speak": "die Hochzeit, die Hochzeiten",
     "en": "wedding",
+    "ar": "الزفاف ، العُرْس ، الفرح",
     "ex": "Die Hochzeit war wirklich romantisch."
   },
   {
@@ -6160,6 +6297,7 @@
     "de": "romantisch",
     "speak": "romantisch",
     "en": "romantic",
+    "ar": "رومانسى",
     "ex": "Die Hochzeit war total romantisch."
   },
   {
@@ -6170,6 +6308,7 @@
     "de": "der Rentner, -",
     "speak": "der Rentner, die Rentner",
     "en": "pensioner / retiree (male)",
+    "ar": "المتقاعد ، صاحب المعاش",
     "ex": "Meine Eltern sind schon Rentner."
   },
   {
@@ -6180,6 +6319,7 @@
     "de": "die Rentnerin, -nen",
     "speak": "die Rentnerin, die Rentnerinnen",
     "en": "pensioner / retiree (female)",
+    "ar": "المتقاعدة ، صاحبة المعاش",
     "ex": "Meine Oma ist seit drei Jahren Rentnerin."
   },
   {
@@ -6190,6 +6330,7 @@
     "de": "die Ausbildung, -en",
     "speak": "die Ausbildung, die Ausbildungen",
     "en": "vocational training / apprenticeship",
+    "ar": "التدريب ، التأهيل المهنى",
     "ex": "Nach der Schule habe ich eine Ausbildung gemacht."
   },
   {
@@ -6200,6 +6341,7 @@
     "de": "ab|schließen, er schließt ab, hat abgeschlossen",
     "speak": "abschließen, abgeschlossen",
     "en": "to complete / graduate from",
+    "ar": "يتم ، ينهى ، يكمل",
     "ex": "Sie hat ihre Ausbildung erfolgreich abgeschlossen."
   },
   {
@@ -6210,6 +6352,7 @@
     "de": "beenden",
     "speak": "beenden",
     "en": "to finish / end",
+    "ar": "يُنهى ، يختم",
     "ex": "Im Sommer habe ich meine Ausbildung beendet."
   },
   {
@@ -6220,6 +6363,7 @@
     "de": "die Arbeit, -en",
     "speak": "die Arbeit, die Arbeiten",
     "en": "work / job",
+    "ar": "العمل ، الشغل",
     "ex": "Das Fest organisieren war viel Arbeit, aber sehr schön."
   },
   {
@@ -6230,6 +6374,7 @@
     "de": "die Überstunde, -n",
     "speak": "die Überstunde, die Überstunden",
     "en": "overtime hour",
+    "ar": "ساعات العمل الإضافية",
     "ex": "Ich kann erst später kommen, ich muss Überstunden machen."
   },
   {
@@ -6240,6 +6385,7 @@
     "de": "der Augenoptiker, -",
     "speak": "der Augenoptiker, die Augenoptiker",
     "en": "optician (male)",
+    "ar": "أخصائى بصريات ، أخصائى عيون",
     "ex": "Mein Freund arbeitet als Augenoptiker."
   },
   {
@@ -6250,6 +6396,7 @@
     "de": "die Augenoptikerin, -nen",
     "speak": "die Augenoptikerin, die Augenoptikerinnen",
     "en": "optician (female)",
+    "ar": "أخصائية بصريات ، أخصائية عيون",
     "ex": "Ich habe meine Ausbildung zur Augenoptikerin beendet."
   },
   {
@@ -6260,6 +6407,7 @@
     "de": "der Bankkaufmann, \"-er",
     "speak": "der Bankkaufmann, die Bankkaufmänner",
     "en": "bank clerk (male)",
+    "ar": "موظف بنك",
     "ex": "Mein Bruder arbeitet als Bankkaufmann in Zürich."
   },
   {
@@ -6270,6 +6418,7 @@
     "de": "die Bankkauffrau, -en",
     "speak": "die Bankkauffrau, die Bankkauffrauen",
     "en": "bank clerk (female)",
+    "ar": "موظفة بنك",
     "ex": "Jetzt arbeite ich als Bankkauffrau."
   },
   {
@@ -6280,6 +6429,7 @@
     "de": "Biologie (Sg. ohne Artikel)",
     "speak": "Biologie",
     "en": "biology",
+    "ar": "علم الأحياء ، البيولوجيا ، مادة الأحياء",
     "ex": "Ich wohne jetzt in Zürich und studiere Biologie."
   },
   {
@@ -6290,6 +6440,7 @@
     "de": "Mathematik (Sg. ohne Artikel)",
     "speak": "Mathematik",
     "en": "mathematics",
+    "ar": "الرياضيات ، علم الرياضيات ، مادة الرياضيات",
     "ex": "Meine Freundin studiert Mathematik in Zürich."
   },
   {
@@ -6300,6 +6451,7 @@
     "de": "die Note, -n",
     "speak": "die Note, die Noten",
     "en": "grade / mark",
+    "ar": "الدرجة ، التقدير",
     "ex": "Zum Glück habe ich bei den Prüfungen gute Noten bekommen."
   },
   {
@@ -6310,6 +6462,7 @@
     "de": "mieten",
     "speak": "mieten",
     "en": "to rent",
+    "ar": "يستأجر",
     "ex": "Wir haben in Spanien ein Auto gemietet."
   },
   {
@@ -6320,6 +6473,7 @@
     "de": "renovieren",
     "speak": "renovieren",
     "en": "to renovate",
+    "ar": "يجدّد ، يُصلّح ، يرمم (المبنى)",
     "ex": "Wir haben das Apartment zusammen renoviert."
   },
   {
@@ -6330,6 +6484,7 @@
     "de": "das Stadtzentrum, Stadtzentren",
     "speak": "das Stadtzentrum, die Stadtzentren",
     "en": "city center / downtown",
+    "ar": "وسط المدينة",
     "ex": "Wir haben ein Apartment im Stadtzentrum."
   },
   {
@@ -6340,6 +6495,7 @@
     "de": "das Land (Sg.)",
     "speak": "das Land",
     "en": "countryside (on the land)",
+    "ar": "الريف (عند الارتباط بحرف الجر)",
     "ex": "Meine Eltern leben auf dem Land."
   },
   {
@@ -6350,6 +6506,7 @@
     "de": "weiter|suchen",
     "speak": "weitersuchen",
     "en": "to keep searching",
+    "ar": "يستمر فى البحث",
     "ex": "Zuerst habe ich keine Wohnung gefunden, aber ich habe immer weitergesucht."
   },
   {
@@ -6360,6 +6517,7 @@
     "de": "zusammen|leben",
     "speak": "zusammenleben",
     "en": "to live together",
+    "ar": "يعيش سوياً أو معاً",
     "ex": "Jetzt wohnen und leben wir zusammen in Zürich."
   },
   {
@@ -6370,6 +6528,7 @@
     "de": "vor|schlagen, er schlägt vor, hat vorgeschlagen",
     "speak": "vorschlagen, er schlägt vor, hat vorgeschlagen",
     "en": "to suggest / propose",
+    "ar": "يقترح",
     "ex": "Ich möchte einen neuen Termin für das Treffen vorschlagen."
   },
   {
@@ -6380,6 +6539,7 @@
     "de": "ab|sagen",
     "speak": "absagen",
     "en": "to decline / cancel",
+    "ar": "يلغى",
     "ex": "Wenn man keine Zeit hat, muss man eine Verabredung absagen."
   },
   {
@@ -6390,6 +6550,7 @@
     "de": "zu|sagen",
     "speak": "zusagen",
     "en": "to accept (an invitation)",
+    "ar": "يوافق على ، يقبل",
     "ex": "Er freut sich sehr über die Einladung und möchte sofort zusagen."
   },
   {
@@ -6400,6 +6561,7 @@
     "de": "einverstanden sein",
     "speak": "einverstanden sein",
     "en": "to agree / be fine with it",
+    "ar": "موافق ، راضى بـ",
     "ex": "Sonntag um zwölf Uhr? — Einverstanden!"
   },
   {
@@ -6410,6 +6572,7 @@
     "de": "ändern",
     "speak": "ändern",
     "en": "to change / modify",
+    "ar": "يُغيّر ، يبدل",
     "ex": "Wollen wir den Vorschlag für Samstag ändern?"
   },
   {
@@ -6420,6 +6583,7 @@
     "de": "der Verein, -e",
     "speak": "der Verein, die Vereine",
     "en": "club / association",
+    "ar": "النادى ، الجمعية",
     "ex": "Ich möchte mich in einem Sportverein anmelden."
   },
   {
@@ -6430,6 +6594,7 @@
     "de": "an|melden",
     "speak": "anmelden, sich anmelden",
     "en": "to register / sign up",
+    "ar": "يسجّل ، يُبْلِغ أو يُخْبِر عن",
     "ex": "Vielleicht melde ich mich bald in einem Verein an."
   },
   {
@@ -6440,6 +6605,7 @@
     "de": "teil|nehmen, er nimmt teil, hat teilgenommen",
     "speak": "teilnehmen, er nimmt teil, hat teilgenommen",
     "en": "to participate / take part",
+    "ar": "يشارك فى ، يساهم فى",
     "ex": "Ich habe an einem Tenniskurs teilgenommen."
   },
   {
@@ -6450,6 +6616,7 @@
     "de": "gemeinsam",
     "speak": "gemeinsam",
     "en": "together / jointly",
+    "ar": "سوياً ، معاً",
     "ex": "Wir möchten am Wochenende gemeinsam lernen oder kochen."
   },
   {
@@ -6460,6 +6627,7 @@
     "de": "organisieren",
     "speak": "organisieren",
     "en": "to organize",
+    "ar": "ينظم ، يرتب",
     "ex": "Ich habe zusammen mit meiner Schwester das Fest organisiert."
   },
   {
@@ -6470,6 +6638,7 @@
     "de": "der Flohmarkt, \"-e",
     "speak": "der Flohmarkt, die Flohmärkte",
     "en": "flea market",
+    "ar": "سوق لبيع الأشياء المُستعملة الرخيصة ، سوق شعبى",
     "ex": "Hast du Lust, am Sonntag zusammen auf den Flohmarkt zu gehen?"
   },
   {
@@ -6480,6 +6649,7 @@
     "de": "liegen, er liegt, hat gelegen",
     "speak": "liegen, er liegt, hat gelegen",
     "en": "to lie / recline",
+    "ar": "يستلقى ، يضطجع ، يرقد",
     "ex": "Er liegt am Wochenende gern auf dem Sofa."
   },
   {
@@ -6490,6 +6660,7 @@
     "de": "das Pferd, -e",
     "speak": "das Pferd, die Pferde",
     "en": "horse",
+    "ar": "الحصان ، الجواد ، الخيل",
     "ex": "Meine Eltern haben ein Pferd."
   },
   {
@@ -6500,6 +6671,7 @@
     "de": "reiten, er reitet, ist geritten",
     "speak": "reiten, er reitet, ist geritten",
     "en": "to ride (a horse)",
+    "ar": "يركب (الخيل ، الجمل ...إلخ)",
     "ex": "Ich mache gern Sport: ich spiele Basketball und ich reite."
   },
   {
@@ -6510,6 +6682,7 @@
     "de": "spannend",
     "speak": "spannend",
     "en": "exciting / thrilling",
+    "ar": "مشوِّق ، مثير",
     "ex": "Das letzte Jahr war echt spannend!"
   },
   {
@@ -6520,6 +6693,7 @@
     "de": "der Aufenthalt, -e",
     "speak": "der Aufenthalt, die Aufenthalte",
     "en": "stay / visit",
+    "ar": "الإقامة",
     "ex": "Hier lesen Sie die wichtigen Regeln für den Aufenthalt."
   },
   {
@@ -6530,6 +6704,7 @@
     "de": "der Eingang, \"-e",
     "speak": "der Eingang, die Eingänge",
     "en": "entrance",
+    "ar": "المدخل",
     "ex": "Wir empfangen Sie herzlich am Eingang."
   },
   {
@@ -6540,6 +6715,7 @@
     "de": "empfangen, er empfängt, hat empfangen",
     "speak": "empfangen, er empfängt, hat empfangen",
     "en": "to welcome / receive",
+    "ar": "يستقبل",
     "ex": "Unsere Mitarbeiter empfangen die Gäste an der Tür."
   },
   {
@@ -6550,6 +6726,7 @@
     "de": "der Platz, \"-e",
     "speak": "der Platz, die Plätze",
     "en": "seat / table / place",
+    "ar": "المكان ، المقعد",
     "ex": "Ein Kellner führt Sie im Restaurant zum Platz."
   },
   {
@@ -6560,6 +6737,7 @@
     "de": "informieren (sich) (über + A.)",
     "speak": "informieren",
     "en": "to inform (oneself about)",
+    "ar": "يُخبر ، يُعلم ، يُنبأ",
     "ex": "Julia informiert auf der Homepage über das Restaurant."
   },
   {
@@ -6570,6 +6748,7 @@
     "de": "aus|wählen",
     "speak": "auswählen",
     "en": "to choose / select",
+    "ar": "يختار ، ينتقى ، يصطفى",
     "ex": "Das Essen wählt man vorher an der Rezeption aus der Speisekarte aus."
   },
   {
@@ -6580,6 +6759,7 @@
     "de": "die Reservierung, -en",
     "speak": "die Reservierung, die Reservierungen",
     "en": "reservation",
+    "ar": "الحجز",
     "ex": "Bitte machen Sie ca. eine Woche vor dem Besuch eine Reservierung."
   },
   {
@@ -6590,6 +6770,7 @@
     "de": "spätestens",
     "speak": "spätestens",
     "en": "at the latest",
+    "ar": "على أقصى موعد ، فى موعد أقصاه",
     "ex": "Sie bekommen spätestens drei Tage vor dem Termin eine Nachricht."
   },
   {
@@ -6600,6 +6781,7 @@
     "de": "bitter",
     "speak": "bitter",
     "en": "bitter",
+    "ar": "قاسى ، مُر",
     "ex": "Mancher Kaffee oder Grapefruit schmeckt etwas bitter."
   },
   {
@@ -6610,6 +6792,7 @@
     "de": "salzig",
     "speak": "salzig",
     "en": "salty",
+    "ar": "مالح ، مُملح",
     "ex": "Die Suppe oder Chips sind ziemlich salzig."
   },
   {
@@ -6620,6 +6803,7 @@
     "de": "sauer, saurer, am sauersten",
     "speak": "sauer",
     "en": "sour",
+    "ar": "حامض ، مر ، مخلل",
     "ex": "Die Zitrone schmeckt sehr sauer."
   },
   {
@@ -6630,6 +6814,7 @@
     "de": "scharf, schärfer, am schärfsten",
     "speak": "scharf",
     "en": "spicy / hot / sharp",
+    "ar": "حاد ؛ حِرّيف ، حار",
     "ex": "Bremer Knipp oder Chili schmeckt manchmal scharf."
   },
   {
@@ -6640,6 +6825,7 @@
     "de": "das WC, -s",
     "speak": "das WC",
     "en": "restroom / toilet",
+    "ar": "دورة المياة ، المِرْحاض",
     "ex": "Wenn Sie das WC suchen, begleitet Sie die Kellnerin."
   },
   {
@@ -6650,6 +6836,7 @@
     "de": "weiter|helfen, er hilft weiter, hat weitergeholfen",
     "speak": "weiterhelfen",
     "en": "to help further / assist",
+    "ar": "يواصل المساعدة ، يستمر فى المساعدة",
     "ex": "Unser Team hilft Ihnen im Dunkeln sofort weiter."
   },
   {
@@ -6660,6 +6847,7 @@
     "de": "aus sein",
     "speak": "aus sein",
     "en": "to be turned off",
+    "ar": "مُغلق",
     "ex": "Handys und Kameras müssen im Restaurant „lichtlos“ aus sein."
   },
   {
@@ -6670,6 +6858,7 @@
     "de": "die Zigarette, -n",
     "speak": "die Zigarette, die Zigaretten",
     "en": "cigarette",
+    "ar": "السيجارة ، السجائر",
     "ex": "Zigaretten rauchen ist im ganzen Restaurant verboten."
   },
   {
@@ -6680,6 +6869,7 @@
     "de": "fühlen",
     "speak": "fühlen",
     "en": "to feel / touch",
+    "ar": "يتحسس ، يشعر ، يحس بـ",
     "ex": "Hören, Schmecken, Riechen und Fühlen werden im Dunkeln wichtig."
   },
   {
@@ -6690,6 +6880,7 @@
     "de": "der Gegenstand, \"-e",
     "speak": "der Gegenstand, die Gegenstände",
     "en": "object / item",
+    "ar": "الشئ ، الموضوع",
     "ex": "In einer Tasche liegen zehn Gegenstände zum Fühlen."
   },
   {
@@ -6700,6 +6891,7 @@
     "de": "der Sinn, -e",
     "speak": "der Sinn, die Sinne",
     "en": "sense (sight, hearing, touch, etc.)",
+    "ar": "الحاسة ، الإدراك",
     "ex": "Ohne Licht arbeitet man mit allen anderen Sinnen."
   },
   {
@@ -6710,6 +6902,7 @@
     "de": "die Lernerfahrung, -en",
     "speak": "die Lernerfahrung, die Lernerfahrungen",
     "en": "learning experience",
+    "ar": "خبرة فى التعلم",
     "ex": "Lernen mit allen Sinnen ist eine tolle Lernerfahrung."
   },
   {
@@ -6720,6 +6913,7 @@
     "de": "von ... zu (+ D.)",
     "speak": "von Station zu Station",
     "en": "from ... to (step by step)",
+    "ar": "من ... إلى",
     "ex": "Spielen Sie in Gruppen und gehen Sie von Station zu Station."
   },
   {
@@ -6730,6 +6924,7 @@
     "de": "zu|hören",
     "speak": "zuhören",
     "en": "to listen carefully",
+    "ar": "يُنصت ، يُصغى إلى ، يستمع بإنصات",
     "ex": "A macht die Augen zu und hört den anderen gut zu."
   },
   {
@@ -6740,6 +6935,7 @@
     "de": "die Angst, \"-e",
     "speak": "die Angst, die Ängste",
     "en": "fear / anxiety",
+    "ar": "الخوف",
     "ex": "Wenn man im Dunkeln Angst hat, hilft der Kellner sofort."
   },
   {
@@ -6750,6 +6946,7 @@
     "de": "die Grippe, -n",
     "speak": "die Grippe, die Grippen",
     "en": "flu / influenza",
+    "ar": "الانفلونزا ، نزلة البرد",
     "ex": "Ich besuche meinen Vater. Er hat leider die Grippe."
   },
   {
@@ -6760,6 +6957,7 @@
     "de": "das Handy, -s",
     "speak": "das Handy, die Handys",
     "en": "mobile phone / cell phone",
+    "ar": "التليفون المحمول ، الخلوى ، الجوال",
     "ex": "Im Restaurant ohne Licht dürfen Sie kein Handy benutzen."
   },
   {
@@ -6770,6 +6968,7 @@
     "de": "fast",
     "speak": "fast",
     "en": "almost / nearly",
+    "ar": "تقريباً",
     "ex": "Sie können fast alles ins Restaurant mitbringen."
   },
   {
@@ -6780,6 +6979,7 @@
     "de": "also",
     "speak": "also",
     "en": "so / therefore",
+    "ar": "إذاً ، لذلك ، بالتالى",
     "ex": "Meine Mutter ist Italienerin, mein Vater ist Österreicher. Ich habe also zwei Muttersprachen."
   },
   {
@@ -6790,6 +6990,7 @@
     "de": "fließend",
     "speak": "fließend",
     "en": "fluent / fluently",
+    "ar": "بسلاسة ، بطلاقة",
     "ex": "Ich spreche Italienisch und Deutsch fließend."
   },
   {
@@ -6800,6 +7001,7 @@
     "de": "rufen, er ruft, hat gerufen",
     "speak": "rufen, er ruft, hat gerufen",
     "en": "to call (out)",
+    "ar": "ينادى على ، يطلب ، يستدعى",
     "ex": "Rufen Sie den Kellner, er kommt sofort zu Ihrem Tisch."
   },
   {
@@ -6810,6 +7012,7 @@
     "de": "sehen, er sieht, hat gesehen",
     "speak": "sehen, mal sehen",
     "en": "to see (mal sehen = let's see)",
+    "ar": "يرى ، يشاهد",
     "ex": "Vielleicht studiere ich bald an der Uni, mal sehen."
   },
   {
@@ -6820,6 +7023,7 @@
     "de": "weil",
     "speak": "weil",
     "en": "because (subordinating conjunction)",
+    "ar": "لأن",
     "ex": "Lea kann nicht kommen, weil sie ihren Vater besucht."
   },
   {
@@ -6830,6 +7034,7 @@
     "de": "begründen",
     "speak": "begründen",
     "en": "to justify / give a reason",
+    "ar": "يعلل ، يذكر السبب",
     "ex": "Mit einem weil-Satz kann man etwas begründen."
   },
   {
@@ -6840,6 +7045,7 @@
     "de": "dafür",
     "speak": "dafür",
     "en": "instead / for that / in return",
+    "ar": "لذلك ، لأجل ذلك",
     "ex": "Man kann nichts sehen, dafür sind die anderen Sinne sehr aktiv."
   },
   {
@@ -6850,6 +7056,7 @@
     "de": "was (= etwas)",
     "speak": "was mitbringen",
     "en": "something (colloquial for etwas)",
+    "ar": "شئ ما ، شيء",
     "ex": "Komme gern! Kann ich was mitbringen?"
   },
   {
@@ -6860,6 +7067,7 @@
     "de": "von ... nach (+ D.)",
     "speak": "von Bern nach Zürich",
     "en": "from ... to (place/city)",
+    "ar": "من ... إلى",
     "ex": "Jonas' Freundin ist von Bern nach Zürich gezogen."
   },
   {
@@ -6870,6 +7078,7 @@
     "de": "folgend",
     "speak": "folgend",
     "en": "following",
+    "ar": "تابع ، تالى ، لاحق",
     "ex": "Beantworten Sie die folgenden Fragen zum Text."
   },
   {
@@ -6880,6 +7089,7 @@
     "de": "der Genitiv, -e",
     "speak": "der Genitiv, die Genitive",
     "en": "genitive case",
+    "ar": "حالة الإضافة",
     "ex": "Julias Schwester ist ein Beispiel für den Genitiv."
   },
   {
@@ -6890,6 +7100,7 @@
     "de": "der Hauptsatz, \"-e",
     "speak": "der Hauptsatz, die Hauptsätze",
     "en": "main clause",
+    "ar": "الجملة الرئيسية",
     "ex": "Im Hauptsatz steht das konjugierte Verb auf Position 2."
   },
   {
@@ -6900,6 +7111,7 @@
     "de": "der Nebensatz, \"-e",
     "speak": "der Nebensatz, die Nebensätze",
     "en": "subordinate clause",
+    "ar": "الجملة الفرعية",
     "ex": "Im Nebensatz mit weil steht das Verb am Satzende."
   },
   {
@@ -6910,6 +7122,7 @@
     "de": "folgen",
     "speak": "folgen",
     "en": "to follow",
+    "ar": "يتبع ، يعقب ، يأتى بعد",
     "ex": "Der Nebensatz beginnt mit weil, dann folgt das Subjekt."
   },
   {
@@ -6920,6 +7133,7 @@
     "de": "ganz",
     "speak": "ganz am Ende",
     "en": "all the way / completely",
+    "ar": "بالكامل ، بالإجمال ، كُلّ",
     "ex": "Das konjugierte Verb steht ganz am Ende."
   },
   {
@@ -6930,6 +7144,7 @@
     "de": "konjugiert",
     "speak": "konjugiert",
     "en": "conjugated",
+    "ar": "مُصرّف (الفعل)",
     "ex": "Im Hauptsatz steht das konjugierte Verb auf Position 2."
   }
 ];
