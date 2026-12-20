@@ -137,7 +137,13 @@
     .prog-pct { font-size: 24px; font-weight: 800; color: var(--primary); font-variant-numeric: tabular-nums; }
     .seg-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; }
     .seg { height: 10px; border-radius: 3px; background: var(--border); overflow: hidden; display: block; }
+    .seg { display: flex; }
     .seg > span { display: block; height: 100%; background: var(--accent); }
+    .seg > span.bad, .kap-bar > span.bad { background: #e53e3e !important; }
+    .kap-bar { display: flex !important; }
+    .pm-ok { color: var(--done); font-weight: 700; }
+    .pm-bad { color: #e53e3e; font-weight: 700; }
+    .kap-bad { display: block; color: #e53e3e; font-size: 10.5px; font-weight: 800; }
     .seg.is-done > span { background: var(--done); }
     .prog-meta { font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 
@@ -570,7 +576,8 @@
       const now = Date.now();
       const due = Object.values(st.srs || {}).filter(e => e && e.due && e.due <= now).length;
       const pct = ch.tasksN ? Math.min(100, Math.round((solved / ch.tasksN) * 100)) : 0;
-      return { solved, errors, words, flagged, homework, due, pct, touched: solved > 0 || errors.length > 0 || words > 0 };
+      const wrongPct = ch.tasksN ? Math.min(100 - pct, Math.round((errors.length / ch.tasksN) * 100)) : 0;
+      return { solved, errors, wrong: errors.length, wrongPct, words, flagged, homework, due, pct, touched: solved > 0 || errors.length > 0 || words > 0 };
     }
 
     const ICONS = {
@@ -603,7 +610,7 @@
       const ch = chapters.find(c => c.nr === lastNr);
       const s = stats[lastNr];
       let href = ch.href;
-      let sub = `${s.solved} von ${ch.tasksN} Übungen gelöst`;
+      let sub = `${s.solved} richtig · ${s.wrong} falsch · ${Math.max(0, ch.tasksN - s.solved - s.wrong)} offen`;
       if (V2_CHAPTERS.includes(lastNr)) {
         const ui = readJson(`netzwerk_v2_ui_kap${lastNr}`);
         const tid = ui.lastTask && ui.lastTask.id;
@@ -622,10 +629,10 @@
       $("heroCta").innerHTML = `${anyTouched ? "Weiterlernen" : "Jetzt starten"} ${ico("arrow", 17)}`;
 
       // Overall A2 progress
-      let totSolved = 0, totTasks = 0, totWords = 0, totWordsAll = 0, done = 0;
+      let totSolved = 0, totTasks = 0, totWords = 0, totWordsAll = 0, done = 0, totWrong = 0;
       chapters.forEach(c => {
         const x = stats[c.nr];
-        totSolved += Math.min(x.solved, c.tasksN); totTasks += c.tasksN;
+        totSolved += Math.min(x.solved, c.tasksN); totTasks += c.tasksN; totWrong += x.wrong;
         totWords += Math.min(x.words, c.wordsN); totWordsAll += c.wordsN;
         if (x.pct >= 100) done += 1;
       });
@@ -633,9 +640,10 @@
       $("progPct").textContent = totPct + "%";
       $("segRow").innerHTML = chapters.map(c => {
         const p = stats[c.nr].pct;
-        return `<span class="seg ${p >= 100 ? "is-done" : ""}" title="Kapitel ${c.nr}: ${p} %"><span style="width:${p}%"></span></span>`;
+        const x = stats[c.nr];
+        return `<span class="seg ${p >= 100 ? "is-done" : ""}" title="Kapitel ${c.nr}: ${x.solved} richtig, ${x.wrong} falsch"><span style="width:${p}%"></span><span class="bad" style="width:${x.wrongPct}%"></span></span>`;
       }).join("");
-      $("progMeta").textContent = `${fmt(totSolved)} / ${fmt(totTasks)} Übungen · ${fmt(totWords)} / ${fmt(totWordsAll)} Wörter · ${done} von 12 Kapiteln fertig`;
+      $("progMeta").innerHTML = `<span class="pm-ok">✓ ${fmt(totSolved)} richtig</span> · <span class="pm-bad">✗ ${fmt(totWrong)} falsch</span> · ${fmt(Math.max(0, totTasks - totSolved - totWrong))} offen (von ${fmt(totTasks)} Übungen)<br>${fmt(totWords)} / ${fmt(totWordsAll)} Wörter · ${done} von 12 Kapiteln fertig`;
 
       // Vocabulary tile: due words of the current chapter, else learned/total
       const dueAll = chapters.reduce((a, c) => a + stats[c.nr].due, 0);
@@ -665,9 +673,9 @@
           <span class="kap-nr ${cls}">${pad(c.nr)}</span>
           <span class="kap-main">
             <span class="kap-title"><span>${esc(c.title)}</span>${c.isNew ? '<span class="new-pill">Neu</span>' : ""}</span>
-            <span class="kap-bar ${p >= 100 ? "done" : ""}"><span style="width:${p}%"></span></span>
+            <span class="kap-bar ${p >= 100 ? "done" : ""}" title="${stats[c.nr].solved} richtig · ${stats[c.nr].wrong} falsch"><span style="width:${p}%"></span><span class="bad" style="width:${stats[c.nr].wrongPct}%"></span></span>
           </span>
-          <span class="kap-pct">${p}%</span>
+          <span class="kap-pct">${p}%${stats[c.nr].wrong ? `<small class="kap-bad">✗${stats[c.nr].wrong}</small>` : ""}</span>
         </a>`;
       }).join("");
     }

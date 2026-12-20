@@ -37,9 +37,6 @@
     UB_89: [{"task": "ub_lws1", "label": "LW 1", "x": 6.7, "y": 49.1}, {"task": "ub_lws2", "label": "LW 2", "x": 6.7, "y": 63}]
   };
 
-  // Answer fields on the book's own lines: [task, item index (-1 = whole text), kind f|w, x, y, w, h] in pt.
-  const PAGE_FIELDS = {"KB_6":[["kb_1b",0,"f",152.4,588.4,22.7,14],["kb_1b",1,"f",328,588.4,22.7,14],["kb_1b",2,"f",498.4,588.4,22.7,14],["kb_1b",3,"f",135.3,607.9,22.7,14],["kb_1b",4,"f",328.7,607.9,22.7,14]],"KB_7":[["kb_2a",0,"f",147.5,568.9,408.2,14],["kb_2a",1,"f",147.5,588.4,408.2,14],["kb_2a",2,"f",147.5,607.9,408.2,14],["kb_2a",3,"f",147.5,627.4,408.2,14],["kb_2a",4,"f",147.5,646.9,408.2,14],["kb_2b",-1,"w",211.7,732.2,184.3,16.0]],"KB_8":[["kb_3b",-1,"w",347.7,627.2,191.5,16.1]],"KB_10":[["kb_7a",0,"f",232.1,646.9,22.7,14],["kb_7a",1,"f",189.8,666.4,22.7,14],["kb_7a",2,"f",207.2,685.9,22.7,14],["kb_7a",3,"f",248.4,705.4,22.7,14],["kb_7a",4,"f",218.7,724.9,22.7,14]],"KB_11":[["kb_7d",-1,"w",119.9,388.3,483.9,62.5]],"KB_14":[["kb_12",0,"f",174.8,341.4,22.7,14],["kb_12",1,"f",195.3,360.9,22.7,14],["kb_12",2,"f",172.7,380.4,22.7,14],["kb_12",3,"f",205.7,399.9,22.7,14],["kb_12",4,"f",205,419.4,22.7,14],["kb_12",5,"f",206.9,438.9,22.7,14],["kb_13a",0,"f",109,484.4,99.2,14],["kb_13a",1,"f",332.7,484.4,99.2,14],["kb_13a",2,"f",109,503.9,99.2,14],["kb_13a",3,"f",332.7,503.9,99.2,14],["kb_13a",4,"f",109,523.4,99.2,14],["kb_13a",5,"f",332.7,523.4,99.2,14]],"UB_78":[["ub_1a",0,"f",180.9,243.9,22.7,14],["ub_1a",1,"f",200.9,263.4,22.7,14],["ub_1a",2,"f",183.5,282.9,22.7,14],["ub_1a",3,"f",228.7,302.4,22.7,14],["ub_1a",4,"f",256.8,321.9,22.7,14],["ub_1b",0,"f",165.2,373.9,22.7,14],["ub_1b",1,"f",181.2,393.4,22.7,14],["ub_1b",2,"f",186.6,412.9,22.7,14],["ub_1b",3,"f",253,432.4,22.7,14],["ub_1c",0,"f",157,503.1,162.7,14],["ub_1c",1,"f",406.7,503.9,144.1,14],["ub_1c",2,"f",171.9,523.4,147.8,14],["ub_1c",3,"f",433.4,523.4,116.8,14],["ub_1c",4,"f",148.3,542.9,171.4,14],["ub_1c",5,"f",415.9,542.9,134.8,14],["ub_1c",6,"f",147.4,562.4,172.3,14],["ub_1c",7,"f",373.7,562.4,177,14]],"UB_79":[["ub_1e",0,"f",176,81.4,110.6,14],["ub_1e",1,"f",134.6,100.9,110.6,14],["ub_1e",2,"f",139.9,120.4,110.6,14],["ub_1e",3,"f",115.2,139.9,110.6,14],["ub_1e",4,"f",153.4,159.4,110.6,14],["ub_1e",5,"f",323.6,178.9,110.6,14],["ub_1e",6,"f",269.7,198.4,110.6,14],["ub_2",-1,"w",100.5,457.2,453.8,147.0]],"UB_80":[["ub_4b",0,"f",309.9,666.4,240.9,14],["ub_4b",1,"f",338.1,685.9,212.1,14],["ub_4b",2,"f",339.7,705.4,210.8,14],["ub_4b",3,"f",318.9,724.9,231.6,14]],"UB_81":[["ub_4c",0,"f",335.7,139.9,133.2,14],["ub_4c",1,"f",336.6,178.9,133.2,14],["ub_4c",2,"f",406.2,237.4,133.2,14],["ub_4c",3,"f",237.6,256.9,133.2,14],["ub_4c",4,"f",223.7,276.4,133.2,14],["ub_4c",5,"f",115.2,295.9,133.2,14],["ub_4c",6,"f",364.4,295.9,133.2,14],["ub_4c",7,"f",115.2,334.9,133.2,14]],"UB_83":[["ub_6",0,"f",109.1,243,22.7,14],["ub_6",1,"f",110,272.8,22.7,14],["ub_6",2,"f",110,316.8,22.7,14],["ub_7b",0,"f",227.4,471.4,22.7,14],["ub_7b",1,"f",204.3,490.9,22.7,14],["ub_7b",2,"f",239.7,510.4,22.7,14],["ub_7b",3,"f",235.4,529.9,22.7,14],["ub_7b",4,"f",226.5,549.4,22.7,14],["ub_7b",5,"f",226,568.9,22.7,14]],"UB_86":[["ub_9b",0,"f",160.6,464.9,22.7,14],["ub_9b",1,"f",161.3,484.4,22.7,14],["ub_9b",2,"f",154.8,503.9,22.7,14],["ub_9b",3,"f",171.5,523.4,22.7,14]],"UB_87":[["ub_r1",-1,"w",101,71.3,454.3,89.5],["ub_r3",-1,"w",101,439.8,454.3,78.2]]};
-
   const PT = 760 / 595.2756;          // page points -> CSS px (page is 760 px wide like Kap. 4)
   const PAGE_H = Math.round(793.7008 * PT);
   const BG = "assets/kap1_v2/bg/";
@@ -60,42 +57,167 @@
       }).join("");
     }
 
+    // ---- answer fields, tools and task cut-outs (data: shared/pages/kap1-fields.js) ----
+    const FX = window.KAP1_FX || { tasks: {}, fields: {}, tools: {}, regions: {} };
+
+    // Tasks rewritten to match the printed exercise: their items (answers) come from FX.
+    Object.entries(FX.tasks || {}).forEach(([tid, o]) => {
+      const t = DATA.tasksById[tid];
+      if (!t) return;
+      if (o.items) { t.items = o.items; t.type = o.type || "k1fx"; }
+      else if (o.type) t.type = o.type;
+      if (o.solutionText) t.solutionText = o.solutionText;
+      if (o.instruction) t.instruction = o.instruction;
+    });
+
     function itemOpts(t, idx) {
       const it = (t.items || [])[idx] || {};
       return it.opts || it.options || t.options || null;
     }
 
-    function fieldsHtml(key) {
-      return (PAGE_FIELDS[key] || []).map(([tid, idx, kind, x, y, w, h]) => {
+    function resFor(tid, idx) {
+      const chk = kit.state.checked[tid];
+      const r = chk && chk.perItem ? chk.perItem[idx] : null;
+      return r ? (r.ok ? "is-right" : "is-wrong") : "";
+    }
+
+    // one field: [tid, idx, kind, x, y, w, h, val, style]  (pt; kind in|sel|pick|w)
+    function fieldHtml(f, dy) {
+      const [tid, idx, kind, x, y, w, h, val, style] = f;
+      const t = DATA.tasksById[tid];
+      if (!t) return "";
+      const box = `left:${px(x)}px;top:${px(y - dy)}px;width:${px(w)}px;height:${px(h)}px;`;
+      if (kind === "w") {
+        const v = typeof kit.state.answers[tid] === "string" ? kit.state.answers[tid] : "";
+        return `<textarea class="k1-fx-write" style="${box}" data-writing-task="${esc(tid)}" aria-label="${esc(t.title || tid)}" spellcheck="false" placeholder="Schreiben Sie hier Ihre Antwort …">${esc(v)}</textarea>`;
+      }
+      if (kind === "lab") return `<span class="k1-lab" style="${box}" aria-hidden="true">${esc(val || "")}</span>`;
+      const ans = kit.getTaskAnswerMap(tid);
+      const cur = ans[idx] || "";
+      if (kind === "ta") {
+        return `<textarea class="k1-fx-write k1-fx-ta ${resFor(tid, idx)}" style="${box}" data-task-input="${esc(tid)}" data-item-idx="${idx}" aria-label="${esc(`${t.badge || tid}, ${idx + 1}`)}" spellcheck="false"${val ? ` placeholder="${esc(val)}"` : ""}>${esc(cur)}</textarea>`;
+      }
+      const label = `${t.badge || tid}, ${idx + 1}`;
+      if (kind === "cyc") {
+        // click to mark a word; each click switches to the next choice (e.g. ich -> acht -> none)
+        const opts = String(val || "").split("|");
+        const oi = opts.indexOf(cur);
+        const r = (kit.state.checked[tid] || {}).perItem;
+        const st = oi >= 0 && r && r[idx] ? (r[idx].ok ? " is-right" : " is-wrong") : "";
+        return `<button type="button" class="k1-cyc${oi >= 0 ? " k1-cyc-" + oi : ""}${st}" style="${box}" data-k1-cyc="${esc(tid)}" data-item-idx="${idx}" data-opts="${esc(val || "")}"${oi >= 0 ? ` data-short="${esc(cur.replace(/^wie /, ""))}"` : ""} aria-label="${esc(label)}${oi >= 0 ? ": " + esc(cur) : ""}"></button>`;
+      }
+      if (kind === "tick") {
+        const on = cur === "x";
+        const r = (kit.state.checked[tid] || {}).perItem;
+        const st = r && r[idx] ? (r[idx].ok ? " is-right" : " is-wrong") : "";
+        return `<button type="button" class="k1-pick k1-pick-x${on ? " is-on" : ""}${st}" style="${box}" data-k1-tick="${esc(tid)}" data-item-idx="${idx}" aria-pressed="${on}" aria-label="${esc(label)}"></button>`;
+      }
+      if (kind === "pick") {
+        const on = cur === val;
+        const chk = kit.state.checked[tid];
+        const r = chk && chk.perItem ? chk.perItem[idx] : null;
+        const st = on && r ? (r.ok ? " is-right" : " is-wrong") : "";
+        return `<button type="button" class="k1-pick k1-pick-${style || "x"}${on ? " is-on" : ""}${st}" style="${box}" data-choice-task="${esc(tid)}" data-item-idx="${idx}" data-choice-val="${esc(val)}" aria-pressed="${on}" aria-label="${esc(label)}: ${esc(val)}"></button>`;
+      }
+      const stCls = resFor(tid, idx);
+      const opts = kind === "sel" ? itemOpts(t, idx) : null;
+      if (opts && opts.length && h >= 24 && Math.max(...opts.map(v => String(v).length)) > 14) {
+        // long sentence options in a speech bubble: show the full text wrapped, pick from a small menu
+        const menu = opts.map(v => `<button type="button" class="${cur === v ? "is-on" : ""}" data-choice-task="${esc(tid)}" data-item-idx="${idx}" data-choice-val="${esc(v)}">${esc(v)}</button>`).join("");
+        return `<div class="k1-bpick ${stCls}" style="${box}"><button type="button" class="k1-bpick-btn${cur ? "" : " is-empty"}" data-k1-bpick="${esc(tid)}:${idx}" aria-haspopup="menu" aria-label="${esc(label)}">${cur ? esc(cur) : "Antwort wählen …"}</button><div class="k1-bpick-menu" role="menu" hidden>${menu}</div></div>`;
+      }
+      if (opts && opts.length) {
+        const o = [`<option value=""></option>`].concat(opts.map(v => `<option value="${esc(v)}"${cur === v ? " selected" : ""}>${esc(v)}</option>`)).join("");
+        return `<select class="k1-fx-in ${stCls}" style="${box}" data-task-input="${esc(tid)}" data-item-idx="${idx}" aria-label="${esc(label)}">${o}</select>`;
+      }
+      return `<input type="text" class="k1-fx-in ${stCls}${style === "cover" ? " k1-cover" : ""}" style="${box}${h > 22 ? "font-size:" + Math.min(15, h * PT * 0.55).toFixed(0) + "px;" : ""}" value="${esc(cur)}" data-task-input="${esc(tid)}" data-item-idx="${idx}" autocomplete="off" spellcheck="false" aria-label="${esc(label)}"${val ? ` placeholder="${esc(val)}"` : ""} />`;
+    }
+
+    const PADS = FX.pads || {};          // tasks without room on the page: a note card that opens on the page
+    const openPads = new Set();
+    function fieldsHtml(key, onlyTid, dy) {
+      return (FX.fields[key] || []).filter(f => (onlyTid ? f[0] === onlyTid : !PADS[f[0]])).map(f => fieldHtml(f, dy || 0)).join("");
+    }
+    function padsHtml(key) {
+      return Object.entries(PADS).filter(([, p]) => p[0] === key).map(([tid, p]) => {
         const t = DATA.tasksById[tid];
         if (!t) return "";
-        const box = `left:${px(x)}px;top:${px(y)}px;width:${px(w)}px;height:${px(h)}px;`;
-        if (kind === "w") {
-          const val = typeof kit.state.answers[tid] === "string" ? kit.state.answers[tid] : "";
-          return `<textarea class="k1-fx-write" style="${box}" data-writing-task="${esc(tid)}" aria-label="${esc(t.title || tid)}">${esc(val)}</textarea>`;
-        }
-        const ans = kit.getTaskAnswerMap(tid);
-        const chk = kit.state.checked[tid];
-        const res = chk && chk.perItem ? chk.perItem[idx] : null;
-        const stCls = res ? (res.ok ? "is-right" : "is-wrong") : "";
-        const opts = itemOpts(t, idx);
-        const label = `${t.badge || tid}, ${idx + 1}`;
-        if (opts && opts.length) {
-          const o = [`<option value=""></option>`].concat(opts.map(v => `<option value="${esc(v)}"${ans[idx] === v ? " selected" : ""}>${esc(v)}</option>`)).join("");
-          return `<select class="k1-fx-in ${stCls}" style="${box}" data-task-input="${esc(tid)}" data-item-idx="${idx}" aria-label="${esc(label)}">${o}</select>`;
-        }
-        return `<input type="text" class="k1-fx-in ${stCls}" style="${box}" value="${esc(ans[idx] || "")}" data-task-input="${esc(tid)}" data-item-idx="${idx}" autocomplete="off" spellcheck="false" aria-label="${esc(label)}" />`;
+        const [, x, y, w, h] = p;
+        const inner = (FX.fields[key] || []).filter(f => f[0] === tid).map(f => fieldHtml([f[0], f[1], f[2], f[3] - x, f[4], f[5], f[6], f[7], f[8]], y)).join("");
+        return `<div class="k1-pad${openPads.has(tid) ? " is-open" : ""}" data-k1-pad="${esc(tid)}" style="left:${px(x)}px;top:${px(y - 16)}px;width:${px(w)}px;height:${px(h + 16)}px;">
+          <div class="k1-pad-head"><span>${esc(String(t.badge || "").replace(/\s*·.*$/, ""))} · ${esc(t.title || "")}</span><button type="button" class="k1-pad-x" data-k1-pad-toggle="${esc(tid)}" aria-label="Schließen">✕</button></div>
+          <div class="k1-pad-body" style="height:${px(h)}px;">${inner}</div>
+        </div>`;
       }).join("");
     }
 
-    // small "Prüfen" button beside every task that has answer fields on the page
-    function checkBtnsHtml(key) {
-      const seen = new Set();
-      return (PAGE_FIELDS[key] || []).filter(f => f[2] === "f" && !seen.has(f[0]) && seen.add(f[0])).map(f => {
-        const sp = (PAGE_SPOTS[key] || []).find(s => s.task === f[0]);
-        if (!sp) return "";
-        const chk = kit.state.checked[f[0]];
-        return `<button type="button" class="k1-fx-check${chk ? (chk.solved ? " is-solved" : " is-tried") : ""}" style="top:${sp.y}%;" data-check-task="${esc(f[0])}" title="Prüfen">${chk ? `${chk.right}/${chk.total}` : "Prüfen"}</button>`;
+    // Kap.-4 tool strip (Prüfen, Lösung, reset, flag, homework, G, Redemittel, Notizen) beside each task
+
+    // Solution text as a tidy card: answer chips for short keys, rows for keyed lines, numbered sentences, bullets.
+    const SOL_MARK = /^(\d{1,2})\.\s+|^(\d{1,2})\s(?=[A-ZÄÖÜ][a-zäöü].*,\s*\d{1,2}\s)|^(\d{1,2})\s?([A-F])(?=\W|$)\s*|^([A-F])\s?(\d{1,2})(?=\W|$)\s*/;
+    function solParts(line) {
+      if (!SOL_MARK.test(line)) return null;
+      const parts = line.split(/\s*[·,;]\s*(?=\d{1,2}\.\s|\d{1,2}\s?[A-F](?:\W|$)|[A-F]\s?\d{1,2}(?:\W|$)|\d{1,2}\s(?=[A-ZÄÖÜ]))|\s+(?=\d{1,2}\.\s|\d{1,2}[A-F]\s)/);
+      const out = [];
+      for (const raw of parts) {
+        const part = raw.trim().replace(/[.;]$/, "");
+        let m = part.match(/^(\d{1,2})\.\s+(.+)$/) || part.match(/^(\d{1,2})\s?([A-F])(?:\s+(.+))?$/) || part.match(/^([A-F])\s?(\d{1,2})$/) || part.match(/^(\d{1,2})\s(.+)$/);
+        if (!m) return null;
+        if (m[3]) out.push([m[1], `${m[2]} ${m[3]}`]); else out.push([m[1], m[2]]);
+      }
+      return out.length >= 2 ? out : null;
+    }
+    function solutionHtml(text) {
+      let src = String(text || "").trim();
+      let tag = "";
+      const pre = src.match(/^(?:(\S+)\s*\((?:KB|ÜB)[^)]*\)|(?:KB|ÜB)\s+(?:LWS\s+)?[0-9A-Za-z]+(?:\s+([A-Za-zÄÖÜäöüß]+))?)\s*:\s*/);
+      if (pre) { tag = pre[1] || pre[2] || ""; src = src.slice(pre[0].length); }
+      const rows = [];
+      src.split(/\n+/).forEach(line => {
+        line = line.trim();
+        if (!line) return;
+        const bullet = /^[•\-–]\s*/.test(line);
+        line = line.replace(/^[•\-–]\s*/, "");
+        const chips = solParts(line);
+        if (chips) {
+          const short = chips.every(c => c[1].length <= 30);
+          rows.push(short
+            ? `<div class="k1-sol-chips">${chips.map(c => `<span class="k1-sol-chip"><b>${esc(c[0])}</b>${esc(c[1])}</span>`).join("")}</div>`
+            : `<ol class="k1-sol-list">${chips.map(c => `<li><b>${esc(c[0])}</b><span>${esc(c[1])}</span></li>`).join("")}</ol>`);
+          return;
+        }
+        line.split(/\s+·\s+/).forEach(seg => {
+          seg = seg.trim().replace(/\.$/, m => (/[a-zäöüß)]\.$/.test(seg) && seg.split(" ").length < 6 ? "" : m));
+          const kv = seg.match(/^([^:.!?]{1,40}):\s+(.+)$/) || (bullet ? seg.match(/^([^:.!?]{6,45}\?)\s+(.+)$/) : null);
+          if (kv) {
+            let v = kv[2], vh;
+            const seq = v.split(/\s+–\s+/);
+            if (seq.length >= 3 && seq.every(x => /\s\d{1,2}$/.test(x))) {
+              vh = `<div class="k1-sol-chips">${seq.map(x => { const m = x.match(/^(.*)\s(\d{1,2})$/); return `<span class="k1-sol-chip"><b>${esc(m[2])}</b>${esc(m[1])}</span>`; }).join("")}</div>`;
+            } else if ((v.match(/ – /g) || []).length >= 2 && v.includes(", ")) {
+              vh = v.split(/,\s+/).map(x => `<div class="k1-sol-line">${esc(x)}</div>`).join("");
+            } else vh = esc(v);
+            rows.push(`<div class="k1-sol-kv"><b>${esc(kv[1])}</b><span>${vh}</span></div>`);
+          }
+          else rows.push(`<div class="k1-sol-p${bullet ? " is-bullet" : ""}">${esc(seg)}</div>`);
+        });
+      });
+      return `<strong>Lösung${tag && !/^(Lösung|Lösungen)$/i.test(tag) ? ` <i>${esc(tag)}</i>` : ""}</strong><div class="k1-sol-body">${rows.join("")}</div>`;
+    }
+
+    function toolsHtml(key, onlyTid, dy) {
+      return Object.entries(FX.tools || {}).filter(([tid, p]) => p[0] === key && (!onlyTid || tid === onlyTid)).map(([tid, p]) => {
+        const t = DATA.tasksById[tid];
+        if (!t) return "";
+        const pad = PADS[tid] && !onlyTid ? `<button type="button" class="kp-tool-btn k1-pad-btn${openPads.has(tid) ? " is-open" : ""}" data-k1-pad-toggle="${esc(tid)}" title="Antwort hier schreiben">✎ Schreiben</button>` : "";
+        // icons only, so the strip fits beside the printed instruction
+        const tools = kit.exToolsHtml(t)
+          .replace(/data-check-task="([^"]*)">([\s\S]*?<\/svg>)\s*Prüfen/, 'data-check-task="$1" title="Prüfen">$2')
+          .replace(/data-sol-task="([^"]*)">([\s\S]*?<\/svg>)\s*(Lösung|Ausblenden)/, 'data-sol-task="$1" title="$3">$2')
+          .replace(/>Notizen · (\d+)</, '>📝<')
+          .replace(/>(✓) (?:Richtig|Erledigt)</, ' title="Richtig">$1<').replace(/>(✗) Falsch</, ' title="Falsch">$1<')
+          .replace(/<div class="kp-sol-drawer">[\s\S]*?<\/div>/, () => `<div class="kp-sol-drawer k1-sol">${solutionHtml(t.solutionText)}</div>`);
+        return `<div class="k1-tools${openPads.has(tid) ? " pad-open" : ""}" style="right:${px(595.2756 - p[1])}px;top:${px(p[2] - (dy || 0))}px;" data-k1-tools="${esc(tid)}">${pad}${tools}</div>`;
       }).join("");
     }
 
@@ -108,18 +230,75 @@
       }).join("");
     }
 
+    // Printed media markers: speaker icon + track number ("1.7", "1.4–6") plays the track; "G1" opens the grammar clip.
+    function mediaHtml(key) {
+      const [src, n] = key.split("_");
+      const spans = (window.KAP1_PAGE_TEXT || {})[n] || [];
+      const pre = src === "UB" ? "ub" : "kb";
+      const clips = (DATA.extraMedia && DATA.extraMedia.clipsOverview) || [];
+      let out = "";
+      spans.forEach(sp => {
+        const txt = String(sp[6] || "").trim();
+        const m = txt.match(/^(\d+)\.(\d+)(?:\s*[–-]\s*(\d+))?$/);
+        if (m && sp[2] <= 9) {
+          const a = Number(m[2]), b = m[3] ? Number(m[3]) : a;
+          const ids = [];
+          for (let i = a; i <= b; i++) if (DATA.audioTracks[`${pre}_${m[1]}_${i}`]) ids.push(`${pre}_${m[1]}_${i}`);
+          if (!ids.length) return;
+          const w = Math.max(22, (sp[3] || 12) + 8);
+          out += `<button type="button" class="k1-media" style="left:${px(sp[0] - 4)}px;top:${px(sp[1] - 19)}px;width:${px(w)}px;height:${px(31)}px;" data-play-tracks="${esc(ids.join(","))}" title="Audio ${esc(txt)} abspielen" aria-label="Audio ${esc(txt)} abspielen"></button>`;
+          return;
+        }
+        const g = txt.match(/^G\s?(\d+)$/);
+        if (g) {
+          const c = clips.find(c => Number(c.page) === Number(n) && /Grammatik-Clip/.test(c.label || "") && Number((c.label.match(/\d+/) || [])[0]) === Number(g[1]));
+          if (!c || !c.allangoUrl) return;
+          out += `<a class="k1-media is-clip" href="${esc(c.allangoUrl)}" target="_blank" rel="noopener" style="left:${px(sp[0] - 9)}px;top:${px(sp[1] - 11)}px;width:${px(30)}px;height:${px(16)}px;" title="${esc(c.label)}: ${esc(c.title || "")} (Allango)" aria-label="${esc(c.label)} öffnen"></a>`;
+        }
+      });
+      return out;
+    }
+
+    function bgFile(key) {
+      const [src, n] = key.split("_");
+      return `${BG}${src === "UB" ? "ub" : "kb"}${String(n).padStart(2, "0")}.webp`;
+    }
+
     function pageHtml(meta, src) {
       const key = `${src}_${meta.page}`;
-      const file = `${src === "UB" ? "ub" : "kb"}${String(meta.page).padStart(2, "0")}.webp`;
       return `
         <div class="bk-page k1-fx is-${meta.side || "even"}" data-page-key="${key}" style="height:${PAGE_H}px;">
-          <img class="k1-fx-bg" src="${BG}${file}" alt="" width="1601" height="2135" decoding="async" draggable="false" />
+          <img class="k1-fx-bg" src="${bgFile(key)}" alt="" width="1601" height="2135" decoding="async" draggable="false" />
           <div class="k1-fx-text" lang="de">${textLayerHtml(meta.page)}</div>
           ${fieldsHtml(key)}
           ${spotsHtml(key)}
-          ${checkBtnsHtml(key)}
+          ${mediaHtml(key)}
+          ${padsHtml(key)}
+          ${toolsHtml(key)}
         </div>`;
     }
+
+    // The task as a cut-out of its book page (exercise window, Lesemodus): same fields, bigger.
+    function cutoutHtml(tid) {
+      const reg = (FX.regions || {})[tid];
+      if (!reg) return "";
+      const [key, y0, y1] = reg;
+      const h = (y1 - y0) * PT;
+      return `
+        <div class="k1-cut" data-k1-cut style="height:${h.toFixed(0)}px;">
+          <div class="k1-cut-in bk-page k1-fx" style="height:${h.toFixed(0)}px;">
+            <img class="k1-fx-bg" src="${bgFile(key)}" alt="" style="top:${(-y0 * PT).toFixed(1)}px;height:${PAGE_H}px;" draggable="false" />
+            <div class="k1-fx-text" lang="de" style="top:${(-y0 * PT).toFixed(1)}px;">${textLayerHtml(key.split("_")[1])}</div>
+            ${fieldsHtml(key, tid, y0)}
+          </div>
+        </div>`;
+    }
+
+    const R = {};
+    Object.keys(FX.regions || {}).forEach(tid => {
+      R[tid] = (t) => kit.wrapEx(tid, `<span class="kp-num">${esc(String(t.badge || "").replace(/^(KB|ÜB)\s*/, "").replace(/\s*·.*$/, ""))}</span>`,
+        `<div class="kp-head"><span class="kp-instr">${esc(t.instruction || t.title || "")}</span></div>${cutoutHtml(tid)}`);
+    });
 
     // The browser's font is a little wider or narrower than the book's: stretch every
     // text run to its printed width so lines end exactly where they end in the book.
@@ -165,8 +344,105 @@
       }
     }
 
-    function bind(root) {
+    // cut-outs are 760 px wide like the page: shrink them to the card / window width
+    function fitCuts(root) {
+      root.querySelectorAll("[data-k1-cut]").forEach(c => {
+        const inner = c.firstElementChild;
+        const w = c.clientWidth;
+        if (!inner || !w) return;
+        const s = Math.min(1.15, w / 760);
+        inner.style.zoom = s.toFixed(3);
+        c.style.height = (parseFloat(inner.style.height) * s).toFixed(0) + "px";
+      });
+    }
+
+    function bind(root, api) {
+      root.querySelectorAll("[data-k1-tick]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const tid = btn.getAttribute("data-k1-tick");
+          const idx = Number(btn.getAttribute("data-item-idx"));
+          const cur = kit.getTaskAnswerMap(tid);
+          cur[idx] = cur[idx] === "x" ? "" : "x";
+          kit.state.answers[tid] = cur;
+          const on = cur[idx] === "x";
+          btn.classList.toggle("is-on", on);
+          btn.setAttribute("aria-pressed", String(on));
+          if (api && api.saveState) api.saveState();
+          if (api && api.updateProgressPill) api.updateProgressPill();
+        });
+      });
+      root.querySelectorAll("[data-k1-cyc]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const tid = btn.getAttribute("data-k1-cyc");
+          const idx = Number(btn.getAttribute("data-item-idx"));
+          const opts = btn.getAttribute("data-opts").split("|");
+          const cur = kit.getTaskAnswerMap(tid);
+          const next = opts[opts.indexOf(cur[idx] || "") + 1] || "";
+          cur[idx] = next;
+          kit.state.answers[tid] = cur;
+          const oi = opts.indexOf(next);
+          btn.className = "k1-cyc" + (oi >= 0 ? " k1-cyc-" + oi : "");
+          if (oi >= 0) btn.setAttribute("data-short", next.replace(/^wie /, "")); else btn.removeAttribute("data-short");
+          if (api && api.saveState) api.saveState();
+        });
+      });
+      root.querySelectorAll("[data-k1-pad-toggle]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const tid = btn.getAttribute("data-k1-pad-toggle");
+          const open = !openPads.has(tid);
+          if (open) openPads.add(tid); else openPads.delete(tid);
+          root.querySelectorAll(`[data-k1-pad="${CSS.escape(tid)}"]`).forEach(p => p.classList.toggle("is-open", open));
+          root.querySelectorAll(`.k1-pad-btn[data-k1-pad-toggle="${CSS.escape(tid)}"]`).forEach(b => b.classList.toggle("is-open", open));
+          root.querySelectorAll(`[data-k1-tools="${CSS.escape(tid)}"]`).forEach(b => b.classList.toggle("pad-open", open));
+          if (open) { const f = root.querySelector(`[data-k1-pad="${CSS.escape(tid)}"] textarea, [data-k1-pad="${CSS.escape(tid)}"] input`); if (f) f.focus(); }
+        });
+      });
+      // Prüfen on a task whose answer lives in a closed card: open the card first instead of an empty check.
+      root.querySelectorAll(".k1-tools [data-check-task]").forEach(btn => {
+        const tid = btn.getAttribute("data-check-task");
+        if (!PADS[tid]) return;
+        btn.addEventListener("click", e => {
+          if (openPads.has(tid)) return;
+          const a = (kit.state.answers || {})[tid];
+          const filled = a && (typeof a === "string" ? a.trim() : Object.values(a).some(v => String(v || "").trim()));
+          if (filled) return;
+          e.stopImmediatePropagation(); e.preventDefault();
+          const tg = root.querySelector(`.k1-pad-btn[data-k1-pad-toggle="${CSS.escape(tid)}"]`);
+          if (tg) tg.click();
+        }, true);
+      });
+      root.querySelectorAll("[data-k1-bpick]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          const menu = btn.nextElementSibling;
+          const open = menu.hidden;
+          root.querySelectorAll(".k1-bpick-menu").forEach(m => { m.hidden = true; m.parentElement.classList.remove("is-open"); });
+          menu.hidden = !open; btn.parentElement.classList.toggle("is-open", open);
+        });
+      });
+      if (!root.__k1bpick) {
+        root.__k1bpick = true;
+        document.addEventListener("click", e => {
+          if (e.target.closest(".k1-bpick")) return;
+          document.querySelectorAll(".k1-bpick-menu").forEach(m => { m.hidden = true; m.parentElement.classList.remove("is-open"); });
+        });
+      }
+      // Long answers: shrink the field's font (down to 10px) instead of hiding text past the printed line.
+      const fitField = el => {
+        if (!el.dataset.k1Fs) el.dataset.k1Fs = parseFloat(getComputedStyle(el).fontSize) || 13;
+        let fs = Number(el.dataset.k1Fs);
+        el.style.fontSize = "";
+        const over = () => (el.tagName === "TEXTAREA" ? el.scrollHeight - el.clientHeight > 2 : el.scrollWidth - el.clientWidth > 1);
+        while (over() && fs > 10) { fs -= 0.5; el.style.fontSize = fs + "px"; }
+        el.classList.toggle("k1-overfull", over());
+      };
+      root.querySelectorAll(".k1-fx input[data-task-input], .k1-fx textarea[data-task-input], .k1-fx textarea[data-writing-task]").forEach(el => {
+        if (el.value) requestAnimationFrame(() => fitField(el));
+        el.addEventListener("input", () => fitField(el));
+      });
       scheduleFit(root);
+      fitCuts(root);
+      requestAnimationFrame(() => fitCuts(root));
       root.querySelectorAll("[data-img-task]").forEach(btn => {
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
@@ -177,7 +453,7 @@
     }
 
     return {
-      R: {},
+      R,
       renderKbPageHtml: (meta) => pageHtml(meta, "KB"),
       renderUbPageHtml: (meta) => pageHtml(meta, "UB"),
       bind

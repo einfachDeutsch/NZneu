@@ -3320,3 +3320,30 @@ body.is-zoomed:not(.read-mode) .al-zoom-chip { display: inline-flex; }
 }
 /* With a drawing tool active, one finger draws instead of scrolling; two-finger pinch/pan is handled in JS */
 body:not(.read-mode):not([data-annot-tool="cursor"]):not([data-annot-tool="translate"]) .al-canvas .bk-scale-inner { touch-action: none; }
+
+/* ---------------- Manual task status + progress breakdown ---------------- */
+.kp-ex-tools { position: relative; }
+.kp-tool-btn.is-status { font-weight: 800; font-size: 12px; }
+.kp-tool-btn.is-status.st-ok { background: var(--success-soft, #e7f6e7); color: var(--success, #2f855a); border-color: currentColor; }
+.kp-tool-btn.is-status.st-bad { background: #fdecec; color: #c53030; border-color: currentColor; }
+.kp-score-pill.is-manual.partial { background: #fdecec; color: #c53030; }
+.kp-status-menu { position: relative; z-index: 50; display: grid; gap: 2px; width: 210px; margin: 6px 0 0 auto; padding: 6px; background: #fff; border: 1px solid #dbe3ea; border-radius: 10px; box-shadow: 0 10px 26px rgba(15, 23, 42, .18); font: 500 12.5px/1.3 "Segoe UI", Arial, sans-serif; }
+.kp-status-menu-head { padding: 2px 6px 5px; font-size: 10.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #64748b; }
+.kp-status-menu button { text-align: left; border: 0; background: transparent; padding: 7px 8px; border-radius: 7px; cursor: pointer; color: #1f2937; font: inherit; }
+.kp-status-menu button:hover, .kp-status-menu button:focus-visible { background: #f1f5f9; }
+.kp-status-menu button.is-ok { color: #2f7a1f; }
+.kp-status-menu button.is-bad { color: #c53030; }
+.al-prog-wrong { margin-left: 6px; padding: 0 6px; border-radius: 999px; background: #fdecec; color: #c53030; font-size: 11px; font-weight: 800; }
+.al-ch-bad { margin-right: 6px; color: #c53030; font-weight: 800; }
+.al-prog-card { margin: 4px 4px 10px; padding: 10px 12px; border: 1px solid var(--shell-border, #e2e8f0); border-radius: 12px; background: var(--shell-surface, #fff); }
+.al-prog-card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12px; margin-bottom: 8px; }
+.al-prog-card-top span { color: var(--shell-muted, #64748b); font-weight: 600; font-size: 11px; }
+.al-prog-bar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: #e2e8f0; }
+.al-prog-bar .ok { background: #38a169; }
+.al-prog-bar .bad { background: #e53e3e; }
+.al-prog-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 8px; text-align: center; }
+.al-prog-stats span { display: grid; font-size: 11px; color: var(--shell-muted, #64748b); }
+.al-prog-stats b { font-size: 15px; color: var(--shell-text, #1f2937); }
+.al-prog-stats .ok b { color: #2f855a; }
+.al-prog-stats .bad b { color: #c53030; }
+.al-prog-stats small { font-size: 10.5px; }

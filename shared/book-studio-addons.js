@@ -1356,7 +1356,7 @@
                   <div style="font-size:11.5px;color:var(--shell-muted);">${esc(c.kbRef)} (S. ${c.page}) · Dauer: ${esc(c.duration)}</div>
                 </div>
                 <div style="display:flex;gap:6px;flex-shrink:0;">
-                  <button type="button" class="al-ad-btn" data-gen-vid="${esc(c.vidId)}">🎬 Player</button>
+                  ${c.vidId ? `<button type="button" class="al-ad-btn" data-gen-vid="${esc(c.vidId)}">🎬 Player</button>` : ""}
                   ${c.allangoUrl ? `<a href="${esc(c.allangoUrl)}" target="_blank" rel="noopener" class="al-ad-btn" style="text-decoration:none;">↗ Allango</a>` : ""}
                 </div>
               </div>

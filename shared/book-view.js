@@ -234,7 +234,16 @@
     }
     const perItem = (task.items || []).map((item, idx) => {
       const userVal = ansMap[idx] || "";
+      // tick boxes: a box is right when it is ticked exactly if it should be
+      if (item.tick) return { filled: Boolean(userVal), ok: (userVal === "x") === (item.ans === "x") };
       if (!String(userVal).trim()) return { filled: false, ok: false };
+      // open answers (free) and lists in any order (set) for tasks without one fixed answer
+      if (item.free) return { filled: true, ok: String(userVal).trim().length >= (Number(item.free) || 2) };
+      if (Array.isArray(item.set)) {
+        const got = String(userVal).split(/[,;\n]+/).map(v => v.trim()).filter(Boolean);
+        const ok = got.length === item.set.length && item.set.every(exp => got.some(g => matchesAnswer(g, exp)));
+        return { filled: true, ok };
+      }
       return { filled: true, ok: matchesAnswer(userVal, item.ans, item.alt) };
     });
     const right = perItem.filter(r => r.ok).length;
@@ -865,6 +874,24 @@
     return `<button type="button" class="kp-media-trig is-online" data-open-online="${escapeHtml(ouId)}" title="Klett Onlineübung öffnen"><span>🌐 ${escapeHtml(label)}</span></button>`;
   }
 
+  let statusMenuFor = null;
+  document.addEventListener("click", e => {
+    if (!statusMenuFor || e.target.closest(".kp-status-menu, [data-status-task]")) return;
+    statusMenuFor = null;
+    if (exModalState && !exModalState.minimized) renderExerciseModal(); else renderWorkspace();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape" || !statusMenuFor) return;
+    statusMenuFor = null;
+    if (exModalState && !exModalState.minimized) renderExerciseModal(); else renderWorkspace();
+  });
+  function manualStatus(tid, mark) {
+    const task = DATA.tasksById[tid];
+    if (!task) return;
+    const n = Math.max(1, (task.items || []).length || 1);
+    if (mark === "clear") delete state.checked[tid];
+    else state.checked[tid] = { right: mark === "ok" ? n : 0, total: n, solved: mark === "ok", manual: mark, at: Date.now() };
+  }
   function exToolsHtml(task) {
     const chk = state.checked[task.id];
     const isFlag = Boolean(state.flagged[task.id]);
@@ -872,8 +899,17 @@
     const solOpen = Boolean(state.shownSol[task.id]);
     const isWriting = task.type === "writing";
     const scorePill = chk
-      ? `<span class="kp-score-pill ${chk.solved ? "ok" : "partial"}">${isWriting ? (chk.solved ? "✓ Erledigt" : "Min. 15 Zeichen") : `${chk.right}/${chk.total}`}</span>`
+      ? (chk.manual
+        ? `<span class="kp-score-pill ${chk.solved ? "ok" : "partial"} is-manual" title="Status selbst gesetzt">${chk.solved ? "✓ Richtig" : "✗ Falsch"}</span>`
+        : `<span class="kp-score-pill ${chk.solved ? "ok" : "partial"}">${isWriting ? (chk.solved ? "✓ Erledigt" : "Min. 15 Zeichen") : `${chk.right}/${chk.total}`}</span>`)
       : "";
+    const stOpen = statusMenuFor === task.id;
+    const statusMenu = stOpen ? `<div class="kp-status-menu" role="menu">
+        <div class="kp-status-menu-head">Status selbst setzen</div>
+        <button type="button" role="menuitem" class="is-ok" data-mark-task="${escapeHtml(task.id)}" data-mark="ok">✓ Als richtig zählen</button>
+        <button type="button" role="menuitem" class="is-bad" data-mark-task="${escapeHtml(task.id)}" data-mark="bad">✗ Als falsch zählen</button>
+        ${chk ? `<button type="button" role="menuitem" data-mark-task="${escapeHtml(task.id)}" data-mark="clear">○ Status löschen</button>` : ""}
+      </div>` : "";
     const solHtml = solOpen && task.solutionText
       ? `<div class="kp-sol-drawer"><strong>Lösung:</strong> ${escapeHtml(task.solutionText)}</div>`
       : "";
@@ -883,6 +919,7 @@
         <button type="button" class="kp-tool-btn is-check" data-check-task="${escapeHtml(task.id)}">${ico("check", 11)} Prüfen</button>
         <button type="button" class="kp-tool-btn" data-sol-task="${escapeHtml(task.id)}">${ico("bulb", 11)} ${solOpen ? "Ausblenden" : "Lösung"}</button>
         <button type="button" class="kp-tool-btn" data-reset-task="${escapeHtml(task.id)}" title="Zurücksetzen">${ico("rotate", 11)}</button>
+        <button type="button" class="kp-tool-btn is-status ${chk && chk.manual ? (chk.solved ? "st-ok" : "st-bad") : ""} ${stOpen ? "active" : ""}" data-status-task="${escapeHtml(task.id)}" title="Status selbst setzen (richtig / falsch)" aria-haspopup="menu" aria-expanded="${stOpen}">±</button>
         <button type="button" class="kp-tool-btn is-flag ${isFlag ? "active" : ""}" data-flag-task="${escapeHtml(task.id)}" title="Markieren">${ico("flag", 11)}</button>
         <button type="button" class="kp-tool-btn is-hw ${isHw ? "active" : ""}" data-hw-task="${escapeHtml(task.id)}" title="Hausaufgabe">${ico("bookmark", 11)}</button>
         ${task.grammarId ? `<button type="button" class="kp-tool-btn" data-open-grammar="${escapeHtml(task.grammarId)}" title="Grammatik">G</button>` : ""}
@@ -890,6 +927,7 @@
         ${window.TeacherNotes ? window.TeacherNotes.buttonHtml(task.id) : ""}
         ${scorePill}
       </div>
+      ${statusMenu}
       ${solHtml}
     `;
   }
@@ -1195,7 +1233,15 @@
     const pct = all.length ? solved / all.length : 0;
     const txtEl = document.getElementById("progressText");
     const ring = document.getElementById("alProgRing");
-    if (txtEl) txtEl.textContent = `${solved} / ${all.length}`;
+    if (txtEl) {
+      const wrong = all.filter(t => state.checked[t.id] && !state.checked[t.id].solved).length;
+      txtEl.textContent = `${solved} / ${all.length}`;
+      const pill = txtEl.parentElement;
+      if (pill) pill.title = `Richtig: ${solved} · Falsch: ${wrong} · Offen: ${all.length - solved - wrong}`;
+      let w = document.getElementById("progressWrong");
+      if (!w && pill) { w = document.createElement("span"); w.id = "progressWrong"; w.className = "al-prog-wrong"; txtEl.after(w); }
+      if (w) { w.textContent = wrong ? `✗ ${wrong}` : ""; w.hidden = !wrong; }
+    }
     if (ring) {
       const circ = 59.7;
       ring.style.strokeDashoffset = String(Math.round((circ * (1 - pct)) * 10) / 10);
@@ -1235,6 +1281,31 @@
       const act = b.getAttribute("data-rail-act");
       b.classList.toggle("active", act === "search" ? ui.condBar === "search" : act === ui.sidebarTab);
     });
+  }
+
+  function progressCounts(ids) {
+    const list = ids || DATA.allTasks.map(t => t.id);
+    let ok = 0, bad = 0;
+    list.forEach(id => { const c = state.checked[id]; if (c) { if (c.solved) ok++; else bad++; } });
+    return { total: list.length, ok, bad, open: list.length - ok - bad, done: ok + bad };
+  }
+  function wrongBadge(ids) {
+    const n = progressCounts(ids).bad;
+    return n ? `<span class="al-ch-bad" title="${n} falsch">✗${n}</span>` : "";
+  }
+  function progressSummaryHtml() {
+    const c = progressCounts();
+    const pc = v => (c.total ? (v / c.total) * 100 : 0).toFixed(1);
+    return `<div class="al-prog-card">
+      <div class="al-prog-card-top"><strong>Fortschritt · Kapitel ${NR}</strong><span>${Math.round(pc(c.done))} % bearbeitet</span></div>
+      <div class="al-prog-bar" role="img" aria-label="${c.ok} richtig, ${c.bad} falsch, ${c.open} offen"><span class="ok" style="width:${pc(c.ok)}%"></span><span class="bad" style="width:${pc(c.bad)}%"></span></div>
+      <div class="al-prog-stats">
+        <span><b>${c.done}</b>/${c.total}<small>bearbeitet</small></span>
+        <span class="ok"><b>${c.ok}</b><small>richtig</small></span>
+        <span class="bad"><b>${c.bad}</b><small>falsch</small></span>
+        <span class="open"><b>${c.open}</b><small>offen</small></span>
+      </div>
+    </div>`;
   }
 
   function renderSidebar() {
@@ -1280,7 +1351,7 @@
         const topic = sp[0].topic || (src === "KB" && sp[0].page === firstPage(KB_PAGES) && CFG.coverTopic ? CFG.coverTopic : "");
         return `<button type="button" class="al-ch-row ${isActive ? "active" : ""}" data-sb-jump-src="${src}" data-sb-jump-p="${sp[0].page}">
           <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(lbl)} · ${escapeHtml(topic)}</span>
-          <span class="al-ch-sub">${tids.length ? `${solvedCnt}/${tids.length}` : "Info"}</span>
+          <span class="al-ch-sub">${tids.length ? `${wrongBadge(tids)}${solvedCnt}/${tids.length}` : "Info"}</span>
         </button>`;
       };
       const modRows = DATA.modules.map(m => {
@@ -1288,10 +1359,11 @@
         const solvedCnt = m.tasks.filter(t => state.checked[t.id]?.solved).length;
         return `<button type="button" class="al-ch-row ${isActive ? "active" : ""}" data-sb-mod="${escapeHtml(m.id)}">
           <span>${escapeHtml(m.short)}</span>
-          <span class="al-ch-sub">${solvedCnt}/${m.tasks.length}</span>
+          <span class="al-ch-sub">${wrongBadge(m.tasks.map(t => t.id))}${solvedCnt}/${m.tasks.length}</span>
         </button>`;
       }).join("");
       body.innerHTML = `
+        ${progressSummaryHtml()}
         <div class="al-ch-group-lbl">Kursbuch · Kapitel ${NR} (S. ${pageRange(KB_PAGES)})</div>
         ${kbSpreads.map(sp => spreadRow("KB", sp)).join("")}
         <div class="al-ch-group-lbl">Übungsbuch · Kapitel ${NR} (S. ${pageRange(UB_PAGES)})</div>
@@ -2125,6 +2197,24 @@
         const task = DATA.tasksById[tid];
         if (!task) return;
         state.checked[tid] = evaluateTask(task);
+        saveState();
+        renderAll();
+      });
+    });
+
+    root.querySelectorAll("[data-status-task]").forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.stopPropagation();
+        const tid = btn.getAttribute("data-status-task");
+        statusMenuFor = statusMenuFor === tid ? null : tid;
+        if (exModalState && !exModalState.minimized) renderExerciseModal(); else renderWorkspace();
+      });
+    });
+    root.querySelectorAll("[data-mark-task]").forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.stopPropagation();
+        manualStatus(btn.getAttribute("data-mark-task"), btn.getAttribute("data-mark"));
+        statusMenuFor = null;
         saveState();
         renderAll();
       });

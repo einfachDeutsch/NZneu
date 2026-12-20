@@ -581,7 +581,7 @@
     "id": "ub_1_1",
     "code": "ÜB 1.1",
     "title": "Gespräch 1: Im Kino gewesen (ÜB 4f A)",
-    "src": "",
+    "src": "assets/audio/NWn_A2_UeB_Audio_1-001.mp3",
     "transcript": [
       {
         "sp": "○",
@@ -1950,6 +1950,17 @@
       "duration": "04:06",
       "inPdf": false,
       "allangoUrl": "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=13&id=978-3-12-607162-8%2F1036toc20203&type=video"
+    },
+    {
+      "vidId": "",
+      "label": "Grammatik-Clip 01",
+      "title": "Nebensatz mit weil",
+      "kbRef": "KB 7b",
+      "src": "KB",
+      "page": 11,
+      "duration": "",
+      "inPdf": false,
+      "allangoUrl": "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=11&id=978-3-12-607162-8%2F1057toc20224&type=video"
     }
   ],
   "wortschatzModules": [
