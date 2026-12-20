@@ -87,8 +87,13 @@
 <main id="list"></main>
 <div id="out"><b>Änderungen (an Claude / den Entwickler weitergeben)</b><textarea id="outText" readonly></textarea><button class="btn" id="closeOut">Schließen</button></div>
 
-<script src="shared/kap1-book-data.js"></script>
-<script src="shared/flashcards/kap1-cards.js"></script>
+<script>
+  // load the chapter named in ?kap= (plain script tags, so it also works from file://)
+  (function () {
+    var k = String(parseInt(new URLSearchParams(location.search).get("kap") || "1", 10) || 1);
+    document.write('<script src="shared/kap' + k + '-book-data.js"><\/script><script src="shared/flashcards/kap' + k + '-cards.js"><\/script>');
+  })();
+</script>
 <script src="shared/flashcards/fc-icons.js"></script>
 <script>
 (() => {

@@ -223,7 +223,18 @@
     for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }
     return r;
   }
-  const vocabTask = w => (D.tasksById["kb_" + w.aufgabe] ? "kb_" + w.aufgabe : D.tasksById["ub_" + w.aufgabe] ? "ub_" + w.aufgabe : "");
+  // "4c" → kb_4c; if the book task is combined (kb_4b_c, kb_9a_b), find the KB task of that number that includes the letter.
+  const vocabTask = w => {
+    if (D.tasksById["kb_" + w.aufgabe]) return "kb_" + w.aufgabe;
+    if (D.tasksById["ub_" + w.aufgabe]) return "ub_" + w.aufgabe;
+    const m = String(w.aufgabe || "").match(/^(\d+)([a-z]?)$/);
+    if (!m) return "";
+    const hit = Object.keys(D.tasksById).find(id => {
+      const p = id.match(/^kb_(\d+)([a-z](?:_[a-z])*)?$/);
+      return p && p[1] === m[1] && (!m[2] || (p[2] || "").split("_").includes(m[2]));
+    });
+    return hit || "";
+  };
 
   // Vocabulary questions are built from the chapter word list: article (der/die/das) and meaning.
   function vocabQuestions(n) {

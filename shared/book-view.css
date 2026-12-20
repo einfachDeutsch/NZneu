@@ -3072,6 +3072,8 @@ html[data-theme="dark"] .tn-sub, html[data-theme="dark"] .tn-foot, html[data-the
 :root { --tn-w: clamp(340px, 32vw, 440px); --tn-sheet-h: 46vh; }
 .tn-drawer { width: var(--tn-w); }
 body.tn-drawer-open .al-app { width: calc(100vw - var(--tn-w)); }
+/* a dialog opened while the notes are open uses the space beside / above them, so nothing hides under the notes */
+body.tn-drawer-open .al-ex-modal { right: var(--tn-w); }
 .tn-grip { display: none; }
 .tn-navrow { display: flex; justify-content: space-between; gap: 8px; padding: 8px 18px; border-bottom: 1px solid #e3eaea; }
 .tn-nav-btn { min-height: 34px; padding: 4px 12px; border: 1px solid #d6dfe0; border-radius: 8px; background: #fff; color: var(--primary, #005F7F); font-weight: 700; font-size: 13px; cursor: pointer; }
@@ -3087,6 +3089,7 @@ html[data-theme="dark"] .tn-navrow { border-color: #24343d; }
   .tn-drawer.is-expanded { height: 86vh; }
   body.tn-drawer-open .al-app { width: 100vw; height: calc(100vh - var(--tn-sheet-h)); }
   body.tn-drawer-open.tn-sheet-expanded .al-app { height: 14vh; }
+  body.tn-drawer-open .al-ex-modal { right: 0; bottom: var(--tn-sheet-h); }
   .tn-grip { display: flex; justify-content: center; align-items: center; width: 100%; height: 22px; border: 0; background: none; cursor: pointer; padding: 0; flex: none; }
   .tn-grip span { width: 44px; height: 5px; border-radius: 3px; background: #c5d0d2; }
   .tn-head { padding-top: 2px; }

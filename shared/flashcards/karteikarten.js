@@ -16,7 +16,9 @@
   const NEW_OPTS = [5, 10, 15, 20, 30, 50, ALL], GOAL_OPTS = [10, 20, 30, 50, 100];
   const STEPS = [1 * MIN, 10 * MIN];
   const KIND = { word: "Wort", nv: "Nomen + Verb", rm: "Redemittel" };
-  const FN = { selbst: ["🙋", "Über sich sprechen"], vorschlag: ["💡", "Etwas vorschlagen"], zusage: ["✅", "Zusagen"], absage: ["❌", "Absagen"], frage: ["❓", "Nachfragen"], kurz: ["✂️", "Kurz schreiben"] };
+  const FN = { selbst: ["🙋", "Über sich sprechen"], vorschlag: ["💡", "Etwas vorschlagen"], zusage: ["✅", "Zusagen"], absage: ["❌", "Absagen"], frage: ["❓", "Nachfragen"], kurz: ["✂️", "Kurz schreiben"],
+    ueberrascht: ["😮", "Überrascht reagieren"], kommentar: ["💬", "Kommentieren"], meinung: ["🗣️", "Meinung sagen"],
+    zustimmen: ["👍", "Zustimmen"], ablehnen: ["👎", "Widersprechen"], praesentieren: ["📣", "Präsentieren"] };
   const WHO_COL = { Julia: "#e11d48", Jonas: "#2563eb", Matteo: "#059669", Marie: "#9333ea", Ben: "#ea580c" };
   const DECKS = [
     { k: "ALL", t: "Alles gemischt", s: "Wörter, Ausdrücke und Redemittel", i: "🎯" },
