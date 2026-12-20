@@ -5777,15 +5777,14 @@
           },
           {
             "q": "3. das Essen ...",
-            "ans": "A",
-            "alt": ["B"]
+            "ans": "A"
           },
           {
             "q": "4. die Rechnung ...",
-            "ans": "B",
-            "alt": ["A"]
+            "ans": "B"
           }
         ],
+        "swapGroups": [[2, 3]],
         "solutionText": "ÜB 9b: 1C (reservieren) · 2D (rufen) · 3A/B (bestellen / bezahlen) · 4B/A (bezahlen / bestellen)."
       },
       {

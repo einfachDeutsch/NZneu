@@ -247,6 +247,14 @@
       }
       return { filled: true, ok: matchesAnswer(userVal, item.ans, item.alt) };
     });
+    // task.swapGroups: [[i, j, …]] – these items may hold their answers in any order, each answer used once (ÜB 9b)
+    (task.swapGroups || []).forEach(group => {
+      const got = group.map(i => String(ansMap[i] || "").trim());
+      if (got.some(v => !v)) return;
+      const left = group.map(i => (task.items[i] || {}).ans);
+      const permOk = got.every(v => { const k = left.findIndex(exp => exp != null && matchesAnswer(v, exp)); if (k < 0) return false; left[k] = null; return true; });
+      if (permOk) group.forEach(i => { if (perItem[i]) perItem[i].ok = true; });
+    });
     const right = perItem.filter(r => r.ok).length;
     const total = perItem.length;
     return { right, total, solved: total > 0 && right === total, perItem };
@@ -1527,13 +1535,13 @@
       const isPageBm = window.BookStudioAddons?.isBookmarked(curKey);
       right.innerHTML = `
         ${readModeAllowed() ? `<button type="button" class="al-read-toggle ${readOn() ? "active" : ""}" data-read-toggle aria-pressed="${readOn() ? "true" : "false"}" title="${readOn() ? "Zurück zur Buchseite (mit Zeichnungen)" : "Lesemodus: Aufgaben in normaler Größe"}">${ico(readOn() ? "book" : "list", 15)}<span>${readOn() ? "Buchseite" : "Lesemodus"}</span></button>` : ""}
-        <button type="button" class="al-tb-icon-btn ${ui.condBar === "search" ? "active" : ""}" data-cond-toggle="search" title="Im Kapitel suchen (Ctrl+K)">${ico("search", 16)}</button>
-        <button type="button" class="al-tb-icon-btn ${ui.condBar === "view" ? "active" : ""}" data-cond-toggle="view" title="Seitenansicht (Einzel / Doppel / Auto)">${ico("spread", 16)}</button>
-        <button type="button" class="al-tb-icon-btn ${ui.condBar === "version" ? "active" : ""}" id="alVersionBtn" data-cond-toggle="version" title="Notiz-Versionen anzeigen/wechseln">${ico("version", 16)}</button>
-        <button type="button" class="al-tb-icon-btn" data-page-act="check" title="Sichtbare Seite(n) prüfen">${ico("check", 16)}</button>
-        <button type="button" class="al-tb-icon-btn" data-page-act="sol" title="Lösungen ein-/ausblenden">${ico("bulb", 16)}</button>
+        <button type="button" class="al-tb-icon-btn ${ui.condBar === "search" ? "active" : ""}" data-cond-toggle="search" title="Im Kapitel suchen (Ctrl+K)">${ico("search", 16)}<span class="al-tb-lbl is-key">Suchen</span></button>
+        <button type="button" class="al-tb-icon-btn ${ui.condBar === "view" ? "active" : ""}" data-cond-toggle="view" title="Seitenansicht (Einzel / Doppel / Auto)">${ico("spread", 16)}<span class="al-tb-lbl">Ansicht</span></button>
+        <button type="button" class="al-tb-icon-btn ${ui.condBar === "version" ? "active" : ""}" id="alVersionBtn" data-cond-toggle="version" title="Notiz-Versionen anzeigen/wechseln">${ico("version", 16)}<span class="al-tb-lbl">Versionen</span></button>
+        <button type="button" class="al-tb-icon-btn" data-page-act="check" title="Sichtbare Seite(n) prüfen">${ico("check", 16)}<span class="al-tb-lbl is-key">Seite prüfen</span></button>
+        <button type="button" class="al-tb-icon-btn" data-page-act="sol" title="Lösungen ein-/ausblenden">${ico("bulb", 16)}<span class="al-tb-lbl is-key">Lösungen</span></button>
         <div class="al-more-wrap">
-          <button type="button" class="al-tb-icon-btn" id="alMoreBtn" title="Weitere Optionen">${ico("more", 16)}</button>
+          <button type="button" class="al-tb-icon-btn" id="alMoreBtn" title="Weitere Optionen">${ico("more", 16)}<span class="al-tb-lbl">Mehr</span></button>
           <div class="al-more-menu ${ui.moreOpen ? "" : "hidden"}" id="alMoreMenu">
             <button type="button" class="al-more-item" data-bm-page="1">${ico("bookmark", 14)} ${isPageBm ? "Lesezeichen entfernen" : "Lesezeichen hinzufügen"}</button>
             <button type="button" class="al-more-item" data-open-list-pop="page">${ico("list", 14)} In Lernliste speichern …</button>
@@ -3476,7 +3484,12 @@
     if (opts.followNotes !== false && window.TeacherNotes?.isOpen?.()) window.TeacherNotes.open(tid, { keepScroll: true });
   }
 
-  const taskBarState = { current: null, firstBelow: null, lockUntil: 0 };
+  const taskBarState = { current: null, firstBelow: null, lockUntil: 0, lastPage: null };
+  // remember the book page the student works on (used to pick the current task when two pages show)
+  ["pointerdown", "focusin"].forEach(ev => document.addEventListener(ev, e => {
+    const pg = e.target && e.target.closest && e.target.closest("#v2Workspace .bk-page");
+    if (pg) taskBarState.lastPage = pg;
+  }, true));
 
   function detectCurrentTask() {
     const canvas = document.getElementById("alCanvas");
@@ -3487,11 +3500,18 @@
     const els = [...ws.querySelectorAll(".kp-ex[data-ex-id], .bk-cutout-card[id^='cutout-'], [data-task-zone]")];
     let cur = null;
     let firstBelow = null;
+    // Two pages side by side: each page has its own task at the reading line. Take the one on the page the
+    // student last tapped or typed on, else the left page (reading order).
+    const curByPage = new Map();
     for (const el of els) {
       const r = el.getBoundingClientRect();
       const id = el.getAttribute("data-ex-id") || el.getAttribute("data-task-zone") || el.id.replace(/^cutout-/, "");
-      if (r.top <= line && r.bottom > cTop + 40) cur = id;
+      if (r.top <= line && r.bottom > cTop + 40) curByPage.set(el.closest(".bk-page") || ws, id);
       if (!firstBelow && r.top > line) firstBelow = id;
+    }
+    if (curByPage.size) {
+      const lp = taskBarState.lastPage;
+      cur = lp && curByPage.has(lp) ? curByPage.get(lp) : curByPage.values().next().value;
     }
     // Short pages can't scroll a task up to the reading line: a task in the upper part of the view counts as current.
     if (!cur && firstBelow) {

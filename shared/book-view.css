@@ -418,6 +418,17 @@ body.chrome-tucked .al-doc-toolbar { pointer-events: none; }
 }
 .al-tb-icon-btn:hover { background: var(--shell-surface-alt); border-color: var(--shell-border); }
 .al-tb-icon-btn.active { background: var(--primary-soft); color: var(--primary-dark); border-color: var(--primary); }
+/* names under the toolbar icons where there is room (laptop, landscape tablet) */
+.al-tb-lbl { display: none; }
+/* the three most used get a name from 1100 px, all of them from 1600 px */
+@media (min-width: 1100px) {
+  .al-doc-toolbar .al-tb-icon-btn:has(.al-tb-lbl.is-key) { width: auto; min-width: 32px; padding: 0 8px; gap: 5px; }
+  .al-doc-toolbar .al-tb-lbl.is-key { display: inline; font-size: 12px; font-weight: 600; white-space: nowrap; }
+}
+@media (min-width: 1600px) {
+  .al-doc-toolbar .al-tb-icon-btn:has(.al-tb-lbl) { width: auto; min-width: 32px; padding: 0 8px; gap: 5px; }
+  .al-doc-toolbar .al-tb-lbl { display: inline; font-size: 12px; font-weight: 600; white-space: nowrap; }
+}
 
 .al-zoom-select {
   height: 30px;
@@ -1161,8 +1172,10 @@ body.hide-ex-tools .kp-ex-tools { display: none !important; }
 .kp-ex-tools.more-open .kp-more-btn { background: #e2e8f0; border-color: #94a3b8; }
 /* touch: bigger tap area around the small page icons without changing their look */
 @media (pointer: coarse) {
-  .k1-tools .kp-tool-btn { position: relative; }
-  .k1-tools .kp-tool-btn::after { content: ""; position: absolute; inset: -9px -4px; }
+  .k1-tools .kp-tool-btn { position: relative; width: 26px; height: 24px; font-size: 12px; }
+  .k1-tools .kp-tool-btn svg { width: 14px; height: 14px; }
+  .k1-tools .kp-ex-tools { gap: 3px; padding: 2px 4px; }
+  .k1-tools .kp-tool-btn::after { content: ""; position: absolute; inset: -6px -2px; }
 }
 .kp-score-pill {
   font-size: 10.5px;
@@ -3205,8 +3218,9 @@ html[data-theme="dark"] .tn-size { background: #15242c; border-color: #24343d; c
   .tn-size { display: inline-flex; align-items: center; justify-content: center; }
 }
 
-/* Orange media buttons: on portrait tablets / phones they sit in a row at the bottom instead of over the text. */
-@media (max-width: 900px) {
+/* Orange media buttons: on tablets (both ways round), small laptops and phones they sit in a row at the bottom
+   instead of over the right edge of the page. */
+@media (max-width: 1299px), (pointer: coarse) and (max-width: 1400px) {
   .al-fab-stack { top: auto; bottom: 14px; right: 66px; flex-direction: row; align-items: flex-end; }
   .al-fab-row { flex-direction: column; align-items: flex-end; }
   .al-fab-menu { top: auto; bottom: 52px; right: 0; max-height: 50vh; }

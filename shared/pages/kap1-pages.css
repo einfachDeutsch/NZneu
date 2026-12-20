@@ -111,6 +111,8 @@ select.k1-tc-in { appearance: auto; }
 .k1-tc-tick.is-on { border-color: #2563eb; background: #eff6ff; }
 .k1-tc-tick.is-on::after { content: "✕"; position: absolute; inset: 0; display: grid; place-items: center; font: 700 22px/1 "Segoe Print", "Comic Sans MS", cursive; color: #1e3a8a; }
 .k1-tc-tick.is-right { border-color: #22c55e; } .k1-tc-tick.is-wrong { border-color: #ef4444; }
+/* the printed sentence of the item, so "2." or "(3)" makes sense without the page */
+.k1-tc-hint { display: block; margin-top: 2px; font-weight: 400; font-size: 14px; line-height: 1.4; color: #475569; }
 /* classic-type tasks (two columns, pairs, flow text, choice, cloze) in the phone card: same reading size as the rows above */
 .k1-tc .k1-tt { font-size: 15px; line-height: 1.5; }
 .k1-tc .k1-tt input[data-item-idx], .k1-tc .k1-tt select[data-item-idx], .k1-tc .k1-tt textarea[data-item-idx] { min-height: 42px; font-size: 16px; }

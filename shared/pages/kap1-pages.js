@@ -314,6 +314,97 @@
     const isNarrow = () => window.matchMedia("(max-width: 640px)").matches;
     const openPeeks = new Set();
 
+    // ---- Context for the phone card, read from the printed text inside the task's region ----
+    // Labels like "2." or "(3)" and options "A"–"F" only make sense next to the printed sentences;
+    // the page's text layer has them, so the card shows the matching printed line as a hint.
+    const lineCache = {};
+    function regionSegments(tid) {
+      if (lineCache[tid]) return lineCache[tid];
+      const reg = (FX.regions || {})[tid];
+      if (!reg) return (lineCache[tid] = []);
+      const [key, y0, y1] = reg;
+      const runs = (TEXT[key.split("_")[1]] || []).filter(r => !r[7] && r[1] >= y0 - 2 && r[1] <= y1 + 2 && String(r[6] || "").trim());
+      const rows = [];
+      runs.slice().sort((a, b) => a[1] - b[1] || a[0] - b[0]).forEach(r => {
+        let row = rows.find(rw => Math.abs(rw.y - r[1]) < 2.5);
+        if (!row) rows.push(row = { y: r[1], runs: [] });
+        row.runs.push(r);
+      });
+      const segs = [];
+      rows.forEach(row => {
+        row.runs.sort((a, b) => a[0] - b[0]);
+        let cur = null;
+        row.runs.forEach(r => {
+          const s = String(r[6]).trim();
+          if (s === "|") { if (cur) segs.push(cur); cur = null; return; }            // "A … | B …" separators
+          const bare = cur && /^\(?\d{1,2}[.)]?$/.test(cur.text);                     // "1." alone keeps the sentence beside it
+          const starts = /^\d{1,2}\.$/.test(s) || /^[A-F]\s+\S/.test(s);            // a new numbered item or option
+          if (cur && !bare && (r[0] - cur.end > 24 || starts)) { segs.push(cur); cur = null; }
+          if (!cur) cur = { x: r[0], tx: r[0], y: row.y, text: "", end: 0 };
+          else if (bare) cur.tx = r[0];
+          cur.text += (cur.text && !/\s$/.test(cur.text) ? " " : "") + s;
+          cur.end = r[0] + (r[3] || 0);
+        });
+        if (cur) segs.push(cur);
+        row.text = row.runs.map(r => String(r[6]).trim()).filter(s => s !== "|").join(" ").replace(/\s+([,.?!])/g, "$1");
+      });
+      segs.rows = rows;
+      const out = segs.map(s => ({ ...s, text: s.text.replace(/\s+/g, " ").trim() }));
+      out.rows = rows;
+      return (lineCache[tid] = out);
+    }
+    // a sentence that wraps: add the following lines of the same column
+    function withWrap(segs, seg, text) {
+      let y = seg.y;
+      for (;;) {
+        const next = segs.find(s => s.y > y + 1 && s.y <= y + 16 && Math.abs(s.x - seg.tx) < 16 && !/^(\(?\d{1,2}[.)]|[A-F]\s)/.test(s.text));
+        if (!next) return text;
+        text = (/-$/.test(text) ? text.slice(0, -1) : text + " ") + next.text;
+        y = next.y;
+      }
+    }
+    const MIN_HINT = 6;
+    // hand-written hints where the printed line cannot be matched automatically (tid → item index → text)
+    const HINTS = {
+      kb_7b: [
+        "Lea kann nicht kommen, ___ sie ihren Vater besucht.",
+        "Ben schreibt den Freunden, ___ er sie einladen will.",
+        "Ben schreibt den Freunden, weil er ___ will.",
+        "… weil er sie einladen ___.",
+        "Felix kommt gern, ___ er Ben lange nicht gesehen hat.",
+        "Felix kommt gern, weil er ___ hat.",
+        "… weil er Ben lange nicht gesehen ___."
+      ]
+    };
+    function promptFor(tid, label) {
+      const m = String(label || "").trim().match(/^\(?(\d{1,2})\)?\.?$/);
+      if (!m) return "";
+      const n = m[1];
+      const segs = regionSegments(tid);
+      // "(3)" inside a dialogue line, or a numbered sentence "3. … hat eine Wohnung gesucht."
+      // dialogue: the whole printed line that holds "(3)", blanks included
+      const row = (segs.rows || []).find(r => r.text.includes(`(${n})`) && r.text.length > MIN_HINT);
+      if (row) return row.text;
+      // "4 a Perfekt …" is the task heading, not item 4
+      const numbered = segs.filter(s => new RegExp(`^${n}(?:[.)]\\s*|\\s+(?![a-h]\\s))\\S`).test(s.text) && s.text.length > n.length + MIN_HINT);
+      const pick = numbered.sort((a, b) => b.text.length - a.text.length)[0];
+      if (!pick) return "";
+      return withWrap(segs, { ...pick, tx: pick.tx === pick.x ? pick.x + 12 : pick.tx }, pick.text.replace(new RegExp(`^${n}[.)]?\\s*`), ""));
+    }
+    function optionLabel(tid, v) {
+      if (!/^[A-F]$/.test(String(v))) return "";
+      const segs = regionSegments(tid);
+      const seg = segs.find(s => new RegExp(`^${v}([.):]?\\s+\\S|$)`).test(s.text) && (s.text.length > 3 || segs.some(o => Math.abs(o.y - s.y) < 1 && o.x > s.x && o.x - s.x < 20)));
+      if (!seg) return "";
+      let text = seg.text.replace(new RegExp(`^${v}[.):]?\\s*`), "").replace(/\s[B-F]\s+[A-ZÄÖÜ].*$/, "");
+      if (!text) {   // "C" printed apart from its sentence
+        const side = segs.find(o => Math.abs(o.y - seg.y) < 1 && o.x > seg.x && o.x - seg.x < 20);
+        if (!side) return "";
+        return withWrap(segs, side, side.text);
+      }
+      return withWrap(segs, { ...seg, tx: seg.x + 12 }, text);
+    }
+
     function textFieldHtml(t, idx, fl) {
       const tid = t.id;
       const ans = kit.getTaskAnswerMap(tid);
@@ -334,7 +425,7 @@
       }
       const opts = kind === "sel" ? itemOpts(t, idx) : null;
       if (opts && opts.length) {
-        const o = [`<option value="">– wählen –</option>`].concat(opts.map(v => `<option value="${esc(v)}"${cur === v ? " selected" : ""}>${esc(v)}</option>`)).join("");
+        const o = [`<option value="">– wählen –</option>`].concat(opts.map(v => { const l = optionLabel(tid, v); return `<option value="${esc(v)}"${cur === v ? " selected" : ""}>${esc(l ? `${v} – ${l}` : v)}</option>`; })).join("");
         return `<select class="k1-tc-in ${res}" data-task-input="${esc(tid)}" data-item-idx="${idx}" aria-label="${esc(lab)}">${o}</select>`;
       }
       const ph = fl.length && fl[0][7] && kind !== "sel" ? fl[0][7] : "";
@@ -359,7 +450,8 @@
       if (t.type !== "k1fx" || !Array.isArray(t.items) || !t.items.length) return "";
       const rows = t.items.map((it, i) => {
         const q = String(it.q || it.label || it.pre || "").trim();
-        return `<li class="k1-tc-row"><span class="k1-tc-q">${esc(q || String(i + 1))}</span><span class="k1-tc-f">${textFieldHtml(t, i, fx[i] || [])}</span></li>`;
+        const hint = (HINTS[t.id] && HINTS[t.id][i]) || promptFor(t.id, q);
+        return `<li class="k1-tc-row"><span class="k1-tc-q">${esc(q || String(i + 1))}${hint ? ` <span class="k1-tc-hint">${esc(hint)}</span>` : ""}</span><span class="k1-tc-f">${textFieldHtml(t, i, fx[i] || [])}</span></li>`;
       }).join("");
       return `<ol class="k1-tc-list">${rows}</ol>`;
     }
@@ -455,7 +547,36 @@
       });
     }
 
+    // Touch: the printed blanks are ~20 px high, so a tap that lands just beside a field still opens it.
+    let nearTapBound = false;
+    function bindNearTap() {
+      if (nearTapBound) return;
+      nearTapBound = true;
+      const SLOP = 14;
+      const FIELD = ".k1-fx-in, .k1-fx-write, .k1-pick, .k1-cyc, .k1-bpick-btn, [data-k1-tick]";
+      document.addEventListener("pointerdown", e => {
+        if (e.pointerType !== "touch" && e.pointerType !== "pen") return;
+        const page = e.target.closest && e.target.closest(".bk-page.k1-fx");
+        if (!page || e.target.closest(FIELD + ", a, button, input, select, textarea, .k1-tools")) return;
+        let best = null, bestD = SLOP;
+        page.querySelectorAll(FIELD).forEach(el => {
+          const r = el.getBoundingClientRect();
+          if (!r.width) return;
+          const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right);
+          const dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom);
+          const d = Math.hypot(dx, dy);
+          if (d < bestD) { bestD = d; best = el; }
+        });
+        if (!best) return;
+        e.preventDefault();
+        if (best.matches("input, textarea")) best.focus();
+        else if (best.matches("select")) { best.focus(); try { best.showPicker(); } catch (_) {} }
+        else best.click();
+      }, { passive: false });
+    }
+
     function bind(root, api) {
+      bindNearTap();
       root.querySelectorAll("[data-k1-tick]").forEach(btn => {
         btn.addEventListener("click", () => {
           const tid = btn.getAttribute("data-k1-tick");

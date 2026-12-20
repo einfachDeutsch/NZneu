@@ -734,9 +734,22 @@
       if (!String(userVal).trim()) return { filled: false, ok: false };
       return { filled: true, ok: matchesAnswer(userVal, item.ans, item.alt) };
     });
+    applySwapGroups(task, ansMap, perItem);
     const right = perItem.filter(r => r.ok).length;
     const total = perItem.length;
     return { right, total, solved: total > 0 && right === total, perItem };
+  }
+
+  // task.swapGroups: [[i, j, …]] – these items may hold their answers in any order (each answer used once),
+  // e.g. ÜB 9b "das Essen / die Rechnung … bestellen / bezahlen".
+  function applySwapGroups(task, ansMap, perItem) {
+    (task.swapGroups || []).forEach(group => {
+      const got = group.map(i => String(ansMap[i] || "").trim());
+      if (got.some(v => !v)) return;
+      const left = group.map(i => (task.items[i] || {}).ans);
+      const permOk = got.every(v => { const k = left.findIndex(exp => exp != null && matchesAnswer(v, exp)); if (k < 0) return false; left[k] = null; return true; });
+      if (permOk) group.forEach(i => { if (perItem[i]) perItem[i].ok = true; });
+    });
   }
 
   function buildWordBankHtml(task) {
