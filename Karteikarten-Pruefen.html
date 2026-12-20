@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Karteikarten prüfen · Lehrkraft</title>
+<style>
+  :root { --der: #2563eb; --die: #dc2626; --das: #16a34a; --ink: #1f2937; --muted: #64748b; --line: #e2e8f0; --teal: #0f766e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 "Segoe UI", Arial, sans-serif; color: var(--ink); background: #f1f5f9; }
+  header { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 16px; background: #0f4c5c; color: #fff; }
+  header h1 { margin: 0 12px 0 0; font-size: 17px; }
+  header .gap { flex: 1; }
+  .chip { border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff; border-radius: 999px; padding: 5px 12px; font: 600 13px/1 inherit; cursor: pointer; }
+  .chip.on { background: #fff; color: #0f4c5c; }
+  .btn { border: 0; border-radius: 8px; padding: 7px 12px; font: 700 13px/1 inherit; cursor: pointer; background: #f59e0b; color: #1f1300; }
+  .intro { max-width: 1100px; margin: 14px auto 0; padding: 0 16px; color: var(--muted); font-size: 13.5px; }
+  .count { font-size: 13px; opacity: .85; }
+  main { max-width: 1100px; margin: 0 auto; padding: 12px 16px 60px; display: grid; gap: 14px; }
+  .card { display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .card.is-ok { border-color: #86efac; } .card.is-edit { border-color: #fbbf24; }
+  .side { padding: 14px 16px; min-height: 180px; }
+  .front { border-right: 1px dashed var(--line); background: #fbfdff; }
+  .lbl { font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; display: flex; gap: 6px; align-items: center; }
+  .kind { padding: 1px 7px; border-radius: 999px; background: #e0f2f6; color: #0e5f73; }
+  .kind.nv { background: #fef3c7; color: #92400e; } .kind.rm { background: #ede9fe; color: #5b21b6; }
+  .icons { font-size: 34px; line-height: 1.2; letter-spacing: 4px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .fc-ico { width: 44px; height: 44px; display: block; }
+  .pic { display: block; max-width: 100%; max-height: 120px; margin: 6px 0; border-radius: 8px; border: 1px solid var(--line); }
+  .p { font-size: 16px; margin: 8px 0; }
+  .cloze { font: 700 17px/1.4 inherit; color: #92400e; margin-top: 6px; }
+  .ask-art { display: flex; gap: 6px; margin-top: 10px; }
+  .ask-art span { padding: 4px 12px; border-radius: 8px; border: 1.5px solid; font-weight: 800; font-size: 13px; }
+  .a-der { color: var(--der); } .a-die { color: var(--die); } .a-das { color: var(--das); }
+  .ans { font: 700 22px/1.3 inherit; margin: 2px 0 6px; }
+  .ans .art { font-weight: 800; }
+  .plural { color: var(--muted); font-size: 14px; font-weight: 600; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
+  .tag { font-size: 12.5px; padding: 2px 8px; border-radius: 6px; background: #f1f5f9; }
+  .tag.case { background: #fff7ed; color: #9a3412; font-weight: 700; }
+  .ex { margin: 8px 0 0; padding: 6px 10px; border-left: 3px solid #cbd5e1; color: #334155; font-style: italic; }
+  .fnl { font-size: 13px; font-weight: 700; color: #6d28d9; }
+  .chat { display: grid; gap: 8px; margin-top: 8px; }
+  .chat .bub { padding: 8px 12px; border-radius: 14px; font-size: 15.5px; max-width: 92%; }
+  .chat .them { background: #f1f5f9; justify-self: start; }
+  .chat .me { background: #ede9fe; justify-self: end; }
+  .chat b { font-size: 12px; color: var(--muted); }
+  .chat mark { background: #fde68a; border-radius: 4px; padding: 0 3px; font-weight: 700; }
+  .blank { color: #7c3aed; font-weight: 700; letter-spacing: 1px; }
+  .hint2 { justify-self: end; font-size: 12.5px; font-style: italic; color: #6d28d9; }
+  .covers ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; font-size: 14px; }
+  .rel { margin-top: 6px; font-size: 13px; color: var(--muted); }
+  .ar { margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .ar b { font-size: 11px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 5px; margin-right: 6px; font-style: normal; }
+  .ar span[dir] { font-family: "Segoe UI", Tahoma, sans-serif; }
+  .src { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 16px; border-top: 1px solid var(--line); background: #f8fafc; }
+  .actions button { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 12px; font: 600 13px/1 inherit; cursor: pointer; }
+  .actions button.ok.on { background: #dcfce7; border-color: #86efac; color: #166534; }
+  .actions button.ed.on { background: #fef3c7; border-color: #fbbf24; color: #92400e; }
+  .editor { grid-column: 1 / -1; display: none; padding: 10px 16px 14px; border-top: 1px solid var(--line); background: #fffbeb; }
+  .card.open .editor { display: grid; gap: 8px; grid-template-columns: 140px 1fr; align-items: center; }
+  .editor label { font-size: 12.5px; font-weight: 700; color: #92400e; }
+  .editor input, .editor textarea { width: 100%; font: 14px/1.4 inherit; padding: 6px 8px; border: 1px solid #fcd34d; border-radius: 6px; background: #fff; }
+  .editor textarea { min-height: 54px; resize: vertical; }
+  .edited { outline: 2px dashed #f59e0b; outline-offset: 2px; border-radius: 4px; }
+  #out { position: fixed; inset: 10% 10%; z-index: 20; display: none; flex-direction: column; gap: 8px; padding: 14px; background: #fff; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+  #out.on { display: flex; } #out textarea { flex: 1; font: 12.5px/1.4 Consolas, monospace; }
+  @media (max-width: 760px) { .card { grid-template-columns: 1fr; } .front { border-right: 0; border-bottom: 1px dashed var(--line); } .card.open .editor { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Karteikarten prüfen · Kapitel <span id="kapNr">1</span></h1>
+  <button class="chip on" data-kind="ALL">Alle</button>
+  <button class="chip" data-kind="word">Wörter</button>
+  <button class="chip" data-kind="nv">Nomen + Verb</button>
+  <button class="chip" data-kind="rm">Redemittel</button>
+  <button class="chip" data-st="OPEN">Noch offen</button>
+  <span class="gap"></span>
+  <span class="count" id="count"></span>
+  <button class="btn" id="exportBtn">Änderungen exportieren</button>
+</header>
+<p class="intro">Links die Vorderseite (was der Lernende sieht), rechts die Rückseite. Die Bedeutung ist auf Deutsch; Arabisch nur als Hilfe hinter dem AR-Knopf.
+  Pro Karte: <b>✓ Passt</b> oder <b>✎ Ändern</b> (Felder direkt bearbeiten). Alles wird in diesem Browser gespeichert; „Änderungen exportieren“ gibt eine Liste zum Weitergeben.</p>
+<main id="list"></main>
+<div id="out"><b>Änderungen (an Claude / den Entwickler weitergeben)</b><textarea id="outText" readonly></textarea><button class="btn" id="closeOut">Schließen</button></div>
+
+<script src="shared/kap1-book-data.js"></script>
+<script src="shared/flashcards/kap1-cards.js"></script>
+<script src="shared/flashcards/fc-icons.js"></script>
+<script>
+(() => {
+  const KAP = new URLSearchParams(location.search).get("kap") || "1";
+  document.getElementById("kapNr").textContent = KAP;
+  const DATA = window.BOOK_CHAPTER_DATA || {};
+  const DECK = (window.FLASHCARDS || {})["kap" + KAP] || { cards: [] };
+  const VOC = Object.fromEntries((DATA.vocabData || []).map(v => [v.id, v]));
+  const TASKS = DATA.tasksById || {};
+  const KEY = `nw_fc_review_kap${KAP}`;
+  let rv; try { rv = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { rv = {}; }
+  rv.status = rv.status || {}; rv.edits = rv.edits || {};
+  const save = () => localStorage.setItem(KEY, JSON.stringify(rv));
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  let fKind = "ALL", fOpen = false;
+  const openCards = new Set();
+
+  // the card with the vocabulary entry and the teacher's edits merged in
+  function full(c) {
+    const v = c.vocab ? VOC[c.vocab] || {} : {};
+    const base = { ...c, de: c.de || v.de || "", ex: c.ex || v.ex || "", ar: c.ar || v.ar || "", task: c.task || (v.aufgabe ? v.aufgabe : ""), type: v.type || "" };
+    return { ...base, ...(rv.edits[c.id] || {}) };
+  }
+  function nounParts(de) {
+    const m = /^(der|die|das)\s+([^,]+)(?:,\s*(.+))?$/.exec(de || "");
+    return m ? { art: m[1], noun: m[2].trim(), pl: (m[3] || "").trim() } : null;
+  }
+  function pluralText(noun, pl) {
+    if (!pl) return "";
+    if (/^\(?Sg/.test(pl)) return "nur Singular";
+    if (pl === "-") return "die " + noun;
+    if (/^"?-/.test(pl) && !/[A-ZÄÖÜ]/.test(pl)) return "die " + noun + "+" + pl.replace(/^"?-/, "") + (pl.startsWith('"') ? " (mit Umlaut)" : "");
+    return "die " + pl;
+  }
+  function taskLabel(t) {
+    if (!t) return "";
+    const task = TASKS[t];
+    return task ? `${task.badge || t}` : t;
+  }
+  const FN = { selbst: "🙋 Über sich sprechen", vorschlag: "💡 Etwas vorschlagen", zusage: "✅ Zusagen", absage: "❌ Absagen", frage: "❓ Nachfragen", kurz: "✂️ Kurz schreiben" };
+  function chatHtml(c, full) {
+    const m = /\{([^}]+)\}/.exec(c.b || ""), ans = m ? m[1] : "";
+    const b = esc(c.b || "").replace(/\{[^}]+\}/, full ? `<mark>${esc(ans)}</mark>` : `<span class="blank">${"_".repeat(Math.max(4, ans.length))}</span>`);
+    return `<div class="chat"><div class="bub them"><b>${esc(c.who || "")}:</b> ${esc(c.a || "")}</div>
+      <div class="bub me"><b>Du:</b> ${b}</div>${!full && c.hint ? `<div class="hint2">${esc(c.hint)}</div>` : ""}</div>`;
+  }
+  function frontHtml(c) {
+    const n = c.kind === "word" ? nounParts(c.de) : null;
+    if (c.kind === "rm") return `<div class="fnl">${esc(FN[c.fn] || "")}</div>${chatHtml(c, false)}`;
+    return `${c.img ? `<img class="pic" src="${esc(c.img)}" alt="">` : ""}
+      ${c.i ? `<div class="icons">${window.FCIcons ? FCIcons.html(c.i) : esc(c.i)}</div>` : ""}
+      <div class="p">${esc(c.p)}</div>
+      ${c.kind === "nv" ? `<div class="cloze">${esc(c.cloze)}</div>` : ""}
+      ${c.kind === "rm" ? `<div class="cloze" style="color:#5b21b6">Was sagen Sie?</div>` : ""}
+      ${n ? `<div class="ask-art"><span class="a-der">der</span><span class="a-die">die</span><span class="a-das">das</span></div>` : ""}`;
+  }
+  // words that have no card of their own because this card already contains them
+  function coversHtml(c) {
+    if (!c.covers || !c.covers.length) return "";
+    const rows = c.covers.map(id => {
+      const w = { ...(VOC[id] || {}), ...((DECK.wordInfo || {})[id] || {}) };
+      const n = nounParts(w.de);
+      const head = n
+        ? `<span class="a-${n.art}"><b>${n.art}</b> ${esc(n.noun)}</span> <span class="plural">${esc(pluralText(n.noun, n.pl))}</span>`
+        : `<b>${esc(String(w.de || id).replace(/\|/g, ""))}</b>`;
+      return `<li>${head}${w.f ? ` <span class="tag">${esc(w.f)}</span>` : ""}${w.c ? ` <span class="tag case">${esc(w.c)}</span>` : ""}</li>`;
+    }).join("");
+    return `<div class="covers"><div class="lbl" style="margin:6px 0 2px">Darin steckt</div><ul>${rows}</ul></div>`;
+  }
+  function backHtml(c) {
+    const n = c.kind === "word" ? nounParts(c.de) : null;
+    const main = n
+      ? `<span class="art a-${n.art}">${n.art}</span> <span class="a-${n.art}">${esc(n.noun)}</span> <span class="plural">${esc(pluralText(n.noun, n.pl))}</span>`
+      : c.kind === "nv" ? esc(c.de) + `<div class="plural">Lücke: ${esc(c.ans)}</div>` : esc(c.de);
+    if (c.kind === "rm") return `${chatHtml(c, true)}
+      ${c.alt ? `<div class="rel">Auch: ${esc(c.alt)}</div>` : ""}
+      <div class="rel">Im Buch: <b>${esc(c.de)}</b></div>
+      ${coversHtml(c)}
+      ${c.ar ? `<div class="ar"><b>AR</b>(nur auf Knopfdruck) <span dir="rtl" lang="ar">${esc(c.ar)}</span></div>` : ""}
+      <div class="src">Buch: ${esc(taskLabel(c.task))}</div>`;
+    return `<div class="ans">${main}</div>
+      <div class="meta">${c.f ? `<span class="tag">${esc(c.f)}</span>` : ""}${c.c ? `<span class="tag case">${esc(c.c)}</span>` : ""}</div>
+      ${coversHtml(c)}
+      ${c.ex ? `<div class="ex">🔊 ${esc(c.ex)}</div>` : ""}
+      ${c.rel ? `<div class="rel">↔ ${esc(c.rel)}</div>` : ""}
+      ${c.ar ? `<div class="ar"><b>AR</b>(nur auf Knopfdruck) <span dir="rtl" lang="ar">${esc(c.ar)}</span></div>` : ""}
+      <div class="src">Buch: ${esc(taskLabel(c.task))}</div>`;
+  }
+  const FIELDS = [["p", "Bedeutung (Deutsch)", true], ["i", "Icons"], ["img", "Bild (Pfad)"], ["de", "Antwort / Wort"], ["cloze", "Lücke (nur N+V)"], ["ans", "Lösung der Lücke"],
+    ["f", "Formen"], ["c", "Kasus / Konstruktion"], ["rel", "Verwandt / Gegenteil"], ["ex", "Beispiel"], ["ar", "Arabisch (Hilfe)"]];
+  const RM_FIELDS = [["who", "Wer schreibt?"], ["a", "Nachricht", true], ["b", "Deine Antwort – Lücke in { }", true], ["hint", "Hinweis unter der Lücke"],
+    ["alt", "Auch möglich (mit / trennen)"], ["de", "Redemittel im Buch"], ["ar", "Arabisch (Hilfe)"]];
+  function editorHtml(c, orig) {
+    const list = c.kind === "rm" ? RM_FIELDS : FIELDS.filter(([k]) => !(k === "cloze" || k === "ans") || c.kind === "nv");
+    return list.map(([k, l, big]) => {
+      const v = c[k] ?? ""; const changed = rv.edits[c.id] && k in rv.edits[c.id] && rv.edits[c.id][k] !== orig[k];
+      return `<label>${esc(l)}</label>${big ? `<textarea data-f="${k}" class="${changed ? "edited" : ""}">${esc(v)}</textarea>` : `<input data-f="${k}" value="${esc(v)}" class="${changed ? "edited" : ""}">`}`;
+    }).join("");
+  }
+  function render() {
+    const list = document.getElementById("list");
+    const cards = DECK.cards.filter(c => (fKind === "ALL" || c.kind === fKind) && (!fOpen || !rv.status[c.id]));
+    const done = DECK.cards.filter(c => rv.status[c.id] === "ok").length;
+    const edited = DECK.cards.filter(c => rv.status[c.id] === "edit").length;
+    document.getElementById("count").textContent = `${DECK.cards.length} Karten · ✓ ${done} · ✎ ${edited}`;
+    list.innerHTML = cards.map(c0 => {
+      const c = full(c0); const orig = { ...c, ...Object.fromEntries(Object.keys(rv.edits[c.id] || {}).map(k => [k, full({ ...c0 })[k]])) };
+      const st = rv.status[c.id];
+      const kindLbl = { word: "Wort", nv: "Nomen + Verb", rm: "Redemittel" }[c.kind];
+      return `<article class="card ${st === "ok" ? "is-ok" : st === "edit" ? "is-edit" : ""} ${openCards.has(c.id) ? "open" : ""}" data-id="${esc(c.id)}">
+        <div class="side front"><div class="lbl">Vorderseite <span class="kind ${c.kind}">${kindLbl}</span></div>${frontHtml(c)}</div>
+        <div class="side back"><div class="lbl">Rückseite</div>${backHtml(c)}</div>
+        <div class="actions">
+          <button class="ok ${st === "ok" ? "on" : ""}" data-act="ok">✓ Passt</button>
+          <button class="ed ${st === "edit" ? "on" : ""}" data-act="edit">✎ Ändern</button>
+          ${rv.edits[c.id] ? `<button data-act="undo">Änderungen verwerfen</button>` : ""}
+          <span style="margin-left:auto;font-size:12px;color:var(--muted)">${esc(c.id)}</span>
+        </div>
+        <div class="editor">${editorHtml(c, orig)}</div>
+      </article>`;
+    }).join("") || `<p class="intro">Keine Karten in dieser Auswahl.</p>`;
+  }
+  document.addEventListener("click", e => {
+    const k = e.target.closest("[data-kind]");
+    if (k) { fKind = k.dataset.kind; document.querySelectorAll("[data-kind]").forEach(b => b.classList.toggle("on", b === k)); render(); return; }
+    const s = e.target.closest("[data-st]");
+    if (s) { fOpen = !fOpen; s.classList.toggle("on", fOpen); render(); return; }
+    const a = e.target.closest("[data-act]");
+    if (a) {
+      const id = a.closest(".card").dataset.id;
+      if (a.dataset.act === "ok") { rv.status[id] = rv.status[id] === "ok" ? undefined : "ok"; openCards.delete(id); }
+      if (a.dataset.act === "edit") { rv.status[id] = "edit"; if (openCards.has(id)) openCards.delete(id); else openCards.add(id); }
+      if (a.dataset.act === "undo") { delete rv.edits[id]; if (rv.status[id] === "edit") delete rv.status[id]; }
+      save(); render(); return;
+    }
+    if (e.target.id === "exportBtn") {
+      const out = DECK.cards.filter(c => rv.edits[c.id] || rv.status[c.id] === "edit").map(c => ({ id: c.id, edits: rv.edits[c.id] || {}, note: rv.status[c.id] }));
+      document.getElementById("outText").value = JSON.stringify({ kap: KAP, checked: Object.values(rv.status).filter(v => v === "ok").length, changes: out }, null, 2);
+      document.getElementById("out").classList.add("on"); return;
+    }
+    if (e.target.id === "closeOut") document.getElementById("out").classList.remove("on");
+  });
+  document.addEventListener("change", e => {
+    const f = e.target.closest("[data-f]"); if (!f) return;
+    const id = f.closest(".card").dataset.id;
+    rv.edits[id] = { ...(rv.edits[id] || {}), [f.dataset.f]: f.value };
+    rv.status[id] = "edit"; save(); render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

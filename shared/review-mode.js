@@ -12,6 +12,7 @@
     { id: "grammatik", label: "Grammatik" },
     { id: "redemittel", label: "Redemittel" },
     { id: "wortschatz", label: "Wortschatz" },
+    { id: "karten", label: "Karteikarten", when: () => Boolean(window.Karteikarten?.has(chapterNr())) },
     { id: "tipps", label: "Lehrer-Tipps" },
     { id: "test", label: "Abschlusstest" }
   ];
@@ -76,11 +77,12 @@
       grammatik: Object.keys(D.grammarCards || {}).length,
       redemittel: Object.keys(D.redemittelCards || {}).length,
       wortschatz: `${r.known}/${r.words}`,
+      karten: kartenLabel(),
       tipps: tipBlocks().length,
       test: testLabel()
     };
     return `<nav class="rv-nav" aria-label="Wiederholung">
-      ${SECTIONS.map(s => `<button type="button" class="rv-nav-btn ${rv.section === s.id ? "is-on" : ""}" data-rv-sec="${s.id}"><span>${s.label}</span><small>${esc(counts[s.id])}</small></button>`).join("")}
+      ${SECTIONS.filter(s => !s.when || s.when()).map(s => `<button type="button" class="rv-nav-btn ${rv.section === s.id ? "is-on" : ""}" data-rv-sec="${s.id}"><span>${s.label}</span><small>${esc(counts[s.id])}</small></button>`).join("")}
       <div class="rv-ready">
         <b>Bereit für Kapitel ${chapterNr() + 1}?</b>
         <div class="rv-ready-bar"><i style="width:${r.pct}%"></i></div>
@@ -330,15 +332,35 @@
     saveRv(); render(); root.querySelector(".rv-main").scrollTop = 0;
   }
 
-  const RENDER = { ziele: zieleHtml, grammatik: grammatikHtml, redemittel: redemittelHtml, wortschatz: wortschatzHtml, tipps: tippsHtml, test: testHtml };
+  // ---------- Karteikarten (shared/flashcards/karteikarten.js) ----------
+  function kartenLabel() {
+    const s = window.Karteikarten?.summary(chapterNr(), D);
+    return s ? (s.due ? `${s.due} heute` : "✓ heute") : "";
+  }
+  const kartenHtml = () => `<div class="rv-karten" id="rvKarten"></div>`;
+  function mountKarten() {
+    const box = root.querySelector("#rvKarten");
+    if (!box || !window.Karteikarten) return;
+    window.Karteikarten.mount(box, {
+      chapter: chapterNr(),
+      data: D,
+      speak: txt => host.speakText(txt),
+      goToTask: tid => setMode("study", { taskId: tid }),
+      onChange: () => { const sm = root.querySelector('[data-rv-sec="karten"] small'); if (sm) sm.textContent = kartenLabel(); }
+    });
+  }
+
+  const RENDER = { ziele: zieleHtml, grammatik: grammatikHtml, redemittel: redemittelHtml, wortschatz: wortschatzHtml, karten: kartenHtml, tipps: tippsHtml, test: testHtml };
 
   function render() {
     if (!root || rv.mode !== "review") return;
+    if (rv.section === "karten" && !window.Karteikarten?.has(chapterNr())) rv.section = "ziele";
     const body = (RENDER[rv.section] || zieleHtml)();
     const scrollEl = root.querySelector(".rv-main");
     const keep = scrollEl ? scrollEl.scrollTop : 0;
     const navKeep = root.querySelector(".rv-nav")?.scrollLeft || 0;
     root.innerHTML = `${navHtml()}<div class="rv-main" tabindex="-1"><div class="rv-inner">${body}</div></div>`;
+    if (rv.section === "karten") mountKarten();
     if (root._keepScroll) root.querySelector(".rv-main").scrollTop = keep;
     root._keepScroll = false;
     // Tab-strip layout (portrait tablet): keep the strip where it was and the active section in view.

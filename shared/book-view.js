@@ -890,6 +890,39 @@
   let statusMenuFor = null;
   // "⋯" in a task's tool strip: shows the less-used tools (reset, status, flag, homework). Kept open across re-renders.
   const toolsMoreOpen = new Set();
+  // tasks whose Redemittel are unfolded under the tool strip (not saved: they start closed on the next visit)
+  const redeOpenFor = new Set();
+  // Solutions / Redemittel opened with a task's own button float over the page (book view): a click anywhere
+  // else closes them. "Lösungen" for the whole page is not affected, and the click still does its own job.
+  const popOpenFor = new Set();
+  document.addEventListener("click", e => {
+    if (!popOpenFor.size) return;
+    [...popOpenFor].forEach(tid => {
+      const sel = `[data-sol-task="${CSS.escape(tid)}"], [data-rede-inline="${CSS.escape(tid)}"]`;
+      if (e.target.closest(sel)) return;   // its own buttons toggle it themselves
+      const drawers = [...document.querySelectorAll(`[data-k1-tools="${CSS.escape(tid)}"] .kp-sol-drawer, [data-k1-tools="${CSS.escape(tid)}"] .kp-rede-drawer`)]
+        .filter(d => getComputedStyle(d).position === "absolute");
+      if (!drawers.length) { popOpenFor.delete(tid); return; }
+      if (drawers.some(d => d.contains(e.target))) return;
+      popOpenFor.delete(tid);
+      redeOpenFor.delete(tid);
+      if (state.shownSol[tid]) { state.shownSol[tid] = false; saveState(); }
+      drawers.forEach(d => d.remove());
+      document.querySelectorAll(sel).forEach(b => { b.classList.remove("active"); b.setAttribute("aria-expanded", "false"); if (b.matches("[data-sol-task]") && b.title === "Ausblenden") b.title = "Lösung"; });
+      try { renderTaskBar(); } catch (_) {}
+    });
+  }, true);
+  document.addEventListener("click", e => {
+    const sp = e.target.closest("[data-rede-speak]");
+    if (sp) { speakText(sp.getAttribute("data-rede-speak")); return; }
+    const rb = e.target.closest("[data-rede-inline]");
+    if (!rb) return;
+    e.preventDefault(); e.stopPropagation();
+    const tid = rb.getAttribute("data-rede-inline");
+    if (redeOpenFor.has(tid)) { redeOpenFor.delete(tid); popOpenFor.delete(tid); }
+    else { redeOpenFor.add(tid); popOpenFor.add(tid); if (state.shownSol[tid]) { state.shownSol[tid] = false; saveState(); } }
+    if (exModalState && !exModalState.minimized) renderExerciseModal(); else renderWorkspace();
+  }, true);
   document.addEventListener("click", e => {
     const more = e.target.closest("[data-tools-more]");
     if (!more) return;
@@ -902,6 +935,35 @@
       b.closest(".kp-ex-tools")?.classList.toggle("more-open", open);
     });
   }, true);
+  // The "⋯" menu closes after a choice (except ± which opens its own menu), on a click elsewhere and on Esc.
+  const closeToolsMore = (keep) => {
+    if (!toolsMoreOpen.size) return;
+    [...toolsMoreOpen].forEach(tid => { if (tid !== keep) toolsMoreOpen.delete(tid); });
+    document.querySelectorAll(".kp-ex-tools.more-open").forEach(el => {
+      const b = el.querySelector("[data-tools-more]");
+      const tid = b && b.getAttribute("data-tools-more");
+      if (tid === keep || statusMenuFor === tid) return;
+      el.classList.remove("more-open");
+      b && b.setAttribute("aria-expanded", "false");
+    });
+  };
+  document.addEventListener("click", e => {
+    // ± inside the menu only unfolds the right/wrong choices below it: no redraw, so nothing jumps
+    const st = e.target.closest("[data-status-inline]");
+    if (st) {
+      e.preventDefault(); e.stopPropagation();
+      const box = st.closest(".kp-tool-more");
+      const open = !box.classList.contains("st-open");
+      box.classList.toggle("st-open", open);
+      st.setAttribute("aria-expanded", String(open));
+      return;
+    }
+    if (e.target.closest("[data-tools-more], [data-status-task], .kp-status-menu")) return;
+    const item = e.target.closest(".kp-tool-more .kp-tool-btn, .kp-tool-more .kp-tm-sub");
+    if (item) { closeToolsMore(null); return; }   // before the item's own handler redraws the page
+    closeToolsMore(null);
+  }, true);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeToolsMore(null); });
   document.addEventListener("click", e => {
     if (!statusMenuFor || e.target.closest(".kp-status-menu, [data-status-task]")) return;
     statusMenuFor = null;
@@ -940,25 +1002,43 @@
     const solHtml = solOpen && task.solutionText
       ? `<div class="kp-sol-drawer"><strong>Lösung:</strong> ${escapeHtml(task.solutionText)}</div>`
       : "";
+    // Redemittel open under the tools like the solution (one of the two at a time); tap a phrase to hear it
+    const redeCard = task.redemittelId && DATA.redemittelCards[task.redemittelId];
+    const redeOpen = Boolean(redeCard) && redeOpenFor.has(task.id) && !solOpen;
+    const redeHtml = redeOpen ? `<div class="kp-rede-drawer" role="region" aria-label="Redemittel">
+        <strong class="kp-rede-head">💬 ${escapeHtml(redeCard.title)}</strong>
+        <div class="kp-rede-groups${redeCard.groups.length > 1 ? " is-multi" : ""}">${redeCard.groups.map(g => `<div class="kp-rede-group">
+          <div class="kp-rede-h">${escapeHtml(g.h)}</div>
+          ${g.list.map(s => `<button type="button" class="kp-rede-line" data-rede-speak="${escapeHtml(s)}" title="Anhören">${escapeHtml(s)}</button>`).join("")}
+        </div>`).join("")}</div>
+      </div>` : "";
 
     return `
       <div class="kp-ex-tools${toolsMoreOpen.has(task.id) || stOpen ? " more-open" : ""}">
         <button type="button" class="kp-tool-btn is-check" data-check-task="${escapeHtml(task.id)}">${ico("check", 11)} Prüfen</button>
         <button type="button" class="kp-tool-btn" data-sol-task="${escapeHtml(task.id)}">${ico("bulb", 11)} ${solOpen ? "Ausblenden" : "Lösung"}</button>
-        <span class="kp-tool-more">
-        <button type="button" class="kp-tool-btn" data-reset-task="${escapeHtml(task.id)}" title="Zurücksetzen">${ico("rotate", 11)}</button>
-        <button type="button" class="kp-tool-btn is-status ${chk && chk.manual ? (chk.solved ? "st-ok" : "st-bad") : ""} ${stOpen ? "active" : ""}" data-status-task="${escapeHtml(task.id)}" title="Status selbst setzen (richtig / falsch)" aria-haspopup="menu" aria-expanded="${stOpen}">±</button>
-        <button type="button" class="kp-tool-btn is-flag ${isFlag ? "active" : ""}" data-flag-task="${escapeHtml(task.id)}" title="Markieren">${ico("flag", 11)}</button>
-        <button type="button" class="kp-tool-btn is-hw ${isHw ? "active" : ""}" data-hw-task="${escapeHtml(task.id)}" title="Hausaufgabe">${ico("bookmark", 11)}</button>
-        </span>
-        <button type="button" class="kp-tool-btn kp-more-btn" data-tools-more="${escapeHtml(task.id)}" title="Weitere Werkzeuge (Zurücksetzen, Status, Markieren, Hausaufgabe)" aria-expanded="${toolsMoreOpen.has(task.id) || stOpen}">⋯</button>
         ${task.grammarId ? `<button type="button" class="kp-tool-btn" data-open-grammar="${escapeHtml(task.grammarId)}" title="Grammatik">G</button>` : ""}
-        ${task.redemittelId ? `<button type="button" class="kp-tool-btn" data-open-rede="${escapeHtml(task.redemittelId)}" title="Redemittel">${ico("chat", 11)}</button>` : ""}
+        ${task.redemittelId && DATA.redemittelCards[task.redemittelId] ? `<button type="button" class="kp-tool-btn ${redeOpen ? "active" : ""}" data-rede-inline="${escapeHtml(task.id)}" title="Redemittel" aria-expanded="${redeOpen}">${ico("chat", 11)}</button>` : ""}
         ${window.TeacherNotes ? window.TeacherNotes.buttonHtml(task.id) : ""}
         ${scorePill}
+        <span class="kp-tool-more-wrap">
+        <button type="button" class="kp-tool-btn kp-more-btn" data-tools-more="${escapeHtml(task.id)}" title="Weitere Werkzeuge (Zurücksetzen, Status, Markieren, Hausaufgabe)" aria-haspopup="menu" aria-expanded="${toolsMoreOpen.has(task.id) || stOpen}">⋯</button>
+        <span class="kp-tool-more" role="menu">
+        <button type="button" class="kp-tool-btn" data-reset-task="${escapeHtml(task.id)}" title="Zurücksetzen">${ico("rotate", 11)}<span class="kp-tm-lbl">Zurücksetzen</span></button>
+        <button type="button" class="kp-tool-btn is-status ${chk && chk.manual ? (chk.solved ? "st-ok" : "st-bad") : ""}" data-status-inline="${escapeHtml(task.id)}" title="Status selbst setzen (richtig / falsch)" aria-expanded="false"><b class="kp-tm-ico">±</b><span class="kp-tm-lbl">Status selbst setzen</span><span class="kp-tm-caret">›</span></button>
+        <span class="kp-tm-status">
+          <button type="button" class="kp-tm-sub is-ok" data-mark-task="${escapeHtml(task.id)}" data-mark="ok">✓ Als richtig zählen</button>
+          <button type="button" class="kp-tm-sub is-bad" data-mark-task="${escapeHtml(task.id)}" data-mark="bad">✗ Als falsch zählen</button>
+          ${chk ? `<button type="button" class="kp-tm-sub" data-mark-task="${escapeHtml(task.id)}" data-mark="clear">○ Status löschen</button>` : ""}
+        </span>
+        <button type="button" class="kp-tool-btn is-flag ${isFlag ? "active" : ""}" data-flag-task="${escapeHtml(task.id)}" title="Markieren">${ico("flag", 11)}<span class="kp-tm-lbl">${isFlag ? "Markierung entfernen" : "Markieren"}</span></button>
+        <button type="button" class="kp-tool-btn is-hw ${isHw ? "active" : ""}" data-hw-task="${escapeHtml(task.id)}" title="Hausaufgabe">${ico("bookmark", 11)}<span class="kp-tm-lbl">${isHw ? "Keine Hausaufgabe mehr" : "Als Hausaufgabe"}</span></button>
+        </span>
+        </span>
       </div>
       ${statusMenu}
       ${solHtml}
+      ${redeHtml}
     `;
   }
 
@@ -2264,6 +2344,7 @@
       btn.addEventListener("click", () => {
         const tid = btn.getAttribute("data-sol-task");
         state.shownSol[tid] = !state.shownSol[tid];
+        if (state.shownSol[tid]) { redeOpenFor.delete(tid); popOpenFor.add(tid); } else popOpenFor.delete(tid);
         saveState();
         renderWorkspace();
       });

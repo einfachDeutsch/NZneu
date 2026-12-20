@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Karteikarten · Kapitel 1</title>
+<style>
+  :root {
+    --teal: #0e7490; --teal-d: #0f4c5c; --amber: #f59e0b; --ink: #1e293b; --muted: #64748b; --line: #e2e8f0;
+    --der: #2563eb; --die: #e11d48; --das: #059669;
+    --again: #e11d48; --hard: #f59e0b; --good: #10b981; --easy: #3b82f6;
+    --r: 26px; --shadow: 0 18px 50px -18px rgba(15, 76, 92, .35), 0 2px 6px rgba(15, 23, 42, .06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font: 16px/1.5 system-ui, "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink);
+    background: radial-gradient(1200px 600px at 10% -10%, #d9f2f6 0%, transparent 60%),
+                radial-gradient(900px 500px at 110% 10%, #fdecd2 0%, transparent 55%), #f6f8fb;
+    min-height: 100vh;
+  }
+  button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+  .wrap { max-width: 620px; margin: 0 auto; padding: 18px 16px 140px; }
+  .hidden { display: none !important; }
+
+  /* ---------- Start screen ---------- */
+  .top { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+  .top h1 { margin: 0; font-size: 22px; letter-spacing: -.01em; }
+  .top .sub { color: var(--muted); font-size: 13.5px; }
+  .pill { margin-left: auto; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--teal-d); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
+  .hero { position: relative; overflow: hidden; border-radius: var(--r); padding: 22px; color: #fff; background: linear-gradient(135deg, #0f4c5c 0%, #0e7490 55%, #14b8a6 100%); box-shadow: var(--shadow); display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; }
+  .hero::after { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: rgba(255,255,255,.08); }
+  .hero .greet { font-size: 14px; opacity: .85; }
+  .hero .big { font-size: 34px; font-weight: 800; line-height: 1.1; margin: 4px 0 6px; }
+  .hero .hint { font-size: 14px; opacity: .9; }
+  .ring { position: relative; width: 112px; height: 112px; z-index: 1; }
+  .ring svg { transform: rotate(-90deg); }
+  .ring .lbl { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+  .ring .lbl b { font-size: 26px; line-height: 1; }
+  .ring .lbl span { font-size: 11px; opacity: .85; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+  .stat { background: #fff; border-radius: 18px; padding: 12px 14px; box-shadow: 0 1px 3px rgba(15,23,42,.06); border: 1px solid #eef2f6; }
+  .stat b { display: block; font-size: 22px; line-height: 1.2; }
+  .stat span { font-size: 12.5px; color: var(--muted); }
+  .stat.new b { color: var(--easy); } .stat.learn b { color: var(--again); } .stat.due b { color: var(--good); }
+  .streak { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 18px; padding: 12px 14px; border: 1px solid #eef2f6; }
+  .streak .fire { font-size: 28px; }
+  .streak .days { display: flex; gap: 6px; margin-left: auto; }
+  .streak .d { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; background: #f1f5f9; color: var(--muted); }
+  .streak .d.on { background: linear-gradient(135deg, #fb923c, #f59e0b); color: #fff; }
+  .streak .d.today { outline: 2px solid var(--amber); outline-offset: 2px; }
+  h2 { font-size: 15px; margin: 22px 2px 10px; color: var(--teal-d); }
+  .decks { display: grid; gap: 10px; }
+  .deck { display: flex; align-items: center; gap: 14px; text-align: left; width: 100%; background: #fff; border: 2px solid transparent; border-radius: 20px; padding: 12px 14px; box-shadow: 0 1px 3px rgba(15,23,42,.06); transition: transform .15s, border-color .15s; }
+  .deck:hover { transform: translateY(-1px); }
+  .deck.on { border-color: var(--teal); background: #f0fbfd; }
+  .deck .ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: #ecfeff; flex: none; }
+  .deck .ic img { width: 30px; height: 30px; }
+  .deck .t { font-weight: 700; }
+  .deck .s { font-size: 13px; color: var(--muted); }
+  .deck .bar { height: 6px; border-radius: 6px; background: #e2e8f0; margin-top: 6px; overflow: hidden; }
+  .deck .bar i { display: block; height: 100%; background: linear-gradient(90deg, #14b8a6, #10b981); border-radius: 6px; }
+  .deck .cnt { margin-left: auto; text-align: right; font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .deck .cnt b { color: var(--ink); font-size: 15px; }
+  .legend { display: flex; gap: 14px; justify-content: center; margin-top: 16px; font-size: 13px; color: var(--muted); }
+  .legend b { font-weight: 800; }
+  .startbar { position: fixed; left: 0; right: 0; bottom: 0; padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, transparent, rgba(246,248,251,.95) 35%); }
+  .startbar .in { max-width: 620px; margin: 0 auto; }
+  .go { width: 100%; padding: 17px; border-radius: 18px; font-size: 18px; font-weight: 800; color: #fff; background: linear-gradient(135deg, #f59e0b, #f97316); box-shadow: 0 12px 30px -10px rgba(249,115,22,.7); transition: transform .12s; }
+  .go:active { transform: scale(.98); }
+  .go[disabled] { background: #cbd5e1; box-shadow: none; cursor: default; }
+
+  /* ---------- Study screen ---------- */
+  .shead { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .x { width: 40px; height: 40px; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-size: 18px; color: var(--muted); flex: none; }
+  .prog { flex: 1; height: 12px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+  .prog i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #14b8a6, #10b981); transition: width .4s ease; }
+  .counts { display: flex; gap: 8px; font-size: 13px; font-weight: 800; }
+  .counts .n { color: var(--easy); } .counts .l { color: var(--again); } .counts .r { color: var(--good); }
+  .counts span.cur { text-decoration: underline; text-underline-offset: 3px; }
+  .combo { text-align: center; height: 22px; font-size: 13px; font-weight: 800; color: #ea580c; opacity: 0; transition: opacity .3s; }
+  .combo.on { opacity: 1; }
+
+  .scene { perspective: 1600px; }
+  .card { position: relative; display: grid; transition: transform .6s cubic-bezier(.3,.7,.2,1); transform-style: preserve-3d; }
+  .card.flip { transform: rotateY(180deg); }
+  .face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #fff; border-radius: var(--r); box-shadow: var(--shadow); padding: 22px 22px 18px; min-height: 380px; display: flex; flex-direction: column; overflow: hidden; }
+  .back { transform: rotateY(180deg); }
+  .kindtag { align-self: flex-start; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; background: #ecfeff; color: var(--teal); }
+  .kindtag.nv { background: #fff7ed; color: #c2410c; } .kindtag.rm { background: #f5f3ff; color: #6d28d9; }
+  .f-icons { display: flex; justify-content: center; gap: 14px; margin: 18px 0 6px; flex-wrap: wrap; }
+  .f-icons .fc-ico { width: 76px; height: 76px; filter: drop-shadow(0 6px 10px rgba(15,23,42,.12)); animation: pop .45s cubic-bezier(.3,1.6,.5,1) both; }
+  .f-icons .fc-ico:nth-child(2) { animation-delay: .06s; } .f-icons .fc-ico:nth-child(3) { animation-delay: .12s; } .f-icons .fc-ico:nth-child(n+4) { width: 54px; height: 54px; animation-delay: .18s; }
+  @keyframes pop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .f-pic { display: block; max-width: 100%; max-height: 170px; margin: 12px auto 0; border-radius: 16px; object-fit: cover; }
+  .f-p { font-size: 21px; line-height: 1.45; text-align: center; margin: 14px 6px 6px; font-weight: 500; }
+  .f-ask { text-align: center; font-size: 14px; color: var(--muted); margin-top: auto; padding-top: 14px; }
+  .cloze { text-align: center; font-size: 22px; font-weight: 700; margin-top: 12px; color: #9a3412; }
+  .gap { font: inherit; font-weight: 700; color: #9a3412; width: 9em; max-width: 60vw; padding: 2px 6px; text-align: center; border: 0; border-bottom: 3px solid #fdba74; background: #fff7ed; border-radius: 8px 8px 0 0; outline: none; }
+  .gap:focus { border-bottom-color: #f97316; }
+  .arts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+  .art-b { padding: 14px 0; border-radius: 16px; font-size: 19px; font-weight: 800; border: 2.5px solid; background: #fff; transition: transform .12s, background .2s, color .2s; }
+  .art-b:active { transform: scale(.96); }
+  .art-b.der { color: var(--der); border-color: #bfdbfe; } .art-b.die { color: var(--die); border-color: #fecdd3; } .art-b.das { color: var(--das); border-color: #a7f3d0; }
+  .art-b.der.sel { background: var(--der); color: #fff; border-color: var(--der); }
+  .art-b.die.sel { background: var(--die); color: #fff; border-color: var(--die); }
+  .art-b.das.sel { background: var(--das); color: #fff; border-color: var(--das); }
+  .art-b.wrong { animation: shake .4s; opacity: .55; }
+  @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+  .band { margin: -22px -22px 16px; padding: 10px 22px; color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; display: flex; align-items: center; gap: 8px; background: linear-gradient(90deg, #0f4c5c, #0e7490); }
+  .band.der { background: linear-gradient(90deg, #1d4ed8, #3b82f6); } .band.die { background: linear-gradient(90deg, #be123c, #f43f5e); } .band.das { background: linear-gradient(90deg, #047857, #10b981); }
+  .band.nv { background: linear-gradient(90deg, #c2410c, #f97316); } .band.rm { background: linear-gradient(90deg, #6d28d9, #8b5cf6); }
+  .band .ar-btn { margin-left: auto; font-size: 11px; padding: 3px 9px; border-radius: 99px; background: rgba(255,255,255,.2); color: #fff; letter-spacing: .04em; }
+  .verdict { font-size: 14px; font-weight: 700; padding: 8px 12px; border-radius: 12px; margin-bottom: 12px; }
+  .verdict.ok { background: #ecfdf5; color: #047857; } .verdict.no { background: #fff1f2; color: #be123c; }
+  .word { display: flex; align-items: center; gap: 12px; }
+  .word h3 { margin: 0; font-size: 34px; line-height: 1.15; letter-spacing: -.01em; }
+  .word h3 .art { font-weight: 800; }
+  .word h3.long { font-size: 25px; }
+  .say { width: 46px; height: 46px; border-radius: 50%; background: #f1f5f9; display: grid; place-items: center; flex: none; margin-left: auto; transition: background .2s; }
+  .say:hover { background: #e0f2fe; } .say img { width: 26px; height: 26px; }
+  .c-der { color: var(--der); } .c-die { color: var(--die); } .c-das { color: var(--das); }
+  .plural { color: var(--muted); font-weight: 600; margin-top: 2px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 2px; }
+  .tag { font-size: 13.5px; padding: 4px 10px; border-radius: 10px; background: #f1f5f9; font-weight: 600; }
+  .tag.case { background: #fff7ed; color: #9a3412; }
+  .phrase { font-size: 24px; font-weight: 700; line-height: 1.35; }
+  .phrase mark { background: linear-gradient(transparent 55%, #fde68a 55%); color: inherit; padding: 0 2px; }
+  .rm-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .fn { font-size: 13px; font-weight: 700; color: #6d28d9; display: inline-flex; align-items: center; gap: 5px; }
+  .fn .fc-ico { width: 18px; height: 18px; }
+  .chat { display: grid; gap: 12px; margin: 18px 0 4px; }
+  .msg { display: flex; gap: 8px; align-items: flex-end; max-width: 92%; }
+  .msg.me { margin-left: auto; justify-content: flex-end; text-align: right; }
+  .av { width: 34px; height: 34px; border-radius: 50%; color: #fff; font-weight: 800; display: grid; place-items: center; flex: none; }
+  .who { font-size: 11.5px; font-weight: 700; color: var(--muted); margin: 0 6px 3px; }
+  .bub { display: inline-block; text-align: left; font-size: 18px; line-height: 1.45; padding: 10px 14px; border-radius: 18px; background: #f1f5f9; border-bottom-left-radius: 6px; }
+  .msg.me .bub { background: linear-gradient(135deg, #ede9fe, #ddd6fe); border-radius: 18px; border-bottom-right-radius: 6px; }
+  .bub .gap { color: #5b21b6; background: #fff; border-bottom-color: #a78bfa; font-size: 17px; min-width: 3.5em; max-width: 100%; }
+  .bub mark { background: #fde68a; border-radius: 6px; padding: 0 4px; color: #4c1d95; font-weight: 800; }
+  .hint2 { font-size: 13px; color: #6d28d9; margin: 5px 6px 0; font-style: italic; }
+  .alt { margin-top: 12px; font-size: 15px; background: #f5f3ff; border-radius: 12px; padding: 9px 12px; color: #4c1d95; }
+  .alt span { display: block; font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #7c3aed; margin-bottom: 2px; }
+  .back .chat { margin-top: 0; }
+  @media (max-width: 480px) { .bub { font-size: 16.5px; } }
+  .rm-q { position: relative; font-size: 22px; font-weight: 700; line-height: 1.4; padding-left: 18px; border-left: 5px solid #a78bfa; }
+  .ex { margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: #f8fafc; display: flex; gap: 10px; align-items: flex-start; font-size: 16px; }
+  .ex button { flex: none; width: 32px; height: 32px; border-radius: 50%; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; }
+  .ex button img { width: 18px; height: 18px; }
+  .ex i { color: #334155; }
+  .covers { margin-top: 12px; font-size: 14.5px; }
+  .covers .h { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .covers li { margin: 2px 0; }
+  .rel { margin-top: 10px; font-size: 14px; color: var(--muted); }
+  .ar-text { margin-top: 10px; font-size: 16px; color: #475569; background: #f8fafc; border-radius: 12px; padding: 8px 12px; font-family: "Segoe UI", Tahoma, sans-serif; }
+  .foot { margin-top: auto; padding-top: 14px; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+  .foot .book { background: #f1f5f9; padding: 4px 10px; border-radius: 99px; font-weight: 700; color: var(--teal-d); }
+
+  .actions { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, transparent, rgba(246,248,251,.96) 30%); }
+  .actions .in { max-width: 620px; margin: 0 auto; }
+  .show { width: 100%; padding: 17px; border-radius: 18px; font-size: 17px; font-weight: 800; color: #fff; background: linear-gradient(135deg, #0f4c5c, #0e7490); box-shadow: 0 12px 30px -12px rgba(14,116,144,.8); }
+  .show kbd { font: 600 11px/1 inherit; padding: 3px 6px; border-radius: 6px; background: rgba(255,255,255,.2); margin-left: 8px; vertical-align: 2px; }
+  .grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .g { padding: 10px 4px 9px; border-radius: 16px; color: #fff; font-weight: 800; font-size: 15px; display: grid; gap: 2px; box-shadow: 0 8px 18px -10px rgba(15,23,42,.5); transition: transform .12s, box-shadow .2s; }
+  .g:active { transform: scale(.96); }
+  .g small { font-size: 11.5px; font-weight: 600; opacity: .9; }
+  .g.again { background: var(--again); } .g.hard { background: var(--hard); } .g.good { background: var(--good); } .g.easy { background: var(--easy); }
+  .g.suggest { box-shadow: 0 0 0 3px #fff, 0 0 0 6px currentColor; }
+  .g.again.suggest { color: #fff; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--again); }
+  .g.good.suggest { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--good); }
+  .keys { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+
+  /* ---------- End screen ---------- */
+  .done { text-align: center; padding-top: 30px; }
+  .done .trophy { width: 130px; height: 130px; animation: pop .6s cubic-bezier(.3,1.6,.5,1) both; }
+  .done h2 { font-size: 30px; color: var(--ink); margin: 10px 0 4px; }
+  .done p { color: var(--muted); margin: 0 0 20px; }
+  .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; text-align: left; }
+  .tile { background: #fff; border-radius: 18px; padding: 14px 16px; border: 1px solid #eef2f6; }
+  .tile b { font-size: 26px; display: block; }
+  .tile span { font-size: 13px; color: var(--muted); }
+  .next { margin-top: 14px; background: #ecfeff; color: var(--teal-d); border-radius: 16px; padding: 12px 14px; font-size: 14.5px; font-weight: 600; }
+  .confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 30; }
+  .confetti i { position: absolute; top: -20px; width: 10px; height: 14px; border-radius: 3px; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+  .toast { position: fixed; left: 50%; top: 18px; transform: translate(-50%, -80px); background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 99px; font-size: 14px; font-weight: 700; transition: transform .35s; z-index: 40; }
+  .toast.on { transform: translate(-50%, 0); }
+  .gear { width: 40px; height: 40px; border-radius: 12px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; }
+  .gear img { width: 22px; height: 22px; }
+  #home { padding-bottom: 210px; }
+  .browse .fc-ico { width: 20px; height: 20px; vertical-align: -4px; margin-right: 4px; }
+  .browse { width: 100%; margin-top: 8px; padding: 12px; border-radius: 16px; font-size: 15px; font-weight: 700; color: var(--teal-d); background: #fff; border: 1.5px solid #cbe7ee; }
+  .sheet { position: fixed; inset: 0; z-index: 50; background: rgba(15,23,42,.45); display: flex; align-items: flex-end; justify-content: center; }
+  .sheet-in { width: 100%; max-width: 520px; background: #fff; border-radius: 26px 26px 0 0; padding: 20px 20px calc(20px + env(safe-area-inset-bottom)); animation: up .3s ease; }
+  @media (min-width: 700px) { .sheet { align-items: center; } .sheet-in { border-radius: 26px; } }
+  @keyframes up { from { transform: translateY(40px); opacity: 0; } }
+  .sheet-in h3 { margin: 0 0 14px; font-size: 20px; }
+  .set { margin-bottom: 18px; }
+  .set b { display: block; } .set .sub { font-size: 13px; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .chip { min-width: 48px; padding: 9px 14px; border-radius: 12px; background: #f1f5f9; font-weight: 700; font-size: 15px; }
+  .chip.on { background: var(--teal); color: #fff; }
+  .set .note { font-size: 12.5px; color: #9a3412; margin-top: 6px; }
+  .nav { display: grid; grid-template-columns: 58px minmax(0, 1fr) 58px; gap: 8px; }
+  @media (pointer: coarse), (max-width: 480px) { .show kbd { display: none; } }
+  .nav .arrow { border-radius: 18px; background: #fff; border: 1.5px solid var(--line); font-size: 22px; font-weight: 800; color: var(--teal-d); }
+  .nav .arrow[disabled] { opacity: .35; cursor: default; }
+  @media (max-width: 480px) {
+    .wrap { padding: 12px 12px 150px; }
+    .hero { padding: 18px; } .hero .big { font-size: 28px; } .ring { width: 92px; height: 92px; } .ring svg { width: 92px; height: 92px; }
+    .face { padding: 18px 16px 14px; min-height: 360px; } .band { margin: -18px -16px 14px; padding: 9px 16px; }
+    .f-icons .fc-ico { width: 64px; height: 64px; } .f-p { font-size: 19px; }
+    .word h3 { font-size: 29px; } .phrase { font-size: 21px; } .rm-q { font-size: 19px; }
+    .g { font-size: 14px; } .g small { font-size: 11px; }
+    .streak { flex-wrap: wrap; } .streak .days { margin-left: 0; width: 100%; justify-content: space-between; }
+  }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } .f-icons .fc-ico, .done .trophy { animation: none; } }
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+
+<!-- ===== Start ===== -->
+<div class="wrap" id="home">
+  <div class="top">
+    <div><h1>Karteikarten</h1><div class="sub">Kapitel 1 · Netzwerk neu A2</div></div>
+    <span class="pill">Vorschau</span>
+    <button class="gear" id="gearBtn" title="Einstellungen"></button>
+  </div>
+  <div class="hero">
+    <div>
+      <div class="greet" id="greet"></div>
+      <div class="big" id="dueBig"></div>
+      <div class="hint" id="dueHint"></div>
+    </div>
+    <div class="ring">
+      <svg width="112" height="112" viewBox="0 0 112 112"><circle cx="56" cy="56" r="48" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="11"/><circle id="ringArc" cx="56" cy="56" r="48" fill="none" stroke="#fde68a" stroke-width="11" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6" style="transition:stroke-dashoffset .8s"/></svg>
+      <div class="lbl"><b id="ringNum">0</b><span id="ringOf">von 20 heute</span></div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat new"><b id="stNew">0</b><span>Neu</span></div>
+    <div class="stat learn"><b id="stLearn">0</b><span>Im Lernen</span></div>
+    <div class="stat due"><b id="stDue">0</b><span>Wiederholen</span></div>
+  </div>
+  <div class="streak">
+    <span class="fire" id="fireIco"></span>
+    <div><b id="streakNum">0 Tage</b><div class="sub" style="font-size:12.5px;color:var(--muted)">Lernserie – jeden Tag ein bisschen!</div></div>
+    <div class="days" id="weekDays"></div>
+  </div>
+  <h2>Was möchtest du üben?</h2>
+  <div class="decks" id="decks"></div>
+  <div class="legend"><span><b class="c-der">der</b> maskulin</span><span><b class="c-die">die</b> feminin</span><span><b class="c-das">das</b> neutral</span></div>
+  <p style="text-align:center;margin-top:18px"><button id="resetBtn" style="font-size:12.5px;color:var(--muted);text-decoration:underline">Vorschau zurücksetzen</button></p>
+</div>
+<div class="startbar" id="startbar"><div class="in"><button class="go" id="goBtn">Los geht's</button><button class="browse" id="browseBtn"></button></div></div>
+<div class="sheet hidden" id="sheet"><div class="sheet-in">
+  <h3>Einstellungen</h3>
+  <div class="set"><b>Neue Karten pro Tag</b><span class="sub">So viele neue Karten kommen jeden Tag dazu. Wiederholungen kommen immer zusätzlich.</span>
+    <div class="chips" data-set="newPerDay"></div><div class="note" id="allNote"></div></div>
+  <div class="set"><b>Tagesziel</b><span class="sub">Wie viele Karten möchtest du pro Tag schaffen?</span>
+    <div class="chips" data-set="goal"></div></div>
+  <button class="go" id="sheetClose">Fertig</button>
+</div></div>
+
+<!-- ===== Study ===== -->
+<div class="wrap hidden" id="study">
+  <div class="shead">
+    <button class="x" id="quitBtn" title="Beenden">✕</button>
+    <div class="prog"><i id="progBar"></i></div>
+    <div class="counts"><span class="n" id="cNew">0</span><span class="l" id="cLearn">0</span><span class="r" id="cDue">0</span></div>
+  </div>
+  <div class="combo" id="combo"></div>
+  <div class="scene"><div class="card" id="card"><div class="face front" id="front"></div><div class="face back" id="back"></div></div></div>
+</div>
+<div class="actions hidden" id="actions"><div class="in" id="actIn"></div></div>
+
+<!-- ===== Done ===== -->
+<div class="wrap hidden" id="done"></div>
+
+<script src="shared/kap1-book-data.js"></script>
+<script src="shared/flashcards/kap1-cards.js"></script>
+<script src="shared/flashcards/fc-icons.js"></script>
+<script>
+(() => {
+  "use strict";
+  const DATA = window.BOOK_CHAPTER_DATA, DECK = window.FLASHCARDS.kap1;
+  const VOC = Object.fromEntries(DATA.vocabData.map(v => [v.id, v]));
+  const TASKS = DATA.tasksById || {};
+  const KEY = "nw_fc_demo_kap1", ALL = 9999;
+  const NEW_OPTS = [5, 10, 15, 20, 30, 50, ALL], GOAL_OPTS = [10, 20, 30, 50, 100];
+  let GOAL = 20, NEW_PER_DAY = 15;
+  const MIN = 60e3, HOUR = 60 * MIN, DAY = 24 * HOUR;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const ico = (s, cls) => FCIcons.html(s, cls);
+  const dayKey = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+
+  let S; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { S = {}; }
+  S.cards = S.cards || {}; S.days = S.days || {}; S.deck = S.deck || "ALL";
+  S.settings = { newPerDay: 15, goal: 20, ...(S.settings || {}) };
+  const applySettings = () => { GOAL = S.settings.goal; NEW_PER_DAY = S.settings.newPerDay; };
+  applySettings();
+  const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+  const today = () => (S.days[dayKey()] = S.days[dayKey()] || { done: 0, fresh: 0 });
+
+  // ---------- card data ----------
+  const full = c => {
+    const v = c.vocab ? VOC[c.vocab] || {} : {};
+    const o = { ...c, de: c.de || v.de || "", ex: c.ex || v.ex || "", ar: c.ar || v.ar || "", task: c.task || v.aufgabe || "", speak: v.speak || "" };
+    if (c.kind === "rm" && c.b) { const m = /\{([^}]+)\}/.exec(c.b); o.ans = m ? m[1] : ""; o.bFull = c.b.replace(/[{}]/g, ""); }
+    return o;
+  };
+  const FN = { selbst: ["🙋", "Über sich sprechen"], vorschlag: ["💡", "Etwas vorschlagen"], zusage: ["✅", "Zusagen"], absage: ["❌", "Absagen"], frage: ["❓", "Nachfragen"], kurz: ["✂️", "Kurz schreiben"] };
+  const WHO_COL = { Julia: "#e11d48", Jonas: "#2563eb", Matteo: "#059669", Marie: "#9333ea", Ben: "#ea580c" };
+  function chatHtml(c, mode) {   // mode: "gap" (front) or "full" (back)
+    const parts = String(c.b).split(/\{[^}]+\}/);
+    const reply = mode === "gap"
+      ? `${esc(parts[0])}<input class="gap" id="gap" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="…" style="width:${Math.max(4, c.ans.length * .62)}em">${esc(parts[1] || "")}`
+      : `${esc(parts[0])}<mark>${esc(c.ans)}</mark>${esc(parts[1] || "")}`;
+    return `<div class="chat">
+      <div class="msg them"><span class="av" style="background:${WHO_COL[c.who] || "#0e7490"}">${esc((c.who || "?")[0])}</span>
+        <div><div class="who">${esc(c.who || "")}</div><div class="bub">${esc(c.a)}</div></div></div>
+      <div class="msg me"><div><div class="who">Du</div><div class="bub">${reply}</div>${mode === "gap" && c.hint ? `<div class="hint2">${esc(c.hint)}</div>` : ""}</div></div>
+    </div>`;
+  }
+  const CARDS = DECK.cards.map(full);
+  const nounParts = de => { const m = /^(der|die|das)\s+([^,]+)(?:,\s*(.+))?$/.exec(de || ""); return m ? { art: m[1], noun: m[2].trim(), pl: (m[3] || "").trim() } : null; };
+  const pluralText = (noun, pl) => {
+    if (!pl) return "";
+    if (/^\(?Sg/.test(pl)) return "nur Singular";
+    if (pl === "-") return "Plural: die " + noun;
+    if (/^"?-/.test(pl) && !/[A-ZÄÖÜ]/.test(pl)) return "Plural: die " + noun + pl.replace(/^"?-/, "") + (pl.startsWith('"') ? " (mit Umlaut)" : "");
+    return "Plural: die " + pl;
+  };
+  const head = de => String(de).split(",")[0].replace(/\|/g, "").trim();
+  const extraForms = de => String(de).split(",").slice(1).join(",").trim();
+  const taskBadge = t => {
+    if (TASKS[t] && TASKS[t].badge) return TASKS[t].badge;
+    const m = /^(\S+)\s+(ÜB|KB)$/i.exec(String(t || "").trim());
+    if (m) return `${m[2].toUpperCase()} ${m[1]}`;
+    const k = /^(kb|ub)_(.+)$/.exec(t || "");
+    return k ? `${k[1] === "ub" ? "ÜB" : "KB"} ${k[2]}` : `Aufgabe ${t}`;
+  };
+
+  // ---------- scheduler (Anki-like) ----------
+  const STEPS = [1 * MIN, 10 * MIN];
+  function schedule(st0, g) {   // g: 1 Nochmal, 2 Schwer, 3 Gut, 4 Leicht
+    const st = { q: "new", step: 0, ivl: 0, ease: 2.5, reps: 0, lapses: 0, ...st0 }, now = Date.now();
+    st.reps++;
+    if (st.q === "review") {
+      if (g === 1) { st.lapses++; st.ease = Math.max(1.3, st.ease - .2); st.ivl = Math.max(1, Math.round(st.ivl * .5)); st.q = "learn"; st.step = 1; st.due = now + STEPS[1]; return st; }
+      if (g === 2) { st.ease = Math.max(1.3, st.ease - .15); st.ivl = Math.max(st.ivl + 1, Math.round(st.ivl * 1.2)); }
+      if (g === 3) st.ivl = Math.max(st.ivl + 1, Math.round(st.ivl * st.ease));
+      if (g === 4) { st.ease += .15; st.ivl = Math.max(st.ivl + 2, Math.round(st.ivl * st.ease * 1.3)); }
+      st.due = now + st.ivl * DAY; return st;
+    }
+    st.q = "learn";
+    if (g === 1) { st.step = 0; st.due = now + STEPS[0]; return st; }
+    if (g === 2) { st.due = now + (st.step === 0 ? 6 * MIN : STEPS[st.step]); return st; }
+    if (g === 3 && st.step < STEPS.length - 1) { st.step++; st.due = now + STEPS[st.step]; return st; }
+    st.q = "review"; st.ivl = g === 4 ? 4 : 1; st.due = now + st.ivl * DAY; return st;
+  }
+  const fmt = ms => ms < MIN ? "<1 Min" : ms < HOUR ? Math.round(ms / MIN) + " Min" : ms < DAY ? Math.round(ms / HOUR) + " Std" : ms < 30 * DAY ? Math.round(ms / DAY) + (Math.round(ms / DAY) === 1 ? " Tag" : " Tage") : Math.round(ms / (30 * DAY)) + " Mon";
+  const stateOf = c => S.cards[c.id] || null;
+  const inDeck = c => S.deck === "ALL" || c.kind === S.deck;
+  const endOfDay = () => { const d = new Date(); d.setHours(23, 59, 59, 999); return +d; };
+  function counts(filter = inDeck) {
+    let n = 0, l = 0, r = 0, known = 0; const eod = endOfDay();
+    CARDS.filter(filter).forEach(c => { const s = stateOf(c); if (!s) n++; else if (s.q === "learn") l++; else { if (s.due <= eod) r++; if (s.ivl >= 1) known++; } });
+    return { n: Math.min(n, Math.max(0, NEW_PER_DAY - today().fresh)), nAll: n, l, r, known };
+  }
+
+  // ---------- start screen ----------
+  const DECKS = [
+    { k: "ALL", t: "Alles gemischt", s: "Wörter, Ausdrücke und Redemittel", i: "🎯" },
+    { k: "word", t: "Wörter", s: "Mit Artikel und Bild", i: "📚" },
+    { k: "nv", t: "Nomen + Verb", s: "Was passt zusammen?", i: "🧩" },
+    { k: "rm", t: "Redemittel", s: "Was sagt man, wenn …?", i: "💬" }
+  ];
+  function renderHome() {
+    const h = new Date().getHours();
+    $("greet").textContent = h < 11 ? "Guten Morgen! ☀️" : h < 18 ? "Hallo! Schön, dass du da bist." : "Guten Abend! 🌙";
+    const c = counts(), total = c.n + c.l + c.r;
+    $("dueBig").textContent = total ? `${total} Karten` : "Alles erledigt!";
+    $("dueHint").textContent = total ? `ca. ${Math.max(1, Math.round(total * .25))} Minuten · du schaffst das!` : "Komm morgen wieder – dein Gehirn arbeitet weiter. 🧠";
+    $("stNew").textContent = c.n; $("stLearn").textContent = c.l; $("stDue").textContent = c.r;
+    const done = today().done;
+    $("ringNum").textContent = done; $("ringOf").textContent = `von ${GOAL} heute`;
+    $("ringArc").style.strokeDashoffset = 301.6 * (1 - Math.min(1, done / GOAL));
+    // streak
+    let streak = 0; for (let t = Date.now(); S.days[dayKey(t)] && S.days[dayKey(t)].done; t -= DAY) streak++;
+    if (!streak && S.days[dayKey(Date.now() - DAY)]) for (let t = Date.now() - DAY; S.days[dayKey(t)] && S.days[dayKey(t)].done; t -= DAY) streak++;
+    $("streakNum").textContent = streak === 1 ? "1 Tag" : `${streak} Tage`;
+    $("fireIco").innerHTML = ico(streak ? "🔥" : "🌱", "fc-ico");
+    $("fireIco").querySelector("img").style.cssText = "width:34px;height:34px";
+    const WD = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+    $("weekDays").innerHTML = [6, 5, 4, 3, 2, 1, 0].map(k => { const t = Date.now() - k * DAY, d = S.days[dayKey(t)]; return `<span class="d ${d && d.done ? "on" : ""} ${k === 0 ? "today" : ""}">${WD[new Date(t).getDay()]}</span>`; }).join("");
+    $("decks").innerHTML = DECKS.map(d => {
+      const f = c => d.k === "ALL" || c.kind === d.k, all = CARDS.filter(f).length, cc = counts(f);
+      return `<button class="deck ${S.deck === d.k ? "on" : ""}" data-deck="${d.k}"><span class="ic">${ico(d.i)}</span>
+        <span style="flex:1;min-width:0"><span class="t">${d.t}</span><div class="s">${d.s}</div><div class="bar"><i style="width:${Math.round(cc.known / all * 100)}%"></i></div></span>
+        <span class="cnt"><b>${cc.known}</b>/${all}<br>gelernt</span></button>`;
+    }).join("");
+    $("goBtn").disabled = !total;
+    $("goBtn").textContent = total ? `Los geht's · ${total} Karten` : "Für heute fertig 🎉";
+    $("browseBtn").innerHTML = `${ico("📖", "fc-ico")} Alle ${CARDS.filter(inDeck).length} Karten durchblättern`;
+    if (!$("gearBtn").firstChild) $("gearBtn").innerHTML = ico("⚙️");
+  }
+  function renderSettings() {
+    const lbl = v => v === ALL ? "Alle" : v;
+    document.querySelectorAll("[data-set]").forEach(box => {
+      const k = box.dataset.set, opts = k === "goal" ? GOAL_OPTS : NEW_OPTS;
+      box.innerHTML = opts.map(v => `<button class="chip ${S.settings[k] === v ? "on" : ""}" data-val="${v}">${lbl(v)}</button>`).join("");
+    });
+    const rest = CARDS.filter(c => !stateOf(c)).length;
+    $("allNote").textContent = S.settings.newPerDay === ALL ? `Alle ${rest} neuen Karten kommen sofort – das kann eine lange Sitzung werden.` : "";
+  }
+
+  // ---------- browse: all cards in order, no scheduling ----------
+  function startBrowse() {
+    Q = { browse: true, list: CARDS.filter(inDeck), i: 0, cur: null };
+    show("study"); showBrowse();
+  }
+  function showBrowse() {
+    Q.cur = { c: Q.list[Q.i], flipped: false, verdict: null, showAr: false };
+    renderCard();
+    $("cNew").textContent = `${Q.i + 1} / ${Q.list.length}`; $("cLearn").textContent = ""; $("cDue").textContent = "";
+    $("cNew").classList.remove("cur");
+    $("progBar").style.width = Math.round(100 * (Q.i + 1) / Q.list.length) + "%";
+    $("combo").classList.remove("on");
+  }
+  function browseGo(d) {
+    const j = Q.i + d;
+    if (j < 0) return;
+    if (j >= Q.list.length) { toast("👍 Alle Karten angesehen!"); Q = null; return show("home"); }
+    Q.i = j; showBrowse();
+  }
+  function unflip() { Q.cur.flipped = false; $("card").classList.remove("flip"); renderActions(); }
+
+  // ---------- session ----------
+  let Q = null;
+  function startSession() {
+    const eod = endOfDay(), now = Date.now();
+    const pool = CARDS.filter(inDeck);
+    const learn = pool.filter(c => stateOf(c) && stateOf(c).q === "learn");
+    const due = pool.filter(c => stateOf(c) && stateOf(c).q === "review" && stateOf(c).due <= eod);
+    const fresh = pool.filter(c => !stateOf(c)).slice(0, Math.max(0, NEW_PER_DAY - today().fresh));
+    // mix: a review, then a new card …
+    const queue = [];
+    const a = [...due], b = [...fresh];
+    while (a.length || b.length) { if (a.length) queue.push(a.shift()); if (b.length) queue.push(b.shift()); if (a.length) queue.push(a.shift()); }
+    Q = { queue, later: learn.map(c => ({ c, due: stateOf(c).due || now })), cur: null, total: queue.length + learn.length, answered: 0, right: 0, combo: 0, t0: now };
+    show("study"); next();
+  }
+  function next() {
+    const now = Date.now();
+    Q.later.sort((x, y) => x.due - y.due);
+    let pick = null;
+    if (Q.later.length && Q.later[0].due <= now) pick = Q.later.shift().c;
+    else if (Q.queue.length) pick = Q.queue.shift();
+    else if (Q.later.length) pick = Q.later.shift().c;        // learn ahead
+    if (!pick) return finish();
+    Q.cur = { c: pick, flipped: false, verdict: null, showAr: false };
+    renderCard(); updateHead();
+  }
+  function updateHead() {
+    const st = id => S.cards[id];
+    const n = Q.queue.filter(c => !st(c.id)).length, r = Q.queue.filter(c => st(c.id) && st(c.id).q === "review").length, l = Q.later.length;
+    const cs = Q.cur && st(Q.cur.c.id), kind = !cs ? "n" : cs.q === "review" ? "r" : "l";
+    $("cNew").textContent = n + (kind === "n" ? 1 : 0); $("cLearn").textContent = l + (kind === "l" ? 1 : 0); $("cDue").textContent = r + (kind === "r" ? 1 : 0);
+    ["cNew", "cLearn", "cDue"].forEach((id, i) => $(id).classList.toggle("cur", "nlr"[i] === kind));
+    const left = Q.queue.length + Q.later.length + 1;
+    $("progBar").style.width = Math.round(100 * Q.answered / Math.max(1, Q.answered + left)) + "%";
+  }
+
+  // ---------- card faces ----------
+  const KIND = { word: "Wort", nv: "Nomen + Verb", rm: "Redemittel" };
+  function frontHtml(c) {
+    const n = c.kind === "word" ? nounParts(c.de) : null;
+    let ask = "", body = "";
+    if (n) {
+      body = `<div class="arts">${["der", "die", "das"].map(a => `<button class="art-b ${a}" data-art="${a}">${a}</button>`).join("")}</div>`;
+      ask = "Welches Nomen ist das? Wähle zuerst den Artikel.";
+    } else if (c.kind === "nv") {
+      const parts = String(c.cloze).split("___");
+      body = parts.length === 2
+        ? `<div class="cloze">${esc(parts[0])}<input class="gap" id="gap" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="…">${esc(parts[1])}</div>`
+        : `<div class="cloze">${esc(c.cloze)}</div><div class="cloze"><input class="gap" id="gap" autocomplete="off" spellcheck="false" placeholder="…"></div>`;
+      ask = "Ergänze die Lücke und drücke Enter – oder dreh einfach um.";
+    } else if (c.kind === "rm") {
+      const f = FN[c.fn] || ["💬", "Redemittel"];
+      return `<div class="rm-top"><span class="kindtag rm">${KIND.rm}</span><span class="fn">${ico(f[0], "fc-ico")} ${esc(f[1])}</span></div>
+        ${chatHtml(c, "gap")}
+        <div class="f-ask">${c.fn === "kurz" ? "Schreib die kurze Form – wie in einer Nachricht." : "Was fehlt in deiner Antwort? Schreib es oder sag es laut."}</div>`;
+    }
+    else ask = "Welches Wort ist das? Denk kurz nach, dann dreh um.";
+    return `<span class="kindtag ${c.kind}">${KIND[c.kind]}</span>
+      ${c.i ? `<div class="f-icons">${ico(c.i)}</div>` : ""}
+      ${c.img ? `<img class="f-pic" src="${esc(c.img)}" alt="">` : ""}
+      <div class="f-p">${esc(c.p)}</div>${body}
+      <div class="f-ask">${ask}</div>`;
+  }
+  function backHtml(c, cur) {
+    const n = c.kind === "word" ? nounParts(c.de) : null;
+    const band = n ? n.art : c.kind === "word" ? "" : c.kind;
+    const bandTxt = n ? { der: "maskulin · der", die: "feminin · die", das: "neutral · das" }[n.art] : c.kind === "rm" && FN[c.fn] ? `${KIND.rm} · ${FN[c.fn][1]}` : KIND[c.kind];
+    const speakBtn = txt => `<button class="say" data-say="${esc(txt)}" title="Anhören">${ico("🔊")}</button>`;
+    let main;
+    if (n) {
+      const long = n.noun.length > 12;
+      main = `<div class="word"><h3 class="c-${n.art} ${long ? "long" : ""}"><span class="art">${n.art}</span> ${esc(n.noun)}</h3>${speakBtn(c.speak || n.art + " " + n.noun)}</div>
+        <div class="plural">${esc(pluralText(n.noun, n.pl))}</div>`;
+    } else if (c.kind === "nv") {
+      const ans = String(c.ans).split("…").map(s => s.trim()).filter(Boolean);
+      let ph = esc(c.de); ans.forEach(a => { ph = ph.replace(esc(a), `<mark>${esc(a)}</mark>`); });
+      main = `<div class="word"><div class="phrase">${ph}</div>${speakBtn(c.de)}</div>`;
+    } else if (c.kind === "rm") {
+      main = `<div class="word" style="align-items:flex-start;gap:6px"><div style="flex:1">${chatHtml(c, "full")}</div>${speakBtn(c.bFull)}</div>
+        ${c.alt ? `<div class="alt"><span>Du kannst auch sagen:</span> ${esc(c.alt).replace(/ \/ /g, "<br>")}</div>` : ""}`;
+    } else {
+      const h = head(c.de), long = h.length > 13;
+      main = `<div class="word"><h3 class="${long ? "long" : ""}">${esc(h)}</h3>${speakBtn(c.speak || h)}</div>
+        ${!c.f && extraForms(c.de) ? `<div class="plural">${esc(extraForms(c.de))}</div>` : ""}`;
+    }
+    const covers = (c.covers || []).map(id => {
+      const w = { ...(VOC[id] || {}), ...((DECK.wordInfo || {})[id] || {}) }, nn = nounParts(w.de);
+      return `<li>${nn ? `<b class="c-${nn.art}">${nn.art} ${esc(nn.noun)}</b> <span style="color:var(--muted)">${esc(pluralText(nn.noun, nn.pl))}</span>` : `<b>${esc(head(w.de))}</b>`}${w.f ? ` · ${esc(w.f)}` : ""}${w.c ? ` · <span style="color:#9a3412">${esc(w.c)}</span>` : ""}</li>`;
+    }).join("");
+    return `<div class="band ${band}">${esc(bandTxt)}${c.ar ? `<button class="ar-btn" data-ar>${cur.showAr ? "AR ausblenden" : "AR"}</button>` : ""}</div>
+      ${cur.verdict ? `<div class="verdict ${cur.verdict.ok ? "ok" : "no"}">${cur.verdict.ok ? "✓ Richtig! " + esc(cur.verdict.msg || "") : "✗ " + esc(cur.verdict.msg)}</div>` : ""}
+      ${main}
+      <div class="tags">${c.f ? `<span class="tag">${esc(c.f)}</span>` : ""}${c.c ? `<span class="tag case">${esc(c.c)}</span>` : ""}</div>
+      ${covers ? `<div class="covers"><div class="h">Darin steckt</div><ul style="margin:0;padding-left:18px">${covers}</ul></div>` : ""}
+      ${c.ex ? `<div class="ex"><button data-say="${esc(c.ex)}" title="Anhören">${ico("🔊")}</button><i>${esc(c.ex)}</i></div>` : ""}
+      ${c.rel ? `<div class="rel">↔ ${esc(c.rel)}</div>` : ""}
+      ${cur.showAr && c.ar ? `<div class="ar-text" dir="rtl" lang="ar">${esc(c.ar)}</div>` : ""}
+      <div class="foot">${c.task ? `<span class="book">📖 Im Buch: ${esc(taskBadge(c.task))}</span>` : ""}</div>`;
+  }
+  function renderCard() {
+    const { c } = Q.cur;
+    $("card").classList.remove("flip");
+    $("front").innerHTML = frontHtml(c);
+    $("back").innerHTML = backHtml(c, Q.cur);
+    renderActions();
+    const g = $("gap"); if (g && matchMedia("(pointer:fine)").matches) setTimeout(() => g.focus(), 50);
+  }
+  function renderActions() {
+    $("actions").classList.remove("hidden");
+    if (Q.browse) {
+      $("actIn").innerHTML = `<div class="nav"><button class="arrow" data-bnav="-1" ${Q.i ? "" : "disabled"} title="Zurück">‹</button>
+        <button class="show" data-bflip>${Q.cur.flipped ? "Vorderseite" : "Umdrehen"}<kbd>Leertaste</kbd></button>
+        <button class="arrow" data-bnav="1" title="Weiter">›</button></div>
+        <div class="keys">Pfeiltasten ← → · Durchblättern ändert deinen Lernplan nicht.</div>`;
+      return;
+    }
+    if (!Q.cur.flipped) { $("actIn").innerHTML = `<button class="show" data-flip>Antwort zeigen<kbd>Leertaste</kbd></button>`; return; }
+    const st = S.cards[Q.cur.c.id] || null, now = Date.now();
+    const sug = Q.cur.verdict ? (Q.cur.verdict.ok ? 3 : 1) : 0;
+    $("actIn").innerHTML = `<div class="grades">${[[1, "again", "Nochmal"], [2, "hard", "Schwer"], [3, "good", "Gut"], [4, "easy", "Leicht"]].map(([g, cls, t]) =>
+      `<button class="g ${cls} ${sug === g ? "suggest" : ""}" data-grade="${g}">${t}<small>${fmt(schedule(st, g).due - now)}</small></button>`).join("")}</div>
+      <div class="keys">Tasten 1 – 4 · Die Zeit zeigt, wann die Karte wiederkommt.</div>`;
+  }
+  function flip() {
+    if (!Q || !Q.cur || Q.cur.flipped) return;
+    const g = $("gap");
+    if (g && g.value.trim() && !Q.cur.verdict) Q.cur.verdict = checkGap(g.value);
+    Q.cur.flipped = true;
+    $("back").innerHTML = backHtml(Q.cur.c, Q.cur);
+    $("card").classList.add("flip");
+    renderActions();
+    const cc = Q.cur.c;
+    speak(cc.kind === "word" ? (cc.speak || head(cc.de)) : cc.kind === "rm" ? cc.bFull.replace(/\p{Extended_Pictographic}/gu, "") : cc.de);
+  }
+  const norm = s => String(s).toLowerCase().replace(/[.,!?…„“"]/g, " ").replace(/\s+/g, " ").trim();
+  function checkGap(v) {
+    const want = norm(Q.cur.c.ans), got = norm(v);
+    const ok = got === want || (want.includes(" ") && want.split(" ").every(w => got.includes(w)));
+    return { ok, msg: ok ? "" : `Du hast „${v.trim()}“ geschrieben. Richtig: ${Q.cur.c.ans}` };
+  }
+  function pickArt(a) {
+    if (Q.cur.flipped || Q.cur.verdict) return;
+    const n = nounParts(Q.cur.c.de), ok = a === n.art;
+    Q.cur.verdict = { ok, msg: ok ? "" : `Nicht „${a}“ – es heißt ${n.art} ${n.noun}.` };
+    document.querySelectorAll(".art-b").forEach(b => { if (b.dataset.art === n.art) b.classList.add("sel"); else if (b.dataset.art === a) b.classList.add("wrong"); });
+    setTimeout(flip, ok ? 380 : 900);
+  }
+  const PRAISE = ["Stark! 💪", "Genau so!", "Super!", "Weiter so! 🚀", "Klasse!", "Sehr gut! ⭐"];
+  function grade(g) {
+    if (!Q.cur || !Q.cur.flipped || Q.browse) return;
+    const c = Q.cur.c, prev = S.cards[c.id], st = schedule(prev, g);
+    S.cards[c.id] = st;
+    const d = today(); d.done++; if (!prev) d.fresh++;
+    Q.answered++;
+    if (g >= 3) { Q.right++; Q.combo++; } else Q.combo = 0;
+    if (st.q === "learn") Q.later.push({ c, due: st.due });
+    save();
+    const cb = $("combo");
+    if (Q.combo >= 3) { cb.innerHTML = `${ico("🔥", "fc-ico")} ${Q.combo} in Folge!`; cb.querySelector("img").style.cssText = "width:16px;height:16px;vertical-align:-3px"; cb.classList.add("on"); } else cb.classList.remove("on");
+    if (g >= 3 && Q.answered % 5 === 0) toast(PRAISE[Math.floor(Math.random() * PRAISE.length)]);
+    if (d.done === GOAL) toast("🎯 Tagesziel geschafft!");
+    next();
+  }
+  function finish() {
+    $("actions").classList.add("hidden");
+    const mins = Math.max(1, Math.round((Date.now() - Q.t0) / MIN));
+    const pct = Q.answered ? Math.round(100 * Q.right / Q.answered) : 0;
+    const tomorrow = CARDS.filter(c => { const s = S.cards[c.id]; return s && s.due <= endOfDay() + DAY; }).length;
+    $("done").innerHTML = `<div class="done">${ico("🏆", "trophy")}
+      <h2>Super gemacht!</h2><p>Für heute ist alles wiederholt. Dein Gehirn speichert jetzt weiter.</p>
+      <div class="tiles">
+        <div class="tile"><b>${Q.answered}</b><span>Karten gelernt</span></div>
+        <div class="tile"><b style="color:var(--good)">${pct}%</b><span>gewusst</span></div>
+        <div class="tile"><b>${mins} Min</b><span>Lernzeit</span></div>
+        <div class="tile"><b style="color:#ea580c">${today().done}/${GOAL}</b><span>Tagesziel</span></div>
+      </div>
+      <div class="next">📅 Morgen warten ca. <b>${tomorrow}</b> Karten auf dich.</div>
+      <button class="go" style="margin-top:18px" data-home>Zur Übersicht</button></div>`;
+    show("done"); confetti();
+  }
+
+  // ---------- helpers ----------
+  function show(id) {
+    ["home", "study", "done"].forEach(k => $(k).classList.toggle("hidden", k !== id));
+    $("startbar").classList.toggle("hidden", id !== "home");
+    if (id !== "study") $("actions").classList.add("hidden");
+    if (id === "home") renderHome();
+    window.scrollTo(0, 0);
+  }
+  let voice = null;
+  const pickVoice = () => { const vs = speechSynthesis.getVoices(); voice = vs.find(v => /^de/i.test(v.lang) && /natural|online/i.test(v.name)) || vs.find(v => /^de/i.test(v.lang)) || null; };
+  if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  function speak(t) {
+    if (!("speechSynthesis" in window) || !t) return;
+    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(String(t).replace(/\|/g, "")); u.lang = "de-DE"; if (voice) u.voice = voice; u.rate = .92; speechSynthesis.speak(u);
+  }
+  let toastT; function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("on"), 1600); }
+  function confetti() {
+    const box = document.createElement("div"); box.className = "confetti";
+    const cols = ["#f59e0b", "#10b981", "#3b82f6", "#e11d48", "#8b5cf6", "#14b8a6"];
+    box.innerHTML = Array.from({ length: 70 }, () => `<i style="left:${Math.random() * 100}%;background:${cols[Math.floor(Math.random() * cols.length)]};animation-duration:${2 + Math.random() * 2}s;animation-delay:${Math.random() * .6}s;transform:rotate(${Math.random() * 360}deg)"></i>`).join("");
+    document.body.appendChild(box); setTimeout(() => box.remove(), 5000);
+  }
+
+  // ---------- events ----------
+  document.addEventListener("click", e => {
+    const t = e.target.closest("button"); if (!t) { if (e.target.closest("#card") && Q && Q.cur && !Q.cur.flipped && !e.target.closest("input") && !(nounParts(Q.cur.c.de) && Q.cur.c.kind === "word")) flip(); return; }
+    if (t.dataset.deck) { S.deck = t.dataset.deck; save(); renderHome(); return; }
+    if (t.id === "goBtn") return startSession();
+    if (t.id === "browseBtn") return startBrowse();
+    if (t.id === "gearBtn") { renderSettings(); return $("sheet").classList.remove("hidden"); }
+    if (t.id === "sheetClose") { $("sheet").classList.add("hidden"); return renderHome(); }
+    if (t.dataset.val) { const k = t.closest("[data-set]").dataset.set; S.settings[k] = +t.dataset.val; applySettings(); save(); renderSettings(); return renderHome(); }
+    if (t.dataset.bnav) return browseGo(+t.dataset.bnav);
+    if ("bflip" in t.dataset) return Q.cur.flipped ? unflip() : flip();
+    if (t.id === "quitBtn" || "home" in t.dataset) { speechSynthesis && speechSynthesis.cancel(); Q = null; return show("home"); }
+    if (t.id === "resetBtn") { if (confirm("Den Lernstand dieser Vorschau löschen?")) { localStorage.removeItem(KEY); location.reload(); } return; }
+    if ("flip" in t.dataset) return flip();
+    if (t.dataset.art) return pickArt(t.dataset.art);
+    if (t.dataset.grade) return grade(+t.dataset.grade);
+    if (t.dataset.say) { e.stopPropagation(); return speak(t.dataset.say); }
+    if ("ar" in t.dataset) { Q.cur.showAr = !Q.cur.showAr; $("back").innerHTML = backHtml(Q.cur.c, Q.cur); }
+  });
+  document.addEventListener("keydown", e => {
+    if (!Q || $("study").classList.contains("hidden")) return;
+    if (e.target.id === "gap") { if (e.key === "Enter") { e.preventDefault(); Q.cur.verdict = checkGap(e.target.value); flip(); } return; }
+    if (Q.browse) {
+      if (e.key === "ArrowRight") browseGo(1);
+      else if (e.key === "ArrowLeft") browseGo(-1);
+      else if (e.key === " " || e.key === "Enter") { e.preventDefault(); Q.cur.flipped ? unflip() : flip(); }
+      else if (!Q.cur.flipped && Q.cur.c.kind === "word" && nounParts(Q.cur.c.de) && /^[1-3]$/.test(e.key)) pickArt(["der", "die", "das"][+e.key - 1]);
+      return;
+    }
+    if ((e.key === " " || e.key === "Enter") && !Q.cur.flipped) { e.preventDefault(); if (!(Q.cur.c.kind === "word" && nounParts(Q.cur.c.de))) flip(); }
+    else if (Q.cur.flipped && /^[1-4]$/.test(e.key)) grade(+e.key);
+    else if (!Q.cur.flipped && Q.cur.c.kind === "word" && nounParts(Q.cur.c.de) && /^[1-3]$/.test(e.key)) pickArt(["der", "die", "das"][+e.key - 1]);
+  });
+  renderHome();
+})();
+</script>
+</body>
+</html>

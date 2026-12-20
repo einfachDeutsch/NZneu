@@ -1,4 +1,4 @@
-const CACHE_NAME = "netzwerk-a2-v2-25";
+const CACHE_NAME = "netzwerk-a2-v2-30";
 const CORE_ASSETS = [
   "./index.html",
   "./shared/chapters_meta.js",
@@ -25,7 +25,11 @@ const CORE_ASSETS = [
   "./shared/pages/kap1-pages.js",
   "./shared/pages/kap1-pages.css",
   "./shared/cloud_config.js",
-  "./shared/cloud_sync.js"
+  "./shared/cloud_sync.js",
+  "./shared/flashcards/fc-icons.js",
+  "./shared/flashcards/kap1-cards.js",
+  "./shared/flashcards/karteikarten.js",
+  "./shared/flashcards/karteikarten.css"
 ];
 const IMAGE_RE = /\/assets\/.+\.(webp|jpg|jpeg|png|svg)$/i;
 
