@@ -349,6 +349,13 @@
         const v = typeof kit.state.answers[t.id] === "string" ? kit.state.answers[t.id] : "";
         return `<textarea class="k1-tc-in is-write" rows="6" data-writing-task="${esc(t.id)}" aria-label="${esc(t.title || t.id)}" spellcheck="false" placeholder="Schreiben Sie hier Ihre Antwort …">${esc(v)}</textarea>`;
       }
+      // Tasks with a classic type (two columns, pairs, flow text, choice, cloze): the shared type renderer
+      // (shared/task-types.js) uses the same answer keys (task id + item index) as this page's fields.
+      const TT = window.BookTaskTypes;
+      if (t.type !== "k1fx" && TT && TT.has(t.type)) {
+        const body = TT.render(t, { esc, ansMap: kit.getTaskAnswerMap(t.id), checkState: kit.state.checked[t.id], state: kit.state });
+        return `<div class="tt k1-tt">${TT.stimulusHtml ? TT.stimulusHtml(t, esc) : ""}${body}</div>`;
+      }
       if (t.type !== "k1fx" || !Array.isArray(t.items) || !t.items.length) return "";
       const rows = t.items.map((it, i) => {
         const q = String(it.q || it.label || it.pre || "").trim();

@@ -111,6 +111,10 @@ select.k1-tc-in { appearance: auto; }
 .k1-tc-tick.is-on { border-color: #2563eb; background: #eff6ff; }
 .k1-tc-tick.is-on::after { content: "✕"; position: absolute; inset: 0; display: grid; place-items: center; font: 700 22px/1 "Segoe Print", "Comic Sans MS", cursive; color: #1e3a8a; }
 .k1-tc-tick.is-right { border-color: #22c55e; } .k1-tc-tick.is-wrong { border-color: #ef4444; }
+/* classic-type tasks (two columns, pairs, flow text, choice, cloze) in the phone card: same reading size as the rows above */
+.k1-tc .k1-tt { font-size: 15px; line-height: 1.5; }
+.k1-tc .k1-tt input[data-item-idx], .k1-tc .k1-tt select[data-item-idx], .k1-tc .k1-tt textarea[data-item-idx] { min-height: 42px; font-size: 16px; }
+.k1-tc .k1-tt [data-choice-task] { min-height: 42px; font-size: 15px; }
 .k1-tc-peek { margin: 10px 0 2px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; }
 .k1-tc-peek > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; padding: 0 12px; font: 700 14px/1 "Segoe UI", Arial, sans-serif; color: #0f766e; list-style: none; }
 .k1-tc-peek > summary::-webkit-details-marker { display: none; }
