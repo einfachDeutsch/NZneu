@@ -478,7 +478,7 @@
       const m = b.getAttribute("data-study-mode");
       if (m !== rv.mode) setMode(m);
     }));
-    const qs = new URLSearchParams(location.search).get("modus");
+    const qs = (host.initialParams ? host.initialParams() : new URLSearchParams(location.search)).get("modus");
     if (qs === "wiederholen") rv.mode = "review";
     else if (qs === "lernen") rv.mode = "study";
     if (rv.mode === "review") setMode("review");

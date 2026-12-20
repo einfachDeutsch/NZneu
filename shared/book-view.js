@@ -1,6 +1,10 @@
 (() => {
   "use strict";
 
+  // The address as it was opened: syncUrlParams() rewrites it at once, so later scripts
+  // (review-mode.js: ?modus=wiederholen) read their parameters from here.
+  const INITIAL_SEARCH = location.search;
+
   // One engine for every chapter: the chapter's data file sets window.BOOK_CHAPTER_DATA
   // (KAP4_BOOK_DATA is the old name, still accepted).
   const DATA = window.BOOK_CHAPTER_DATA || window.KAP4_BOOK_DATA;
@@ -3910,6 +3914,7 @@
 
   window.BookStudioHost = {
     DATA,
+    initialParams: () => new URLSearchParams(INITIAL_SEARCH),
     goToTask,
     stepPage,
     setReadMode,
