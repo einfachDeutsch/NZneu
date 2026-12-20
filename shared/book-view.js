@@ -1526,7 +1526,7 @@
       const curKey = `page:${ui.sourceMode}:${cur}`;
       const isPageBm = window.BookStudioAddons?.isBookmarked(curKey);
       right.innerHTML = `
-        <button type="button" class="al-read-toggle ${ui.readMode ? "active" : ""}" data-read-toggle aria-pressed="${ui.readMode ? "true" : "false"}" title="${ui.readMode ? "Zurück zur Buchseite (mit Zeichnungen)" : "Lesemodus: Aufgaben in normaler Größe"}">${ico(ui.readMode ? "book" : "list", 15)}<span>${ui.readMode ? "Buchseite" : "Lesemodus"}</span></button>
+        ${readModeAllowed() ? `<button type="button" class="al-read-toggle ${readOn() ? "active" : ""}" data-read-toggle aria-pressed="${readOn() ? "true" : "false"}" title="${readOn() ? "Zurück zur Buchseite (mit Zeichnungen)" : "Lesemodus: Aufgaben in normaler Größe"}">${ico(readOn() ? "book" : "list", 15)}<span>${readOn() ? "Buchseite" : "Lesemodus"}</span></button>` : ""}
         <button type="button" class="al-tb-icon-btn ${ui.condBar === "search" ? "active" : ""}" data-cond-toggle="search" title="Im Kapitel suchen (Ctrl+K)">${ico("search", 16)}</button>
         <button type="button" class="al-tb-icon-btn ${ui.condBar === "view" ? "active" : ""}" data-cond-toggle="view" title="Seitenansicht (Einzel / Doppel / Auto)">${ico("spread", 16)}</button>
         <button type="button" class="al-tb-icon-btn ${ui.condBar === "version" ? "active" : ""}" id="alVersionBtn" data-cond-toggle="version" title="Notiz-Versionen anzeigen/wechseln">${ico("version", 16)}</button>
@@ -2022,6 +2022,12 @@
     updateTaskBar();
   }
 
+  // Lesemodus (task cards) is a phone view only: on laptop/tablet the book page itself is big enough,
+  // and the cards only repeated it in a worse layout. The saved choice is kept for the phone.
+  const READ_MAX_W = 640;
+  const readModeAllowed = () => window.innerWidth <= READ_MAX_W;
+  const readOn = () => Boolean(ui.readMode) && readModeAllowed() && ui.sourceMode !== "ALL";
+
   function setReadMode(on) {
     ui.readMode = Boolean(on);
     ui.readModeUserSet = true;
@@ -2036,8 +2042,8 @@
   function renderWorkspace() {
     const ws = document.getElementById("v2Workspace");
     if (!ws) return;
-    document.body.classList.toggle("read-mode", Boolean(ui.readMode) && ui.sourceMode !== "ALL");
-    if (ui.sourceMode !== "ALL" && ui.readMode) {
+    document.body.classList.toggle("read-mode", readOn());
+    if (readOn()) {
       renderReadMode(ws);
       return;
     }
@@ -3222,7 +3228,7 @@
     let pinchRaf = 0;
     let lastTap = null;
     const touchDist = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
-    const bookMode = () => ui.sourceMode !== "ALL" && !ui.readMode && document.getElementById("bkScaleOuter");
+    const bookMode = () => ui.sourceMode !== "ALL" && !readOn() && document.getElementById("bkScaleOuter");
     const canPanX = () => canvasEl.scrollWidth > canvasEl.clientWidth + 4;
     canvasEl.addEventListener("touchstart", (e) => {
       if (ui.sourceMode === "ALL") return;
@@ -3326,9 +3332,20 @@
       applyScale();
     });
   }
+  // Crossing the phone width (Lesemodus on/off) or the one/two-page width needs a fresh render, not just a rescale.
+  let lastViewKey = "";
+  const viewKey = () => `${readModeAllowed()}|${readOn()}|${ui.sourceMode !== "ALL" ? resolveBookLayout() : ""}`;
+  let resizeTimer = 0;
   window.addEventListener("resize", () => {
     if (ui.sourceMode !== "ALL") applyScale();
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      const k = viewKey();
+      if (lastViewKey && k !== lastViewKey) { const tid = taskBarState.current; renderAll(); if (tid) requestAnimationFrame(() => scrollToTask(tid, false)); }
+      lastViewKey = k;
+    }, 200);
   });
+  setTimeout(() => { lastViewKey = viewKey(); }, 0);
 
   function applyUrlParamsOnInit() {
     try {
@@ -3407,7 +3424,25 @@
   }
 
   function taskElement(tid) {
-    return document.getElementById(`ex-${tid}`) || document.getElementById(`cutout-${tid}`);
+    return document.getElementById(`ex-${tid}`) || document.getElementById(`cutout-${tid}`) || document.getElementById(`zone-${tid}`);
+  }
+
+  // Book pages drawn as artwork (Kap. 1): each task has an invisible zone. The current task gets a green
+  // marker at the page edge; a task the student jumps to is spotlighted for a moment (rest of the page dimmed).
+  function markCurrentZone(tid) {
+    document.querySelectorAll(".k1-zone.is-current").forEach(z => { if (z.getAttribute("data-task-zone") !== tid) z.classList.remove("is-current"); });
+    if (tid) document.getElementById(`zone-${tid}`)?.classList.add("is-current");
+  }
+  let spotTimer = 0;
+  function spotlightTask(tid) {
+    const z = document.getElementById(`zone-${tid}`);
+    if (!z) return;
+    document.querySelectorAll(".k1-zone.is-spot").forEach(x => x.classList.remove("is-spot"));
+    clearTimeout(spotTimer);
+    z.classList.add("is-spot");
+    const off = () => { z.classList.remove("is-spot"); document.removeEventListener("pointerdown", off, true); document.removeEventListener("keydown", off, true); };
+    spotTimer = setTimeout(off, 2200);
+    setTimeout(() => { document.addEventListener("pointerdown", off, true); document.addEventListener("keydown", off, true); }, 50);
   }
 
   function scrollToTask(tid, smooth) {
@@ -3437,7 +3472,7 @@
       saveUi();
       renderAll();
     }
-    requestAnimationFrame(() => requestAnimationFrame(() => scrollToTask(tid, opts.smooth !== false)));
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (scrollToTask(tid, opts.smooth !== false)) spotlightTask(tid); }));
     if (opts.followNotes !== false && window.TeacherNotes?.isOpen?.()) window.TeacherNotes.open(tid, { keepScroll: true });
   }
 
@@ -3449,12 +3484,12 @@
     if (!canvas || !ws) return;
     const cTop = canvas.getBoundingClientRect().top;
     const line = cTop + Math.min(160, canvas.clientHeight * 0.3);
-    const els = [...ws.querySelectorAll(".kp-ex[data-ex-id], .bk-cutout-card[id^='cutout-']")];
+    const els = [...ws.querySelectorAll(".kp-ex[data-ex-id], .bk-cutout-card[id^='cutout-'], [data-task-zone]")];
     let cur = null;
     let firstBelow = null;
     for (const el of els) {
       const r = el.getBoundingClientRect();
-      const id = el.getAttribute("data-ex-id") || el.id.replace(/^cutout-/, "");
+      const id = el.getAttribute("data-ex-id") || el.getAttribute("data-task-zone") || el.id.replace(/^cutout-/, "");
       if (r.top <= line && r.bottom > cTop + 40) cur = id;
       if (!firstBelow && r.top > line) firstBelow = id;
     }
@@ -3474,6 +3509,7 @@
     const bar = document.getElementById("alTaskBar");
     if (!bar) return;
     const tid = taskBarState.current;
+    markCurrentZone(tid);
     const seq = taskSequence();
     if (!tid) {
       const nextId = taskBarState.firstBelow;
@@ -3530,6 +3566,37 @@
       });
     }, { passive: true });
 
+    // Tuck the header + document toolbar away while scrolling down (more page on a 768-px laptop / tablet),
+    // bring them back on scroll up, near the top, or when the mouse goes to the top edge. The task bar stays.
+    {
+      const tealBar = document.querySelector(".al-teal-bar");
+      const docBar = document.getElementById("alDocToolbar");
+      let lastTop = 0, acc = 0, tucked = false;
+      const canTuck = () => !ui.moreOpen && !ui.condBar && !document.getElementById("alApp")?.classList.contains("is-review")
+        && !(docBar && docBar.contains(document.activeElement)) && !(tealBar && tealBar.contains(document.activeElement));
+      const setTucked = (on) => {
+        if (on === tucked || !tealBar) return;
+        if (on) {
+          const h = tealBar.offsetHeight + (docBar ? docBar.offsetHeight : 0);
+          document.documentElement.style.setProperty("--al-chrome-h", h + "px");
+        }
+        tucked = on;
+        document.body.classList.toggle("chrome-tucked", on);
+      };
+      canvasForBar?.addEventListener("scroll", () => {
+        const top = canvasForBar.scrollTop;
+        const d = top - lastTop;
+        lastTop = top;
+        if (top < 60) { acc = 0; setTucked(false); return; }
+        acc = (Math.sign(d) === Math.sign(acc)) ? acc + d : d;   // count consecutive movement in one direction
+        if (acc > 24 && canTuck()) setTucked(true);
+        else if (acc < -36) setTucked(false);
+      }, { passive: true });
+      document.addEventListener("mousemove", (e) => { if (tucked && e.clientY < 14) setTucked(false); }, { passive: true });
+      // page change / re-render starts at the top again
+      window.addEventListener("keydown", (e) => { if (tucked && (e.key === "Escape" || (e.ctrlKey && e.key.toLowerCase() === "k"))) setTucked(false); });
+    }
+
     canvasForBar?.addEventListener("click", (e) => {
       const pen = e.target.closest("[data-pen-step]");
       if (pen) stepPage(Number(pen.getAttribute("data-pen-step")));
@@ -3537,7 +3604,7 @@
 
     document.addEventListener("click", (e) => {
       if (!e.target.closest("[data-read-toggle]")) return;
-      setReadMode(!ui.readMode);
+      setReadMode(!readOn());
     });
 
     // Keep the bar's score/solution label in sync after in-page Prüfen / Lösung clicks.
@@ -3672,8 +3739,9 @@
     if (tag === "INPUT") {
       if (e.key !== "Enter" || !["text", "search", ""].includes(el.type || "") || el.closest(".v2-search-input, #alFilterSearch, .al-cond-subbar")) return;
       const host = el.closest(".kp-ex[data-ex-id], .bk-cutout-card[id^='cutout-']");
-      const tid = host ? (host.getAttribute("data-ex-id") || host.id.replace(/^cutout-/, "")) : null;
-      const btn = tid ? host.querySelector(`[data-check-task="${CSS.escape(tid)}"]`) : null;
+      // fields drawn on a book page (Kap. 1) sit outside any task box: find the task's Prüfen in its tool strip
+      const tid = host ? (host.getAttribute("data-ex-id") || host.id.replace(/^cutout-/, "")) : el.getAttribute("data-task-input");
+      const btn = tid ? (host || el.closest(".bk-page") || document).querySelector(`[data-check-task="${CSS.escape(tid)}"]`) : null;
       if (btn) { e.preventDefault(); btn.click(); setTimeout(renderTaskBar, 60); }
       return;
     }
@@ -3744,7 +3812,7 @@
     goToTask,
     stepPage,
     setReadMode,
-    isReadMode: () => Boolean(ui.readMode) && ui.sourceMode !== "ALL",
+    isReadMode: () => readOn(),
     updateTaskBar,
     getState: () => state,
     saveState,

@@ -77,7 +77,9 @@ When `shared/task-types.js` is loaded, tasks without `R[id]` use it instead of t
 **Original pages as images (Kap. 1 route).** Give each page meta an `img` path
 (`assets/kap<N>_v2/pages/kap<N>_KB_p006.webp`, 1601×2134 from Allango) and use `shared/pages/kap1-pages.js`
 as the template: the page is the image plus a strip of task buttons that open the exercise window;
-Lesemodus shows the same tasks as cards. Page numbers follow the Allango A2.1/A2.2 books, so map every
+Lesemodus (task cards) exists on phones only (≤ 640 px); on laptop/tablet the book page is the only view,
+with one invisible `.k1-zone` per task (from `FX.regions`) for the task bar, the current-task marker and the
+spotlight after a jump. Page numbers follow the Allango A2.1/A2.2 books, so map every
 task to its page (`PAGE_MAP`) from the Allango page text. Old task data from `Kapitel <N>.html` can be
 converted as is (same ids and answers, so progress stays shared with the classic page).
 

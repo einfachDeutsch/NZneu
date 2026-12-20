@@ -308,6 +308,12 @@ button, a { cursor: pointer; font-family: inherit; }
   position: relative;
 }
 
+/* Header + document toolbar slide away while the student scrolls down the page (book-view.js) */
+.al-teal-bar { transition: margin-top .22s ease; }
+body.chrome-tucked .al-teal-bar { margin-top: calc(-1 * var(--al-chrome-h, 90px)); }
+body.chrome-tucked .al-doc-toolbar { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .al-teal-bar { transition: none; } }
+
 /* Row 1: Global Dark-Teal Header */
 .al-teal-bar {
   height: 44px;

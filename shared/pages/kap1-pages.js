@@ -264,11 +264,20 @@
       return `${BG}${src === "UB" ? "ub" : "kb"}${String(n).padStart(2, "0")}.webp`;
     }
 
+    // One invisible zone per task (its printed area): lets the viewer scroll to a task, know which task is being
+    // worked on, and spotlight it ("Aufgabe im Fokus") – on the book page itself instead of separate cards.
+    function zonesHtml(key) {
+      return Object.entries(FX.regions || {}).filter(([tid, r]) => r[0] === key && DATA.tasksById[tid]).map(([tid, r]) =>
+        `<div class="k1-zone" id="zone-${esc(tid)}" data-task-zone="${esc(tid)}" style="top:${px(r[1])}px;height:${px(r[2] - r[1])}px;" aria-hidden="true"></div>`
+      ).join("");
+    }
+
     function pageHtml(meta, src) {
       const key = `${src}_${meta.page}`;
       return `
         <div class="bk-page k1-fx is-${meta.side || "even"}" data-page-key="${key}" style="height:${PAGE_H}px;">
           <img class="k1-fx-bg" src="${bgFile(key)}" alt="" width="1601" height="2135" decoding="async" draggable="false" />
+          ${zonesHtml(key)}
           <div class="k1-fx-text" lang="de">${textLayerHtml(meta.page)}</div>
           ${fieldsHtml(key)}
           ${spotsHtml(key)}
