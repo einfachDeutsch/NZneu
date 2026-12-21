@@ -2,8 +2,9 @@
 
 All chapters share one engine. A chapter is only data files plus one small HTML shell.
 Kapitel 4 (`Kapitel 4 v2.html`) is the reference chapter with hand-made, print-faithful pages.
-Kapitel 1 (`Kapitel 1 v2.html`) is the reference for the fast route: original book pages as images
-plus the classic task data, drawn by the shared task-type renderer.
+Kapitel 1 (`Kapitel 1 v2.html`) is the reference for what a chapter offers.
+Kapitel 2 (`Kapitel 2 v2.html`) is the template for new chapters: full page images from the book PDFs,
+a transparent text layer and answer fields on the printed page.
 
 ## Shared engine (same for every chapter, do not copy)
 
@@ -29,6 +30,8 @@ The progress, tries, annotation, list and extra keys already match the patterns 
 | `shared/pages/kap<N>-pages.js` | no (generic layout is used without it) | `window.BOOK_PAGE_RENDERERS.kap<N>` |
 | `shared/notes/<teacher>-a2-kap<N>.js` | no ("Lehrer-Tipps" says none yet) | `window.TEACHER_NOTES.kap<N>` |
 | `shared/tests/kap<N>-test.js` | no ("Abschlusstest" says none yet) | `window.CHAPTER_TESTS.kap<N>` |
+| `shared/pages/kap<N>-page-text.js`, `kap<N>-fields.js` | for the image route | `window.KAP<N>_PAGE_TEXT`, `window.KAP<N>_FX` |
+| `shared/flashcards/kap<N>-cards.js` | no (no Karteikarten tab without it) | `window.FLASHCARDS.kap<N>` |
 | `assets/kap<N>_v2/…` | as needed | images used by the data/pages files |
 
 ### 1. Data file `shared/kap<N>-book-data.js`
@@ -74,24 +77,26 @@ one field per item, select box when `options` exist, text area for `type: "writi
 So a new chapter works with the data file alone, and hand-made renderers can follow task by task.
 When `shared/task-types.js` is loaded, tasks without `R[id]` use it instead of the simple generic layout.
 
-**Original pages as images (Kap. 1 route).** Give each page meta an `img` path
-(`assets/kap<N>_v2/pages/kap<N>_KB_p006.webp`, 1601×2134 from Allango) and use `shared/pages/kap1-pages.js`
-as the template: the page is the image plus a strip of task buttons that open the exercise window;
-Lesemodus (task cards) exists on phones only (≤ 640 px); on laptop/tablet the book page is the only view,
-with one invisible `.k1-zone` per task (from `FX.regions`) for the task bar, the current-task marker and the
-spotlight after a jump. Page numbers follow the Allango A2.1/A2.2 books, so map every
-task to its page (`PAGE_MAP`) from the Allango page text. Old task data from `Kapitel <N>.html` can be
-converted as is (same ids and answers, so progress stays shared with the classic page).
+**Original pages as images (Kap. 2 route, for all new chapters).** The page is the image
+`assets/kap<N>_v2/bg/kb16.webp` (1497×1996, from the book PDF). On top lie the transparent text
+(`shared/pages/kap<N>-page-text.js`) and the answer fields, tool strips and task regions
+(`shared/pages/kap<N>-fields.js`). Copy `shared/pages/kap2-pages.js` and `.css` as the renderer.
+Lesemodus (task cards) exists on phones only (≤ 640 px); on laptop and tablet the book page is the only view.
+Page numbers are those of the A2.1 / A2.2 books (`PAGE_MAP`). Old task data from `Kapitel <N>.html` can be
+converted (same ids and answers, so progress stays shared with the classic page).
 
 ### 3. HTML shell `Kapitel <N> v2.html`
 
-Copy `Kapitel 4 v2.html` (or `Kapitel 1 v2.html` for the image route, which also loads `task-types.js/.css`) and change only the chapter script lines:
+Copy `Kapitel 2 v2.html` and change the chapter number everywhere (title, labels, the chapter's `<link>` and script lines):
 
 ```html
 <script src="shared/kap5-book-data.js"></script>
+<script src="shared/pages/kap5-page-text.js"></script>
+<script src="shared/pages/kap5-fields.js"></script>
 <script src="shared/pages/kap5-pages.js"></script>
 <script src="shared/notes/elhalawany-a2-kap5.js"></script>
 <script src="shared/tests/kap5-test.js"></script>
+<script src="shared/flashcards/kap5-cards.js"></script>
 ```
 
 Titles and labels in the shell are filled in by the engine.
