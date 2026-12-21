@@ -533,7 +533,7 @@
   (function () {
     "use strict";
     // Chapters already on the Digital Edition (v2 engine)
-    const V2_CHAPTERS = [1, 2, 3, 4, 5, 6];
+    const V2_CHAPTERS = [1, 2, 3, 4, 5, 6, 12];
     const v2Href = (nr) => `Kapitel%20${nr}%20v2.html`;
     const chapters = [
       { nr: 1, title: "Und was machst du?", tasksN: 73, wordsN: 82, href: v2Href(1), isNew: true },
@@ -547,7 +547,7 @@
       { nr: 9, title: "Sportlich, sportlich!", tasksN: 68, wordsN: 95, href: "Kapitel%209.html" },
       { nr: 10, title: "Zusammen leben", tasksN: 83, wordsN: 128, href: "Kapitel%2010.html" },
       { nr: 11, title: "Wie die Zeit vergeht!", tasksN: 61, wordsN: 83, href: "Kapitel%2011.html" },
-      { nr: 12, title: "Gute Unterhaltung!", tasksN: 71, wordsN: 97, href: "Kapitel%2012.html" }
+      { nr: 12, title: "Gute Unterhaltung!", tasksN: 79, wordsN: 140, href: v2Href(12) }
     ].map(ch => ({ ...ch, storageKey: `netzwerk_interactive_kap${ch.nr}_v1`, classicHref: `Kapitel%20${ch.nr}.html` }));
 
     const INDEX = Array.isArray(window.CHAPTERS_INDEX) ? window.CHAPTERS_INDEX : [];

@@ -84,7 +84,7 @@
     return `<nav class="rv-nav" aria-label="Wiederholung">
       ${SECTIONS.filter(s => !s.when || s.when()).map(s => `<button type="button" class="rv-nav-btn ${rv.section === s.id ? "is-on" : ""}" data-rv-sec="${s.id}"><span>${s.label}</span><small>${esc(counts[s.id])}</small></button>`).join("")}
       <div class="rv-ready">
-        <b>Bereit für Kapitel ${(D.config.nextChapter || chapterNr() + 1)}?</b>
+        <b>Bereit für ${esc(D.config.nextGoal || ("Kapitel " + (D.config.nextChapter || chapterNr() + 1)))}?</b>
         <div class="rv-ready-bar"><i style="width:${r.pct}%"></i></div>
         <div class="rv-ready-rows">
           <span>Lernziele sicher</span><span>${r.goalsSure} / ${r.goals}</span>
@@ -293,7 +293,7 @@
       return `<h2 class="rv-h">Ergebnis: ${right} von ${n} richtig</h2>
         <section class="rv-card rv-result ${passed ? "is-pass" : "is-fail"}">
           <div class="rv-score">${pct} %</div>
-          <p>${passed ? `Bestanden! Sie sind bereit für Kapitel ${(D.config.nextChapter || chapterNr() + 1)}.` : `Noch nicht bestanden (ab ${passPct()} %). Wiederholen Sie die Fehler unten und versuchen Sie es noch einmal.`}</p>
+          <p>${passed ? `Bestanden! Sie sind bereit für ${esc(D.config.nextGoal || ("Kapitel " + (D.config.nextChapter || chapterNr() + 1)))}.` : `Noch nicht bestanden (ab ${passPct()} %). Wiederholen Sie die Fehler unten und versuchen Sie es noch einmal.`}</p>
           <button type="button" class="rv-cta" data-rv-test="start">Neuer Durchgang</button>
           <button type="button" class="rv-chip" data-rv-test="close">Zur Übersicht</button>
         </section>

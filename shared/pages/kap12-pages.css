@@ -1,0 +1,33 @@
+/* Netzwerk neu A2 · Kapitel 12 — item tasks (type k2items) */
+.k2-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 14px; font-size: 12.5px; line-height: 1.5; margin-top: 4px; }
+.k2-item { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 3px 0; border-bottom: 1px dashed #e2e8f0; }
+.k2-item.is-wide { grid-column: 1 / -1; }
+.k2-q { flex: 1 1 140px; color: #1f2937; }
+.k2-f { flex: 0 1 auto; max-width: 100%; }
+.k2-item.is-wide .k2-f { flex: 1 1 100%; }
+.k2-item select { max-width: 100%; }
+.k2-ta { width: 100%; min-height: 40px; font: inherit; padding: 4px 6px; border: 1px solid #cbd5e1; border-radius: 6px; resize: vertical; }
+.k2-ta.is-right { color: #3d6b22; border-color: #9fc28a; }
+.k2-ta.is-wrong { color: #a23a3a; border-color: #d9a3a3; }
+.k2-page .bk-page-img { width: 100%; height: auto; display: block; }
+
+/* Kap1 page engine on the book-PDF page: the text layer is OCR text, drawn transparent over the printed image */
+.k1t.k1t-ocr { color: transparent !important; }
+/* a field widened past its printed blank for a long answer sits above the page text */
+.bk-page.k1-fx .k1-grown { z-index: 6; box-shadow: 0 1px 4px rgba(15, 23, 42, .18); }
+.k1t.k1t-ocr::selection { color: transparent; background: rgba(37, 99, 235, .28); }
+
+/* (older image-page layout, kept for reference) Page from the book PDF: printed image + transparent OCR text + task spots + audio markers */
+.bk-page.k2-fx { position: relative; padding: 0; min-height: 0; background: #fff; }
+.k2-sheet { position: relative; width: 760px; max-width: 100%; overflow: hidden; background: #fff; }
+.k2-bg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.k2-text { position: absolute; inset: 0; }
+.k2t {
+  position: absolute; white-space: pre; line-height: 1; color: transparent;
+  font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  transform-origin: 0 80%; transform: scaleX(var(--k, 1));
+}
+.k2t::selection { color: transparent; background: rgba(37, 99, 235, .28); }
+.k2-media { position: absolute; z-index: 3; display: block; margin: 0; padding: 0; border: 0; border-radius: 6px; background: transparent; cursor: pointer; }
+.k2-media:hover, .k2-media:focus-visible { background: rgba(37, 99, 235, .12); outline: 2px solid rgba(37, 99, 235, .45); outline-offset: 0; }
+.k2-fx .bk-img-taskbar { border-top: 1px solid #e2e8f0; }
