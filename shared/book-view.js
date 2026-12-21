@@ -1928,6 +1928,7 @@
           <div class="al-ex-prompt">
             <div class="al-ex-eyebrow">${escapeHtml(t.badge.replace(/\s*·.*$/, ""))} | ${unitLabel} · ${t.source === "ÜB" ? "Übungsbuch" : "Kursbuch"} S. ${t.bookPage}</div>
             <h2 class="al-ex-title" id="alExTitle">${escapeHtml(t.title)}</h2>
+            ${tutorButton(t.id)}
             ${uniqAudios.length ? `<button type="button" class="al-ex-inline-audio" id="alExAudioTrig" title="Audio abspielen">${ico("audio", 18)}</button>` : ""}
             ${embAudioHtml}
           </div>
@@ -3614,6 +3615,11 @@
     taskBarState.firstBelow = cur ? null : firstBelow;
   }
 
+  function tutorButton(id) {
+    if (CFG.nr !== 12) return "";
+    return `<button type="button" class="kt-launch" data-ki-task="${escapeHtml(id)}" aria-label="KI-Tutor zur Aufgabe öffnen">✦ KI<span>-Tutor</span></button>`;
+  }
+
   function renderTaskBar() {
     const bar = document.getElementById("alTaskBar");
     if (!bar) return;
@@ -3627,6 +3633,7 @@
       bar.classList.remove("hidden");
       bar.innerHTML = `
         <span class="al-tbar-hint">Aufgaben auf dieser Seite</span>
+        ${tutorButton(nextId)}
         <button type="button" class="al-tbar-go" data-tbar-goto="${escapeHtml(nextId)}">Zur Aufgabe ${escapeHtml(String(nt.badge || nextId).split("·")[0].trim())} ↓</button>`;
       return;
     }
@@ -3649,6 +3656,7 @@
         <span class="al-tbar-count">${i + 1} / ${seq.length}</span>
       </div>
       <div class="al-tbar-acts">
+        ${tutorButton(tid)}
         ${ui.sourceMode !== "ALL" ? `<button type="button" class="al-tbar-btn is-check" data-tbar-act="check" title="Prüfen (Enter)">${ico("check", 13)} <span>Prüfen</span></button>
         <button type="button" class="al-tbar-btn" data-tbar-act="sol" title="Lösung (L)">${ico("bulb", 13)} <span>${solOpen ? "Ausblenden" : "Lösung"}</span></button>` : ""}
         ${nNotes ? `<button type="button" class="al-tbar-btn is-notes ${window.TeacherNotes?.isOpen?.() && window.TeacherNotes.currentTask?.() === tid ? "is-open" : ""}" data-tbar-act="notes" title="Notizen (N)">Notizen · ${nNotes}</button>` : ""}

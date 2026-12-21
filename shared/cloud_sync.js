@@ -80,6 +80,7 @@
 
   function setSession(sess) {
     writeJsonLS(SESSION_KEY, sess);
+    window.dispatchEvent(new Event("nw-session-change"));
   }
 
   let uiOpts = { triggerSelector: "#cloudAuthBtn", onRemoteApplied: null };
@@ -221,6 +222,7 @@
           expires_at: refreshed.expires_at || (Math.floor(Date.now() / 1000) + Number(refreshed.expires_in || 3600)),
           user: refreshed.user || sess.user
         };
+        if (getSession()?.refresh_token !== sess.refresh_token) return getSession();
         setSession(nextSess);
         return nextSess;
       }
@@ -631,6 +633,7 @@
     signOut,
     getConfig,
     getSession,
+    ensureFreshSession,
     mergeBundles
   };
 })();
