@@ -115,7 +115,10 @@
     }
   }
 
-  let state = loadJson(STORAGE_KEY, defaultState);
+  // Printed editions may use different controls for the same classic exercise.
+  const fromStorage = value => DATA.answerFormat ? DATA.answerFormat.read(value) : value;
+  const forStorage = value => DATA.answerFormat ? DATA.answerFormat.write(value) : value;
+  let state = fromStorage(loadJson(STORAGE_KEY, defaultState));
   let ui = loadJson(UI_KEY, defaultUi);
   let triesMap = loadJson(TRIES_KEY, () => ({}));
 
@@ -126,7 +129,7 @@
   function saveState() {
     try {
       state._updatedAt = Date.now();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(forStorage(state)));
       if (window.NetzwerkCloud && typeof window.NetzwerkCloud.notifyLocalSave === "function") {
         window.NetzwerkCloud.notifyLocalSave();
       }
@@ -3219,7 +3222,7 @@
       _bundleV2: 1,
       exportedAt: new Date().toISOString(),
       chapterKey: STORAGE_KEY,
-      state,
+      state: forStorage(state),
       annots,
       lists,
       tries,
@@ -3243,7 +3246,7 @@
       try {
         const parsed = JSON.parse(reader.result);
         if (parsed && parsed._bundleV2 && parsed.state) {
-          state = { ...defaultState(), ...parsed.state };
+          state = fromStorage({ ...defaultState(), ...parsed.state });
           saveState();
           if (parsed.annots && typeof parsed.annots === "object") {
             localStorage.setItem(ANNOTS_KEY, JSON.stringify(parsed.annots));
@@ -3262,7 +3265,7 @@
             triesMap = loadJson(TRIES_KEY, () => ({}));
           }
         } else {
-          state = { ...defaultState(), ...parsed };
+          state = fromStorage({ ...defaultState(), ...parsed });
           saveState();
         }
         renderAll();
@@ -3286,7 +3289,7 @@
     window.NetzwerkCloud.init({
       triggerSelector: "#cloudAuthBtn",
       onRemoteApplied: () => {
-        state = loadJson(STORAGE_KEY, defaultState);
+        state = fromStorage(loadJson(STORAGE_KEY, defaultState));
         triesMap = loadJson(TRIES_KEY, () => ({}));
         window.BookAnnotations?.reloadFromStorage?.(document.getElementById("v2Workspace"));
         window.BookStudioAddons?.reloadFromStorage?.();

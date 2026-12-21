@@ -1251,6 +1251,7 @@
             return `
               <div class="al-ou-order-row">
                 <div style="font-size:13px;font-weight:700;margin-bottom:6px;">${esc(it.q)}</div>
+                ${it.img ? `<img src="${esc(it.img)}" alt="${esc(it.q)}" style="display:block;max-width:100%;width:210px;margin:0 0 10px;border-radius:6px">` : ""}
                 <select class="kp-select-blank ${stCls}" style="max-width:100%;font-size:13px;padding:6px 10px;" data-ou-sel="${i}">
                   <option value="">– Auswahl –</option>
                   ${it.opts.map(o => `<option value="${esc(o)}" ${val === o ? "selected" : ""}>${esc(o)}</option>`).join("")}

@@ -1,0 +1,35 @@
+window.CHAPTER_TESTS = window.CHAPTER_TESTS || {};
+window.CHAPTER_TESTS.kap3 = {
+  title: "Abschlusstest Kapitel 3", pick: 14, vocab: 6, passPct: 80,
+  questions: [
+    ["kb_4c","Das Tablet ist ___ als der Laptop.","leichter","leicht","am leichtesten","leicht → leichter → am leichtesten"],
+    ["kb_5a","Die Uhr ist so groß ___ die Smartwatch.","wie","als","dass","Bei Gleichheit steht so … wie."],
+    ["kb_5a","Ein E-Book ist billiger ___ ein Buch.","als","wie","dass","Nach dem Komparativ steht als."],
+    ["kb_6a","gut – besser – ___","am besten","am meisten","am liebsten","gut hat besondere Formen."],
+    ["kb_6a","gern – lieber – ___","am liebsten","am besten","am meisten","Mit am liebsten sagt man, was man besonders gern macht."],
+    ["kb_6a","viel – mehr – ___","am meisten","am mehrsten","am besten","Viel beschreibt die Menge."],
+    ["ub_4a","Wie heißt der Komparativ von groß?","größer","großer","am größten","Das o wird zu ö."],
+    ["kb_9a_b","Ich finde es sehr praktisch, dass ich immer Kontakt mit Freunden ___.","habe","haben","hat","Im dass-Satz steht das Verb am Ende. Die Form für ich ist habe."],
+    ["kb_9a_b","Was passt? Ich glaube, ___ das wichtig ist.","dass","als","wie","Mit dass kann man eine Meinung ausdrücken."],
+    ["kb_13b","Welche Meinung ist positiv?","Die Handlung ist richtig logisch.","Die Geschichte war sehr langweilig.","Der Film hat mir überhaupt nicht gefallen.","Richtig logisch ist hier ein Lob."],
+    ["kb_13b","Welche Meinung ist negativ?","Die Musik war schrecklich.","Die Schauspieler waren super.","Der Film war sehr lustig.","Schrecklich bedeutet hier sehr schlecht."],
+    ["ub_1b","Welches Symbol steht für suchen?","die Lupe","der Papierkorb","die Diskette","Mit der Lupe sucht man etwas."],
+    ["ub_1b","Wo klickt man zum Löschen?","auf den Papierkorb","auf die Lupe","auf den Drucker","Der Papierkorb steht für löschen."],
+    ["ub_1b","Was macht man mit dem Drucker?","drucken","weiterleiten","herunterladen","Der Drucker bringt den Text auf Papier."],
+    ["ub_6b","teuer – ___ – am teuersten","teurer","am teuersten","teuer","Im Komparativ fällt das zweite e weg.","Grammatik"],
+    ["ub_6b","Was ist der Superlativ von dunkel?","am dunkelsten","am dunkler","dunkler","Dunkler ist der Komparativ.","Grammatik"],
+    ["ub_7a","Welchen Sport kannst du ___?","am besten","am bessere","am gut","Die Frage sucht den ersten Platz.","Grammatik"],
+    ["kb_9a_b","Ich möchte, dass sie mich ___. (sie = meine Freunde)","anrufen","rufen an","anruft","Im Nebensatz bleibt anrufen zusammen. Freunde ist Plural.","Grammatik"],
+    ["ub_10a","Carmen sagt, dass sie immer ihr Smartphone ___.","mitnimmt","nimmt mit","mitnehmen","Bei sie in der Einzahl heißt es nimmt. Im Nebensatz steht das ganze Verb am Ende.","Grammatik"],
+    ["ub_4a","Früher war ich ___ als heute.","jünger","junger","am jüngsten","jung wird zu jünger.","Grammatik"],
+    ["kb_6d_e","Du suchst ein Wort. Was kannst du sagen?","Wie heißt das noch mal?","Was kostet das?","Wem gehört das?","Die Frage hilft, beim Sprechen Zeit zu gewinnen.","Redemittel"],
+    ["kb_12c_d","Du fragst nach dem Inhalt eines Films. Was sagst du?","Worum geht es im Film?","Wann beginnt der Film?","Wo ist das Kino?","Worum fragt nach dem Thema.","Redemittel"],
+    ["kb_8b","Carla stört etwas. Wie sagt sie das?","Es nervt mich, dass …","Es freut mich, dass …","Ich finde es super, dass …","Es nervt mich drückt Ärger aus.","Redemittel"],
+    ["kb_6a","Was fotografiert Lars am liebsten?","Tiere","Autos","Käsebrote","Lars arbeitet als Fotograf und macht besonders gern Fotos von Tieren.","Lesen"],
+    ["kb_8a","Was möchte der Mann im Restaurant machen?","Das Essen fotografieren und das Bild posten.","Einen Film ansehen.","Einen Laptop kaufen.","Die Frau findet seine Idee nicht gut.","Hören"],
+    ["kb_14a","Wohin möchte Anna gehen?","In den Park","Ins Kino","Ins Restaurant","Anna möchte mit ihren Freunden nach draußen.","Die Netzwerk-WG"],
+    ["kb_16a_b","Was machen die Freunde im Park?","Sie spielen Frisbee.","Sie sehen Videos an.","Sie lernen für eine Prüfung.","Beim Picknick spielen sie zusammen Frisbee.","Die Netzwerk-WG"],
+    ["kb_12b","Wer erzählt in einer Autobiografie vom eigenen Leben?","Die Person selbst","Nur ein Freund","Ein anderer Regisseur","Der Film über Hape Kerkeling basiert auf seiner eigenen Geschichte.","Landeskunde"],
+    ["ub_13c","Wer ist Nora Tschirner?","Eine Schauspielerin und Musikerin","Eine Polizistin im echten Leben","Eine Ärztin","Im Film spielt sie eine Polizistin. Das ist eine Rolle.","Landeskunde"]
+  ].map(([task,q,a,b,c,exp,cat],i)=>({id:"k3_"+i,task,q,opts:[a,b,c],exp,cat:cat || (i<9?"Grammatik":i<11?"Redemittel":"Medien")}))
+};
