@@ -76,7 +76,7 @@
       return o;
     });
     const key = `netzwerk_v2_fc_kap${nr}`;
-    return { nr, key, cards, voc, deck, tasks: data.tasksById || {}, S: loadState(key), opts: {} };
+    return { nr, key, cards, voc, deck, unitLabel: data.config?.unitLabel, tasks: data.referenceTasks || data.tasksById || {}, S: loadState(key), opts: {} };
   }
   const today = () => (C.S.days[dayKey()] = C.S.days[dayKey()] || { done: 0, fresh: 0 });
   const stateOf = c => C.S.cards[c.id] || null;
@@ -187,7 +187,7 @@
     if (!streak) for (let t = Date.now() - DAY; C.S.days[dayKey(t)] && C.S.days[dayKey(t)].done; t -= DAY) streak++;
     const WD = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
     el.innerHTML = `<div class="kk kk-home">
-      <div class="kk-top"><div><h2>Karteikarten</h2><div class="kk-sub">Kapitel ${C.nr} · ${C.cards.length} Karten</div></div>
+      <div class="kk-top"><div><h2>Karteikarten</h2><div class="kk-sub">${esc(C.unitLabel || ("Kapitel " + C.nr))} · ${C.cards.length} Karten</div></div>
         <button type="button" class="kk-gear" data-kk="settings" title="Einstellungen" aria-label="Einstellungen">${ico("⚙️")}</button></div>
       <div class="kk-hero"><div>
           <div class="kk-greet">${h < 11 ? "Guten Morgen! ☀️" : h < 18 ? "Hallo! Schön, dass du da bist." : "Guten Abend! 🌙"}</div>

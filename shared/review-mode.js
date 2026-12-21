@@ -45,11 +45,11 @@
   const arOn = () => Boolean(host.isArabicShown && host.isArabicShown());
 
   function badge(tid) {
-    const t = D.tasksById[tid];
+    const t = D.tasksById[tid] || D.referenceTasks?.[tid];
     return t?.badge ? String(t.badge).split("·")[0].trim() : tid;
   }
   function bookLinks(tids, max = 4) {
-    const list = [...new Set(tids)].filter(t => D.tasksById[t]).slice(0, max);
+    const list = [...new Set(tids)].filter(t => D.tasksById[t] || D.referenceTasks?.[t]).slice(0, max);
     if (!list.length) return "";
     return `<div class="rv-booklinks"><span>Im Buch:</span>${list.map(t => `<button type="button" class="rv-booklink" data-rv-goto="${esc(t)}">${esc(badge(t))} ›</button>`).join("")}</div>`;
   }
@@ -84,7 +84,7 @@
     return `<nav class="rv-nav" aria-label="Wiederholung">
       ${SECTIONS.filter(s => !s.when || s.when()).map(s => `<button type="button" class="rv-nav-btn ${rv.section === s.id ? "is-on" : ""}" data-rv-sec="${s.id}"><span>${s.label}</span><small>${esc(counts[s.id])}</small></button>`).join("")}
       <div class="rv-ready">
-        <b>Bereit für Kapitel ${chapterNr() + 1}?</b>
+        <b>Bereit für Kapitel ${(D.config.nextChapter || chapterNr() + 1)}?</b>
         <div class="rv-ready-bar"><i style="width:${r.pct}%"></i></div>
         <div class="rv-ready-rows">
           <span>Lernziele sicher</span><span>${r.goalsSure} / ${r.goals}</span>
@@ -293,7 +293,7 @@
       return `<h2 class="rv-h">Ergebnis: ${right} von ${n} richtig</h2>
         <section class="rv-card rv-result ${passed ? "is-pass" : "is-fail"}">
           <div class="rv-score">${pct} %</div>
-          <p>${passed ? `Bestanden! Sie sind bereit für Kapitel ${chapterNr() + 1}.` : `Noch nicht bestanden (ab ${passPct()} %). Wiederholen Sie die Fehler unten und versuchen Sie es noch einmal.`}</p>
+          <p>${passed ? `Bestanden! Sie sind bereit für Kapitel ${(D.config.nextChapter || chapterNr() + 1)}.` : `Noch nicht bestanden (ab ${passPct()} %). Wiederholen Sie die Fehler unten und versuchen Sie es noch einmal.`}</p>
           <button type="button" class="rv-cta" data-rv-test="start">Neuer Durchgang</button>
           <button type="button" class="rv-chip" data-rv-test="close">Zur Übersicht</button>
         </section>
@@ -302,7 +302,7 @@
           <h3>${esc(q.q)}</h3>
           <p>Ihre Antwort: <s>${esc(p)}</s> · Richtig: <b>${esc(q.correct)}</b></p>
           ${q.exp ? `<div class="rv-tip">${esc(q.exp)}</div>` : ""}
-          ${q.task && D.tasksById[q.task] ? bookLinks([q.task]) : ""}
+          ${q.task && (D.tasksById[q.task] || D.referenceTasks?.[q.task]) ? bookLinks([q.task]) : ""}
         </section>`).join("")}` : ""}`;
     }
 
@@ -318,7 +318,7 @@
           return `<button type="button" class="rv-opt ${cls}" data-rv-answer="${k}" ${answered ? "disabled" : ""}><span class="rv-opt-k">${k + 1}</span>${esc(o)}</button>`;
         }).join("")}</div>
         ${answered ? `<div class="${picked === q.correct ? "rv-tip" : "rv-merke"}"><b>${picked === q.correct ? "Richtig!" : "Leider falsch."}</b> ${esc(q.exp)}</div>
-          <div class="rv-test-next">${picked !== q.correct && q.task && D.tasksById[q.task] ? `<span class="rv-muted rv-small">Nachlernen: ${esc(badge(q.task))}</span>` : "<span></span>"}<button type="button" class="rv-cta" data-rv-test="next">${run.i + 1 < n ? "Weiter" : "Ergebnis anzeigen"}</button></div>` : ""}
+          <div class="rv-test-next">${picked !== q.correct && q.task && (D.tasksById[q.task] || D.referenceTasks?.[q.task]) ? `<span class="rv-muted rv-small">Nachlernen: ${esc(badge(q.task))}</span>` : "<span></span>"}<button type="button" class="rv-cta" data-rv-test="next">${run.i + 1 < n ? "Weiter" : "Ergebnis anzeigen"}</button></div>` : ""}
       </section>`;
   }
 
@@ -395,6 +395,8 @@
   }
 
   function setMode(mode, opts = {}) {
+    const ref = D.referenceTasks?.[opts.taskId];
+    if (ref) { location.href = ref.href; return; }
     rv.mode = mode === "review" ? "review" : "study";
     saveRv();
     const app = document.getElementById("alApp");

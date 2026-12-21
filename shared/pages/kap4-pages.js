@@ -13,18 +13,21 @@
 
   // Task markers on the original pages (x/y in % of the page, from the Allango PDF text layer).
   // A tap on a marker opens that task; the marker shows its state (solved / tried).
-  const PAGE_SPOTS = window.KAP4_PAGE_SPOTS || {};
+  // The two review units use the same field layout as chapter 4.
+  const unit = window.BOOK_CHAPTER_DATA?.config?.unitLabel ? window.BOOK_CHAPTER_DATA.config.nr : 4;
+  const prefix = "KAP" + unit;
+  const PAGE_SPOTS = window[prefix + "_PAGE_SPOTS"] || {};
 
   const PT = 760 / 595.2756;          // page points -> CSS px (page is 760 px wide like Kap. 4)
   const PAGE_H = Math.round(793.7008 * PT);
-  const BG = "assets/kap4_v2/bg/";
+  const BG = "assets/kap" + unit + "_v2/bg/";
 
   window.BOOK_PAGE_RENDERERS = window.BOOK_PAGE_RENDERERS || {};
 
-  window.BOOK_PAGE_RENDERERS.kap4 = function (kit) {
+  window.BOOK_PAGE_RENDERERS["kap" + unit] = function (kit) {
     const { DATA, escapeHtml } = kit;
     const esc = escapeHtml;
-    const TEXT = window.KAP4_PAGE_TEXT || {};
+    const TEXT = window[prefix + "_PAGE_TEXT"] || {};
     const px = (v) => (v * PT).toFixed(1);
 
     function textLayerHtml(page) {
@@ -36,7 +39,7 @@
     }
 
     // ---- answer fields, tools and task cut-outs (data: shared/pages/kap4-fields.js) ----
-    const FX = window.KAP4_FX || { tasks: {}, fields: {}, tools: {}, regions: {} };
+    const FX = window[prefix + "_FX"] || { tasks: {}, fields: {}, tools: {}, regions: {} };
 
     // Tasks rewritten to match the printed exercise: their items (answers) come from FX.
     Object.entries(FX.tasks || {}).forEach(([tid, o]) => {
@@ -219,7 +222,7 @@
     // Printed media markers: speaker icon + track number ("1.7", "1.4–6") plays the track; "G1" opens the grammar clip.
     function mediaHtml(key) {
       const [src, n] = key.split("_");
-      const spans = (window.KAP4_PAGE_TEXT || {})[n] || [];
+      const spans = (window[prefix + "_PAGE_TEXT"] || {})[n] || [];
       const pre = src === "UB" ? "ub" : "kb";
       const clips = (DATA.extraMedia && DATA.extraMedia.clipsOverview) || [];
       let out = "";
@@ -302,7 +305,7 @@
           <img class="k1-fx-bg" src="${bgFile(key)}" alt="" width="1497" height="1996" decoding="async" draggable="false" />
           ${zonesHtml(key)}
           <div class="k1-fx-text" lang="de">${textLayerHtml(meta.page)}</div>
-          ${fieldsHtml(key)}${personalNotes(key)}
+          ${fieldsHtml(key)}${unit === 4 ? personalNotes(key) : window.PlatformExtras.page(key)}
           ${spotsHtml(key)}
           ${mediaHtml(key)}
           ${padsHtml(key)}
@@ -397,7 +400,7 @@
     }
     const MIN_HINT = 6;
     // hand-written hints where the printed line cannot be matched automatically (tid → item index → text)
-    const HINTS = window.KAP4_FX && window.KAP4_FX.hints || {};
+    const HINTS = window[prefix + "_FX"] && window[prefix + "_FX"].hints || {};
     function promptFor(tid, label) {
       const m = String(label || "").trim().match(/^\(?(\d{1,2})\)?\.?$/);
       if (!m) return "";

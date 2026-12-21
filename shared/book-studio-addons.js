@@ -8,6 +8,7 @@
   // Per-chapter keys: the chapter number comes from the chapter data file (BOOK_CHAPTER_DATA)
   const CHAPTER_DATA = window.BOOK_CHAPTER_DATA || window.KAP4_BOOK_DATA || { config: { nr: 4 } };
   const NR = CHAPTER_DATA.config.nr;
+  const unitLabel = CHAPTER_DATA.config.unitLabel || `Kapitel ${NR}`;
   const KAP = "kap" + NR;
   const LISTS_KEY = `netzwerk_v2_lists_${KAP}`;
   const EXTRA_KEY = `netzwerk_v2_extra_${KAP}`;
@@ -288,7 +289,7 @@
     vocabState.open = true;
     vocabState.allPageWords = list;
     vocabState.words = list;
-    vocabState.scopeLabel = scopeLabel || `Kapitel ${NR} (${all.length} Wörter)`;
+    vocabState.scopeLabel = scopeLabel || `${unitLabel} (${all.length} Wörter)`;
     vocabState.onlyUnknown = false;
     vocabState.picIdx = 0;
     vocabState.picFlipped = false;
@@ -307,7 +308,7 @@
       ? `Klett Wortschatz üben · ${kd.ref || ""} (${(kd.cards || []).length} Karten)`
       : tabName === "kb1c_pics"
       ? `Klett Wortschatz üben · ${picInfo().ref || ""} (${picDeck().length} Bildkarten)`
-      : (tabName === "ub12a_opp" ? `Klett Wortschatz üben · ${oppInfo().ref || ""} (${oppDeck().length} Gegenteil-Karten)` : `Kapitel ${NR} (${all.length} Wörter)`);
+      : (tabName === "ub12a_opp" ? `Klett Wortschatz üben · ${oppInfo().ref || ""} (${oppDeck().length} Gegenteil-Karten)` : `${unitLabel} (${all.length} Wörter)`);
     openVocabModal(all, lbl, tabName);
   }
 
@@ -514,7 +515,7 @@
       const c = deck[curIdx];
       // A card shows a photo (img) or a word on its front (front + optional prompt)
       bodyHtml = c ? `
-        <div class="al-klett-banner"><span>Klett · Netzwerk neu A2, ${esc(info.book || "Kursbuch")}</span> <em>Kapitel ${NR}, Aufgabe ${esc(info.aufgabe || "")}</em></div>
+        <div class="al-klett-banner"><span>Klett · Netzwerk neu A2, ${esc(info.book || "Kursbuch")}</span> <em>${unitLabel}, Aufgabe ${esc(info.aufgabe || "")}</em></div>
         <div class="al-voc-bar">
           <span class="al-voc-stat">Karte ${c.nr} / ${deck.length}</span>
           <a href="${esc(info.allangoUrl || "#")}" target="_blank" rel="noopener" class="al-ad-btn" style="text-decoration:none;">↗ Allango Original</a>
@@ -560,7 +561,7 @@
       const curIdx = Math.max(0, Math.min(deck.length - 1, vocabState.oppIdx));
       const c = deck[curIdx];
       bodyHtml = c ? `
-        <div class="al-klett-banner"><span>Klett · Netzwerk neu A2, ${esc(oppInfo().book || "Übungsbuch")}</span> <em>Kapitel ${NR}, Aufgabe ${esc(oppInfo().aufgabe || "")}</em></div>
+        <div class="al-klett-banner"><span>Klett · Netzwerk neu A2, ${esc(oppInfo().book || "Übungsbuch")}</span> <em>${unitLabel}, Aufgabe ${esc(oppInfo().aufgabe || "")}</em></div>
         <div class="al-voc-bar">
           <span class="al-voc-stat">Gegenteil-Karte ${c.nr} / ${deck.length}</span>
           <a href="${esc(host.DATA.extraMedia?.wortschatzModules?.[1]?.allangoUrl || "#")}" target="_blank" rel="noopener" class="al-ad-btn" style="text-decoration:none;">↗ Allango Original</a>
@@ -642,7 +643,7 @@
         vocabState.scopeLabel = `Seiten-Wortschatz (${pageWords.length} Wörter)`;
       } else {
         vocabState.words = host.DATA.vocabData;
-        vocabState.scopeLabel = `Kapitel ${NR} (${host.DATA.vocabData.length} Wörter)`;
+        vocabState.scopeLabel = `${unitLabel} (${host.DATA.vocabData.length} Wörter)`;
       }
       resetVocabModes(vocabState.words);
       renderVocabModal();
@@ -905,7 +906,7 @@
     modal.innerHTML = `
       <div class="al-ex-dialog" style="max-width:820px;height:min(86vh,720px);">
         <div class="al-ex-head">
-          <strong style="font-size:16px;">Mein Lernfortschritt · Kapitel ${NR}</strong>
+          <strong style="font-size:16px;">Mein Lernfortschritt · ${unitLabel}</strong>
           <button type="button" class="al-tb-icon-btn" id="alProgCloseBtn" aria-label="Schließen">✕</button>
         </div>
         <div class="al-ex-body" style="padding:20px 24px;gap:16px;background:var(--shell-surface-alt);">
@@ -1378,7 +1379,7 @@
 
         ${clips.length ? `<div class="al-gen-card">
           <div class="al-gen-card-head">
-            <strong>🎞️ Übersicht Clips · Kapitel ${NR}${em.clipsOverviewNote ? ` (${esc(em.clipsOverviewNote)})` : ""}</strong>
+            <strong>🎞️ Übersicht Clips · ${unitLabel}${em.clipsOverviewNote ? ` (${esc(em.clipsOverviewNote)})` : ""}</strong>
           </div>
           <div class="al-clips-table">
             ${clips.map(c => `
@@ -1397,13 +1398,13 @@
         </div>` : ""}
 
         ${exList.length ? `<div class="al-gen-card">
-          <div class="al-gen-card-head"><strong>📋 Übersicht Onlineübungen · Kapitel ${NR}</strong></div>
+          <div class="al-gen-card-head"><strong>📋 Übersicht Onlineübungen · ${unitLabel}</strong></div>
           <div class="al-clips-table">
             ${exList.map(ex => `
               <div class="al-clips-row">
                 <div style="min-width:0;flex:1;">
                   <div style="font-weight:800;font-size:13px;">Onlineübung ${ex.nr} · ${esc(ex.title)}</div>
-                  <div style="font-size:11.5px;color:var(--shell-muted);">Kapitel ${NR}, ${esc(ex.kbRef)} (S. ${ex.kbPage})</div>
+                  <div style="font-size:11.5px;color:var(--shell-muted);">${unitLabel}, ${esc(ex.kbRef)} (S. ${ex.kbPage})</div>
                 </div>
                 <button type="button" class="al-btn-teal" style="padding:5px 12px;font-size:12px;" data-ou-jump-tab="${esc(ex.id)}">Jetzt üben →</button>
               </div>
@@ -1601,7 +1602,7 @@
             </div>`).join("")}
         </div>
         ${dach.length ? `<div class="al-gen-card">
-          <div class="al-gen-card-head"><strong>🗺️ D-A-CH Landeskunde · Kapitel ${NR}</strong></div>
+          <div class="al-gen-card-head"><strong>🗺️ D-A-CH Landeskunde · ${unitLabel}</strong></div>
           ${dach.map(([title, desc]) => `
             <div class="t-line" data-gen-speak="${esc(title + ". " + desc)}">
               <span class="t-sp">🔊</span>
@@ -1614,7 +1615,7 @@
     modal.innerHTML = `
       <div class="al-ex-dialog" style="max-width:920px;height:min(88vh,780px);">
         <div class="al-ex-head">
-          <strong style="font-size:16px;">Allgemeine Medien · Kapitel ${NR}</strong>
+          <strong style="font-size:16px;">Allgemeine Medien · ${unitLabel}</strong>
           <div style="display:flex;align-items:center;gap:8px;">
             <input type="search" id="alGenSearchInp" class="v2-search-input" style="width:220px;" value="${esc(genState.query)}" placeholder="Suchen ..." />
             <button type="button" class="al-ad-btn" id="alGenPrintBtn" title="Als PDF / Druckansicht exportieren">🖨️ Drucken / PDF</button>
@@ -2259,7 +2260,7 @@
     }
     if ("serviceWorker" in navigator && navigator.serviceWorker.controller) {
       navigator.serviceWorker.controller.postMessage({ type: "CACHE_CHAPTER", nr: NR });
-      showToast(`Kapitel ${NR} wird für die Offline-Nutzung gespeichert ✓`);
+      showToast(`${unitLabel} wird für die Offline-Nutzung gespeichert ✓`);
     } else {
       showToast("Offline-Cache aktiv, sobald die Seite über HTTPS/HTTP geladen ist.");
     }

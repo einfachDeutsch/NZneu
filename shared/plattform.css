@@ -1,0 +1,19 @@
+.pf-game { width:min(95vw,950px); max-height:90dvh; overflow:auto; box-sizing:border-box; color:#163c3c; background:white; border:none; border-radius:16px; padding:18px; font:15px/1.45 system-ui,sans-serif }
+.pf-game::backdrop {background:#102d37aa}
+.pf-game header,.pf-scores,.pf-actions,.pf-actions>div {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px}
+.pf-game header {font-size:20px}
+.pf-game button,.pf-play,.pf-song a {background:#126c60; color:white; border:none; border-radius:8px; cursor:pointer; font:bold 14px/1.3 system-ui,sans-serif; padding:10px 14px; text-decoration:none}
+.pf-game button:hover,.pf-play:hover,.pf-song a:hover {background:#095448}
+.pf-game [data-play-action^="no"],.pf-game [data-play-action="reset"] {background:#e8eff0;color:#26454a}
+.pf-game summary {cursor:pointer; font-weight:700; margin:16px 0}
+.pf-scores {margin:12px 0}
+.pf-scores span {padding:6px 12px;background:#eff3f2;border-radius:12px}
+.pf-scores .active {background:#ffe0a1;font-weight:bold}
+.pf-route {display:grid;grid-template-columns:repeat(auto-fit,minmax(53px,1fr));gap:4px}
+.pf-route span {border-radius:6px; text-align:center; padding:4px 0; font-size:13px;background:#e2f3ea}
+.pf-route .occupied {background:#17464b;color:white}
+.pf-images {display:flex; overflow:auto; margin-bottom:16px}
+.pf-images img {width:50%;min-width:410px;max-width:none;height:auto;align-self:flex-start}
+.k1-fx .pf-play,.k1-fx .pf-song {position:absolute;z-index:6;top:6.6%;left:42%;display:flex;gap:6px}
+.k1-fx .pf-play,.pf-song a {padding:4px 9px;font-size:13px}
+.k1-fx .pf-song {left:48%;top:6.6%}

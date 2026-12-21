@@ -423,6 +423,8 @@
     .cloud-setup-inner { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
     .cloud-hint, .cloud-unconfigured-note { font-size: 12.5px; color: var(--text-muted); margin: 0; line-height: 1.45; }
     .cloud-unconfigured-note { padding: 10px 12px; border-radius: 10px; border: 1px dashed var(--border-strong); background: var(--surface-alt); margin-bottom: 10px; }
+    .kap-row.platform-row { background: #ecf8f5; color: #17584f; border-left: 3px solid #158678; }
+    .platform-row .kap-nr { background: #176c62; color: white; }
   </style>
 </head>
 <body>
@@ -601,6 +603,7 @@
       // Which chapter to resume
       let lastNr = 0;
       try { lastNr = Number(localStorage.getItem("netzwerk_last_chapter")) || 0; } catch {}
+      const lastPlatform = [101, 102].includes(lastNr) ? platformInfo(lastNr - 100) : null;
       const anyTouched = chapters.some(ch => stats[ch.nr].touched);
       if (!chapters.some(ch => ch.nr === lastNr)) {
         const firstOpen = chapters.find(ch => stats[ch.nr].touched && stats[ch.nr].pct < 100);
@@ -627,6 +630,17 @@
       $("heroPct").textContent = s.pct + "%";
       $("heroCta").href = href;
       $("heroCta").innerHTML = `${anyTouched ? "Weiterlernen" : "Jetzt starten"} ${ico("arrow", 17)}`;
+
+      if (lastPlatform) {
+        const progress = chapterStats(lastPlatform);
+        $("heroKicker").textContent = "Weiter, wo du warst";
+        $("heroTitle").textContent = lastPlatform.title;
+        $("heroSub").textContent = progress.solved + " von " + lastPlatform.tasksN + " Aufgaben gelöst";
+        $("heroFill").style.width = progress.pct + "%";
+        $("heroPct").textContent = progress.pct + "%";
+        $("heroCta").href = lastPlatform.href;
+        $("heroCta").innerHTML = 'Weiterlernen ' + ico("arrow", 17);
+      }
 
       // Overall A2 progress
       let totSolved = 0, totTasks = 0, totWords = 0, totWordsAll = 0, done = 0, totWrong = 0;
@@ -665,6 +679,28 @@
       renderList();
     }
 
+    function platformInfo(nr) {
+      return {
+        storageKey: "netzwerk_interactive_kap" + (100 + nr) + "_v1",
+        tasksN: nr === 1 ? 20 : 23,
+        title: "Plattform " + nr + " · Kapitel " + (nr * 3 - 2) + "–" + nr * 3,
+        href: "Plattform%20" + nr + ".html"
+      };
+    }
+    function platformRow(after) {
+      const nr = after / 3;
+      const unit = platformInfo(nr);
+      const p = chapterStats(unit);
+      return `<a class="kap-row platform-row" href="${unit.href}">
+        <span class="kap-nr ${p.pct === 100 ? "done" : ""}">P${nr}</span>
+        <span class="kap-main">
+          <span class="kap-title">${unit.title}</span>
+          <span style="display:block;font-size:12px;margin:3px 0 6px">Wiederholung &amp; Prüfungstraining</span>
+          <span class="kap-bar"><span style="width:${p.pct}%"></span></span>
+        </span>
+        <span class="kap-pct">${p.pct}%</span>
+      </a>`;
+    }
     function renderKapList() {
       $("kapList").innerHTML = chapters.map(c => {
         const p = stats[c.nr].pct;
@@ -676,7 +712,7 @@
             <span class="kap-bar ${p >= 100 ? "done" : ""}" title="${stats[c.nr].solved} richtig · ${stats[c.nr].wrong} falsch"><span style="width:${p}%"></span><span class="bad" style="width:${stats[c.nr].wrongPct}%"></span></span>
           </span>
           <span class="kap-pct">${p}%${stats[c.nr].wrong ? `<small class="kap-bad">✗${stats[c.nr].wrong}</small>` : ""}</span>
-        </a>`;
+        </a>` + ([3, 6].includes(c.nr) ? platformRow(c.nr) : "");
       }).join("");
     }
 

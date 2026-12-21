@@ -12,6 +12,7 @@
 
   const CFG = DATA.config;
   const NR = CFG.nr;
+  const unitLabel = CFG.unitLabel || `Kapitel ${NR}`;
   const KAP = "kap" + NR; // "kap4" — suffix of every per-chapter storage key
   const KB_PAGES = DATA.kbPages || [];
   const UB_PAGES = DATA.ubPages || [];
@@ -836,7 +837,7 @@
         </details>` : ""}
       </div>
     `).join("");
-    openDrawer(`Grammatik · Kapitel ${NR}`, html);
+    openDrawer(`Grammatik · ${unitLabel}`, html);
   }
 
   function openRedemittelDrawer(redeId) {
@@ -850,7 +851,7 @@
         `).join("")}
       </div>
     `).join("");
-    openDrawer(`Redemittel · Kapitel ${NR}`, html);
+    openDrawer(`Redemittel · ${unitLabel}`, html);
   }
 
   // ---------------- Helper UI Builders for Exercises ----------------
@@ -1416,7 +1417,7 @@
     const c = progressCounts();
     const pc = v => (c.total ? (v / c.total) * 100 : 0).toFixed(1);
     return `<div class="al-prog-card">
-      <div class="al-prog-card-top"><strong>Fortschritt · Kapitel ${NR}</strong><span>${Math.round(pc(c.done))} % bearbeitet</span></div>
+      <div class="al-prog-card-top"><strong>Fortschritt · ${unitLabel}</strong><span>${Math.round(pc(c.done))} % bearbeitet</span></div>
       <div class="al-prog-bar" role="img" aria-label="${c.ok} richtig, ${c.bad} falsch, ${c.open} offen"><span class="ok" style="width:${pc(c.ok)}%"></span><span class="bad" style="width:${pc(c.bad)}%"></span></div>
       <div class="al-prog-stats">
         <span><b>${c.done}</b>/${c.total}<small>bearbeitet</small></span>
@@ -1483,9 +1484,9 @@
       }).join("");
       body.innerHTML = `
         ${progressSummaryHtml()}
-        <div class="al-ch-group-lbl">Kursbuch · Kapitel ${NR} (S. ${pageRange(KB_PAGES)})</div>
+        <div class="al-ch-group-lbl">Kursbuch · ${unitLabel} (S. ${pageRange(KB_PAGES)})</div>
         ${kbSpreads.map(sp => spreadRow("KB", sp)).join("")}
-        <div class="al-ch-group-lbl">Übungsbuch · Kapitel ${NR} (S. ${pageRange(UB_PAGES)})</div>
+        <div class="al-ch-group-lbl">Übungsbuch · ${unitLabel} (S. ${pageRange(UB_PAGES)})</div>
         ${ubSpreads.map(sp => spreadRow("UB", sp)).join("")}
         <div class="al-ch-group-lbl">KB + ÜB Lernmodule</div>
         ${modRows}
@@ -1925,7 +1926,7 @@
         </div>
         <div class="al-ex-body">
           <div class="al-ex-prompt">
-            <div class="al-ex-eyebrow">${escapeHtml(t.badge.replace(/\s*·.*$/, ""))} | Kapitel ${NR} · ${t.source === "ÜB" ? "Übungsbuch" : "Kursbuch"} S. ${t.bookPage}</div>
+            <div class="al-ex-eyebrow">${escapeHtml(t.badge.replace(/\s*·.*$/, ""))} | ${unitLabel} · ${t.source === "ÜB" ? "Übungsbuch" : "Kursbuch"} S. ${t.bookPage}</div>
             <h2 class="al-ex-title" id="alExTitle">${escapeHtml(t.title)}</h2>
             ${uniqAudios.length ? `<button type="button" class="al-ex-inline-audio" id="alExAudioTrig" title="Audio abspielen">${ico("audio", 18)}</button>` : ""}
             ${embAudioHtml}
@@ -2594,7 +2595,7 @@
       const scope = ovoc.getAttribute("data-open-vocab");
       const vis = getVisiblePagesMeta();
       const words = scope === "page" ? getVocabForPages(vis) : DATA.vocabData;
-      const lbl = scope === "page" ? `Seite ${vis.map(m => m.page).join("–")} (${words.length} Wörter)` : `Kapitel ${NR} (${DATA.vocabData.length} Wörter)`;
+      const lbl = scope === "page" ? `Seite ${vis.map(m => m.page).join("–")} (${words.length} Wörter)` : `${unitLabel} (${DATA.vocabData.length} Wörter)`;
       window.BookStudioAddons.openVocabModal(words, lbl);
       return;
     }
@@ -2727,7 +2728,7 @@
       window.BookStudioAddons.toggleBookmark({
         key: `page:${src}:${cur}`, type: "page", src, page: cur,
         title: `${src === "UB" ? "Übungsbuch" : "Kursbuch"} · S. ${cur}`,
-        sub: meta?.topic || `Kapitel ${NR}`
+        sub: meta?.topic || `${unitLabel}`
       });
       return;
     }
@@ -2742,7 +2743,7 @@
       window.BookStudioAddons.openListPopover(document.getElementById("alMoreBtn"), {
         key: `page:${src}:${cur}`, type: "page", src, page: cur,
         title: `${src === "UB" ? "Übungsbuch" : "Kursbuch"} · S. ${cur}`,
-        sub: meta?.topic || `Kapitel ${NR}`
+        sub: meta?.topic || `${unitLabel}`
       });
       return;
     }
@@ -3007,7 +3008,7 @@
       const scope = ovoc.getAttribute("data-open-vocab");
       const vis = getVisiblePagesMeta();
       const words = scope === "page" ? getVocabForPages(vis) : DATA.vocabData;
-      const lbl = scope === "page" ? `Seite ${vis.map(m => m.page).join("–")} (${words.length} Wörter)` : `Kapitel ${NR} (${DATA.vocabData.length} Wörter)`;
+      const lbl = scope === "page" ? `Seite ${vis.map(m => m.page).join("–")} (${words.length} Wörter)` : `${unitLabel} (${DATA.vocabData.length} Wörter)`;
       ui.fabOpen = null; renderFabStack();
       window.BookStudioAddons.openVocabModal(words, lbl);
     }
@@ -3277,7 +3278,7 @@
   });
 
   document.getElementById("resetProgressBtn")?.addEventListener("click", () => {
-    if (!confirm(`Fortschritt für Kapitel ${NR} wirklich komplett zurücksetzen?`)) return;
+    if (!confirm(`Fortschritt für ${unitLabel} wirklich komplett zurücksetzen?`)) return;
     const keepTheme = state.theme;
     state = { ...defaultState(), theme: keepTheme };
     saveState();
@@ -3977,11 +3978,11 @@
   // Fill the chapter number/title into the page shell, so every "Kapitel N v2.html" can be a copy.
   function applyChapterShell() {
     const set = (sel, fn) => document.querySelectorAll(sel).forEach(fn);
-    document.title = `Netzwerk neu A2 · Kapitel ${NR} — Digital Edition`;
-    set(".al-brand-title", el => { el.textContent = `Netzwerk neu A2 · Kapitel ${NR}`; });
-    set(".al-sb-sub", el => { el.innerHTML = `Digital Edition · Kapitel ${escapeHtml(NR)}<br>Kurs- und Übungsbuch mit Audios`; });
-    set("#resetProgressBtn", el => { el.textContent = `Kapitel ${NR} komplett zurücksetzen`; });
-    set("a.al-teal-btn[href^='Kapitel ']", el => { el.setAttribute("href", CFG.classicHref || `Kapitel ${NR}.html`); });
+    document.title = `Netzwerk neu A2 · ${unitLabel} — Digital Edition`;
+    set(".al-brand-title", el => { el.textContent = `Netzwerk neu A2 · ${unitLabel}`; });
+    set(".al-sb-sub", el => { el.innerHTML = `Digital Edition · ${escapeHtml(unitLabel)}<br>Kurs- und Übungsbuch mit Audios`; });
+    set("#resetProgressBtn", el => { el.textContent = `${unitLabel} komplett zurücksetzen`; });
+    set("a.al-teal-btn[href^='Kapitel ']", el => { el.setAttribute("href", CFG.classicHref || `${unitLabel}.html`); });
     try { localStorage.setItem("netzwerk_last_chapter", String(NR)); } catch (e) { /* ignore */ }
   }
   applyChapterShell();
