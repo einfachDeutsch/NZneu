@@ -9,9 +9,9 @@
   coverTopic: "Auftakt: Große und kleine Gefühle",
   // Special book pages the engine links to (Buch-Referenzen, full vocab on these pages)
   specialPages: {
-    kurzKlar: { src: "KB", page: 53 },
-    rueckblick: { src: "UB", page: 55 },
-    lernwortschatz: { src: "UB", pages: [56, 57] }
+    kurzKlar: { src: "KB", page: 51 },
+    rueckblick: { src: "UB", page: 127 },
+    lernwortschatz: { src: "UB", pages: [128, 129] }
   },
   backupName: "netzwerk_neu_a2_kapitel4_backup.json",
   mediaSubtitle: "11 Kursbuch-Tracks (MP3 + Transkripte), 10 Übungsbuch-Tracks (MP3 + Transkripte), 3 Netzwerk-WG-Szenen & 1 Redemittelclip",
@@ -20,8 +20,8 @@
   ubAudioTitle: "Übungsbuch Audio-Tracks (ÜB 1.31 – 1.40)",
   ubAudioSub: "Original Klett Audios direkt integriert · Klick auf Transkript-Zeile spielt den Original-Satz",
   videoTitle: "Die Netzwerk-WG (Szenen 9–11) & Redemittelclip R1",
-  kkSub: "Alle Strukturen und Wendungen aus Kursbuch S. 53 & Übungsbuch R1–R3 auf einen Blick",
-  vocabSub: "Offizieller Lernwortschatz (ÜB S. 56–57) & Kapitelwortschatz (S. 10–13) nach Themen",
+  kkSub: "Alle Strukturen und Wendungen aus Kursbuch S. 51 & Übungsbuch R1–R3 auf einen Blick",
+  vocabSub: "Offizieller Lernwortschatz (ÜB S. 128–129) & Kapitelwortschatz (S. 10–13) nach Themen",
   canDoItems: [
     { id: "c1", txt: "Ich kann Emotionen beschreiben und über Gefühle sprechen (Nebensatz mit „wenn“)." },
     { id: "c2", txt: "Ich kann Glückwünsche aussprechen, auf Einladungen reagieren und mich bedanken." },
@@ -433,7 +433,7 @@ const GRAMMAR_CARDS = {
   "g_wenn": {
     id: "g_wenn",
     title: "1. Nebensatz mit wenn",
-    subtitle: "KB S. 46 & S. 53 — Bedingungen und wiederkehrende Situationen",
+    subtitle: "KB S. 44 & S. 51 — Bedingungen und wiederkehrende Situationen",
     headers: ["Position / Teil", "Reihenfolge 1: Hauptsatz + Nebensatz", "Reihenfolge 2: Nebensatz + Hauptsatz"],
     rows: [
       ["Teil 1", "Ich bin nervös,", "Wenn ich eine Prüfung habe,"],
@@ -449,7 +449,7 @@ const GRAMMAR_CARDS = {
   "g_weil_dass_wenn": {
     id: "g_weil_dass_wenn",
     title: "2. Nebensätze mit weil, dass und wenn",
-    subtitle: "ÜB S. 49 (3f) — Bedeutung und Verbstellung",
+    subtitle: "ÜB S. 121 (3f) — Bedeutung und Verbstellung",
     headers: ["Konjunktion", "Funktion", "Beispielsatz (Verb am Ende!)"],
     rows: [
       ["wenn", "Bedingung / Zeit („immer, wenn“)", "Wenn er traurig ist, spricht er immer mit einem Freund."],
@@ -463,7 +463,7 @@ const GRAMMAR_CARDS = {
   "g_reflexiv": {
     id: "g_reflexiv",
     title: "3. Reflexive Verben",
-    subtitle: "KB S. 48 & S. 53 · ÜB S. 51 — Verben mit Reflexivpronomen",
+    subtitle: "KB S. 46 & S. 51 · ÜB S. 123 — Verben mit Reflexivpronomen",
     headers: ["Pronomen", "Präsens (sich freuen)", "Beispielsatz"],
     rows: [
       ["ich", "freue mich", "Ich erinnere mich gern an die Party."],
@@ -483,7 +483,7 @@ const GRAMMAR_CARDS = {
 const REDEMITTEL_CARDS = {
   "r_gefuehle": {
     id: "r_gefuehle",
-    title: "1. Über Gefühle sprechen (KB S. 53)",
+    title: "1. Über Gefühle sprechen (KB S. 51)",
     groups: [
       {
         h: "Gefühle ausdrücken",
@@ -497,7 +497,7 @@ const REDEMITTEL_CARDS = {
   },
   "r_glueckwunsch": {
     id: "r_glueckwunsch",
-    title: "2. Glückwünsche aussprechen & sich bedanken (KB 4a–b, S. 53)",
+    title: "2. Glückwünsche aussprechen & sich bedanken (KB 4a–b, S. 51)",
     groups: [
       {
         h: "Glückwünsche aussprechen",
@@ -520,7 +520,7 @@ const REDEMITTEL_CARDS = {
   },
   "r_freude_bedauern": {
     id: "r_freude_bedauern",
-    title: "3. Freude, Bedauern & Beruhigen (KB 8b–c, S. 53)",
+    title: "3. Freude, Bedauern & Beruhigen (KB 8b–c, S. 51)",
     groups: [
       {
         h: "Freude ausdrücken",
@@ -562,7 +562,7 @@ const REDEMITTEL_CARDS = {
   },
   "r_veranstaltung": {
     id: "r_veranstaltung",
-    title: "4. Über ein Ereignis / eine Veranstaltung sprechen (KB S. 50 & S. 53)",
+    title: "4. Über ein Ereignis / eine Veranstaltung sprechen (KB S. 48 & S. 51)",
     groups: [
       {
         h: "Veranstaltungen beschreiben",
@@ -611,7 +611,7 @@ function extraAudioHtml(trackId, ctxKey) {
 const MOD1 = {
   id: "mod1",
   short: "1. Ereignisse & Gefühle",
-  title: "Modul 1 · Los geht’s! & Ich bin glücklich, wenn … (KB S. 44–46 · ÜB S. 46–49)",
+  title: "Modul 1 · Los geht’s! & Ich bin glücklich, wenn … (KB S. 42–44 · ÜB S. 118–121)",
   sub: "Besondere Ereignisse, Gefühle beschreiben & Nebensätze mit wenn (weil, dass, wenn)",
   tasks: [
     {
@@ -660,7 +660,7 @@ const MOD1 = {
       solutionText: "KB 1b: Gespräch 1 → Foto E (Marathon) · Gespräch 2 → Foto C (erster Schultag) · Gespräch 3 → Foto B (neu in der Firma)."
     },
     {
-      id: "kb_1c", source: "KB", badge: "KB 1c · 🎧 1.29–1.31", title: "Welche Wörter hören Sie? Prüfen Sie pro Gespräch",
+      id: "kb_1c", audioIds: ["kb_1_29","kb_1_30","kb_1_31"], source: "KB", badge: "KB 1c · 🎧 1.29–1.31", title: "Welche Wörter hören Sie? Prüfen Sie pro Gespräch",
       instruction: "Wählen Sie aus, welche Wörter von den Fotos in den drei Gesprächen vorkommen.",
       type: "choice",
       items: [
@@ -977,7 +977,7 @@ const MOD1 = {
 const MOD2 = {
   id: "mod2",
   short: "2. Glückwünsche & Party",
-  title: "Modul 2 · Glückwünsche & Die Geburtstagsparty (KB S. 47–49 · ÜB S. 49–52)",
+  title: "Modul 2 · Glückwünsche & Die Geburtstagsparty (KB S. 45–47 · ÜB S. 121–124)",
   sub: "Karten, Einladungen, Anzeigen für Partys & reflexive Verben",
   tasks: [
     {
@@ -1351,7 +1351,7 @@ const MOD2 = {
 const MOD3 = {
   id: "mod3",
   short: "3. Freude, Bedauern & Feste",
-  title: "Modul 3 · Freude, Bedauern, Emotionen & Feste (KB S. 49–50 · ÜB S. 52–53)",
+  title: "Modul 3 · Freude, Bedauern, Emotionen & Feste (KB S. 47–48 · ÜB S. 124–125)",
   sub: "Freude/Bedauern ausdrücken, Phonetik (Emotionen) & Kieler Woche / Almabtrieb",
   tasks: [
     {
@@ -1646,7 +1646,7 @@ const MOD3 = {
 const MOD4 = {
   id: "mod4",
   short: "4. Blogs & Ausland",
-  title: "Modul 4 · Hier fühle ich mich wohl (KB S. 51 · ÜB S. 54)",
+  title: "Modul 4 · Hier fühle ich mich wohl (KB S. 49 · ÜB S. 126)",
   sub: "Blogs über das Leben im Ausland verstehen, strukturieren & Gegenteile (un-)",
   tasks: [
     {
@@ -1788,7 +1788,7 @@ const MOD4 = {
 const MOD5 = {
   id: "mod5",
   short: "5. Netzwerk-WG & Check",
-  title: "Modul 5 · Die Netzwerk-WG (Szenen 9–11), Rückblick R1–R3 & Wortschatz (KB S. 52–53 · ÜB S. 55–57)",
+  title: "Modul 5 · Die Netzwerk-WG (Szenen 9–11), Rückblick R1–R3 & Wortschatz (KB S. 50–51 · ÜB S. 127–129)",
   sub: "Video-Szenen 9–11, Rückblick R1–R3 & Lernwortschatz-Übungen",
   tasks: [
     {
@@ -1983,14 +1983,14 @@ const MOD5 = {
       solutionText: "ÜB R3: 1. Altstadtfest: Samstag und Sonntag von 12 bis 22 Uhr · Musik, Tanz, Theater und gutes Essen · Nummer 16. · 2. Chiemsee-Festival: zwei Bands · 34 Euro · 20 Uhr."
     },
     {
-      id: "ub_lws1", source: "ÜB", badge: "ÜB LWS 1", title: "Lernwortschatz (ÜB S. 57): Positive und negative Gefühle",
+      id: "ub_lws1", source: "ÜB", badge: "ÜB LWS 1", title: "Lernwortschatz (ÜB S. 129): Positive und negative Gefühle",
       instruction: "Notieren Sie aus dem Lernwortschatz möglichst viele positive (😊) und negative (☹️) Gefühle.",
       type: "writing",
       promptText: "😊 Positive Gefühle: glücklich, froh, stolz, die Freude, ...\n☹️ Negative Gefühle: traurig, genervt, nervös, gestresst, ärgerlich, sauer, Angst haben, ...",
       solutionText: "ÜB LWS 1 Beispiel:\n• 😊 die Freude, glücklich, stolz, sich wohlfühlen, sich freuen\n• ☹️ Angst haben, traurig, unglücklich, ärgerlich, genervt, gestresst, nervös, sauer, unangenehm"
     },
     {
-      id: "ub_lws2", source: "ÜB", badge: "ÜB LWS 2", title: "Lernwortschatz (ÜB S. 57): In Situationen reagieren",
+      id: "ub_lws2", source: "ÜB", badge: "ÜB LWS 2", title: "Lernwortschatz (ÜB S. 129): In Situationen reagieren",
       redemittelId: "r_freude_bedauern",
       instruction: "Schreiben Sie zu jeder der drei Situationen aus dem Lernwortschatz eine passende Reaktion.",
       stimulusHtml: `<div class="note-box">
@@ -2147,26 +2147,26 @@ const VOCAB_DATA = [
   
 
   const PAGE_MAP = {
-    kb_1a: 44, kb_1b: 44, kb_1c: 44,
-    kb_2: 45,
-    kb_3a: 46, kb_3b: 46, kb_3c: 46, kb_3d: 46,
-    kb_3e: 47, kb_4a: 47, kb_4b: 47, kb_4c: 47, kb_4d: 47,
-    kb_5a: 48, kb_5b: 48, kb_5c: 48, kb_6a: 48, kb_6b: 48, kb_6c: 48,
-    kb_7: 49, kb_8a: 49, kb_8b: 49, kb_8c: 49, kb_9a: 49, kb_9b: 49, kb_9c: 49,
-    kb_10a: 50, kb_10b: 50, kb_10c: 50,
-    kb_11a: 51, kb_11b: 51, kb_12: 51,
-    kb_13a: 52, kb_13b: 52, kb_13c: 52, kb_14a: 52, kb_14b: 52, kb_15a: 52, kb_15b: 52,
-    ub_1a: 46, ub_1b: 46,
-    ub_1c: 47, ub_2: 47, ub_3a_1: 47, ub_3a_2: 47,
-    ub_3b: 48, ub_3c: 48, ub_3d: 48,
-    ub_3e: 49, ub_3f: 49, ub_3g: 49, ub_4a: 49,
-    ub_4b: 50, ub_4c: 50, ub_5: 50,
-    ub_6a: 51, ub_6b: 51, ub_6c: 51,
-    ub_7: 52, ub_8a: 52, ub_8b: 52, ub_8c: 52, ub_9a: 52, ub_9b: 52,
-    ub_10a: 53, ub_10b: 53,
-    ub_11: 54, ub_12a: 54, ub_12b: 54,
-    ub_r1: 55, ub_r2: 55, ub_r3: 55,
-    ub_lws1: 57, ub_lws2: 57
+    kb_1a: 42, kb_1b: 42, kb_1c: 42,
+    kb_2: 43,
+    kb_3a: 44, kb_3b: 44, kb_3c: 44, kb_3d: 44,
+    kb_3e: 45, kb_4a: 45, kb_4b: 45, kb_4c: 45, kb_4d: 45,
+    kb_5a: 46, kb_5b: 46, kb_5c: 46, kb_6a: 46, kb_6b: 46, kb_6c: 46,
+    kb_7: 47, kb_8a: 47, kb_8b: 47, kb_8c: 47, kb_9a: 47, kb_9b: 47, kb_9c: 47,
+    kb_10a: 48, kb_10b: 48, kb_10c: 48,
+    kb_11a: 49, kb_11b: 49, kb_12: 49,
+    kb_13a: 50, kb_13b: 50, kb_13c: 50, kb_14a: 50, kb_14b: 50, kb_15a: 50, kb_15b: 50,
+    ub_1a: 118, ub_1b: 118,
+    ub_1c: 119, ub_2: 119, ub_3a_1: 119, ub_3a_2: 119,
+    ub_3b: 120, ub_3c: 120, ub_3d: 120,
+    ub_3e: 121, ub_3f: 121, ub_3g: 121, ub_4a: 121,
+    ub_4b: 122, ub_4c: 122, ub_5: 122,
+    ub_6a: 123, ub_6b: 123, ub_6c: 123,
+    ub_7: 124, ub_8a: 124, ub_8b: 124, ub_8c: 124, ub_9a: 124, ub_9b: 124,
+    ub_10a: 125, ub_10b: 125,
+    ub_11: 126, ub_12a: 126, ub_12b: 126,
+    ub_r1: 127, ub_r2: 127, ub_r3: 127,
+    ub_lws1: 129, ub_lws2: 129
   };
 
   const tasksById = {};
@@ -2182,32 +2182,280 @@ const VOCAB_DATA = [
   });
 
   const kbPages = [
-    { page: 44, word: "vierundvierzig", side: "even", topic: "", tasks: ["kb_1a", "kb_1b", "kb_1c"] },
-    { page: 45, word: "fünfundvierzig", side: "odd", topic: "", tasks: ["kb_2"] },
-    { page: 46, word: "sechsundvierzig", side: "even", topic: "über Gefühle sprechen", tasks: ["kb_3a", "kb_3b", "kb_3c", "kb_3d"] },
-    { page: 47, word: "siebenundvierzig", side: "odd", topic: "über Gefühle sprechen, Glückwünsche ausdrücken, sich bedanken", tasks: ["kb_3e", "kb_4a", "kb_4b", "kb_4c", "kb_4d"] },
-    { page: 48, word: "achtundvierzig", side: "even", topic: "Freude oder Bedauern ausdrücken", tasks: ["kb_5a", "kb_5b", "kb_5c", "kb_6a", "kb_6b", "kb_6c"] },
-    { page: 49, word: "neunundvierzig", side: "odd", topic: "Freude oder Bedauern ausdrücken", tasks: ["kb_7", "kb_8a", "kb_8b", "kb_8c", "kb_9a", "kb_9b", "kb_9c"] },
-    { page: 50, word: "fünfzig", side: "even", topic: "über ein Ereignis / eine Veranstaltung sprechen", tasks: ["kb_10a", "kb_10b", "kb_10c"] },
-    { page: 51, word: "einundfünfzig", side: "odd", topic: "Blogs verstehen und schreiben", tasks: ["kb_11a", "kb_11b", "kb_12"] },
-    { page: 52, word: "zweiundfünfzig", side: "even", topic: "hören und sehen", tasks: ["kb_13a", "kb_13b", "kb_13c", "kb_14a", "kb_14b", "kb_15a", "kb_15b"] },
-    { page: 53, word: "dreiundfünfzig", side: "odd", topic: "kurz und klar: Redemittel und Grammatik", tasks: [] }
-  ];
+  {
+    "page": 42,
+    "word": "zweiundvierzig",
+    "side": "even",
+    "topic": "",
+    "tasks": [
+      "kb_1a",
+      "kb_1b",
+      "kb_1c"
+    ],
+    "img": "assets/kap4_v2/bg/kb42.webp"
+  },
+  {
+    "page": 43,
+    "word": "dreiundvierzig",
+    "side": "odd",
+    "topic": "",
+    "tasks": [
+      "kb_2"
+    ],
+    "img": "assets/kap4_v2/bg/kb43.webp"
+  },
+  {
+    "page": 44,
+    "word": "vierundvierzig",
+    "side": "even",
+    "topic": "über Gefühle sprechen",
+    "tasks": [
+      "kb_3a",
+      "kb_3b",
+      "kb_3c",
+      "kb_3d"
+    ],
+    "img": "assets/kap4_v2/bg/kb44.webp"
+  },
+  {
+    "page": 45,
+    "word": "fünfundvierzig",
+    "side": "odd",
+    "topic": "über Gefühle sprechen, Glückwünsche ausdrücken, sich bedanken",
+    "tasks": [
+      "kb_3e",
+      "kb_4a",
+      "kb_4b",
+      "kb_4c",
+      "kb_4d"
+    ],
+    "img": "assets/kap4_v2/bg/kb45.webp"
+  },
+  {
+    "page": 46,
+    "word": "sechsundvierzig",
+    "side": "even",
+    "topic": "Freude oder Bedauern ausdrücken",
+    "tasks": [
+      "kb_5a",
+      "kb_5b",
+      "kb_5c",
+      "kb_6a",
+      "kb_6b",
+      "kb_6c"
+    ],
+    "img": "assets/kap4_v2/bg/kb46.webp"
+  },
+  {
+    "page": 47,
+    "word": "siebenundvierzig",
+    "side": "odd",
+    "topic": "Freude oder Bedauern ausdrücken",
+    "tasks": [
+      "kb_7",
+      "kb_8a",
+      "kb_8b",
+      "kb_8c",
+      "kb_9a",
+      "kb_9b",
+      "kb_9c"
+    ],
+    "img": "assets/kap4_v2/bg/kb47.webp"
+  },
+  {
+    "page": 48,
+    "word": "achtundvierzig",
+    "side": "even",
+    "topic": "über ein Ereignis / eine Veranstaltung sprechen",
+    "tasks": [
+      "kb_10a",
+      "kb_10b",
+      "kb_10c"
+    ],
+    "img": "assets/kap4_v2/bg/kb48.webp"
+  },
+  {
+    "page": 49,
+    "word": "neunundvierzig",
+    "side": "odd",
+    "topic": "Blogs verstehen und schreiben",
+    "tasks": [
+      "kb_11a",
+      "kb_11b",
+      "kb_12"
+    ],
+    "img": "assets/kap4_v2/bg/kb49.webp"
+  },
+  {
+    "page": 50,
+    "word": "fünfzig",
+    "side": "even",
+    "topic": "hören und sehen",
+    "tasks": [
+      "kb_13a",
+      "kb_13b",
+      "kb_13c",
+      "kb_14a",
+      "kb_14b",
+      "kb_15a",
+      "kb_15b"
+    ],
+    "img": "assets/kap4_v2/bg/kb50.webp"
+  },
+  {
+    "page": 51,
+    "word": "einundfünfzig",
+    "side": "odd",
+    "topic": "kurz und klar: Redemittel und Grammatik",
+    "tasks": [],
+    "img": "assets/kap4_v2/bg/kb51.webp"
+  }
+];
 
   const ubPages = [
-    { page: 46, word: "sechsundvierzig", side: "even", topic: "Informationen in Texten verstehen", tasks: ["ub_1a", "ub_1b"] },
-    { page: 47, word: "siebenundvierzig", side: "odd", topic: "über Gefühle sprechen, ein Fest beschreiben", tasks: ["ub_1c", "ub_2", "ub_3a_1", "ub_3a_2"] },
-    { page: 48, word: "achtundvierzig", side: "even", topic: "über Gefühle sprechen", tasks: ["ub_3b", "ub_3c", "ub_3d"] },
-    { page: 49, word: "neunundvierzig", side: "odd", topic: "über Gefühle sprechen, Glückwünsche ausdrücken", tasks: ["ub_3e", "ub_3f", "ub_3g", "ub_4a"] },
-    { page: 50, word: "fünfzig", side: "even", topic: "auf eine Einladung reagieren, aus Anzeigen passende Angebote auswählen", tasks: ["ub_4b", "ub_4c", "ub_5"] },
-    { page: 51, word: "einundfünfzig", side: "odd", topic: "über eine Party / einen Abend sprechen", tasks: ["ub_6a", "ub_6b", "ub_6c"] },
-    { page: 52, word: "zweiundfünfzig", side: "even", topic: "über eine Party / einen Abend sprechen, Freude oder Bedauern ausdrücken", tasks: ["ub_7", "ub_8a", "ub_8b", "ub_8c", "ub_9a", "ub_9b"] },
-    { page: 53, word: "dreiundfünfzig", side: "odd", topic: "über eine Veranstaltung sprechen", tasks: ["ub_10a", "ub_10b"] },
-    { page: 54, word: "vierundfünfzig", side: "even", topic: "über Erfahrungen im Ausland sprechen und schreiben", tasks: ["ub_11", "ub_12a", "ub_12b"] },
-    { page: 55, word: "fünfundfünfzig", side: "odd", topic: "Rückblick", tasks: ["ub_r1", "ub_r2", "ub_r3"] },
-    { page: 56, word: "sechsundfünfzig", side: "even", topic: "Lernwortschatz", tasks: [] },
-    { page: 57, word: "siebenundfünfzig", side: "odd", topic: "Lernwortschatz", tasks: ["ub_lws1", "ub_lws2"] }
-  ];
+  {
+    "page": 118,
+    "word": "einhundertachtzehn",
+    "side": "even",
+    "topic": "Informationen in Texten verstehen",
+    "tasks": [
+      "ub_1a",
+      "ub_1b"
+    ],
+    "img": "assets/kap4_v2/bg/ub118.webp"
+  },
+  {
+    "page": 119,
+    "word": "einhundertneunzehn",
+    "side": "odd",
+    "topic": "über Gefühle sprechen, ein Fest beschreiben",
+    "tasks": [
+      "ub_1c",
+      "ub_2",
+      "ub_3a_1",
+      "ub_3a_2"
+    ],
+    "img": "assets/kap4_v2/bg/ub119.webp"
+  },
+  {
+    "page": 120,
+    "word": "einhundertzwanzig",
+    "side": "even",
+    "topic": "über Gefühle sprechen",
+    "tasks": [
+      "ub_3b",
+      "ub_3c",
+      "ub_3d"
+    ],
+    "img": "assets/kap4_v2/bg/ub120.webp"
+  },
+  {
+    "page": 121,
+    "word": "einhunderteinundzwanzig",
+    "side": "odd",
+    "topic": "über Gefühle sprechen, Glückwünsche ausdrücken",
+    "tasks": [
+      "ub_3e",
+      "ub_3f",
+      "ub_3g",
+      "ub_4a"
+    ],
+    "img": "assets/kap4_v2/bg/ub121.webp"
+  },
+  {
+    "page": 122,
+    "word": "einhundertzweiundzwanzig",
+    "side": "even",
+    "topic": "auf eine Einladung reagieren, aus Anzeigen passende Angebote auswählen",
+    "tasks": [
+      "ub_4b",
+      "ub_4c",
+      "ub_5"
+    ],
+    "img": "assets/kap4_v2/bg/ub122.webp"
+  },
+  {
+    "page": 123,
+    "word": "einhundertdreiundzwanzig",
+    "side": "odd",
+    "topic": "über eine Party / einen Abend sprechen",
+    "tasks": [
+      "ub_6a",
+      "ub_6b",
+      "ub_6c"
+    ],
+    "img": "assets/kap4_v2/bg/ub123.webp"
+  },
+  {
+    "page": 124,
+    "word": "einhundertvierundzwanzig",
+    "side": "even",
+    "topic": "über eine Party / einen Abend sprechen, Freude oder Bedauern ausdrücken",
+    "tasks": [
+      "ub_7",
+      "ub_8a",
+      "ub_8b",
+      "ub_8c",
+      "ub_9a",
+      "ub_9b"
+    ],
+    "img": "assets/kap4_v2/bg/ub124.webp"
+  },
+  {
+    "page": 125,
+    "word": "einhundertfünfundzwanzig",
+    "side": "odd",
+    "topic": "über eine Veranstaltung sprechen",
+    "tasks": [
+      "ub_10a",
+      "ub_10b"
+    ],
+    "img": "assets/kap4_v2/bg/ub125.webp"
+  },
+  {
+    "page": 126,
+    "word": "einhundertsechsundzwanzig",
+    "side": "even",
+    "topic": "über Erfahrungen im Ausland sprechen und schreiben",
+    "tasks": [
+      "ub_11",
+      "ub_12a",
+      "ub_12b"
+    ],
+    "img": "assets/kap4_v2/bg/ub126.webp"
+  },
+  {
+    "page": 127,
+    "word": "einhundertsiebenundzwanzig",
+    "side": "odd",
+    "topic": "Rückblick",
+    "tasks": [
+      "ub_r1",
+      "ub_r2",
+      "ub_r3"
+    ],
+    "img": "assets/kap4_v2/bg/ub127.webp"
+  },
+  {
+    "page": 128,
+    "word": "einhundertachtundzwanzig",
+    "side": "even",
+    "topic": "Lernwortschatz",
+    "tasks": [],
+    "img": "assets/kap4_v2/bg/ub128.webp"
+  },
+  {
+    "page": 129,
+    "word": "einhundertneunundzwanzig",
+    "side": "odd",
+    "topic": "Lernwortschatz",
+    "tasks": [
+      "ub_lws1",
+      "ub_lws2"
+    ],
+    "img": "assets/kap4_v2/bg/ub129.webp"
+  }
+];
 
   // Official Klett Onlineübungen 1–4 + Verlagsliste + Clips Overview + Wortschatz üben links
   const ONLINE_EXERCISES = [
@@ -2215,7 +2463,7 @@ const VOCAB_DATA = [
       id: "ou_1",
       nr: 1,
       kbRef: "KB 3d",
-      kbPage: 46,
+      kbPage: 44,
       taskId: "kb_3d",
       title: "Nebensätze mit wenn",
       instruction: "Bringen Sie die Sätze in die richtige Reihenfolge.",
@@ -2234,7 +2482,7 @@ const VOCAB_DATA = [
       id: "ou_2",
       nr: 2,
       kbRef: "KB 6c",
-      kbPage: 48,
+      kbPage: 46,
       taskId: "kb_6c",
       title: "Reflexive Verben",
       instruction: "Ergänzen Sie die Sätze.",
@@ -2252,7 +2500,7 @@ const VOCAB_DATA = [
       id: "ou_3",
       nr: 3,
       kbRef: "KB 8b",
-      kbPage: 49,
+      kbPage: 47,
       taskId: "kb_8b",
       title: "Herzlichen Glückwunsch!",
       instruction: "Wie reagieren Sie? Wählen Sie aus.",
@@ -2270,7 +2518,7 @@ const VOCAB_DATA = [
       id: "ou_4",
       nr: 4,
       kbRef: "KB 11a",
-      kbPage: 51,
+      kbPage: 49,
       taskId: "kb_11a",
       title: "Emotionen",
       instruction: "Sind die Emotionen positiv oder negativ? Wählen Sie.",
@@ -2319,15 +2567,15 @@ const VOCAB_DATA = [
       ]
     },
     clipsOverview: [
-      { vidId: "vid_rc4", label: "Redemittel-Clip 1", title: "Freude oder Bedauern ausdrücken", kbRef: "KB 8b", src: "KB", page: 49, duration: "00:59", inPdf: true, allangoUrl: "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=47&id=978-3-12-607162-8%2F1061toc20228&type=video" },
-      { vidId: "vid_g9_11", label: "V09–11 (Gesamtfilm)", title: "Die Netzwerk-WG: Szenen 9–11 komplett", kbRef: "KB 3d", src: "KB", page: 46, duration: "03:13", inPdf: false, allangoUrl: "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=44&id=978-3-12-607162-8%2F1046toc20213&type=video" },
-      { vidId: "vid_9", label: "Video 9", title: "Schlechte Laune", kbRef: "KB 13a–c", src: "KB", page: 52, duration: "02:04", inPdf: false, allangoUrl: "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=50&id=978-3-12-607162-8%2F1047toc20214&type=video" },
-      { vidId: "vid_10", label: "Video 10", title: "Alles wieder gut!", kbRef: "KB 14a–b", src: "KB", page: 52, duration: "00:41", inPdf: false, allangoUrl: "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=50&id=978-3-12-607162-8%2F1048toc20215&type=video" },
-      { vidId: "vid_11", label: "Video 11", title: "Die Nachricht", kbRef: "KB 15a", src: "KB", page: 52, duration: "00:48", inPdf: false, allangoUrl: "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=50&id=978-3-12-607162-8%2F1049toc20216&type=video" }
+      { vidId: "vid_rc4", label: "Redemittel-Clip 1", title: "Freude oder Bedauern ausdrücken", kbRef: "KB 8b", src: "KB", page: 47, duration: "00:59", inPdf: true, allangoUrl: "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=47&id=978-3-12-607162-8%2F1061toc20228&type=video" },
+      { vidId: "vid_g9_11", label: "V09–11 (Gesamtfilm)", title: "Die Netzwerk-WG: Szenen 9–11 komplett", kbRef: "KB 3d", src: "KB", page: 44, duration: "03:13", inPdf: false, allangoUrl: "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=44&id=978-3-12-607162-8%2F1046toc20213&type=video" },
+      { vidId: "vid_9", label: "Video 9", title: "Schlechte Laune", kbRef: "KB 13a–c", src: "KB", page: 50, duration: "02:04", inPdf: false, allangoUrl: "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=50&id=978-3-12-607162-8%2F1047toc20214&type=video" },
+      { vidId: "vid_10", label: "Video 10", title: "Alles wieder gut!", kbRef: "KB 14a–b", src: "KB", page: 50, duration: "00:41", inPdf: false, allangoUrl: "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=50&id=978-3-12-607162-8%2F1048toc20215&type=video" },
+      { vidId: "vid_11", label: "Video 11", title: "Die Nachricht", kbRef: "KB 15a", src: "KB", page: 50, duration: "00:48", inPdf: false, allangoUrl: "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=50&id=978-3-12-607162-8%2F1049toc20216&type=video" }
     ],
     wortschatzModules: [
-      { id: "ws_kb1c", deck: "pics", title: "Wortschatz üben · KB Kap. 4, Aufg. 1c", detail: "18 Bildkarten (besondere Ereignisse & Gefühle · Klett Originalbilder)", src: "KB", page: 44, allangoUrl: "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=42&id=978-3-12-607162-8%2F1955toc20186&type=html" },
-      { id: "ws_ub12a", deck: "opposites", title: "Wortschatz üben · ÜB Kap. 4, Aufg. 12a", detail: "20 Wortkarten („Wie heißt das Gegenteil?“ z. B. teuer / billig · Klett Originaldeck)", src: "UB", page: 54, allangoUrl: "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=126&id=978-3-12-607162-8%2F1956toc20187&type=html" }
+      { id: "ws_kb1c", deck: "pics", title: "Wortschatz üben · KB Kap. 4, Aufg. 1c", detail: "18 Bildkarten (besondere Ereignisse & Gefühle · Klett Originalbilder)", src: "KB", page: 42, allangoUrl: "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=42&id=978-3-12-607162-8%2F1955toc20186&type=html" },
+      { id: "ws_ub12a", deck: "opposites", title: "Wortschatz üben · ÜB Kap. 4, Aufg. 12a", detail: "20 Wortkarten („Wie heißt das Gegenteil?“ z. B. teuer / billig · Klett Originaldeck)", src: "UB", page: 126, allangoUrl: "https://www.allango.net/product/MAXP-607162/aug/978-3-12-607162-8?page=126&id=978-3-12-607162-8%2F1956toc20187&type=html" }
     ],
     clipsOverviewNote: "inkl. Redemittel-Clip 1 PDF",
     // Short D-A-CH facts (Allgemeine Medien → Kurssprache & Infos)
@@ -2338,15 +2586,15 @@ const VOCAB_DATA = [
     ],
     // D-A-CH map pins (Allgemeine Medien → D-A-CH). x/y are coordinates on the built-in map.
     dachPins: [
-      { id: "kiel", name: "Kiel", country: "D · Schleswig-Holstein", x: 185, y: 58, ref: "KB 10a–b (S. 50)", title: "Kieler Woche (Juni)", desc: "Weltweit bekanntes Segelfest und Sommerfestival mit über 3 Millionen Besuchern, 4.000 Seglern aus 70 Nationen und großem Abschlussfeuerwerk." },
-      { id: "hamburg", name: "Hamburg", country: "D · Hansestadt", x: 175, y: 92, ref: "KB 12a / S. 52", title: "Hafengeburtstag & Moin!", desc: "Norddeutscher Gruß „Moin!“. Zweitgrößte Stadt Deutschlands mit dem großen Hafen an der Elbe." },
+      { id: "kiel", name: "Kiel", country: "D · Schleswig-Holstein", x: 185, y: 58, ref: "KB 10a–b (S. 48)", title: "Kieler Woche (Juni)", desc: "Weltweit bekanntes Segelfest und Sommerfestival mit über 3 Millionen Besuchern, 4.000 Seglern aus 70 Nationen und großem Abschlussfeuerwerk." },
+      { id: "hamburg", name: "Hamburg", country: "D · Hansestadt", x: 175, y: 92, ref: "KB 12a / S. 50", title: "Hafengeburtstag & Moin!", desc: "Norddeutscher Gruß „Moin!“. Zweitgrößte Stadt Deutschlands mit dem großen Hafen an der Elbe." },
       { id: "berlin", name: "Berlin", country: "D · Hauptstadt", x: 268, y: 122, ref: "KB 10c–d", title: "Karneval der Kulturen", desc: "Bundeshauptstadt an der Spree mit großen Straßenfesten, Musikbühnen und internationaler Kultur." },
       { id: "dresden", name: "Dresden", country: "D · Sachsen", x: 278, y: 192, ref: "KB 8b (R1)", title: "Reise nach Dresden (Video R1)", desc: "Im Redemittelclip „Freude oder Bedauern“ freut sich Anna zuerst riesig über einen vermeintlichen Gewinn einer Reise nach Dresden!" },
       { id: "koeln", name: "Köln", country: "D · NRW", x: 92, y: 190, ref: "KB 10c", title: "Kölner Karneval", desc: "Berühmter rheinischer Karneval mit Umzügen, Musik, Kostümen und guter Laune im Februar/März." },
       { id: "frankfurt", name: "Frankfurt a.M.", country: "D · Hessen", x: 132, y: 236, ref: "Kapitel 4", title: "Museumsuferfest am Main", desc: "Großes Kultur- und Stadtfest rund um die Museen am Mainufer mit Live-Musik und internationalem Essen." },
       { id: "muenchen", name: "München & Chiemsee", country: "D · Bayern", x: 222, y: 318, ref: "ÜB R2 (Hörtext)", title: "Oktoberfest & Chiemsee-Festival", desc: "In ÜB Audio R2 gibt es Veranstaltungstipps für das Chiemsee-Festival (LaBrassBanda & Gentleman) bei München." },
       { id: "zugspitze", name: "Zugspitze (2962 m)", country: "D / A · Alpen", x: 192, y: 356, ref: "D-A-CH Geografie", title: "Höchster Berg Deutschlands", desc: "Liegt an der Grenze zwischen Bayern (Deutschland) und Tirol (Österreich)." },
-      { id: "innsbruck", name: "Tirol / Innsbruck", country: "A · Österreich", x: 204, y: 376, ref: "KB 10c (S. 50)", title: "Almabtrieb in Tirol", desc: "Traditionelles Fest im Herbst in den österreichischen Alpen, wenn die geschmückten Kühe von den Bergen ins Tal kommen." },
+      { id: "innsbruck", name: "Tirol / Innsbruck", country: "A · Österreich", x: 204, y: 376, ref: "KB 10c (S. 48)", title: "Almabtrieb in Tirol", desc: "Traditionelles Fest im Herbst in den österreichischen Alpen, wenn die geschmückten Kühe von den Bergen ins Tal kommen." },
       { id: "wien", name: "Wien", country: "A · Hauptstadt", x: 344, y: 350, ref: "D-A-CH Kultur", title: "Donauinselfest & „Servus“", desc: "Österreichs Hauptstadt an der Donau — bekannt für klassische Musik, Kaffeehauskultur und eines der größten Open-Air-Feste Europas." },
       { id: "zuerich", name: "Zürich", country: "CH · Schweiz", x: 112, y: 368, ref: "KB 10c", title: "Street Parade & „Grüezi!“", desc: "Typische Begrüßung in der Deutschschweiz („Grüezi!“). Größte Stadt der Schweiz am Zürichsee." }
     ],
@@ -2398,6 +2646,9 @@ const VOCAB_DATA = [
   };
 
   // BOOK_CHAPTER_DATA is what the shared engine reads; KAP4_BOOK_DATA stays as an alias.
+  GRAMMAR_CARDS.g_wenn.anhang = [{"page": 160, "img": "assets/kap4_v2/anhang/Anhang_S160.webp"}];
+  GRAMMAR_CARDS.g_weil_dass_wenn.anhang = [{"page": 159, "img": "assets/kap4_v2/anhang/Anhang_S159.webp"}, {"page": 160, "img": "assets/kap4_v2/anhang/Anhang_S160.webp"}];
+  GRAMMAR_CARDS.g_reflexiv.anhang = [{"page": 161, "img": "assets/kap4_v2/anhang/Anhang_S161.webp"}];
   window.BOOK_CHAPTER_DATA = window.KAP4_BOOK_DATA = {
     config: CHAPTER_CONFIG,
     audioTracks: AUDIO_TRACKS,

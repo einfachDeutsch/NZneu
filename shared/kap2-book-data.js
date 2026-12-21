@@ -4783,7 +4783,9 @@
   "de": "der Krankenpfleger, -",
   "speak": "der Krankenpfleger, die Krankenpfleger",
   "en": "nurse (male)",
-  "ex": "Luca arbeitet als Krankenpfleger im Krankenhaus."
+  "ex": "Luca arbeitet als Krankenpfleger im Krankenhaus.",
+  "ar": "ممرّض",
+  "arSource": "Eigene Übersetzung"
  },
  {
   "id": "medizin",

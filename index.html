@@ -531,14 +531,14 @@
   (function () {
     "use strict";
     // Chapters already on the Digital Edition (v2 engine)
-    const V2_CHAPTERS = [1, 2, 3, 4, 6];
+    const V2_CHAPTERS = [1, 2, 3, 4, 5, 6];
     const v2Href = (nr) => `Kapitel%20${nr}%20v2.html`;
     const chapters = [
       { nr: 1, title: "Und was machst du?", tasksN: 73, wordsN: 82, href: v2Href(1), isNew: true },
       { nr: 2, title: "Nach der Schulzeit", tasksN: 70, wordsN: 133, href: v2Href(2), isNew: true },
       { nr: 3, title: "Immer online?", tasksN: 75, wordsN: 132, href: v2Href(3) },
       { nr: 4, title: "Große und kleine Gefühle", tasksN: 74, wordsN: 124, href: v2Href(4), isNew: true },
-      { nr: 5, title: "Leben in der Stadt", tasksN: 67, wordsN: 130, href: "Kapitel%205.html" },
+      { nr: 5, title: "Leben in der Stadt", tasksN: 71, wordsN: 147, href: v2Href(5) },
       { nr: 6, title: "Arbeitswelten", tasksN: 74, wordsN: 158, href: v2Href(6) },
       { nr: 7, title: "Ganz schön mobil", tasksN: 78, wordsN: 136, href: "Kapitel%207.html" },
       { nr: 8, title: "Gelernt ist gelernt!", tasksN: 66, wordsN: 117, href: "Kapitel%208.html" },
