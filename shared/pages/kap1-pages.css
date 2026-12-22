@@ -221,3 +221,16 @@ select.k1-tc-in { appearance: auto; }
 .k1-bpick.is-wrong .k1-bpick-btn { background: rgba(255, 255, 255, .7); border: 1px solid #e3b0b0; color: #a23a3a; }
 .k1-pick.is-right { color: #3d7a22; } .k1-pick.is-wrong { color: #b83232; }
 .k1-cyc.is-right { box-shadow: 0 0 0 1.5px #7fae5a; } .k1-cyc.is-wrong { box-shadow: 0 0 0 1.5px #d47a7a; }
+
+/* phone cards stay white in the dark theme: same task colours as in the light theme */
+html[data-theme="dark"] .bk-cutout-card .tt {
+  --surface: #ffffff; --surface-alt: #f4f6f8; --border: #e1e5ea; --border-strong: #cbd2da;
+  --text: #1a202c; --text-muted: #5a6573; --accent-amber: #b45309; --accent-amber-soft: #fef3c7;
+  --primary: #005f7f; --primary-dark: #004963; --primary-soft: #e6f2f6;
+  --danger: #dc2626; --danger-soft: #fef2f2; --success: #15803d; --success-soft: #dcfce7;
+  color-scheme: light;
+}
+html[data-theme="dark"] .bk-cutout-card .tt .bk-example { color: #2563eb; }
+html[data-theme="dark"] .bk-cutout-card .tt .bk-blank { color: #1d4ed8; background: rgba(116, 166, 41, 0.05); }
+html[data-theme="dark"] .bk-cutout-card .tt :is(.bk-pick-opt, .matrix-box-btn, .opt-pill, .tf-btn).selected,
+html[data-theme="dark"] .bk-cutout-card .tt .wb-chip:hover { color: #fff; }

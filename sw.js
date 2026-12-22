@@ -1,4 +1,4 @@
-const CACHE_NAME = "netzwerk-a2-v2-41";
+const CACHE_NAME = "netzwerk-a2-v2-42";
 const CORE_ASSETS = [
   "./Kapitel%207%20v2.html",
   "./shared/flashcards/kap7-cards.js",
