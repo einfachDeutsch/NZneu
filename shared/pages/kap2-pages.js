@@ -279,14 +279,23 @@
     function cutoutHtml(tid, withFields = true) {
       const reg = (FX.regions || {})[tid];
       if (!reg) return "";
-      const [key, y0, y1] = reg;
-      const h = (y1 - y0) * PT;
+      const key = reg[0], y1 = reg[2];
+      // fields above the task's own area start the cut-out higher (same as Kapitel 5)
+      const y0 = Math.min(reg[1], ...(FX.fields[key] || []).filter(f => f[0] === tid && !inPad(key, f)).map(f => f[4] - 14));
+      // a writing card outside the task's printed area is added below the cut-out,
+      // otherwise the task could not be answered in the exercise window
+      const p = withFields && PADS[tid] && PADS[tid][0] === key && (PADS[tid][2] < y0 || PADS[tid][2] + PADS[tid][4] > y1) ? PADS[tid] : null;
+      const cutH = (y1 - y0) * PT;
+      const h = cutH + (p ? (p[4] + 14) * PT : 0);
+      const own = (FX.fields[key] || []).filter(f => f[0] === tid);
+      const padBox = p ? `<div class="k1-cut-pad" style="top:${cutH.toFixed(1)}px;height:${((p[4] + 14) * PT).toFixed(1)}px;"><div style="position:absolute;left:${px(p[1])}px;top:${px(7)}px;width:${px(p[3])}px;height:${px(p[4])}px;">${
+        own.filter(f => inPad(key, f)).map(f => fieldHtml([f[0], f[1], f[2], f[3] - p[1], f[4], f[5], f[6], f[7], f[8]], p[2])).join("")}</div></div>` : "";
       return `
         <div class="k1-cut${withFields ? "" : " is-peek"}" data-k1-cut${withFields ? "" : ` data-k1-zmin="0.85"`} style="height:${h.toFixed(0)}px;">
           <div class="k1-cut-in bk-page k1-fx" style="height:${h.toFixed(0)}px;">
             <img class="k1-fx-bg" src="${bgFile(key)}" alt="" style="top:${(-y0 * PT).toFixed(1)}px;height:${PAGE_H}px;" draggable="false" />
             <div class="k1-fx-text" lang="de" style="top:${(-y0 * PT).toFixed(1)}px;">${textLayerHtml(key.split("_")[1])}</div>
-            ${withFields ? fieldsHtml(key, tid, y0) : ""}
+            ${!withFields ? "" : p ? own.filter(f => !inPad(key, f)).map(f => fieldHtml(f, y0)).join("") + padBox : fieldsHtml(key, tid, y0)}
           </div>
         </div>`;
     }

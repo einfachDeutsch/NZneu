@@ -3924,6 +3924,40 @@
   }
   document.querySelectorAll("[data-study-mode]").forEach(b => b.addEventListener("click", () => setTimeout(syncBottomNav, 30)));
 
+  // Exercise window: the cut-out hides what lies past its edge, also the lower part of a long option menu.
+  // While such a menu is open, the cut-out gets white room below; it shrinks back when the menu closes.
+  function fitOptionMenu() {
+    document.querySelectorAll("[data-k1-cut]").forEach(cut => {
+      const inner = cut.firstElementChild;
+      if (!inner) return;
+      const old = inner.querySelector(".k1-cut-room");
+      if (old) {
+        old.remove();
+        cut.style.height = cut.dataset.roomCut;
+        inner.style.height = cut.dataset.roomInner;
+      }
+      const menu = inner.querySelector(".k1-bpick-menu:not([hidden])");
+      if (!menu) return;
+      menu.style.left = "";
+      const box = inner.getBoundingClientRect();
+      const scale = box.width / 760 || 1;
+      let r = menu.getBoundingClientRect();
+      if (r.right > box.right - 4) menu.style.left = `${((box.right - 4 - r.right) / scale).toFixed(1)}px`;
+      r = menu.getBoundingClientRect();
+      const more = (r.bottom + 8 - box.bottom) / scale;
+      if (more > 0) {
+        const h = parseFloat(inner.style.height);
+        cut.dataset.roomCut = cut.style.height;
+        cut.dataset.roomInner = inner.style.height;
+        inner.insertAdjacentHTML("beforeend", `<div class="k1-cut-room" style="top:${h}px;height:${more.toFixed(1)}px;"></div>`);
+        inner.style.height = `${(h + more).toFixed(1)}px`;
+        cut.style.height = `${((h + more) * scale).toFixed(0)}px`;
+      }
+      menu.scrollIntoView({ block: "nearest" });
+    });
+  }
+  document.addEventListener("click", () => setTimeout(fitOptionMenu, 0), true);
+
   window.BookStudioHost = {
     DATA,
     initialParams: () => new URLSearchParams(INITIAL_SEARCH),

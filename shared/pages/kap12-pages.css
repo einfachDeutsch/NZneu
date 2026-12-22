@@ -31,3 +31,7 @@
 .k2-media { position: absolute; z-index: 3; display: block; margin: 0; padding: 0; border: 0; border-radius: 6px; background: transparent; cursor: pointer; }
 .k2-media:hover, .k2-media:focus-visible { background: rgba(37, 99, 235, .12); outline: 2px solid rgba(37, 99, 235, .45); outline-offset: 0; }
 .k2-fx .bk-img-taskbar { border-top: 1px solid #e2e8f0; }
+
+/* exercise window: writing card below the cut-out */
+.k1-cut-pad { position: absolute; left: 0; width: 760px; background: #fff; border-top: 1px solid #dbeafe; z-index: 3; }
+.k1-cut-pad .k1-fx-write, .k1-cut-pad .k1-fx-ta { background: #f8fbff; }
