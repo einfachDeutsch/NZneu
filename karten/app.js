@@ -31,7 +31,7 @@
   const engineData = d => ({ config: { unitLabel: d.name }, vocabData: [], tasksById: d.deck.tasks || {} });
 
   // ---------- state ----------
-  let A = { sel: null, kind: "ALL", newPerDay: 15, goal: 20, ...read(KEY, {}) };
+  let A = { sel: null, kind: "ALL", newPerDay: 15, goal: 20, shuffle: false, ...read(KEY, {}) };
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(A)); } catch { /* ignore */ } };
   let tab = "heute", studying = false, query = "", scope = "mine";
   const progress = nr => { const S = read(`netzwerk_v2_fc_kap${nr}`, {}); return { cards: S.cards || {}, days: S.days || {} }; };
@@ -42,7 +42,9 @@
     return [...(begun.length ? begun : [1]), MINE];
   }
   const kindOk = (c, k = A.kind) => k === "ALL" || c.kind === k;
-  const freshLeft = P => Math.max(0, A.newPerDay - DECKS.reduce((n, d) => n + (P[d.nr].days[dayKey()]?.fresh || 0), 0));
+  const freshToday = (P, nrs) => nrs.reduce((n, nr) => n + (P[nr].days[dayKey()]?.fresh || 0), 0);
+  function newPerDay(P) { const x = activePlan(P); return x ? x.days[0].fresh : A.newPerDay; }
+  const freshLeft = P => Math.max(0, newPerDay(P) - freshToday(P, DECKS.map(d => d.nr)));
   const allProgress = () => Object.fromEntries(DECKS.map(d => [d.nr, progress(d.nr)]));
   function count(P, nrs, kind) {
     const eod = new Date().setHours(23, 59, 59, 999), r = { all: 0, fresh: 0, learn: 0, due: 0, known: 0 };
@@ -54,13 +56,73 @@
     }
     return r;
   }
+  // ---------- study plan ----------
+  // { nrs, start, end, days: [weekdays], time }, saved inside the progress of "Meine Wörter" as a list with one entry:
+  // so it travels with the account like the progress itself. Days are recalculated every day, a missed day is spread over the rest.
+  const PLAN_KEY = `netzwerk_v2_fc_kap${MINE}`;
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const dateOf = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d, 12); };
+  const plus = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const dayNo = d => Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY);
+  const showDate = (d, o = { weekday: "short", day: "numeric", month: "short" }) => d.toLocaleDateString("de-DE", o);
+  const getPlan = () => read(PLAN_KEY, {}).plan?.[0] || null;
+  function setPlan(plan) {
+    const S = { cards: {}, days: {}, ...read(PLAN_KEY, {}) };
+    S.plan = plan ? [plan] : []; S._updatedAt = Date.now();
+    try { localStorage.setItem(PLAN_KEY, JSON.stringify(S)); } catch { /* ignore */ }
+    window.NetzwerkCloud?.notifyLocalSave();
+  }
+  function planInfo(plan, P) {
+    const list = itemsOf([...plan.nrs].filter(n => items[n]).sort((a, b) => a - b)), now = new Date(), end = dateOf(plan.end), span = dayNo(end) - dayNo(now) + 1;
+    const unseen = arrange(list.filter(i => !P[i.nr].cards[i.c.id]), i => plan.nrs.includes(MINE) && mineKeys.has(i.key));
+    const info = { list, unseen: unseen.length, seen: list.length - unseen.length, span, over: span < 1, days: [] };
+    if (info.over) return info;
+    // The last days are only for reviewing.
+    info.buffer = span >= 14 ? 3 : span >= 6 ? 1 : 0;
+    const days = Array.from({ length: span }, (_, i) => ({ date: plus(now, i), study: plan.days.includes(plus(now, i).getDay()), fresh: 0, review: 0 }));
+    let slots = days.filter((d, i) => d.study && i < span - info.buffer);
+    if (!slots.length) slots = days.filter(d => d.study);
+    if (!slots.length) slots = [days[0]];
+    const today = freshToday(P, [...new Set(list.map(i => i.nr))]);
+    info.today = today;
+    let left = unseen.length + today, at = 0;
+    const nextStudy = i => { while (i < span && !days[i].study) i++; return i; };
+    const reviews = (i, ivl) => { for (i += ivl; i < span; i += ivl) { const j = nextStudy(i); if (j < span) days[j].review++; ivl = Math.max(ivl + 1, Math.round(ivl * 2.5)); } };
+    slots.forEach((d, k) => {
+      d.fresh = Math.ceil(left / (slots.length - k)); left -= d.fresh;
+      const n = d === days[0] ? Math.max(0, d.fresh - today) : d.fresh, part = unseen.slice(at, at += n);
+      d.nrs = [...new Set(part.map(i => plan.nrs.includes(i.nr) ? i.nr : MINE))];
+      for (let x = 0; x < d.fresh; x++) reviews(days.indexOf(d), 1);
+    });
+    for (const i of list) {
+      const s = P[i.nr].cards[i.c.id];
+      if (!s || (s.q === "review" && s.ivl === 1 && s.reps <= 2 && dayNo(new Date(s.due)) === dayNo(now) + 1)) continue;   // learned today: counted above
+      const at0 = Math.max(0, dayNo(new Date(s.due || Date.now())) - dayNo(now)), j = nextStudy(at0);
+      if (j < span) { days[j].review++; reviews(j, Math.max(3, Math.round((s.ivl || 1) * 2.5))); }
+    }
+    days.forEach(d => { d.min = Math.ceil(d.fresh * .5 + d.review * .2); });
+    return { ...info, days, perDay: Math.max(...slots.map(d => d.fresh)), studyDays: slots.length };
+  }
+  // The plan sets the number of new cards while it runs and at least one of its sections is chosen.
+  function activePlan(P) {
+    const plan = getPlan();
+    if (!plan || !plan.nrs.some(n => selected().includes(n))) return null;
+    const x = planInfo(plan, P);
+    return x.over ? null : x;
+  }
+
   // New cards: the book in its order, and every second one from "Meine Wörter" as long as there are some.
+  function arrange(list, own) {
+    const a = list.filter(x => !own(x)), b = list.filter(own), out = [];
+    while (a.length || b.length) { if (a.length) out.push(a.shift()); if (b.length) out.push(b.shift()); }
+    return out;
+  }
+  const mixed = list => list.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
   const isMine = c => mineKeys.has(c.ctx.nr + ":" + c.id);
   function pickNew(cards) {
-    if (!selected().includes(MINE)) return cards.slice(0, freshLeft(allProgress()));
-    const own = cards.filter(isMine), book = cards.filter(c => !isMine(c)), out = [];
-    while (own.length || book.length) { if (book.length) out.push(book.shift()); if (own.length) out.push(own.shift()); }
-    return out.slice(0, freshLeft(allProgress()));
+    const P = allProgress(), order = l => A.shuffle ? mixed(l) : arrange(l, c => selected().includes(MINE) && isMine(c));
+    const first = activePlan(P) ? new Set(itemsOf(getPlan().nrs).map(i => i.key)) : null, inPlan = c => !first || first.has(c.ctx.nr + ":" + c.id);
+    return [...order(cards.filter(inPlan)), ...order(cards.filter(c => !inPlan(c)))].slice(0, freshLeft(P));
   }
   function selName(nrs) {
     const n = nrs.filter(x => x !== MINE).sort((a, b) => a - b), parts = [];
@@ -74,16 +136,42 @@
     return parts.join(" + ") || "Nichts ausgewählt";
   }
 
+  // ---------- where am I? (a refresh comes back to the same page and card; a new start of the app begins at Heute) ----------
+  const HERE = "netzwerk_karten_here";
+  let running = null;
+  function remember() {
+    try { sessionStorage.setItem(HERE, JSON.stringify({ tab, query, scope, draft, running, y: scrollY })); } catch { /* ignore */ }
+  }
+  addEventListener("pagehide", remember);
+  document.addEventListener("visibilitychange", remember);
+  function comeBack() {
+    let h = null; try { h = JSON.parse(sessionStorage.getItem(HERE)); } catch { /* ignore */ }
+    if (!h) return render();
+    if (TABS.some(t => t[0] === h.tab)) tab = h.tab;
+    query = h.query || ""; scope = h.scope || "mine"; draft = h.draft || null;
+    render(); scrollTo(0, h.y || 0);
+    if (h.running) study({ ...h.running, back: h.running });
+  }
+  const keyOf = c => c.ctx.nr + ":" + c.id;
+
   // ---------- study ----------
   function study(opts = {}) {
     const list = itemsOf(opts.nrs || selected()).filter(i => opts.browseAll || kindOk(i.c)), keys = new Set(list.map(i => i.key));
     const nrs = [...new Set(list.map(i => i.nr))].sort((a, b) => a - b);
     if (!nrs.length) return;
     studying = true; document.body.classList.add("is-study"); view.innerHTML = "<div></div>"; scrollTo(0, 0);
-    const back = () => { studying = false; document.body.classList.remove("is-study"); render(); };
+    const old = opts.back, place = old && new Map((old.order || []).map((k, i) => [k, i]));
+    const byPlace = l => [...l].sort((a, b) => (place.get(keyOf(a)) ?? 1e9) - (place.get(keyOf(b)) ?? 1e9));
+    const back = () => { studying = false; running = null; document.body.classList.remove("is-study"); render(); };
     const n = window.Karteikarten.session(view.firstChild, {
-      chapters: nrs.map(nr => ({ nr, data: engineData(byNr[nr]) })), filter: c => keys.has(c.ctx.nr + ":" + c.id), pickNew, goal: A.goal,
-      browse: opts.browse, startAt: opts.startAt, onQuit: back,
+      chapters: nrs.map(nr => ({ nr, data: engineData(byNr[nr]) })), filter: c => keys.has(c.ctx.nr + ":" + c.id), pickNew: old?.order ? l => byPlace(l).slice(0, freshLeft(allProgress())) : pickNew, goal: A.goal,
+      browse: opts.browse, startAt: old ? c => keyOf(c) === old.card : opts.startAt, shuffle: A.shuffle && !opts.startAt,
+      order: old?.order && byPlace, stats: old?.stats,
+      onCard: (c, q) => {
+        running = { nrs: opts.nrs, browse: opts.browse, browseAll: opts.browseAll, card: keyOf(c), order: q.browse ? q.list.map(keyOf) : [keyOf(c), ...q.queue.map(keyOf)],
+          stats: q.browse ? null : { answered: q.answered, right: q.right, combo: q.combo, t0: q.t0 } };
+        remember();
+      }, onQuit: back,
       onEnd: s => { back(); done(s); },
       goToTask: (id, nr) => { location.href = `Kapitel%20${nr}%20v2.html?modus=lernen&task=${encodeURIComponent(id)}`; }
     });
@@ -110,15 +198,124 @@
         <div class="kk-ring"><svg viewBox="0 0 112 112" width="112" height="112"><circle cx="56" cy="56" r="48" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="11"/><circle cx="56" cy="56" r="48" fill="none" stroke="#fde68a" stroke-width="11" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="${301.6 * (1 - Math.min(1, today / A.goal))}"/></svg>
         <div class="kk-ring-lbl"><b>${today}</b><span>von ${A.goal} heute</span></div></div></div>
       <button type="button" class="ka-sel" data-tab="auswahl"><span><small>Du lernst</small><b>${esc(selName(nrs))}</b></span><em>Ändern</em></button>
+      ${planCard(P)}
       <div class="kk-stats"><div class="kk-stat is-new"><b>${fresh}</b><span>Neu</span></div><div class="kk-stat is-learn"><b>${c.learn}</b><span>Im Lernen</span></div><div class="kk-stat is-due"><b>${c.due}</b><span>Wiederholen</span></div></div>
       <div class="kk-streak">${ico(streak ? "🔥" : "🌱", "fc-ico")}<div><b>${streak === 1 ? "1 Tag" : streak + " Tage"}</b><div class="kk-sub">Lernserie</div></div>
         <div class="kk-days">${[6, 5, 4, 3, 2, 1, 0].map(k => { const t = Date.now() - k * DAY; return `<span class="kk-d ${doneOn(t) ? "on" : ""} ${k ? "" : "today"}">${WD[new Date(t).getDay()]}</span>`; }).join("")}</div></div>
+      <div class="kk-h3">Reihenfolge der Karten</div>
+      <div class="ka-quick">${[["", "Wie im Buch"], ["1", "Gemischt"]].map(([v, t]) => `<button type="button" class="kk-chip ${A.shuffle === !!v ? "on" : ""}" data-shuffle="${v}" aria-pressed="${A.shuffle === !!v}">${t}</button>`).join("")}</div>
       <div class="kk-h3">Was möchtest du üben?</div>
       <div class="kk-decks">${KINDS.map(([k, t, s, i]) => { const x = count(P, nrs, k); return x.all || k === "ALL" ? `<button type="button" class="kk-deck ${A.kind === k ? "on" : ""}" data-kind="${k}" aria-pressed="${A.kind === k}"><span class="kk-deck-ic">${ico(i)}</span>
         <span class="ka-grow"><span class="kk-deck-t">${t}</span><span class="kk-deck-s">${s}</span><span class="kk-bar"><i style="width:${x.all ? 100 * x.known / x.all : 0}%"></i></span></span>
         <span class="kk-deck-cnt"><b>${x.known}</b>/${x.all}<br>gelernt</span></button>` : ""; }).join("")}</div>
       <div class="kk-startbar"><button type="button" class="kk-go" data-do="start" ${total ? "" : "disabled"}>${total ? `Los geht's · ${total} ${total === 1 ? "Karte" : "Karten"}` : c.all ? "Für heute fertig 🎉" : "Wähle zuerst Kapitel aus"}</button></div>
       ${c.all ? `<button type="button" class="kk-browse" data-do="browse">${ico("📖")} Alle ${c.all} Karten durchblättern</button>` : ""}</div>`;
+  }
+
+  // ---------- Plan ----------
+  const WDAYS = [[1, "Mo"], [2, "Di"], [3, "Mi"], [4, "Do"], [5, "Fr"], [6, "Sa"], [0, "So"]], BY = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"];
+  let draft = null;
+  const daysText = n => n === 1 ? "1 Tag" : `${n} Tage`;
+  function planCard(P) {
+    const plan = getPlan();
+    if (!plan) return `<button type="button" class="ka-sel ka-plan" data-tab="plan"><span><small>Lernplan</small><b>Bis wann möchtest du fertig sein?</b></span><em>Planen</em></button>`;
+    const x = planInfo(plan, P), on = plan.nrs.every(n => selected().includes(n));
+    const text = x.over ? "Der Plan ist zu Ende" : !x.unseen ? "Alle neuen Karten geschafft 🎉" : x.days[0].fresh > x.today ? `Heute noch ${x.days[0].fresh - x.today} neue Karten` : x.days[0].fresh ? "Neue Karten für heute geschafft ✅" : "Heute nur wiederholen";
+    return `<button type="button" class="ka-sel ka-plan" data-tab="plan"><span><small>Lernplan · ${x.over ? "bis " + showDate(dateOf(plan.end)) : "noch " + daysText(x.span)}</small><b>${text}</b></span><em>Ansehen</em></button>
+      ${on || x.over ? "" : `<button type="button" class="ka-warn" data-do="plansel">Nicht alle Kapitel aus deinem Plan sind ausgewählt. Jetzt auswählen ›</button>`}`;
+  }
+  function previewHtml() {
+    if (!draft.nrs.length) return `<p class="ka-warn">Wähle mindestens ein Kapitel aus.</p>`;
+    if (!draft.days.length) return `<p class="ka-warn">Wähle mindestens einen Lerntag aus.</p>`;
+    if (!draft.end || dayNo(dateOf(draft.end)) <= dayNo(new Date())) return `<p class="ka-warn">Wähle ein Datum in der Zukunft.</p>`;
+    const x = planInfo(draft, allProgress());
+    if (!x.unseen) return `<div class="ka-sum"><b>Du kennst schon alle ${x.list.length} Karten.</b><span>Der Plan erinnert dich an die Wiederholungen.</span></div>`;
+    const study = x.days.filter(d => d.study), avg = Math.round(study.reduce((n, d) => n + d.min, 0) / Math.max(1, study.length));
+    let tip = "";
+    if (x.perDay > 30) {   // first date with about 20 new cards a day
+      let e = dateOf(draft.end), y = x;
+      for (let i = 0; i < 700 && y.perDay > 20; i++) { e = plus(e, 1); y = quick(e); }
+      tip = `<p class="ka-warn">Das ist sehr viel für jeden Tag. Mit 20 neuen Karten pro Lerntag bist du am ${showDate(e, { day: "numeric", month: "long", year: "numeric" })} fertig.<button type="button" class="kk-chip" data-end="${iso(e)}">Dieses Datum nehmen</button></p>`;
+    }
+    return `<div class="ka-sum"><b>${x.perDay} neue Karten pro Lerntag</b><span>${x.unseen} neue Karten in ${x.studyDays} Lerntagen · ungefähr ${avg} Minuten pro Tag mit Wiederholungen${x.buffer ? ` · die letzten ${daysText(x.buffer)} nur zum Wiederholen` : ""}</span></div>${tip}`;
+    function quick(e) {
+      const span = dayNo(e) - dayNo(new Date()) + 1, buf = span >= 14 ? 3 : span >= 6 ? 1 : 0; let n = 0;
+      for (let i = 0; i < span - buf; i++) if (draft.days.includes(plus(new Date(), i).getDay())) n++;
+      return { perDay: Math.ceil(x.unseen / Math.max(1, n)) };
+    }
+  }
+  function planForm() {
+    view.innerHTML = `<div class="kk"><h2 class="ka-h">Dein Lernplan</h2>
+      <div class="kk-h3">Was möchtest du schaffen?</div><div class="ka-units">${[...DECKS].map(d => `<button type="button" class="kk-chip ${draft.nrs.includes(d.nr) ? "on" : ""}" data-pnr="${d.nr}" aria-pressed="${draft.nrs.includes(d.nr)}">${d.nr === MINE ? "Meine Wörter" : "Kap. " + d.nr}</button>`).join("")}</div>
+      <label class="ka-field"><span>Fertig bis</span><input type="date" id="pEnd" min="${iso(plus(new Date(), 1))}" value="${draft.end}"></label>
+      <div class="kk-h3">An welchen Tagen lernst du?</div><div class="ka-units">${WDAYS.map(([n, t]) => `<button type="button" class="kk-chip ka-wd ${draft.days.includes(n) ? "on" : ""}" data-pday="${n}" aria-pressed="${draft.days.includes(n)}">${t}</button>`).join("")}</div>
+      <label class="ka-field"><span>Erinnerung um</span><input type="time" id="pTime" value="${draft.time}"></label>
+      <div id="pPrev">${previewHtml()}</div>
+      <div class="kk-startbar"><button type="button" class="kk-go" data-do="plansave">Plan speichern</button></div>
+      ${getPlan() ? `<button type="button" class="kk-browse" data-do="plancancel">Abbrechen</button>` : ""}</div>`;
+    $("pEnd").addEventListener("change", e => { draft.end = e.target.value; $("pPrev").innerHTML = previewHtml(); });
+    $("pTime").addEventListener("change", e => { draft.time = e.target.value || "18:00"; });
+  }
+  function plan() {
+    const saved = getPlan();
+    if (draft || !saved) {
+      draft = draft || { nrs: selected(), end: iso(plus(new Date(), 28)), days: [0, 1, 2, 3, 4, 5, 6], time: "18:00" };
+      return planForm();
+    }
+    const x = planInfo(saved, allProgress()), pct = Math.round(100 * x.seen / Math.max(1, x.list.length));
+    const names = nrs => nrs.map(n => n === MINE ? "Meine Wörter" : "Kap. " + n).join(", ");
+    const row = (d, i) => `<li class="${i ? "" : "today"} ${d.study ? "" : "free"}"><b>${i ? showDate(d.date) : "Heute"}</b><span>${!d.study ? "frei" : d.fresh ? `${d.fresh} neu${d.review ? ` + ca. ${d.review} wiederholen` : ""}` : d.review ? `ca. ${d.review} wiederholen` : "nichts Neues"}${!A.shuffle && d.study && d.nrs?.length ? `<small>${names(d.nrs)}</small>` : ""}</span><em>${d.study && d.min ? d.min + " Min" : ""}</em></li>`;
+    view.innerHTML = `<div class="kk"><h2 class="ka-h">${esc(selName(saved.nrs))}</h2>
+      <div class="ka-sum"><b>${x.over ? "Der Plan ist zu Ende" : `Noch ${daysText(x.span)} bis ${showDate(dateOf(saved.end), { day: "numeric", month: "long" })}`}</b>
+        <span>${x.seen} von ${x.list.length} Karten gelernt (${pct} %)</span><span class="kk-bar"><i style="width:${pct}%"></i></span>
+        ${x.over || !x.unseen ? "" : "<span>Verpasst du einen Tag, verteilt der Plan die Karten neu.</span>"}</div>
+      ${x.over ? "" : `<div class="kk-h3">Erinnerung um ${esc(saved.time)} Uhr</div>
+        <p class="kk-sub ka-p">Trag deine Lerntage in den Kalender ein. Dann erinnert dich dein Handy, auch ohne Internet. Hast du den Plan geändert? Dann lösch zuerst den alten Termin im Kalender.</p>
+        <div class="ka-quick"><button type="button" class="kk-chip" data-do="ics">Kalender-Datei (iPhone)</button><a class="kk-chip" href="${esc(googleLink(saved))}" target="_blank" rel="noopener">Google Kalender</a></div>
+        <div class="kk-h3">Die nächsten Tage</div><ul class="ka-days">${x.days.slice(0, 14).map(row).join("")}</ul>`}
+      <button type="button" class="kk-browse" data-do="planedit">${x.over ? "Neuer Plan" : "Plan ändern"}</button>
+      <button type="button" class="kk-reset" data-do="plandel">Plan löschen</button></div>`;
+  }
+  // Reminder: a repeating event on the days of the plan until its end.
+  function eventOf(p) {
+    const [h, m] = p.time.split(":").map(Number); let d = new Date();
+    if (d.getHours() * 60 + d.getMinutes() >= h * 60 + m) d = plus(d, 1);
+    while (!p.days.includes(d.getDay())) d = plus(d, 1);
+    const day = iso(d).replace(/-/g, ""), t = n => `${String(Math.floor(n / 60) % 24).padStart(2, "0")}${String(n % 60).padStart(2, "0")}00`;
+    const late = h * 60 + m + 15 >= 1440;
+    return { start: `${day}T${t(h * 60 + m)}`, end: late ? `${day}T235900` : `${day}T${t(h * 60 + m + 15)}`, rule: `RRULE:FREQ=WEEKLY;BYDAY=${[...p.days].sort().map(n => BY[n]).join(",")};UNTIL=${p.end.replace(/-/g, "")}T235959`,
+      title: "Karteikarten lernen", link: new URL("karten/", document.baseURI).href };
+  }
+  function googleLink(p) {
+    const e = eventOf(p), q = new URLSearchParams({ action: "TEMPLATE", text: e.title, dates: `${e.start}/${e.end}`, details: e.link, recur: e.rule + "Z", ctz: Intl.DateTimeFormat().resolvedOptions().timeZone });
+    return "https://calendar.google.com/calendar/render?" + q;
+  }
+  function icsText(p) {
+    const e = eventOf(p), stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, "");
+    return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Karten//Netzwerk A2//DE", "BEGIN:VEVENT", `UID:lernplan-${p.start}-${p.end}@karten`, `DTSTAMP:${stamp}`, `DTSTART:${e.start}`, `DTEND:${e.end}`, e.rule,
+      `SUMMARY:${e.title}`, `URL:${e.link}`, "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${e.title}`, "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
+  }
+  function saveIcs() {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([icsText(getPlan())], { type: "text/calendar;charset=utf-8" })); a.download = "lernplan.ics";
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  }
+  function planClick(d) {
+    const y = scrollY, toggle = (list, n) => list.includes(n) ? list.filter(x => x !== n) : [...list, n];
+    if (d.pnr) draft.nrs = toggle(draft.nrs, +d.pnr);
+    else if (d.pday) draft.days = toggle(draft.days, +d.pday);
+    else if (d.end) draft.end = d.end;
+    else if (d.do === "planedit") draft = { ...getPlan(), ...(dayNo(dateOf(getPlan().end)) <= dayNo(new Date()) ? { end: iso(plus(new Date(), 28)) } : {}) };
+    else if (d.do === "plancancel") draft = null;
+    else if (d.do === "plandel") { if (!confirm("Den Lernplan löschen? Dein Lernstand bleibt erhalten.")) return true; setPlan(null); }
+    else if (d.do === "ics") { saveIcs(); return true; }
+    else if (d.do === "plansel") { A.sel = [...new Set([...selected(), ...getPlan().nrs])].sort((a, b) => a - b); keep(); }
+    else if (d.do === "plansave") {
+      if (!draft.nrs.length || !draft.days.length || !draft.end || dayNo(dateOf(draft.end)) <= dayNo(new Date())) return $("pPrev").scrollIntoView({ block: "center" }), true;
+      setPlan({ nrs: [...draft.nrs].sort((a, b) => a - b), start: iso(new Date()), end: draft.end, days: draft.days, time: draft.time });
+      A.sel = [...draft.nrs].sort((a, b) => a - b); keep(); draft = null; render(); scrollTo(0, 0); return true;
+    } else return false;
+    render(); scrollTo(0, /^plan(edit|cancel|del)$/.test(d.do || "") ? 0 : y); return true;
   }
 
   // ---------- Auswahl ----------
@@ -181,28 +378,31 @@
     }
     const chips = (k, o) => o.map(v => `<button type="button" class="kk-chip ${A[k] === v ? "on" : ""}" data-set="${k}" data-val="${v}">${v === ALL ? "Alle" : v}</button>`).join("");
     const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+    const planned = activePlan(allProgress());
     sh.className = "kk-layer kk-sheet";
     sh.innerHTML = `<div class="kk-sheet-in" role="dialog" aria-label="Einstellungen"><h3>Einstellungen</h3>
-      <div class="kk-set"><b>Neue Karten pro Tag</b><span class="kk-sub">Zusammen für alle Kapitel, die du ausgewählt hast.</span><div class="kk-chips">${chips("newPerDay", [5, 10, 15, 20, 30, 50, ALL])}</div></div>
+      <div class="kk-set"><b>Neue Karten pro Tag</b>${planned ? `<span class="kk-sub">Dein Lernplan bestimmt die Zahl: heute ${planned.days[0].fresh}.</span>` : `<span class="kk-sub">Zusammen für alle Kapitel, die du ausgewählt hast.</span><div class="kk-chips">${chips("newPerDay", [5, 10, 15, 20, 30, 50, ALL])}</div>`}</div>
       <div class="kk-set"><b>Tagesziel</b><div class="kk-chips">${chips("goal", [10, 20, 30, 50, 100])}</div></div>
       ${installed ? "" : `<div class="kk-set"><b>Als App installieren</b>${installEvt ? `<div class="kk-chips"><button type="button" class="kk-chip" data-install="1">Jetzt installieren</button></div>` : `<span class="kk-sub">iPhone: Teilen → „Zum Home-Bildschirm“. Android: Menü ⋮ → „App installieren“.</span>`}</div>`}
       <button type="button" class="kk-go">Fertig</button></div>`;
   }
 
   // ---------- frame ----------
-  const TABS = [["heute", "Heute", "🎯"], ["auswahl", "Auswahl", "✅"], ["woerter", "Wörter", "📚"]];
+  const TABS = [["heute", "Heute", "🎯"], ["auswahl", "Auswahl", "✅"], ["plan", "Plan", "📅"], ["woerter", "Wörter", "📚"]];
   function render() {
     if (studying) return;
-    $("title").textContent = { heute: "Karten", auswahl: "Auswahl", woerter: "Wörter" }[tab];
+    $("title").textContent = { heute: "Karten", auswahl: "Auswahl", plan: "Lernplan", woerter: "Wörter" }[tab];
     $("tabs").innerHTML = TABS.map(([k, t, i]) => `<button type="button" data-tab="${k}" ${tab === k ? 'aria-current="page"' : ""}>${ico(i)}<span>${t}</span></button>`).join("");
-    ({ heute, auswahl, woerter })[tab]();
+    ({ heute, auswahl, plan, woerter })[tab]();
   }
   document.addEventListener("click", e => {
     if (studying) return;
     const b = e.target.closest("button"); if (!b) return;
     const d = b.dataset;
     if (b.id === "gear") return settings();
-    if (d.tab) { tab = d.tab; render(); return scrollTo(0, 0); }
+    if (d.shuffle !== undefined) { A.shuffle = !!d.shuffle; keep(); const y = scrollY; render(); return scrollTo(0, y); }
+    if (planClick(d)) return;
+    if (d.tab) { if (tab === "plan") draft = null; tab = d.tab; render(); return scrollTo(0, 0); }
     if (d.kind) { A.kind = d.kind; keep(); return render(); }
     if (d.all !== undefined) { A.sel = d.all ? DECKS.map(x => x.nr) : []; keep(); return render(); }
     if (d.scope) { scope = d.scope; return render(); }
@@ -221,9 +421,9 @@
   const net = () => { $("offline").hidden = navigator.onLine; };
   addEventListener("online", () => { net(); window.NetzwerkCloud?.syncNow("online"); });
   addEventListener("offline", net);
-  addEventListener("nw-remote-applied", () => { if (tab !== "woerter") render(); });
+  addEventListener("nw-remote-applied", () => { if (tab !== "woerter" && !draft) render(); });
   $("gear").innerHTML = ico("⚙️");
-  net(); render();
+  net(); comeBack();
   window.NetzwerkCloud?.init({ triggerSelector: "#cloudAuthBtn" });
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("karten/sw.js", { updateViaCache: "none" }).catch(() => {});
 })();

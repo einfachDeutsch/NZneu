@@ -358,6 +358,7 @@
   function renderStudy() {
     view = "study";
     const c = Q.cur.c;
+    C.opts?.onCard?.(c, Q);
     el.innerHTML = `<div class="kk kk-study">${headHtml()}<div class="kk-combo ${Q.combo >= 3 ? "on" : ""}">${Q.combo >= 3 ? `${ico("🔥", "fc-ico")} ${Q.combo} in Folge!` : ""}</div>
       <div class="kk-scene"><div class="kk-card"><div class="kk-face kk-front">${frontHtml(c)}</div><div class="kk-face kk-back">${backHtml(c, Q.cur)}</div></div></div>
       <div class="kk-actions">${actionsHtml()}</div></div>`;
@@ -482,7 +483,9 @@
     if (!keyBound) { document.addEventListener("keydown", onKey, true); keyBound = true; }
   }
   // Due cards of all given chapters (the longest overdue first), new ones only from "newFrom".
-  // The Karten app passes its own choice: filter(card), pickNew(new cards) → cards, goal, browse + startAt.
+  // The Karten app passes its own choice: filter(card), pickNew(new cards) → cards, goal, browse, startAt, shuffle;
+  // onCard(card, session) + order(cards) + stats bring a session back after the page was reloaded.
+  function mix(list) { for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; } return list; }
   function session(target, opts = {}) {
     const ctxs = (opts.chapters || []).map(x => buildCtx(x.nr, x.data || {})).filter(Boolean);
     if (!ctxs.length) return 0;
@@ -492,6 +495,7 @@
     if (opts.filter) C.cards = C.cards.filter(opts.filter);
     if (opts.browse) {
       if (!C.cards.length) return 0;
+      if (opts.order) C.cards = opts.order(C.cards); else if (opts.shuffle) mix(C.cards);
       Q = { browse: true, list: C.cards, i: Math.max(0, opts.startAt ? C.cards.findIndex(opts.startAt) : 0), cur: null };
       showBrowse();
       return C.cards.length;
@@ -504,9 +508,12 @@
     const later = learn.slice(0, limit), room = limit - later.length;
     const a = due.slice(0, room), b = fresh.slice(0, Math.max(0, room - a.length)), queue = [];
     while (a.length || b.length) { if (a.length) queue.push(a.shift()); if (b.length) queue.push(b.shift()); if (a.length) queue.push(a.shift()); }
+    if (opts.order) queue.splice(0, queue.length, ...opts.order(queue)); else if (opts.shuffle) mix(queue);
+    const first = opts.startAt ? queue.findIndex(opts.startAt) : -1;
+    if (first > 0) queue.unshift(...queue.splice(first, 1));
     const n = later.length + queue.length;
     if (!n) return 0;
-    Q = { queue, later: later.map(c => ({ c, due: stateOf(c).due || now })), cur: null, answered: 0, right: 0, combo: 0, t0: now, rest: all - n };
+    Q = { queue, later: later.map(c => ({ c, due: stateOf(c).due || now })), cur: null, answered: 0, right: 0, combo: 0, t0: now, rest: all - n, ...(opts.stats || {}) };
     next();
     return n;
   }
