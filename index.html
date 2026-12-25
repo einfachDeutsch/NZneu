@@ -638,7 +638,7 @@
         $("heroDirect").hidden = false;
       } else {
         $("heroKicker").textContent = "Los geht's";
-        $("heroTitle").textContent = `Kapitel ${ch.nr} · ${ch.title}`;
+        $("heroTitle").textContent = `${ch.name} · ${ch.title}`;
         $("heroSub").textContent = sub;
         $("heroFill").style.width = s.pct + "%";
         $("heroPct").textContent = s.pct + "%";
@@ -791,12 +791,12 @@
         }
         if (cat === "ALL" || cat === "GRAMMAR") {
           for (const g of (c.grammar || [])) {
-            if (has(`${g.title} ${g.sub}`)) hits.push({ kind: "Grammatik", href: reviewHref(c.nr, "grammatik"), main: g.title, sub: `Kapitel ${c.nr} · ${g.sub}` });
+            if (has(`${g.title} ${g.sub}`)) hits.push({ kind: "Grammatik", href: reviewHref(c.nr, "grammatik"), main: g.title, sub: `${c.name || `Kapitel ${c.nr}`} · ${g.sub}` });
           }
         }
         if (cat === "ALL" || cat === "VOCAB") {
           for (const w of (c.vocab || [])) {
-            if (has(`${w.de} ${w.en}`)) hits.push({ kind: "Wort", href: reviewHref(c.nr, "wortschatz", w.id), main: `${w.de} — ${w.en}`, sub: `Kapitel ${c.nr}` });
+            if (has(`${w.de} ${w.en}`)) hits.push({ kind: "Wort", href: reviewHref(c.nr, "wortschatz", w.id), main: `${w.de} — ${w.en}`, sub: c.name || `Kapitel ${c.nr}` });
           }
         }
       }
