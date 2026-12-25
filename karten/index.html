@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <base href="../" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f4c5c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Karten" />
+  <title>Karten · Netzwerk A2</title>
+  <link rel="manifest" href="karten/manifest.webmanifest" />
+  <link rel="icon" href="karten/icon-192.png" />
+  <link rel="apple-touch-icon" href="karten/icon-180.png" />
+  <link rel="stylesheet" href="shared/flashcards/karteikarten.css" />
+  <link rel="stylesheet" href="karten/app.css" />
+</head>
+<body>
+  <header class="ka-top" id="top">
+    <img src="karten/icon-192.png" alt="" width="34" height="34" />
+    <strong id="title">Karten</strong>
+    <span class="ka-off" id="offline" hidden>Offline</span>
+    <button type="button" class="cloud-pill-btn" id="cloudAuthBtn"></button>
+    <button type="button" class="ka-gear" id="gear" aria-label="Einstellungen"></button>
+  </header>
+  <main id="view"></main>
+  <nav class="ka-tabs" id="tabs" aria-label="Bereiche"></nav>
+
+  <script src="shared/cloud_config.js"></script>
+  <script src="shared/cloud_sync.js"></script>
+  <script src="shared/flashcards/fc-icons.js"></script>
+  <script src="karten/data.js"></script>
+  <script src="shared/flashcards/meine-cards.js"></script>
+  <script src="shared/flashcards/karteikarten.js"></script>
+  <script src="karten/app.js"></script>
+</body>
+</html>

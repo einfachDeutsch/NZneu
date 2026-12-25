@@ -73,7 +73,7 @@
     const voc = Object.fromEntries((data.vocabData || []).map(v => [v.id, v]));
     const cards = deck.cards.map(c => {
       const v = c.vocab ? voc[c.vocab] || {} : {};
-      const o = { ...c, de: c.de || v.de || "", ex: c.ex || v.ex || "", ar: c.ar || v.ar || "", task: c.task || v.aufgabe || "", speak: v.speak || "" };
+      const o = { ...c, de: c.de || v.de || "", ex: c.ex || v.ex || "", ar: c.ar || v.ar || "", task: c.task || v.aufgabe || "", speak: c.speak || v.speak || "" };
       if (c.kind === "rm" && c.b) { const m = /\{([^}]+)\}/.exec(c.b); o.ans = m ? m[1] : ""; o.bFull = c.b.replace(/[{}]/g, ""); }
       return o;
     });
@@ -87,7 +87,7 @@
   const stateOf = c => c.ctx.S.cards[c.id] || null;
   const inDeck = c => C.S.deck === "ALL" || c.kind === C.S.deck;
   const newPerDay = () => C.S.settings.newPerDay;
-  const goal = () => C.S.settings.goal;
+  const goal = () => C.opts.goal || C.S.settings.goal;
 
   function counts(filter = inDeck) {
     let n = 0, l = 0, r = 0, known = 0; const eod = endOfDay();
@@ -249,7 +249,7 @@
   function browseGo(d) {
     const j = Q.i + d;
     if (j < 0) return;
-    if (j >= Q.list.length) { toast("👍 Alle Karten angesehen!"); Q = null; return renderHome(); }
+    if (j >= Q.list.length) { toast("👍 Alle Karten angesehen!"); return quit(); }
     Q.i = j; showBrowse();
   }
 
@@ -289,6 +289,13 @@
       <div class="kk-p">${esc(c.p)}</div>${body}
       <div class="kk-ask">${ask}</div>`;
   }
+  // Words from outside the book (deck.sources): where the word was met.
+  function srcHtml(c) {
+    const q = c.src && (c.ctx.deck.sources || {})[c.src];
+    if (!q) return "";
+    const t = `${{ video: "🎬", artikel: "📰", audio: "🎧" }[q.type] || "📝"} ${esc(q.title)}`;
+    return /^https?:/.test(q.url || "") ? `<a class="kk-book" href="${esc(q.url)}" target="_blank" rel="noopener">${t} ›</a>` : `<span class="kk-book">${t}</span>`;
+  }
   function backHtml(c, cur) {
     const n = c.kind === "word" ? nounParts(c.de) : null;
     const band = n ? n.art : c.kind === "word" ? "" : c.kind;
@@ -322,7 +329,7 @@
       ${c.ex ? `<div class="kk-ex"><button type="button" data-kk-say="${esc(c.ex)}" title="Anhören" aria-label="Beispiel anhören">${ico("🔊")}</button><i>${esc(c.ex)}</i></div>` : ""}
       ${c.rel ? `<div class="kk-rel">↔ ${esc(c.rel)}</div>` : ""}
       ${cur.showAr && c.ar ? `<div class="kk-ar-text" dir="rtl" lang="ar">${esc(c.ar)}</div>` : ""}
-      <div class="kk-foot">${c.task ? (tid && C.opts.goToTask
+      <div class="kk-foot">${srcHtml(c)}${c.task ? (tid && C.opts.goToTask
         ? `<button type="button" class="kk-book" data-kk-goto="${esc(tid)}">📖 Im Buch: ${book}${esc(taskBadge(c.task, c.ctx))} ›</button>`
         : `<span class="kk-book">📖 Im Buch: ${book}${esc(taskBadge(c.task, c.ctx))}</span>`) : ""}</div>`;
   }
@@ -475,16 +482,24 @@
     if (!keyBound) { document.addEventListener("keydown", onKey, true); keyBound = true; }
   }
   // Due cards of all given chapters (the longest overdue first), new ones only from "newFrom".
+  // The Karten app passes its own choice: filter(card), pickNew(new cards) → cards, goal, browse + startAt.
   function session(target, opts = {}) {
     const ctxs = (opts.chapters || []).map(x => buildCtx(x.nr, x.data || {})).filter(Boolean);
     if (!ctxs.length) return 0;
     const main = ctxs.find(x => x.nr === opts.newFrom) || ctxs[0];
     C = { ...main, nr: "ALL", multi: ctxs, main, S: main.S, cards: ctxs.flatMap(x => x.cards), opts };
     bind(target);
+    if (opts.filter) C.cards = C.cards.filter(opts.filter);
+    if (opts.browse) {
+      if (!C.cards.length) return 0;
+      Q = { browse: true, list: C.cards, i: Math.max(0, opts.startAt ? C.cards.findIndex(opts.startAt) : 0), cur: null };
+      showBrowse();
+      return C.cards.length;
+    }
     const eod = endOfDay(), now = Date.now(), limit = opts.limit || Infinity;
     const learn = C.cards.filter(c => stateOf(c)?.q === "learn");
     const due = C.cards.filter(c => stateOf(c)?.q === "review" && stateOf(c).due <= eod).sort((a, b) => stateOf(a).due - stateOf(b).due);
-    const fresh = main.nr === opts.newFrom ? main.cards.filter(c => !stateOf(c)).slice(0, Math.max(0, main.S.settings.newPerDay - today(main).fresh)) : [];
+    const fresh = opts.pickNew ? opts.pickNew(C.cards.filter(c => !stateOf(c))) : main.nr === opts.newFrom ? main.cards.filter(c => !stateOf(c)).slice(0, Math.max(0, main.S.settings.newPerDay - today(main).fresh)) : [];
     const all = learn.length + due.length + fresh.length;
     const later = learn.slice(0, limit), room = limit - later.length;
     const a = due.slice(0, room), b = fresh.slice(0, Math.max(0, room - a.length)), queue = [];
