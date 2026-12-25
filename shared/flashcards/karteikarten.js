@@ -16,7 +16,6 @@
   const MIN = 60e3, HOUR = 60 * MIN, DAY = 24 * HOUR;
   const ALL = 9999;
   const NEW_OPTS = [5, 10, 15, 20, 30, 50, ALL], GOAL_OPTS = [10, 20, 30, 50, 100];
-  const STEPS = [1 * MIN, 10 * MIN];
   const KIND = { word: "Wort", nv: "Nomen + Verb", rm: "Redemittel" };
   const FN = { selbst: ["🙋", "Über sich sprechen"], vorschlag: ["💡", "Etwas vorschlagen"], zusage: ["✅", "Zusagen"], absage: ["❌", "Absagen"], frage: ["❓", "Nachfragen"], kurz: ["✂️", "Kurz schreiben"],
     ueberrascht: ["😮", "Überrascht reagieren"], kommentar: ["💬", "Kommentieren"], meinung: ["🗣️", "Meinung sagen"],
@@ -98,22 +97,23 @@
     return { n: Math.min(n, Math.max(0, newPerDay() - today().fresh)), nAll: n, l, r, known };
   }
 
-  // Anki-like scheduler. g: 1 Nochmal, 2 Schwer, 3 Gut, 4 Leicht
+  // Three grades: 1 Nicht gewusst, 2 Fast (hardly known, or only the article was wrong), 3 Gewusst.
+  // Gewusst: 1 → 3 → 8 → 20 … days. Fast: again in 10 minutes, then half of the old interval (keep).
+  // Nicht gewusst: again in 1 minute (new card) or 10 minutes, then from one day.
   function schedule(st0, g) {
     const st = { q: "new", step: 0, ivl: 0, ease: 2.5, reps: 0, lapses: 0, ...st0 }, now = Date.now();
+    const review = st.q === "review", old = review || st.lapses > 0 || st.keep > 0;
     st.reps++;
-    if (st.q === "review") {
-      if (g === 1) { st.lapses++; st.ease = Math.max(1.3, st.ease - .2); st.ivl = Math.max(1, Math.round(st.ivl * .5)); st.q = "learn"; st.step = 1; st.due = now + STEPS[1]; return st; }
-      if (g === 2) { st.ease = Math.max(1.3, st.ease - .15); st.ivl = Math.max(st.ivl + 1, Math.round(st.ivl * 1.2)); }
-      if (g === 3) st.ivl = Math.max(st.ivl + 1, Math.round(st.ivl * st.ease));
-      if (g === 4) { st.ease += .15; st.ivl = Math.max(st.ivl + 2, Math.round(st.ivl * st.ease * 1.3)); }
-      st.due = now + st.ivl * DAY; return st;
+    if (g === 3) {
+      st.ivl = review ? Math.max(st.ivl + 1, Math.round(st.ivl * st.ease)) : st.keep || 1;
+      st.q = "review"; delete st.keep; st.due = now + st.ivl * DAY; return st;
     }
-    st.q = "learn";
-    if (g === 1) { st.step = 0; st.due = now + STEPS[0]; return st; }
-    if (g === 2) { st.due = now + (st.step === 0 ? 6 * MIN : STEPS[st.step]); return st; }
-    if (g === 3 && st.step < STEPS.length - 1) { st.step++; st.due = now + STEPS[st.step]; return st; }
-    st.q = "review"; st.ivl = g === 4 ? 4 : 1; st.due = now + st.ivl * DAY; return st;
+    if (g === 2) { if (review) st.keep = Math.max(1, Math.round(st.ivl / 2)); }
+    else {
+      if (review) { st.lapses++; st.ease = Math.max(1.3, st.ease - .2); }
+      st.ivl = 0; delete st.keep;
+    }
+    st.q = "learn"; st.due = now + (g === 1 && !old ? 1 : 10) * MIN; return st;
   }
 
   function taskId(t, ctx = C) {
@@ -350,10 +350,10 @@
       <button type="button" class="kk-arrow" data-kk-nav="1" aria-label="Weiter">›</button></div>
       <div class="kk-keys">Pfeiltasten ← → · Durchblättern ändert deinen Lernplan nicht.</div>`;
     if (!Q.cur.flipped) return `<button type="button" class="kk-show" data-kk="flip">Antwort zeigen<kbd>Leertaste</kbd></button>`;
-    const st = stateOf(Q.cur.c), now = Date.now(), sug = Q.cur.verdict ? (Q.cur.verdict.ok ? 3 : 1) : 0;
-    return `<div class="kk-grades">${[[1, "again", "Nochmal"], [2, "hard", "Schwer"], [3, "good", "Gut"], [4, "easy", "Leicht"]].map(([g, cls, t]) =>
+    const st = stateOf(Q.cur.c), now = Date.now(), v = Q.cur.verdict, sug = v ? (v.ok ? 3 : v.art ? 2 : 1) : 0;
+    return `<div class="kk-grades">${[[1, "again", "Nicht gewusst"], [2, "hard", "Fast"], [3, "good", "Gewusst"]].map(([g, cls, t]) =>
       `<button type="button" class="kk-g ${cls} ${sug === g ? "suggest" : ""}" data-kk-grade="${g}">${t}<small>${fmt(schedule(st, g).due - now)}</small></button>`).join("")}</div>
-      <div class="kk-keys">Tasten 1 – 4 · Die Zeit zeigt, wann die Karte wiederkommt.</div>`;
+      <div class="kk-keys">Tasten 1 – 3 · Die Zeit zeigt, wann die Karte wiederkommt.</div>`;
   }
   function renderStudy() {
     view = "study";
@@ -386,7 +386,7 @@
   function pickArt(a) {
     if (Q.cur.flipped || Q.cur.verdict) return;
     const n = nounParts(Q.cur.c.de), ok = a === n.art;
-    Q.cur.verdict = { ok, msg: ok ? "" : `Nicht „${a}“ – es heißt ${n.art} ${n.noun}.` };
+    Q.cur.verdict = { ok, art: true, msg: ok ? "" : `Nicht „${a}“ – es heißt ${n.art} ${n.noun}. Wort gewusst? Dann „Fast“.` };
     el.querySelectorAll(".kk-art").forEach(b => { if (b.dataset.kkArt === n.art) b.classList.add("sel"); else if (b.dataset.kkArt === a) b.classList.add("wrong"); });
     setTimeout(flip, ok ? 380 : 900);
   }
@@ -468,7 +468,7 @@
       return;
     }
     if ((e.key === " " || e.key === "Enter") && !Q.cur.flipped) { stop(); if (!noun) flip(); }
-    else if (Q.cur.flipped && /^[1-4]$/.test(e.key)) { stop(); grade(+e.key); }
+    else if (Q.cur.flipped && /^[1-3]$/.test(e.key)) { stop(); grade(+e.key); }
     else if (!Q.cur.flipped && noun && /^[1-3]$/.test(e.key)) { stop(); pickArt(["der", "die", "das"][+e.key - 1]); }
     else if (e.key === "Escape") { stop(); quit(); }
   }
