@@ -3427,3 +3427,17 @@ body:not(.read-mode):not([data-annot-tool="cursor"]):not([data-annot-tool="trans
 .al-prog-stats .ok b { color: #2f855a; }
 .al-prog-stats .bad b { color: #c53030; }
 .al-prog-stats small { font-size: 10.5px; }
+
+/* Wrong answer in a grammar exercise → "Regel" → exercises for the same rule */
+/* the strip on the book page is as wide as before, so it covers no print: "G" in orange */
+.k1-tools .kp-tool-btn.is-rule span { display: none; }
+.k1-tools .kp-tool-btn.is-rule::before { content: "G"; }
+.k1-tools.is-tight .kp-score-pill, .k1-tools.is-tighter [data-open-grammar] { display: none; }
+.kp-tool-btn.is-rule, .al-ad-btn.is-rule, .al-tbar-btn.is-rule, .rv-booklink.is-rule { background: #fff4e3; border-color: #e2962f; color: #7a3d00; font-weight: 800; }
+.al-similar { display: flex; flex-direction: column; gap: 8px; }
+.al-similar h3 { margin: 4px 0 0; font-size: 15px; }
+.al-similar :is(button, a) { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 12px; border: 1px solid var(--shell-border); border-radius: 10px; background: var(--shell-surface); color: var(--shell-text); font: inherit; font-size: 13.5px; text-align: left; text-decoration: none; cursor: pointer; }
+.al-similar :is(button, a):hover { border-color: var(--al-orange); }
+.al-similar strong { flex: none; color: var(--primary-dark); }
+.al-similar span { flex: 1; min-width: 0; }
+.al-similar i { flex: none; font-style: normal; font-weight: 800; }

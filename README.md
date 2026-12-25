@@ -1,12 +1,15 @@
 # Netzwerk neu A2 — Interaktive Ausgabe
 
-Standalone web app for **Netzwerk neu A2** (`Kapitel 1` & `Kapitel 11` complete, ready for offline use or GitHub Pages hosting with Supabase cross-device account sync).
+Standalone web app for **Netzwerk neu A2** (Kapitel 1–12 and Plattform 1–4, ready for offline use or GitHub Pages hosting with Supabase cross-device account sync).
 
 ## Folder Layout (Ready to Push as Repo Root)
 
-- `index.html` — Chapter Library Hub (Bento dashboard, live global search, Flag/Homework tracker, Cloud Sync)
-- `Kapitel 1.html`, `Kapitel 11.html` — Interactive chapters (App-Shell UI, Exam Mode, Mediathek, Kurz & Klar, Wortschatz SRS)
-- `shared/app.css`, `shared/engine.js`, `shared/chapters_meta.js` — Shared styling, interactive engine & search index
+- `index.html` — Start page: plan of the day, progress, chapter list, "Meine Liste", search over all chapters and Plattformen
+- `Heute.html` — Today's Karteikarten of all chapters in one session, result of the day
+- `Kapitel N v2.html`, `Plattform N.html` — Digital Edition (book pages, every exercise solvable on the page); `Kapitel N.html` — classic view
+- `shared/today.js` + `.css` — Course order (`UNITS`), daily plan, tour bar that leads from exercise to exercise
+- `shared/grammar-links.js` — Which exercise and test question belongs to which grammar rule
+- `shared/chapters_meta.js` — Search index, generated from the chapter data
 - `shared/cloud_config.js`, `shared/cloud_sync.js` — Supabase Authentication + Cross-Device Sync module
 - `assets/` — Chapter illustrations (60 images) & `assets/audio/` (21 Klett MP3 audio tracks)
 - `.nojekyll` + `.gitignore` — Static GitHub Pages configuration (deploy directly from branch `main /`)
@@ -44,6 +47,13 @@ create policy "Users manage their own progress"
    - Paste them into `shared/cloud_config.js` before uploading to GitHub (so every device you open already has the connection ready), **OR**
    - Enter them directly in the browser under **Cloud-Sync -> Supabase-Verbindung einrichten**.
 
+### How devices are merged
+
+- Every exercise, word, card and list entry is merged on its own; the older device doesn't overwrite the newer one. If both changed the same exercise, a solved result wins.
+- Results of the chapter tests are synced. The plan of the day stays on the device.
+- Several accounts on one device stay separate: signing out saves the account's progress and removes it from the device.
+- Progress made without an account is only added to an account after the question "Ist das Ihr Lernstand?".
+
 ---
 
 ## 2. Publish to GitHub Pages
@@ -51,6 +61,6 @@ create policy "Users manage their own progress"
 Upload all files inside `Netzwerk Interactive/` as the root of a GitHub repository (branch `main`):
 
 1. On GitHub, create a new repository (e.g. `netzwerk-neu-a2`).
-2. Upload the contents of `Netzwerk Interactive/` (including `.nojekyll`, `index.html`, `Kapitel 1.html`, `Kapitel 11.html`, `shared/`, `assets/`).
+2. Upload the contents of `Netzwerk Interactive/` (including `.nojekyll`, all `*.html` files, `shared/`, `assets/`).
 3. In your repository on GitHub, open **Settings -> Pages -> Build and deployment -> Source** and select **Deploy from a branch -> main / (root)**.
 4. Open the generated `https://<username>.github.io/<repo>/` URL on your phone, tablet, or PC, click **Anmelden / Konto erstellen**, and your solved exercises, notes, flags, homework, SRS flashcards, and Can-Do checkboxes sync automatically across all devices.

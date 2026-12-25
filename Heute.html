@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#005F7F" />
+  <title>Heute · Netzwerk neu A2</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("netzwerk_home_theme"); } catch (e) { /* ignore */ }
+      document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+    })();
+  </script>
+  <link rel="stylesheet" href="shared/flashcards/karteikarten.css" />
+  <link rel="stylesheet" href="shared/today.css" />
+</head>
+<body class="nt-page">
+  <header class="nt-top">
+    <a href="index.html" class="nt-home">← Startseite</a>
+    <strong id="title">Heute</strong>
+  </header>
+  <main id="stage" class="nt-stage"><p class="nt-wait">Einen Moment …</p></main>
+
+  <script src="shared/cloud_config.js"></script>
+  <script src="shared/cloud_sync.js"></script>
+  <script src="shared/today.js"></script>
+  <script src="shared/flashcards/fc-icons.js"></script>
+  <script src="shared/flashcards/karteikarten.js"></script>
+  <script>
+  (() => {
+    "use strict";
+    const T = window.NetzwerkToday, stage = document.getElementById("stage"), title = document.getElementById("title");
+    const params = new URLSearchParams(location.search);
+    const loaded = {};
+    const script = src => new Promise((ok, fail) => {
+      const s = document.createElement("script");
+      s.src = src; s.onload = ok; s.onerror = () => fail(new Error(src));
+      document.head.append(s);
+    });
+    // Each chapter file sets the same global: load one after the other and keep the data.
+    async function loadChapter(nr) {
+      if (loaded[nr]) return;
+      window.BOOK_CHAPTER_DATA = null;
+      await script(`shared/kap${nr}-book-data.js`);
+      loaded[nr] = window.BOOK_CHAPTER_DATA;
+      window.BOOK_CHAPTER_DATA = null;
+      await script(`shared/flashcards/kap${nr}-cards.js`);
+    }
+
+    const tile = (n, label) => `<div class="kk-tile"><b>${n}</b><span>${label}</span></div>`;
+    function overview(head, text, extra = "") {
+      const list = T.steps(), next = list.find(s => !s.done), min = T.minutes(list);
+      title.textContent = "Heute";
+      stage.innerHTML = `<div class="nt-card">
+        <h1>${head || (next ? "Dein Plan für heute" : "Für heute fertig! 🎉")}</h1>
+        <p>${text || (next ? `Noch ungefähr ${min} Minuten.` : "Du hast alles geschafft. Komm morgen wieder – oder lern gleich weiter.")}</p>
+        ${extra}
+        ${T.stepsHtml(list)}
+        <div class="nt-actions">
+          <button type="button" class="nt-cta" data-step="${next ? next.id : "neu"}">${next ? `Weiter: ${next.title}` : "Noch mehr üben"} →</button>
+          <a class="nt-plain" href="index.html">Zur Startseite</a>
+        </div></div>`;
+      stage.querySelector(".nt-cta").focus({ preventScroll: true });
+    }
+
+    async function cards() {
+      title.textContent = "Karteikarten heute";
+      const newFrom = T.cardChapter(), { chapters } = T.cardStatus(newFrom);
+      if (!chapters.length) return overview();
+      stage.innerHTML = '<p class="nt-wait">Karten werden geladen …</p>';
+      try { for (const nr of chapters) await loadChapter(nr); }
+      catch {
+        stage.innerHTML = '<div class="nt-card"><h1>Das hat nicht geklappt</h1><p>Die Karten konnten nicht geladen werden. Bist du online?</p><div class="nt-actions"><button type="button" class="nt-cta" data-retry>Noch einmal versuchen</button><a class="nt-plain" href="index.html">Zur Startseite</a></div></div>';
+        stage.querySelector("[data-retry]").onclick = cards;
+        return;
+      }
+      stage.innerHTML = "<div></div>";
+      const n = window.Karteikarten.session(stage.firstChild, {
+        chapters: chapters.map(nr => ({ nr, data: loaded[nr] })),
+        newFrom, limit: T.CARD_LIMIT,
+        goToTask: (id, nr) => { location.href = `${T.unit(nr).href}?modus=lernen&task=${encodeURIComponent(id)}`; },
+        onQuit: () => overview(),
+        onEnd: s => overview("Super gemacht!", s.rest ? `Es warten noch ${s.rest} Karten. Du kannst sie jetzt oder morgen wiederholen.` : "Alle Karten für heute sind wiederholt.",
+          `<div class="kk"><div class="kk-tiles">${tile(s.n, "Karten gelernt")}${tile(s.pct + "%", "gewusst")}${tile(s.mins + " Min", "Lernzeit")}${tile(s.tomorrow, "Karten morgen")}</div></div>
+          ${s.rest ? '<button type="button" class="nt-plain" data-more>Noch mehr Karten</button>' : ""}`) || stage.querySelector("[data-more]")?.addEventListener("click", cards)
+      });
+      if (!n) overview();
+    }
+
+    if (params.get("schritt") === "karten") cards();
+    else if (params.has("fehler")) {
+      const n = Number(params.get("fehler")) || 0, ok = Math.min(n, Number(params.get("geloest")) || 0);
+      overview(ok ? "Gut gemacht!" : "Fehler wiederholt", `${ok} von ${n} ${n === 1 ? "Übung" : "Übungen"} jetzt richtig.${ok < n ? " Der Rest bleibt in deiner Fehlerliste." : ""}`);
+    } else overview();
+
+    window.NetzwerkCloud?.init({ triggerSelector: "#cloudAuthBtn" });
+  })();
+  </script>
+</body>
+</html>

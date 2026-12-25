@@ -37,12 +37,26 @@
     try { v = JSON.parse(localStorage.getItem(storeKey) || "{}") || {}; } catch { v = {}; }
     return Object.assign({ mode: "study", section: "ziele", thema: "ALL", filter: "ALL", cover: "none", weak: {}, testBest: null, testRun: null }, v);
   }
+  // Test result and "noch üben" are synced (cloud_sync.js); what is open here is not.
+  const results = () => JSON.stringify([rv.weak, rv.testBest]);
+  let savedResults = "";
   function saveRv() {
+    const changed = results() !== savedResults;
+    if (changed) { rv._updatedAt = Date.now(); savedResults = results(); }
     try { localStorage.setItem(storeKey, JSON.stringify(rv)); } catch { /* ignore */ }
+    if (changed) window.NetzwerkCloud?.notifyLocalSave?.();
   }
 
   const st = () => host.getState();
   const arOn = () => Boolean(host.isArabicShown && host.isArabicShown());
+
+  // The next step in the course: after every third chapter comes the Plattform (order in today.js).
+  const nextUnit = () => window.NetzwerkToday?.nextUnit(chapterNr()) || null;
+  const nextName = () => nextUnit()?.name || D.config.nextGoal || "das nächste Kapitel";
+  const nextLink = cls => nextUnit() ? `<a class="${cls}" href="${nextUnit().href}?modus=lernen">Weiter zu ${esc(nextUnit().name)} →</a>` : "";
+
+  // Wrong test answer: the rule and exercises for it (grammar-links.js)
+  const ruleBtn = q => { const r = window.GrammarLinks?.ruleOfQuestion(q); return r ? `<button type="button" class="rv-booklink is-rule" data-rv-rule="${esc(r)}">Regel ansehen</button>` : ""; };
 
   function badge(tid) {
     const t = D.tasksById[tid] || D.referenceTasks?.[tid];
@@ -84,7 +98,7 @@
     return `<nav class="rv-nav" aria-label="Wiederholung">
       ${SECTIONS.filter(s => !s.when || s.when()).map(s => `<button type="button" class="rv-nav-btn ${rv.section === s.id ? "is-on" : ""}" data-rv-sec="${s.id}"><span>${s.label}</span><small>${esc(counts[s.id])}</small></button>`).join("")}
       <div class="rv-ready">
-        <b>Bereit für ${esc(D.config.nextGoal || ("Kapitel " + (D.config.nextChapter || chapterNr() + 1)))}?</b>
+        <b>Bereit für ${esc(nextName())}?</b>
         <div class="rv-ready-bar"><i style="width:${r.pct}%"></i></div>
         <div class="rv-ready-rows">
           <span>Lernziele sicher</span><span>${r.goalsSure} / ${r.goals}</span>
@@ -92,6 +106,7 @@
           <span>Aufgaben gelöst</span><span>${r.solved} / ${r.total}</span>
           <span>Abschlusstest</span><span>${esc(testLabel())}</span>
         </div>
+        ${nextLink(`rv-next ${rv.testBest >= passPct() ? "is-ready" : ""}`)}
       </div>
     </nav>`;
   }
@@ -279,7 +294,8 @@
         <p class="rv-sub">${total} gemischte Fragen aus Grammatik, Redemitteln, Landeskunde und Wortschatz. Jeder Durchgang ist neu gemischt. Bestanden ab ${passPct()} %.</p>
         <section class="rv-card rv-test-start">
           ${rv.testBest != null ? `<p>Bestes Ergebnis bisher: <b>${rv.testBest} %</b> ${rv.testBest >= passPct() ? "· bestanden" : ""}</p>` : `<p class="rv-muted">Noch kein Durchgang.</p>`}
-          <button type="button" class="rv-cta" data-rv-test="start">Test starten</button>
+          <button type="button" class="rv-cta" data-rv-test="start">${rv.testBest >= passPct() ? "Test wiederholen" : "Test starten"}</button>
+          ${rv.testBest >= passPct() ? nextLink("rv-cta") : ""}
           <p class="rv-muted rv-small">Falsche Wortschatzfragen kommen automatisch zu „noch üben“.</p>
         </section>${onlineCard}`;
     }
@@ -293,8 +309,9 @@
       return `<h2 class="rv-h">Ergebnis: ${right} von ${n} richtig</h2>
         <section class="rv-card rv-result ${passed ? "is-pass" : "is-fail"}">
           <div class="rv-score">${pct} %</div>
-          <p>${passed ? `Bestanden! Sie sind bereit für ${esc(D.config.nextGoal || ("Kapitel " + (D.config.nextChapter || chapterNr() + 1)))}.` : `Noch nicht bestanden (ab ${passPct()} %). Wiederholen Sie die Fehler unten und versuchen Sie es noch einmal.`}</p>
-          <button type="button" class="rv-cta" data-rv-test="start">Neuer Durchgang</button>
+          <p>${passed ? `Bestanden! Sie sind bereit für ${esc(nextName())}.` : `Noch nicht bestanden (ab ${passPct()} %). Wiederholen Sie die Fehler unten und versuchen Sie es noch einmal.`}</p>
+          ${passed ? nextLink("rv-cta") : ""}
+          <button type="button" class="${passed && nextUnit() ? "rv-chip" : "rv-cta"}" data-rv-test="start">Neuer Durchgang</button>
           <button type="button" class="rv-chip" data-rv-test="close">Zur Übersicht</button>
         </section>
         ${wrong.length ? `<h3 class="rv-mod">Ihre Fehler (${wrong.length})</h3>${wrong.map(({ q, p }) => `<section class="rv-card rv-wrong">
@@ -302,7 +319,7 @@
           <h3>${esc(q.q)}</h3>
           <p>Ihre Antwort: <s>${esc(p)}</s> · Richtig: <b>${esc(q.correct)}</b></p>
           ${q.exp ? `<div class="rv-tip">${esc(q.exp)}</div>` : ""}
-          ${q.task && (D.tasksById[q.task] || D.referenceTasks?.[q.task]) ? bookLinks([q.task]) : ""}
+          ${q.task && (D.tasksById[q.task] || D.referenceTasks?.[q.task]) ? bookLinks([q.task]).replace("</div>", `${ruleBtn(q)}</div>`) : ""}
         </section>`).join("")}` : ""}`;
     }
 
@@ -318,7 +335,7 @@
           return `<button type="button" class="rv-opt ${cls}" data-rv-answer="${k}" ${answered ? "disabled" : ""}><span class="rv-opt-k">${k + 1}</span>${esc(o)}</button>`;
         }).join("")}</div>
         ${answered ? `<div class="${picked === q.correct ? "rv-tip" : "rv-merke"}"><b>${picked === q.correct ? "Richtig!" : "Leider falsch."}</b> ${esc(q.exp)}</div>
-          <div class="rv-test-next">${picked !== q.correct && q.task && (D.tasksById[q.task] || D.referenceTasks?.[q.task]) ? `<span class="rv-muted rv-small">Nachlernen: ${esc(badge(q.task))}</span>` : "<span></span>"}<button type="button" class="rv-cta" data-rv-test="next">${run.i + 1 < n ? "Weiter" : "Ergebnis anzeigen"}</button></div>` : ""}
+          <div class="rv-test-next">${picked !== q.correct && q.task && (D.tasksById[q.task] || D.referenceTasks?.[q.task]) ? `<span class="rv-muted rv-small">Nachlernen: ${esc(badge(q.task))} ${ruleBtn(q)}</span>` : "<span></span>"}<button type="button" class="rv-cta" data-rv-test="next">${run.i + 1 < n ? "Weiter" : "Ergebnis anzeigen"}</button></div>` : ""}
       </section>`;
   }
 
@@ -398,6 +415,7 @@
     const ref = D.referenceTasks?.[opts.taskId];
     if (ref) { location.href = ref.href; return; }
     rv.mode = mode === "review" ? "review" : "study";
+    if (RENDER[opts.section]) rv.section = opts.section;
     saveRv();
     const app = document.getElementById("alApp");
     app?.classList.toggle("is-review", rv.mode === "review");
@@ -426,6 +444,7 @@
     const a = n => t.getAttribute(n);
     if (a("data-rv-sec")) { rv.section = a("data-rv-sec"); saveRv(); render(); root.querySelector(".rv-main").scrollTop = 0; return; }
     if (a("data-rv-goto")) { setMode("study", { taskId: a("data-rv-goto") }); return; }
+    if (a("data-rv-rule")) { host.openGrammarDrawer(a("data-rv-rule")); return; }
     if (a("data-rv-notes")) { setMode("study", { taskId: a("data-rv-notes"), notes: true }); return; }
     if (a("data-rv-cando")) {
       const key = "rv_" + a("data-rv-cando");
@@ -483,6 +502,13 @@
     D = h.DATA;
     storeKey = `netzwerk_v2_review_kap${chapterNr()}`;
     rv = loadRv();
+    savedResults = results();
+    window.addEventListener("nw-remote-applied", () => {
+      const v = loadRv();
+      rv.weak = v.weak || {}; rv.testBest = v.testBest; rv._updatedAt = v._updatedAt;
+      savedResults = results();
+      if (rv.mode === "review" && rv.section !== "karten" && !rv.testRun) { root._keepScroll = true; render(); }
+    });
     root = document.getElementById("alReview");
     if (!root) return;
     root.addEventListener("click", onClick);

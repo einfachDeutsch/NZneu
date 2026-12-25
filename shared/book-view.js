@@ -820,7 +820,30 @@
     openDrawer(`Video Szene ${v.nr} · ${v.title}`, html);
   }
 
-  function openGrammarDrawer(gramId) {
+  // Wrong answer in a grammar exercise: the button to the rule becomes visible ("Regel" instead of "G").
+  const needsRule = task => { const c = state.checked[task.id]; return Boolean(c && !c.solved && DATA.grammarCards[task.grammarId]); };
+  const ruleButton = (task, cls) => needsRule(task)
+    ? `<button type="button" class="${cls} is-rule" data-open-grammar="${escapeHtml(task.grammarId)}" data-rule-from="${escapeHtml(task.id)}" title="Regel ansehen und ähnliche Übungen"><span>Regel</span></button>` : "";
+
+  // Exercises for the same rule: not solved yet first, then the solved ones.
+  function similarHtml(gramId, fromTask) {
+    const list = window.GrammarLinks?.similar(gramId, fromTask) || [];
+    const order = new Map(DATA.allTasks.map((t, i) => [t.id, i]));
+    const rank = t => {
+      const c = t.nr === CFG.nr ? state.checked[t.id] : null;
+      return (c && c.solved ? 2000 : c ? 1000 : 0) + (t.nr === CFG.nr ? order.get(t.id) ?? 500 : 800);
+    };
+    const items = list.map(t => [rank(t), t]).sort((a, b) => a[0] - b[0]).slice(0, 4).map(x => x[1]);
+    if (!items.length) return "";
+    return `<div class="al-similar"><h3>Jetzt üben</h3>${items.map(t => {
+      const own = t.nr === CFG.nr, c = own && state.checked[t.id];
+      const txt = `<strong>${escapeHtml(own ? t.badge : `Kapitel ${t.nr} · ${t.badge}`)}</strong><span>${escapeHtml(t.title)}</span><i>${c ? (c.solved ? "✓" : "✗") : "→"}</i>`;
+      return own ? `<button type="button" data-similar-task="${escapeHtml(t.id)}">${txt}</button>`
+        : `<a href="Kapitel%20${t.nr}%20v2.html?modus=lernen&task=${encodeURIComponent(t.id)}">${txt}</a>`;
+    }).join("")}</div>`;
+  }
+
+  function openGrammarDrawer(gramId, fromTask) {
     const cards = gramId === "ALL" ? Object.values(DATA.grammarCards) : [DATA.grammarCards[gramId]].filter(Boolean);
     const html = cards.map(g => `
       <div style="margin-bottom:16px;padding:12px;border:1.5px solid #d86a1f;border-radius:8px;">
@@ -837,7 +860,14 @@
         </details>` : ""}
       </div>
     `).join("");
-    openDrawer(`Grammatik · ${unitLabel}`, html);
+    openDrawer(`Grammatik · ${unitLabel}`, html + (gramId === "ALL" ? "" : similarHtml(gramId, fromTask)));
+    document.querySelectorAll("#drawerBody [data-similar-task]").forEach(b => b.addEventListener("click", () => {
+      const id = b.getAttribute("data-similar-task");
+      closeDrawer();
+      if (exModalState) { exModalState = null; renderExerciseModal(); }
+      if (window.StudyModes?.getMode() === "review") window.StudyModes.setMode("study", { taskId: id });
+      else goToTask(id);
+    }));
   }
 
   function openRedemittelDrawer(redeId) {
@@ -998,7 +1028,7 @@
     const scorePill = chk
       ? (chk.manual
         ? `<span class="kp-score-pill ${chk.solved ? "ok" : "partial"} is-manual" title="Status selbst gesetzt">${chk.solved ? "✓ Richtig" : "✗ Falsch"}</span>`
-        : `<span class="kp-score-pill ${chk.solved ? "ok" : "partial"}">${isWriting ? (chk.solved ? "✓ Erledigt" : "Min. 15 Zeichen") : `${chk.right}/${chk.total}`}</span>`)
+        : `<span class="kp-score-pill ${chk.solved ? "ok" : "partial"}"${isWriting && !chk.solved ? ' title="Mindestens 15 Zeichen schreiben"' : ""}>${isWriting ? (chk.solved ? "✓ Erledigt" : "zu kurz") : `${chk.right}/${chk.total}`}</span>`)
       : "";
     const stOpen = statusMenuFor === task.id;
     const statusMenu = stOpen ? `<div class="kp-status-menu" role="menu">
@@ -1025,7 +1055,7 @@
       <div class="kp-ex-tools${toolsMoreOpen.has(task.id) || stOpen ? " more-open" : ""}">
         <button type="button" class="kp-tool-btn is-check" data-check-task="${escapeHtml(task.id)}">${ico("check", 11)} Prüfen</button>
         <button type="button" class="kp-tool-btn" data-sol-task="${escapeHtml(task.id)}">${ico("bulb", 11)} ${solOpen ? "Ausblenden" : "Lösung"}</button>
-        ${task.grammarId ? `<button type="button" class="kp-tool-btn" data-open-grammar="${escapeHtml(task.grammarId)}" title="Grammatik">G</button>` : ""}
+        ${needsRule(task) ? ruleButton(task, "kp-tool-btn") : task.grammarId ? `<button type="button" class="kp-tool-btn" data-open-grammar="${escapeHtml(task.grammarId)}" title="Grammatik">G</button>` : ""}
         ${task.redemittelId && DATA.redemittelCards[task.redemittelId] ? `<button type="button" class="kp-tool-btn ${redeOpen ? "active" : ""}" data-rede-inline="${escapeHtml(task.id)}" title="Redemittel" aria-expanded="${redeOpen}">${ico("chat", 11)}</button>` : ""}
         ${window.TeacherNotes ? window.TeacherNotes.buttonHtml(task.id) : ""}
         ${scorePill}
@@ -1839,8 +1869,10 @@
     const minBar = document.getElementById("alMinExBar");
     if (!modal || !minBar) return;
 
+    // A closed dialog must not keep its copy of the exercise: goToTask would find that one instead of the page.
     if (!exModalState) {
       modal.classList.add("hidden");
+      modal.innerHTML = "";
       minBar.classList.add("hidden");
       return;
     }
@@ -1852,6 +1884,7 @@
 
     if (exModalState.minimized) {
       modal.classList.add("hidden");
+      modal.innerHTML = "";
       minBar.classList.remove("hidden");
       minBar.innerHTML = `
         <span>${ico("checkSquare", 14)} ${escapeHtml(t.badge.replace(/\s*·.*$/, ""))} · ${escapeHtml(t.title)}</span>
@@ -1944,6 +1977,7 @@
             ${window.TeacherNotes && window.TeacherNotes.count(t.id) ? `<button type="button" class="al-ad-btn tn-btn" data-tnotes-task="${escapeHtml(t.id)}">Notizen · ${window.TeacherNotes.count(t.id)}</button>` : ""}
             <button type="button" class="al-ad-btn ${ui.strictTries ? "is-active-chip" : ""}" id="alExStrictToggle" title="3-Versuche-Modus umschalten">3-Versuche: ${ui.strictTries ? "An" : "Aus"}</button>
             ${chk ? `<span class="kp-score-pill ${chk.solved ? "ok" : "partial"}">${t.type === "writing" ? (chk.solved ? "✓ Erledigt" : "Min. 15 Zeichen") : `${chk.right} / ${chk.total} richtig`}</span>` : ""}
+            ${ruleButton(t, "al-ad-btn")}
           </div>
           <div style="display:flex;flex-direction:column;align-items:flex-end;">
             <button type="button" class="al-btn-teal" id="alExCheckBtn">${ico("check", 14)} Prüfen</button>
@@ -1972,6 +2006,7 @@
     }
     bindInteractiveHandlers(az);
 
+    modal.querySelector(".al-ex-footer [data-open-grammar]")?.addEventListener("click", () => openGrammarDrawer(t.grammarId, t.id));
     modal.querySelector("#alExCloseBtn").addEventListener("click", () => { exModalState = null; renderExerciseModal(); renderAll(); });
     modal.querySelector("#alExMinBtn").addEventListener("click", () => { exModalState.minimized = true; renderExerciseModal(); });
     modal.querySelector("#alExBmBtn")?.addEventListener("click", () => {
@@ -2171,7 +2206,7 @@
       bindInteractiveHandlers(ws);
       if (window.BookAnnotations) window.BookAnnotations.mountPages(ws);
       applySearchHighlights(ws, searchHighlightQuery);
-      requestAnimationFrame(() => { applyScale(); updateTaskBar(); });
+      requestAnimationFrame(() => { applyScale(); updateTaskBar(); fitRuleStrips(ws); });
     } else {
       const cards = [];
       DATA.modules.forEach(mod => {
@@ -2193,6 +2228,27 @@
       applySearchHighlights(ws, searchHighlightQuery);
       updateTaskBar();
     }
+  }
+
+  // The rule button makes a strip longer. Where it would cover print, the score goes first, then the button
+  // (the task bar above the page shows both), but only if that really frees the print.
+  function fitRuleStrips(ws) {
+    ws.querySelectorAll(".bk-page").forEach(page => {
+      const strips = [...page.querySelectorAll(".k1-tools")].filter(s => s.querySelector("[data-open-grammar]"));
+      if (!strips.length) return;
+      const print = [...page.querySelectorAll(".k1-fx-text .k1t")].map(el => el.getBoundingClientRect());
+      strips.forEach(s => {
+        const covers = () => {
+          const a = s.getBoundingClientRect();
+          return print.some(b => a.left < b.right - 2 && b.left < a.right - 2 && a.top < b.bottom - 2 && b.top < a.bottom - 2);
+        };
+        if (!covers()) return;
+        s.classList.add("is-tight");
+        if (!covers()) return;
+        s.classList.add("is-tighter");
+        if (covers()) s.classList.remove("is-tight", "is-tighter");
+      });
+    });
   }
 
   function renderAll() {
@@ -2408,7 +2464,7 @@
     });
 
     root.querySelectorAll("[data-open-grammar]").forEach(btn => {
-      btn.addEventListener("click", () => openGrammarDrawer(btn.getAttribute("data-open-grammar")));
+      btn.addEventListener("click", () => openGrammarDrawer(btn.getAttribute("data-open-grammar"), btn.closest("[data-ex-id]")?.getAttribute("data-ex-id") || btn.getAttribute("data-rule-from")));
     });
 
     root.querySelectorAll("[data-open-rede]").forEach(btn => {
@@ -3495,7 +3551,9 @@
     return `
       <nav class="al-page-end-nav" aria-label="Seitennavigation">
         ${prev ? `<button type="button" class="al-pen-btn is-prev" data-pen-step="-1">${ico("chevL", 16)} ${escapeHtml(pageLabel(prev))}</button>` : "<span></span>"}
-        ${next ? `<button type="button" class="al-pen-btn is-next" data-pen-step="1">Weiter zu ${escapeHtml(pageLabel(next))} ${ico("chevR", 16)}</button>` : `<span class="al-pen-done">Ende des ${ui.sourceMode === "UB" ? "Übungsbuch" : "Kursbuch"}-Kapitels ✓</span>`}
+        ${next ? `<button type="button" class="al-pen-btn is-next" data-pen-step="1">Weiter zu ${escapeHtml(pageLabel(next))} ${ico("chevR", 16)}</button>` : ui.sourceMode === "KB"
+          ? `<button type="button" class="al-pen-btn is-next" data-pen-go="UB">Weiter im Übungsbuch ${ico("chevR", 16)}</button>`
+          : `<button type="button" class="al-pen-btn is-next" data-pen-go="test">Weiter zum Abschlusstest ${ico("chevR", 16)}</button>`}
       </nav>`;
   }
 
@@ -3656,6 +3714,7 @@
         <span class="al-tbar-count">${i + 1} / ${seq.length}</span>
       </div>
       <div class="al-tbar-acts">
+        ${ruleButton(t, "al-tbar-btn")}
         ${tutorButton(tid)}
         ${ui.sourceMode !== "ALL" ? `<button type="button" class="al-tbar-btn is-check" data-tbar-act="check" title="Prüfen (Enter)">${ico("check", 13)} <span>Prüfen</span></button>
         <button type="button" class="al-tbar-btn" data-tbar-act="sol" title="Lösung (L)">${ico("bulb", 13)} <span>${solOpen ? "Ausblenden" : "Lösung"}</span></button>` : ""}
@@ -3717,6 +3776,15 @@
     canvasForBar?.addEventListener("click", (e) => {
       const pen = e.target.closest("[data-pen-step]");
       if (pen) stepPage(Number(pen.getAttribute("data-pen-step")));
+      // Kursbuch → Übungsbuch → Abschlusstest → next chapter
+      const go = e.target.closest("[data-pen-go]")?.getAttribute("data-pen-go");
+      if (go === "test") window.StudyModes?.setMode("review", { section: "test" });
+      if (go === "UB") {
+        document.querySelector('[data-src-mode="UB"]')?.click();
+        const first = getPagesList()[0];
+        if (first) { setCurrentPageNum(first.page); renderAll(); }
+        scrollCanvasTop();
+      }
     });
 
     document.addEventListener("click", (e) => {
@@ -3738,6 +3806,8 @@
         if (id) goToTask(id);
         return;
       }
+      const rule = e.target.closest("[data-open-grammar]");
+      if (rule) { openGrammarDrawer(rule.getAttribute("data-open-grammar"), rule.getAttribute("data-rule-from")); return; }
       const act = e.target.closest("[data-tbar-act]")?.getAttribute("data-tbar-act");
       const tid = taskBarState.current;
       if (!act || !tid) return;

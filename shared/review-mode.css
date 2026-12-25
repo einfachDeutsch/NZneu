@@ -29,6 +29,8 @@ body:has(.al-app.is-review) .al-min-ex-bar { display: none !important; }
 
 .rv-ready { margin-top: auto; padding: 12px; border-radius: 10px; background: var(--shell-surface-alt); font-size: 12.5px; }
 .rv-ready b { font-size: 13.5px; }
+.rv-next { display: flex; align-items: center; min-height: 40px; margin-top: 8px; font-weight: 700; color: var(--primary-dark); text-decoration: none; white-space: nowrap; }
+.rv-next.is-ready { justify-content: center; border-radius: 9px; background: #C2410C; color: #fff; }
 .rv-ready-bar { height: 8px; border-radius: 9px; background: var(--shell-border); margin: 8px 0; overflow: hidden; }
 .rv-ready-bar i { display: block; height: 100%; background: var(--al-orange); border-radius: 9px; transition: width .3s; }
 .rv-ready-rows { display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; color: var(--shell-muted); }

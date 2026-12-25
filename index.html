@@ -21,6 +21,7 @@
       } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
     })();
   </script>
+  <link rel="stylesheet" href="shared/today.css" />
   <style>
     :root {
       --bg: #F3F5F7;
@@ -129,13 +130,17 @@
       padding: 0 26px; height: 50px; border-radius: 12px; display: inline-flex; align-items: center; gap: 8px;
     }
     .hero-cta:hover { background: var(--accent-hover); }
+    button.hero-cta { border: 0; }
+    .hero-act { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; }
+    .hero-direct { color: #dcedf3; font-size: 14px; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+    .hero.is-plan .hero-prog { display: none; }
 
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
     .prog-card { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: var(--text); }
     .prog-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
     .prog-head strong { font-size: 15px; }
     .prog-pct { font-size: 24px; font-weight: 800; color: var(--primary); font-variant-numeric: tabular-nums; }
-    .seg-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; }
+    .seg-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, .45fr)); gap: 4px; }
     .seg { height: 10px; border-radius: 3px; background: var(--border); overflow: hidden; display: block; }
     .seg { display: flex; }
     .seg > span { display: block; height: 100%; background: var(--accent); }
@@ -228,6 +233,7 @@
       .hero { padding: 22px 20px; gap: 14px; border-radius: 18px; }
       .hero h1 { font-size: 23px; }
       .hero-cta { align-self: stretch; justify-content: center; }
+      .hero-act { flex-direction: column; align-items: center; }
       .tiles { grid-template-columns: 1fr; gap: 10px; }
       .drawer.left, .drawer.right { width: 100vw; }
       .search-box { top: 0; left: 0; transform: none; width: 100vw; height: 100%; max-height: none; border-radius: 0; padding-top: env(safe-area-inset-top); }
@@ -448,7 +454,7 @@
 
   <main class="home">
     <p class="greet" id="greet"></p>
-    <section class="hero" aria-labelledby="heroTitle">
+    <section class="hero" id="hero" aria-labelledby="heroTitle">
       <span class="hero-kicker" id="heroKicker"></span>
       <div>
         <h1 id="heroTitle"></h1>
@@ -458,7 +464,11 @@
         <div class="hero-track"><div class="hero-fill" id="heroFill"></div></div>
         <span id="heroPct"></span>
       </div>
-      <a class="hero-cta" id="heroCta" href="#"></a>
+      <div id="heroSteps"></div>
+      <div class="hero-act">
+        <button type="button" class="hero-cta" id="heroCta"></button>
+        <a class="hero-direct" id="heroDirect" href="#"></a>
+      </div>
     </section>
 
     <button type="button" class="card prog-card" id="progCard" style="font:inherit;text-align:left;width:100%;" aria-label="Dein A2-Fortschritt – Kapitel anzeigen">
@@ -473,7 +483,7 @@
     <div class="tiles">
       <a class="card tile" id="vocabTile" href="#">
         <span class="tile-num orange" id="vocabNum"></span>
-        <span class="tile-txt"><strong>Wörter üben</strong><span id="vocabSub"></span></span>
+        <span class="tile-txt"><strong id="vocabHead"></strong><span id="vocabSub"></span></span>
       </a>
       <button type="button" class="card tile" id="openListBtn" aria-haspopup="dialog">
         <span class="tile-num teal" id="listNum"></span>
@@ -529,26 +539,15 @@
   </div>
 
   <script src="shared/chapters_meta.js"></script>
+  <script src="shared/today.js"></script>
   <script>
   (function () {
     "use strict";
-    // Chapters already on the Digital Edition (v2 engine)
-    const V2_CHAPTERS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
-    const v2Href = (nr) => `Kapitel%20${nr}%20v2.html`;
-    const chapters = [
-      { nr: 1, title: "Und was machst du?", tasksN: 73, wordsN: 82, href: v2Href(1), isNew: true },
-      { nr: 2, title: "Nach der Schulzeit", tasksN: 70, wordsN: 133, href: v2Href(2), isNew: true },
-      { nr: 3, title: "Immer online?", tasksN: 75, wordsN: 132, href: v2Href(3) },
-      { nr: 4, title: "Große und kleine Gefühle", tasksN: 74, wordsN: 124, href: v2Href(4), isNew: true },
-      { nr: 5, title: "Leben in der Stadt", tasksN: 71, wordsN: 147, href: v2Href(5) },
-      { nr: 6, title: "Arbeitswelten", tasksN: 74, wordsN: 158, href: v2Href(6) },
-      { nr: 7, title: "Ganz schön mobil", tasksN: 78, wordsN: 137, href: v2Href(7) },
-      { nr: 8, title: "Gelernt ist gelernt!", tasksN: 66, wordsN: 172, href: v2Href(8) },
-      { nr: 9, title: "Sportlich, sportlich!", tasksN: 68, wordsN: 123, href: v2Href(9) },
-      { nr: 10, title: "Zusammen leben", tasksN: 83, wordsN: 128, href: v2Href(10) },
-      { nr: 11, title: "Wie die Zeit vergeht!", tasksN: 76, wordsN: 89, href: v2Href(11) },
-      { nr: 12, title: "Gute Unterhaltung!", tasksN: 79, wordsN: 140, href: v2Href(12) }
-    ].map(ch => ({ ...ch, storageKey: `netzwerk_interactive_kap${ch.nr}_v1`, classicHref: `Kapitel%20${ch.nr}.html` }));
+    const T = window.NetzwerkToday;   // course order, titles and numbers of tasks: shared/today.js
+    const isNew = [1, 2, 4];
+    // Chapters 1–12 and Plattform 1–4 (nr 101–104: review and exam training after chapters 3, 6, 9, 12)
+    const units = T.UNITS.map(u => ({ ...u, isNew: isNew.includes(u.nr), storageKey: `netzwerk_interactive_kap${u.nr}_v1` }));
+    const chapters = units.filter(u => !u.platform), platforms = units.filter(u => u.platform);
 
     const INDEX = Array.isArray(window.CHAPTERS_INDEX) ? window.CHAPTERS_INDEX : [];
     const indexByNr = {};
@@ -564,13 +563,11 @@
     }
     // Link to one task: Digital Edition chapters open that exercise directly.
     function taskHref(nr, taskId) {
-      if (V2_CHAPTERS.includes(nr)) return `${v2Href(nr)}?task=${encodeURIComponent(taskId)}`;
-      return `Kapitel%20${nr}.html#task-${encodeURIComponent(taskId)}`;
+      return `${T.unit(nr).href}?task=${encodeURIComponent(taskId)}`;
     }
     // Words and grammar open the matching part of "Wiederholen".
     function reviewHref(nr, section, wordId) {
-      if (!V2_CHAPTERS.includes(nr)) return `Kapitel%20${nr}.html#view=${section === "grammatik" ? "kk" : "vocab"}`;
-      return `${v2Href(nr)}?modus=wiederholen&bereich=${section}${wordId ? `&wort=${encodeURIComponent(wordId)}` : ""}`;
+      return `${T.unit(nr).href}?modus=wiederholen&bereich=${section}${wordId ? `&wort=${encodeURIComponent(wordId)}` : ""}`;
     }
     function chapterStats(ch) {
       const st = readJson(ch.storageKey);
@@ -582,12 +579,9 @@
       const homework = Object.keys(st.homework || {}).filter(k => st.homework[k]);
       const now = Date.now();
       const due = Object.values(st.srs || {}).filter(e => e && e.due && e.due <= now).length;
-      // Karteikarten of the Digital Edition (shared/karteikarten.js): in the learning phase or due today
-      const eod = new Date().setHours(23, 59, 59, 999);
-      const cards = Object.values(readJson(`netzwerk_v2_fc_kap${ch.nr}`).cards || {}).filter(c => c && (c.q === "learn" || c.due <= eod)).length;
       const pct = ch.tasksN ? Math.min(100, Math.round((solved / ch.tasksN) * 100)) : 0;
       const wrongPct = ch.tasksN ? Math.min(100 - pct, Math.round((errors.length / ch.tasksN) * 100)) : 0;
-      return { solved, errors, wrong: errors.length, wrongPct, words, flagged, homework, due, cards, pct, touched: solved > 0 || errors.length > 0 || words > 0 };
+      return { solved, errors, wrong: errors.length, wrongPct, words, flagged, homework, due, pct, touched: solved > 0 || errors.length > 0 || words > 0 };
     }
 
     const ICONS = {
@@ -602,7 +596,7 @@
 
     function render() {
       stats = {};
-      chapters.forEach(ch => { stats[ch.nr] = chapterStats(ch); });
+      units.forEach(ch => { stats[ch.nr] = chapterStats(ch); });
 
       // Greeting by time of day
       const h = new Date().getHours();
@@ -611,104 +605,108 @@
       // Which chapter to resume
       let lastNr = 0;
       try { lastNr = Number(localStorage.getItem("netzwerk_last_chapter")) || 0; } catch {}
-      const lastPlatform = [101, 102, 103, 104].includes(lastNr) ? platformInfo(lastNr - 100) : null;
-      const anyTouched = chapters.some(ch => stats[ch.nr].touched);
-      if (!chapters.some(ch => ch.nr === lastNr)) {
-        const firstOpen = chapters.find(ch => stats[ch.nr].touched && stats[ch.nr].pct < 100);
+      const anyTouched = units.some(ch => stats[ch.nr].touched);
+      if (!units.some(ch => ch.nr === lastNr)) {
+        const firstOpen = units.find(ch => stats[ch.nr].touched && stats[ch.nr].pct < 100);
         lastNr = firstOpen ? firstOpen.nr : 1;
       }
       currentNr = lastNr;
-      const ch = chapters.find(c => c.nr === lastNr);
+      const ch = units.find(c => c.nr === lastNr);
       const s = stats[lastNr];
       let href = ch.href;
       let sub = `${s.solved} richtig · ${s.wrong} falsch · ${Math.max(0, ch.tasksN - s.solved - s.wrong)} offen`;
-      if (V2_CHAPTERS.includes(lastNr)) {
-        const ui = readJson(`netzwerk_v2_ui_kap${lastNr}`);
-        const tid = ui.lastTask && ui.lastTask.id;
-        if (tid) {
-          href = taskHref(lastNr, tid);
-          const t = (indexByNr[lastNr] && indexByNr[lastNr].tasks || []).find(x => x.id === tid);
-          sub = t ? `${t.badge} – ${t.title}` : `Zuletzt: ${String(tid).replace(/_/g, " ").toUpperCase()}`;
-        }
+      const lastTask = readJson(`netzwerk_v2_ui_kap${lastNr}`).lastTask;
+      const lastMeta = lastTask && ((indexByNr[lastNr] || {}).tasks || []).find(x => x.id === lastTask.id);
+      if (lastMeta) {
+        href = taskHref(lastNr, lastMeta.id);
+        sub = `${lastMeta.badge} – ${lastMeta.title}`;
       }
-      $("heroKicker").textContent = anyTouched ? "Weiter, wo du warst" : "Los geht's";
-      $("heroTitle").textContent = `Kapitel ${ch.nr} · ${ch.title}`;
-      $("heroSub").textContent = sub;
-      $("heroFill").style.width = s.pct + "%";
-      $("heroPct").textContent = s.pct + "%";
-      $("heroCta").href = href;
-      $("heroCta").innerHTML = `${anyTouched ? "Weiterlernen" : "Jetzt starten"} ${ico("arrow", 17)}`;
-
-      if (lastPlatform) {
-        const progress = chapterStats(lastPlatform);
-        $("heroKicker").textContent = "Weiter, wo du warst";
-        $("heroTitle").textContent = lastPlatform.title;
-        $("heroSub").textContent = progress.solved + " von " + lastPlatform.tasksN + " Aufgaben gelöst";
-        $("heroFill").style.width = progress.pct + "%";
-        $("heroPct").textContent = progress.pct + "%";
-        $("heroCta").href = lastPlatform.href;
-        $("heroCta").innerHTML = 'Weiterlernen ' + ico("arrow", 17);
+      // The plan of the day; a new student just sees the first chapter.
+      const list = T.steps(), next = list.find(x => !x.done);
+      const isPlan = anyTouched || list.length > 1;
+      $("hero").classList.toggle("is-plan", Boolean(isPlan));
+      $("heroCta").dataset.step = next ? next.id : "neu";
+      if (isPlan) {
+        const started = list.some(x => x.done || x.count);
+        $("heroKicker").textContent = "Heute";
+        $("heroTitle").textContent = next ? "Dein Plan für heute" : "Für heute fertig! 🎉";
+        $("heroSub").textContent = next ? `${started ? "Noch ungefähr" : "Ungefähr"} ${T.minutes(list)} Minuten` : "Du hast alles geschafft. Komm morgen wieder – oder lern gleich weiter.";
+        $("heroSteps").innerHTML = T.stepsHtml(list);
+        $("heroCta").innerHTML = `${next ? (started ? `Weiter: ${next.title}` : "Los geht's") : "Noch mehr üben"} ${ico("arrow", 17)}`;
+        $("heroDirect").textContent = `Zuletzt: ${ch.name} · ${sub}`;
+        $("heroDirect").href = href;
+        $("heroDirect").hidden = false;
+      } else {
+        $("heroKicker").textContent = "Los geht's";
+        $("heroTitle").textContent = `Kapitel ${ch.nr} · ${ch.title}`;
+        $("heroSub").textContent = sub;
+        $("heroFill").style.width = s.pct + "%";
+        $("heroPct").textContent = s.pct + "%";
+        $("heroSteps").innerHTML = "";
+        $("heroCta").innerHTML = `Jetzt starten ${ico("arrow", 17)}`;
+        $("heroDirect").hidden = true;
       }
 
       // Overall A2 progress
-      let totSolved = 0, totTasks = 0, totWords = 0, totWordsAll = 0, done = 0, totWrong = 0;
-      chapters.forEach(c => {
+      let totSolved = 0, totTasks = 0, totWords = 0, totWordsAll = 0, done = 0, doneP = 0, totWrong = 0;
+      units.forEach(c => {
         const x = stats[c.nr];
         totSolved += Math.min(x.solved, c.tasksN); totTasks += c.tasksN; totWrong += x.wrong;
+        if (c.platform) { if (x.pct >= 100) doneP += 1; return; }
         totWords += Math.min(x.words, c.wordsN); totWordsAll += c.wordsN;
         if (x.pct >= 100) done += 1;
       });
       const totPct = totTasks ? Math.round((totSolved / totTasks) * 100) : 0;
       $("progPct").textContent = totPct + "%";
-      $("segRow").innerHTML = chapters.map(c => {
+      $("segRow").innerHTML = units.map(c => {
         const p = stats[c.nr].pct;
         const x = stats[c.nr];
-        return `<span class="seg ${p >= 100 ? "is-done" : ""}" title="Kapitel ${c.nr}: ${x.solved} richtig, ${x.wrong} falsch"><span style="width:${p}%"></span><span class="bad" style="width:${x.wrongPct}%"></span></span>`;
+        return `<span class="seg ${p >= 100 ? "is-done" : ""} ${c.platform ? "is-platform" : ""}" title="${c.name}: ${x.solved} richtig, ${x.wrong} falsch"><span style="width:${p}%"></span><span class="bad" style="width:${x.wrongPct}%"></span></span>`;
       }).join("");
-      $("progMeta").innerHTML = `<span class="pm-ok">✓ ${fmt(totSolved)} richtig</span> · <span class="pm-bad">✗ ${fmt(totWrong)} falsch</span> · ${fmt(Math.max(0, totTasks - totSolved - totWrong))} offen (von ${fmt(totTasks)} Übungen)<br>${fmt(totWords)} / ${fmt(totWordsAll)} Wörter · ${done} von 12 Kapiteln fertig`;
+      $("progMeta").innerHTML = `<span class="pm-ok">✓ ${fmt(totSolved)} richtig</span> · <span class="pm-bad">✗ ${fmt(totWrong)} falsch</span> · ${fmt(Math.max(0, totTasks - totSolved - totWrong))} offen (von ${fmt(totTasks)} Übungen)<br>${fmt(totWords)} / ${fmt(totWordsAll)} Wörter · ${done} von 12 Kapiteln und ${doneP} von 4 Plattformen fertig`;
 
-      // Vocabulary tile: due cards (the last chapter first), else due words of the old trainer, else learned/total
-      const vocabCh = lastNr;
-      const inOrder = [vocabCh, ...chapters.map(c => c.nr)];
-      const cardsCh = inOrder.find(nr => stats[nr].cards > 0);
-      const oldCh = inOrder.find(nr => stats[nr].due > 0);
-      $("vocabTile").href = cardsCh ? reviewHref(cardsCh, "karten") : oldCh ? `Kapitel%20${oldCh}.html#view=vocab` : reviewHref(vocabCh, "wortschatz");
-      if (cardsCh || oldCh) {
-        $("vocabNum").textContent = cardsCh ? stats[cardsCh].cards : stats[oldCh].due;
-        $("vocabSub").textContent = `${cardsCh ? "Karteikarten" : "Wörter"} heute fällig · Kapitel ${cardsCh || oldCh}`;
+      // Vocabulary tile: cards of all chapters for today, else due words of the old trainer, else learned/total
+      const vocabCh = T.cardChapter();
+      const cards = T.cardStatus(vocabCh);
+      const oldCh = [vocabCh, ...chapters.map(c => c.nr)].find(nr => stats[nr].due > 0);
+      $("vocabHead").textContent = cards.total ? "Karteikarten" : "Wörter üben";
+      $("vocabTile").href = cards.total ? "Heute.html?schritt=karten" : oldCh ? `Kapitel%20${oldCh}.html#view=vocab` : reviewHref(vocabCh, "wortschatz");
+      if (cards.total) {
+        $("vocabNum").textContent = cards.total;
+        $("vocabSub").textContent = `heute · ${cards.chapters.length > 1 ? `aus ${cards.chapters.length} Kapiteln` : `aus Kapitel ${cards.chapters[0]}`}`;
+      } else if (list.some(x => x.id === "karten")) {
+        $("vocabHead").textContent = "Karteikarten";
+        $("vocabNum").textContent = "✓";
+        $("vocabSub").textContent = "für heute fertig";
+        $("vocabTile").href = reviewHref(vocabCh, "karten");
+      } else if (oldCh) {
+        $("vocabNum").textContent = stats[oldCh].due;
+        $("vocabSub").textContent = `Wörter heute fällig · Kapitel ${oldCh}`;
       } else {
         $("vocabNum").textContent = stats[vocabCh].words;
         $("vocabSub").textContent = `von ${chapters.find(c => c.nr === vocabCh).wordsN} Wörtern in Kapitel ${vocabCh} gelernt`;
       }
 
       // My list count
-      const listCount = chapters.reduce((a, c) => a + stats[c.nr].flagged.length + stats[c.nr].homework.length + stats[c.nr].errors.length, 0);
+      const listCount = units.reduce((a, c) => a + stats[c.nr].flagged.length + stats[c.nr].homework.length + stats[c.nr].errors.length, 0);
       $("listNum").textContent = listCount;
 
       renderKapList();
       renderList();
     }
 
-    function platformInfo(nr) {
-      return {
-        storageKey: "netzwerk_interactive_kap" + (100 + nr) + "_v1",
-        tasksN: { 1: 20, 2: 23, 3: 17, 4: 22 }[nr],
-        title: "Plattform " + nr + " · Kapitel " + (nr * 3 - 2) + "–" + nr * 3,
-        href: "Plattform%20" + nr + ".html"
-      };
-    }
     function platformRow(after) {
       const nr = after / 3;
-      const unit = platformInfo(nr);
-      const p = chapterStats(unit);
-      return `<a class="kap-row platform-row" href="${unit.href}">
+      const unit = platforms[nr - 1];
+      const p = stats[unit.nr];
+      return `<a class="kap-row platform-row ${unit.nr === currentNr ? "is-current" : ""}" href="${unit.href}">
         <span class="kap-nr ${p.pct === 100 ? "done" : ""}">P${nr}</span>
         <span class="kap-main">
-          <span class="kap-title">${unit.title}</span>
+          <span class="kap-title">${unit.name} · ${unit.title}</span>
           <span style="display:block;font-size:12px;margin:3px 0 6px">Wiederholung &amp; Prüfungstraining</span>
-          <span class="kap-bar"><span style="width:${p.pct}%"></span></span>
+          <span class="kap-bar ${p.pct >= 100 ? "done" : ""}" title="${p.solved} richtig · ${p.wrong} falsch"><span style="width:${p.pct}%"></span><span class="bad" style="width:${p.wrongPct}%"></span></span>
         </span>
-        <span class="kap-pct">${p.pct}%</span>
+        <span class="kap-pct">${p.pct}%${p.wrong ? `<small class="kap-bad">✗${p.wrong}</small>` : ""}</span>
       </a>`;
     }
     function renderKapList() {
@@ -730,7 +728,7 @@
     let listTab = "FLAG";
     function renderList() {
       const groups = { FLAG: [], HW: [], ERR: [] };
-      chapters.forEach(c => {
+      units.forEach(c => {
         const x = stats[c.nr];
         const tasks = (indexByNr[c.nr] && indexByNr[c.nr].tasks) || [];
         const byId = {}; tasks.forEach(t => { byId[t.id] = t; });
@@ -755,12 +753,16 @@
         HW: "Keine Hausaufgaben gespeichert.",
         ERR: "Keine offenen Fehler. Super!"
       };
-      $("listBody").innerHTML = items.length ? items.map(it => `
+      const tour = listTab === "ERR" && items.length > 1 ? `<button type="button" class="btn-primary" id="errTour" style="min-height:44px;margin:4px 0 10px;">Alle ${items.length} Fehler nacheinander wiederholen →</button>` : "";
+      $("listBody").innerHTML = items.length ? tour + items.map(it => `
         <a class="hit" href="${taskHref(it.nr, it.id)}">
-          <span class="hit-main"><strong>${esc(it.label)}</strong><span>Kapitel ${it.nr}</span></span>
+          <span class="hit-main"><strong>${esc(it.label)}</strong><span>${T.unit(it.nr).name}</span></span>
           <span class="hit-kind">Öffnen</span>
         </a>`).join("") : `<div class="empty">${emptyTxt[listTab]}</div>`;
     }
+    $("listBody").addEventListener("click", (e) => {
+      if (e.target.closest("#errTour")) T.startErrors(T.openErrors(), "liste");
+    });
     $("listTabs").addEventListener("click", (e) => {
       const b = e.target.closest("[data-list-tab]");
       if (!b) return;
@@ -775,24 +777,26 @@
       const q = normQ($("searchInput").value);
       const out = $("searchResults");
       if (!q) {
-        out.innerHTML = `<div class="empty">Suche über alle 12 Kapitel: Übungen, Grammatik und Wörter.</div>`;
+        out.innerHTML = `<div class="empty">Suche über alle Kapitel und Plattformen: Übungen, Grammatik und Wörter.</div>`;
         return;
       }
+      // every word must be found, in any order: "Kapitel 11 KB 9d"
+      const words = q.split(/\s+/), has = (s) => { const n = normQ(s); return words.every(w => n.includes(w)); };
       const hits = [];
       for (const c of INDEX) {
         if (cat === "ALL" || cat === "TASK") {
           for (const t of (c.tasks || [])) {
-            if (normQ(`${c.nr} ${t.src} ${t.badge} ${t.title} ${t.mod}`).includes(q)) hits.push({ kind: "Übung", href: taskHref(c.nr, t.id), main: `${t.badge} · ${t.title}`, sub: `Kapitel ${c.nr} · ${t.mod}` });
+            if (has(`${T.unit(c.nr).name} ${t.src} ${t.badge} ${t.title} ${t.mod}`)) hits.push({ kind: "Übung", href: taskHref(c.nr, t.id), main: `${t.badge} · ${t.title}`, sub: `${T.unit(c.nr).name} · ${t.mod}` });
           }
         }
         if (cat === "ALL" || cat === "GRAMMAR") {
           for (const g of (c.grammar || [])) {
-            if (normQ(`${g.title} ${g.sub}`).includes(q)) hits.push({ kind: "Grammatik", href: reviewHref(c.nr, "grammatik"), main: g.title, sub: `Kapitel ${c.nr} · ${g.sub}` });
+            if (has(`${g.title} ${g.sub}`)) hits.push({ kind: "Grammatik", href: reviewHref(c.nr, "grammatik"), main: g.title, sub: `Kapitel ${c.nr} · ${g.sub}` });
           }
         }
         if (cat === "ALL" || cat === "VOCAB") {
           for (const w of (c.vocab || [])) {
-            if (normQ(`${w.de} ${w.en}`).includes(q)) hits.push({ kind: "Wort", href: reviewHref(c.nr, "wortschatz", w.id), main: `${w.de} — ${w.en}`, sub: `Kapitel ${c.nr}` });
+            if (has(`${w.de} ${w.en}`)) hits.push({ kind: "Wort", href: reviewHref(c.nr, "wortschatz", w.id), main: `${w.de} — ${w.en}`, sub: `Kapitel ${c.nr}` });
           }
         }
       }

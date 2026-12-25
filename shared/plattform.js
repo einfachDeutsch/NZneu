@@ -60,5 +60,5 @@
       notes.blocks.push({ ...block, module: label + (block.module ? " · " + block.module : ""), tasks: [] });
     }
   }
-  delete window.PLATFORM_SOURCES;
+  // window.PLATFORM_SOURCES stays: grammar-links.js reads which exercise belongs to which rule.
 })();

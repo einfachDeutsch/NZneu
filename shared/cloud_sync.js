@@ -4,20 +4,13 @@
   const SESSION_KEY = "netzwerk_cloud_session_v1";
   const CUSTOM_CFG_KEY = "netzwerk_supabase_cfg_v1";
   const META_SYNC_KEY = "netzwerk_cloud_meta_v1";
-  const KNOWN_CHAPTER_KEYS = [
-    "netzwerk_interactive_kap1_v1",
-    "netzwerk_interactive_kap2_v1",
-    "netzwerk_interactive_kap3_v1",
-    "netzwerk_interactive_kap4_v1",
-    "netzwerk_interactive_kap5_v1",
-    "netzwerk_interactive_kap6_v1",
-    "netzwerk_interactive_kap7_v1",
-    "netzwerk_interactive_kap8_v1",
-    "netzwerk_interactive_kap9_v1",
-    "netzwerk_interactive_kap10_v1",
-    "netzwerk_interactive_kap11_v1",
-    "netzwerk_interactive_kap12_v1"
-  ];
+  const BASE_KEY = "netzwerk_cloud_base_v1";   // fingerprints of the last synced state (three-way merge)
+  const OWNER_KEY = "netzwerk_cloud_owner_v1"; // account the progress on this device belongs to
+  const STASH_PREFIX = "netzwerk_stash_";      // progress set aside for another account / for use without account
+  const LAST_KEY = "netzwerk_last_chapter";
+  const SYNC_RE = /^netzwerk_(interactive_kap\d+_v\d+|v2_(annots|lists|tries|extra|fc|review)_kap\d+)$/;
+  // Everything that is personal progress on this device (also the parts that are not synced).
+  const PERSONAL_RE = /^netzwerk_(interactive_kap\d+_v\d+(_board)?|v2_(annots|lists|tries|extra|fc|review|ui)_kap\d+|today_v1)$/;
 
   const ICONS = {
     cloud: '<path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>',
@@ -90,89 +83,237 @@
   let modalOpen = false;
   let authTab = "login"; // "login" | "signup"
 
-  function listAllChapterKeys() {
-    const keys = new Set(KNOWN_CHAPTER_KEYS);
+  function storageKeys(re) {
+    const keys = [];
     try {
       for (let i = 0; i < localStorage.length; i += 1) {
         const k = localStorage.key(i);
-        if (k && (/^netzwerk_interactive_kap\d+_v\d+$/.test(k) || /^netzwerk_v2_(annots|lists|tries|extra|fc)_kap\d+$/.test(k))) keys.add(k);
+        if (k && re.test(k)) keys.push(k);
       }
     } catch { /* ignore */ }
-    return Array.from(keys);
+    return keys;
   }
+  function readRaw(key) { try { return localStorage.getItem(key); } catch { return null; } }
+  function writeRaw(key, raw) {
+    try {
+      if (raw === null || raw === undefined) localStorage.removeItem(key); else localStorage.setItem(key, raw);
+      return true;
+    } catch { return false; }
+  }
+
+  const isReview = key => /^netzwerk_v2_review_/.test(key);
+  // "Wiederholen" also stores what is open on this device; only the results travel.
+  const shared = (key, val) => isReview(key) ? { weak: val.weak || {}, testBest: val.testBest ?? null, _updatedAt: val._updatedAt || 0 } : val;
 
   function collectLocalBundle() {
     const chapters = {};
-    for (const key of listAllChapterKeys()) {
+    for (const key of storageKeys(SYNC_RE)) {
       const val = readJsonLS(key, null);
-      if (val && typeof val === "object") {
-        chapters[key] = val;
-      }
+      if (val && typeof val === "object") chapters[key] = shared(key, val);
     }
-    let lastChapter = "";
-    try { lastChapter = localStorage.getItem("netzwerk_last_chapter") || ""; } catch { /* ignore */ }
-    return {
-      v: 1,
-      updatedAt: Date.now(),
-      lastChapter,
-      chapters
-    };
+    return { v: 2, updatedAt: Date.now(), lastChapter: readRaw(LAST_KEY) || "", chapters };
   }
 
-  function mergeBundles(localB, cloudB) {
-    const lCh = (localB && localB.chapters) || {};
-    const cCh = (cloudB && cloudB.chapters) || {};
-    const allKeys = Array.from(new Set([...Object.keys(lCh), ...Object.keys(cCh)]));
-    const mergedChapters = {};
-    let remoteChanged = false;
-    let localChanged = false;
+  // ---------- Three-way merge ----------
+  // Compares this device, the cloud and the fingerprints of the last sync, exercise by exercise
+  // (card by card, word by word, stroke by stroke). So work done on two devices is added up,
+  // and something deleted on one device stays deleted.
+  const isObj = v => Boolean(v) && typeof v === "object" && !Array.isArray(v);
+  function stable(v) {   // same text for the same content; the database changes the order of the keys
+    if (Array.isArray(v)) return "[" + v.map(stable).join(",") + "]";
+    if (isObj(v)) return "{" + Object.keys(v).filter(k => v[k] !== undefined).sort().map(k => JSON.stringify(k) + ":" + stable(v[k])).join(",") + "}";
+    return JSON.stringify(v === undefined ? null : v);
+  }
+  function hash(str) {
+    let a = 0xdeadbeef, b = 0x41c6ce57;
+    for (let i = 0; i < str.length; i += 1) {
+      const c = str.charCodeAt(i);
+      a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677);
+    }
+    a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+    b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+    return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36);
+  }
+  const sameStore = (a, b) => stable({ ...a, _updatedAt: 0 }) === stable({ ...b, _updatedAt: 0 });
+  // Annotations and lists are merged down to the single stroke / entry, everything else in two steps (area, exercise).
+  const isDeep = key => /^netzwerk_v2_(annots|lists)_/.test(key);
+  const itemKey = x => isObj(x) && x.id != null ? "#" + x.id : "=" + hash(stable(x));
+  function childrenOf(v, deep, depth, name = "") {   // null: compared as a whole
+    if (Array.isArray(v)) return deep && depth > 0 ? v.map(x => [itemKey(x), x]) : null;
+    if (!isObj(v)) return null;
+    // a single stroke, note or text is one piece
+    if (deep ? /^[#=]/.test(name) && !Array.isArray(v.items) : depth > 1) return null;
+    return Object.entries(v).filter(([k]) => !(depth === 0 && k === "_updatedAt"));
+  }
+  function fingerprints(key, store) {
+    const out = {}, deep = isDeep(key);
+    const walk = (v, path, depth, name) => {
+      const kids = childrenOf(v, deep, depth, name);
+      if (kids) kids.forEach(([k, x]) => walk(x, path + "\u0001" + k, depth + 1, k));
+      else out[hash(path)] = hash(stable(v));
+    };
+    walk(store, "", 0, "");
+    return out;
+  }
 
-    for (const k of allKeys) {
-      const lv = lCh[k];
-      const cv = cCh[k];
-      if (lv && !cv) {
-        mergedChapters[k] = lv;
-        localChanged = true;
-      } else if (!lv && cv) {
-        mergedChapters[k] = cv;
-        remoteChanged = true;
-      } else if (lv && cv) {
-        const lt = Number(lv._updatedAt || 0);
-        const ct = Number(cv._updatedAt || 0);
-        if (ct > lt) {
-          mergedChapters[k] = cv;
-          remoteChanged = true;
-        } else {
-          mergedChapters[k] = lv;
-          if (lt > ct) localChanged = true;
+  // Both devices changed the same piece: "l" keeps this device, "c" the cloud, { val } a combination.
+  function resolveConflict(key, path, l, c, L, Cl) {
+    const newer = Number(L._updatedAt || 0) >= Number(Cl._updatedAt || 0) ? "l" : "c";
+    const [area, id] = path;
+    if (l === undefined) return "c";
+    if (c === undefined) return "l";
+    if (/_interactive_/.test(key) && ["answers", "checked", "shownSol"].includes(area)) {
+      const a = Boolean(L.checked?.[id]?.solved), b = Boolean(Cl.checked?.[id]?.solved);
+      return a === b ? newer : a ? "l" : "c";   // a solved exercise stays solved, with its answers
+    }
+    if (/_v2_tries_/.test(key) || (isReview(key) && area === "testBest")) return Number(l || 0) >= Number(c || 0) ? "l" : "c";
+    if (/_v2_fc_/.test(key) && area === "cards") {
+      const d = (l.reps || 0) - (c.reps || 0) || (l.due || 0) - (c.due || 0);
+      return d >= 0 ? "l" : "c";
+    }
+    if (/_v2_fc_/.test(key) && area === "days") return { val: { done: Math.max(l.done || 0, c.done || 0), fresh: Math.max(l.fresh || 0, c.fresh || 0) } };
+    return newer;
+  }
+
+  function mergeStore(key, L, Cl, base) {
+    if (!L) return Cl;
+    if (!Cl) return L;
+    const deep = isDeep(key);
+    let leaves = 0;
+    const walk = (l, c, path, depth) => {
+      const name = path[path.length - 1];
+      const lk = l === undefined ? null : childrenOf(l, deep, depth, name), ck = c === undefined ? null : childrenOf(c, deep, depth, name);
+      if ((lk || ck) && (lk || l === undefined) && (ck || c === undefined)) {
+        const lm = new Map(lk || []), cm = new Map(ck || []);
+        const before = leaves, out = [];
+        let had = 0;
+        for (const k of new Set([...lm.keys(), ...cm.keys()])) {
+          const a = lm.get(k), b = cm.get(k);
+          had += 1;
+          const r = walk(a, b, path.concat(k), depth + 1);
+          if (r !== undefined) out.push([k, r]);
         }
+        // everything in it was deleted on the other device
+        if (had && leaves === before && (l === undefined || c === undefined) && [...lm, ...cm].some(([k, v]) => !childrenOf(v, deep, depth + 1, k))) return undefined;
+        return Array.isArray(l ?? c) ? out.map(x => x[1]) : Object.fromEntries(out);
       }
-    }
-
-    const lastCh = (cloudB && cloudB.updatedAt > (localB && localB.updatedAt || 0) && cloudB.lastChapter)
-      ? cloudB.lastChapter
-      : (localB && localB.lastChapter) || (cloudB && cloudB.lastChapter) || "";
-
-    return {
-      merged: {
-        v: 1,
-        updatedAt: Math.max(Number(localB && localB.updatedAt || 0), Number(cloudB && cloudB.updatedAt || 0), Date.now()),
-        lastChapter: lastCh,
-        chapters: mergedChapters
-      },
-      remoteChanged,
-      localChanged
+      const keep = v => { if (v !== undefined) leaves += 1; return v; };
+      const lh = l === undefined ? "" : hash(stable(l)), ch = c === undefined ? "" : hash(stable(c));
+      if (lh === ch) return keep(l);
+      if (base) {
+        const bh = base[hash(path.map(k => "\u0001" + k).join(""))] || "";
+        if (lh === bh) return keep(c);
+        if (ch === bh) return keep(l);
+      }
+      const r = resolveConflict(key, path, l, c, L, Cl);
+      return keep(r === "l" ? l : r === "c" ? c : r.val);
     };
+    const out = walk(L, Cl, [], 0) || {};
+    out._updatedAt = Math.max(Number(L._updatedAt || 0), Number(Cl._updatedAt || 0));
+    if (!sameStore(out, L) && !sameStore(out, Cl)) out._updatedAt += 1;
+    return out;
   }
 
+  function mergeBundles(localB, cloudB, base = null) {
+    const lCh = localB?.chapters || {}, cCh = cloudB?.chapters || {};
+    // An older version of the site replaces whole chapters; what is missing there was not deleted on purpose.
+    const known = cloudB?.v === 2 && base ? base : null;
+    const chapters = {};
+    let remoteChanged = false, localChanged = false;
+    for (const k of new Set([...Object.keys(lCh), ...Object.keys(cCh)])) {
+      const m = mergeStore(k, lCh[k], cCh[k], known?.stores?.[k]);
+      chapters[k] = m;
+      if (!lCh[k] || !sameStore(m, lCh[k])) remoteChanged = true;
+      if (!cCh[k] || !sameStore(m, cCh[k])) localChanged = true;
+    }
+    const ll = localB?.lastChapter || "", cl = cloudB?.lastChapter || "";
+    const lastChapter = !ll || (known && cl && known.last === ll) ? cl : ll;
+    if (lastChapter !== ll) remoteChanged = true;
+    if (lastChapter !== cl) localChanged = true;
+    return { merged: { v: 2, updatedAt: Date.now(), lastChapter, chapters }, remoteChanged, localChanged };
+  }
+
+  const TODAY_KEY = "netzwerk_today_v1";
+  const checkedCount = () => storageKeys(/^netzwerk_interactive_kap\d+_v1$/).reduce((n, k) => n + Object.keys(readJsonLS(k, null)?.checked || {}).length, 0);
+  // Exercises that arrive from the account were not done here today: keep them out of the plan of the day (today.js).
+  function correctPlan(before) {
+    const p = readJsonLS(TODAY_KEY, null), more = checkedCount() - before;
+    if (!p || !more) return;
+    if (!before) writeRaw(TODAY_KEY, null);   // the device was empty: a new plan from the real progress
+    else writeRaw(TODAY_KEY, JSON.stringify({ ...p, base: Math.max(0, (Number(p.base) || 0) + more) }));
+  }
   function applyBundleToLocal(bundle) {
-    if (!bundle || !bundle.chapters) return;
-    for (const [key, val] of Object.entries(bundle.chapters)) {
-      writeJsonLS(key, val);
+    const before = checkedCount();
+    for (const [key, val] of Object.entries(bundle?.chapters || {})) {
+      const cur = readJsonLS(key, null);
+      if (cur && sameStore(shared(key, cur), val)) continue;
+      if (!writeRaw(key, JSON.stringify(isReview(key) ? { ...(cur || {}), ...val } : val))) throw new Error("Der Speicher auf diesem Gerät ist voll.");
     }
-    if (bundle.lastChapter) {
-      try { localStorage.setItem("netzwerk_last_chapter", String(bundle.lastChapter)); } catch { /* ignore */ }
+    if (bundle?.lastChapter) writeRaw(LAST_KEY, String(bundle.lastChapter));
+    correctPlan(before);
+  }
+
+  // ---------- One device, several accounts ----------
+  const readBase = uid => { const b = readJsonLS(BASE_KEY, null); return b && b.user === uid ? b : null; };
+  function writeBase(uid, bundle) {
+    const stores = {};
+    for (const [k, v] of Object.entries(bundle.chapters)) stores[k] = fingerprints(k, v);
+    if (!writeRaw(BASE_KEY, JSON.stringify({ user: uid, last: bundle.lastChapter, stores }))) writeRaw(BASE_KEY, null);
+  }
+  const some = o => isObj(o) && Object.keys(o).length > 0;
+  function hasProgress() {
+    return storageKeys(SYNC_RE).some(k => {
+      const v = readJsonLS(k, null) || {};
+      return [v.answers, v.checked, v.knownWords, v.flagged, v.homework, v.canDo, v.srs, v.cards, v.weak, v.onlineAns].some(some) || v.testBest != null
+        || Object.values(v.versions || {}).some(x => Object.values(x?.pages || {}).some(p => Object.values(p || {}).some(a => a?.length)))
+        || Boolean(v.bookmarks?.length || (v.lists || []).some?.(x => x?.items?.length));
+    });
+  }
+  // Is there anything on this device that has not reached the account yet?
+  function hasUnsynced(uid) {
+    const base = readBase(uid);
+    if (!base) return hasProgress();
+    return Object.entries(collectLocalBundle().chapters).some(([k, v]) => stable(fingerprints(k, v)) !== stable(base.stores[k] || {}));
+  }
+  function clearPersonal() {
+    storageKeys(PERSONAL_RE).concat(LAST_KEY, BASE_KEY, OWNER_KEY, META_SYNC_KEY).forEach(k => writeRaw(k, null));
+  }
+  // The copy is written before anything is removed; false = no room, then nothing may be removed.
+  function stash(who) {
+    const data = {};
+    storageKeys(PERSONAL_RE).concat(LAST_KEY, BASE_KEY).forEach(k => { const raw = readRaw(k); if (raw !== null) data[k] = raw; });
+    return writeRaw(STASH_PREFIX + who, JSON.stringify(data));
+  }
+  function unstash(who) {
+    const data = readJsonLS(STASH_PREFIX + who, null);
+    if (!data) return;
+    let ok = true;
+    for (const [k, raw] of Object.entries(data)) {
+      const here = readRaw(k);
+      if (here === null || !SYNC_RE.test(k)) { ok = writeRaw(k, raw) && ok; continue; }
+      try { ok = writeRaw(k, JSON.stringify(mergeStore(k, JSON.parse(here), JSON.parse(raw), null))) && ok; } catch { ok = false; }
     }
+    if (ok) writeRaw(STASH_PREFIX + who, null);
+  }
+  const NO_ROOM = "Der Speicher auf diesem Gerät ist voll. Es wurde nichts geändert.";
+  // Makes the progress on this device the progress of this account, without mixing two people.
+  async function adoptAccount(uid) {
+    const owner = readRaw(OWNER_KEY) || "";
+    if (owner === uid) return;
+    if (owner) {
+      if (hasUnsynced(owner) && !stash(owner)) throw new Error(NO_ROOM);
+      clearPersonal();
+    } else if (hasProgress() && !(await askGuest())) {
+      if (!stash("guest")) throw new Error(NO_ROOM);
+      clearPersonal();
+    }
+    unstash(uid);
+    writeRaw(OWNER_KEY, uid);
+  }
+
+  function remoteApplied(bundle) {
+    if (typeof uiOpts.onRemoteApplied === "function") uiOpts.onRemoteApplied(bundle);
+    window.dispatchEvent(new Event("nw-remote-applied"));
   }
 
   async function supaFetch(path, opts = {}) {
@@ -246,7 +387,9 @@
       expires_at: data.expires_at || (Math.floor(Date.now() / 1000) + Number(data.expires_in || 3600)),
       user: { id: data.user.id, email: data.user.email }
     };
+    await adoptAccount(sess.user.id);
     setSession(sess);
+    remoteApplied();
     await syncNow("signin");
     return sess;
   }
@@ -263,7 +406,9 @@
         expires_at: data.expires_at || (Math.floor(Date.now() / 1000) + Number(data.expires_in || 3600)),
         user: { id: data.user.id, email: data.user.email }
       };
+      await adoptAccount(sess.user.id);
       setSession(sess);
+      remoteApplied();
       await syncNow("signup");
       return { sess, needsConfirm: false };
     }
@@ -271,6 +416,9 @@
   }
 
   async function signOut() {
+    clearTimeout(pushTimer);
+    const uid = getSession()?.user?.id || "";
+    const synced = uid ? await syncNow("signout") : { ok: false };
     const sess = getSession();
     const cfg = getConfig();
     if (cfg.configured && sess && sess.access_token) {
@@ -281,57 +429,80 @@
         });
       } catch { /* ignore remote logout failure */ }
     }
+    // The next person on this device starts without this progress.
+    const owner = readRaw(OWNER_KEY) || uid;
+    const open = owner ? !synced.ok || hasUnsynced(owner) : false;
+    if (owner && (!open || stash(owner))) {
+      clearPersonal();
+      unstash("guest");
+      statusMsg = open
+        ? "Abgemeldet. Ohne Internet konnte nicht alles gespeichert werden: Der Rest bleibt auf diesem Gerät und kommt beim nächsten Anmelden dazu."
+        : "Abgemeldet. Ihr Lernstand ist im Konto gespeichert.";
+    } else statusMsg = owner ? "Abgemeldet. Ihr Lernstand liegt noch auf diesem Gerät, weil der Speicher voll ist." : "Abgemeldet.";
     setSession(null);
+    remoteApplied();
     syncStatus = "idle";
-    statusMsg = "Abgemeldet (lokaler Stand bleibt erhalten).";
     updateTriggerUI();
-    renderModalBody();
+    if (modalOpen) renderModalBody();
   }
 
-  async function syncNow(reason = "manual", opts = {}) {
+  // One sync after the other; calls that arrive in the meantime share the next one.
+  let running = null, waiting = null;
+  function syncNow(reason = "manual", opts = {}) {
+    if (!running) {
+      running = doSync(reason, opts).finally(() => { running = null; });
+      return running;
+    }
+    if (!waiting) waiting = running.then(() => { waiting = null; return syncNow(reason, opts); });
+    return waiting;
+  }
+
+  async function doSync(reason, opts) {
     const cfg = getConfig();
     if (!cfg.configured) return { ok: false, reason: "not_configured" };
     const sess = await ensureFreshSession();
     if (!sess || !sess.access_token || !sess.user || !sess.user.id) {
       return { ok: false, reason: "signed_out" };
     }
+    const uid = sess.user.id;
+    // Signed in before this version, or the account changed in another tab.
+    const owner = readRaw(OWNER_KEY) || "";
+    if (!owner) writeRaw(OWNER_KEY, uid);
+    else if (owner !== uid) return { ok: false, reason: "other_account" };
 
     syncStatus = "syncing";
     updateTriggerUI();
 
     try {
       const authHeaders = { Authorization: `Bearer ${sess.access_token}` };
-      const rows = await supaFetch(
-        `/rest/v1/user_progress?user_id=eq.${encodeURIComponent(sess.user.id)}&select=data,updated_at`,
-        { method: "GET", headers: authHeaders }
-      );
-      const remoteRow = Array.isArray(rows) && rows.length ? rows[0] : null;
-      const cloudBundle = remoteRow && remoteRow.data ? remoteRow.data : null;
-      const localBundle = collectLocalBundle();
-      const { merged, remoteChanged, localChanged } = mergeBundles(localBundle, cloudBundle);
-
-      if (remoteChanged) {
-        applyBundleToLocal(merged);
-        if (typeof uiOpts.onRemoteApplied === "function") {
-          uiOpts.onRemoteApplied(merged);
+      const mine = `user_id=eq.${encodeURIComponent(uid)}`;
+      let changedHere = false, done = false;
+      // Another device may write between reading and writing: then read again instead of overwriting it.
+      for (let attempt = 0; attempt < 5 && !done; attempt += 1) {
+        const rows = await supaFetch(`/rest/v1/user_progress?${mine}&select=data,updated_at`, { method: "GET", headers: authHeaders });
+        if (getSession()?.user?.id !== uid || readRaw(OWNER_KEY) !== uid) return { ok: false, reason: "signed_out" };
+        const row = Array.isArray(rows) && rows.length ? rows[0] : null;
+        const { merged, remoteChanged, localChanged } = mergeBundles(collectLocalBundle(), row?.data || null, readBase(uid));
+        if (remoteChanged) { applyBundleToLocal(merged); changedHere = true; remoteApplied(merged); }
+        if (row && !localChanged) done = true;
+        else {
+          const body = { data: merged, updated_at: new Date().toISOString() };
+          // keepalive requests are limited to 64 KB by the browser
+          const keepalive = Boolean(opts.keepalive) && new Blob([JSON.stringify(body)]).size < 60000;
+          const headers = { ...authHeaders, "Prefer": "return=representation" };
+          if (row) {
+            const hit = await supaFetch(`/rest/v1/user_progress?${mine}&updated_at=eq.${encodeURIComponent(row.updated_at)}&select=user_id`, { method: "PATCH", headers, body, keepalive });
+            done = Array.isArray(hit) && hit.length > 0;
+          } else {
+            try {
+              await supaFetch("/rest/v1/user_progress?select=user_id", { method: "POST", headers, body: { user_id: uid, ...body }, keepalive });
+              done = true;
+            } catch (err) { if (err.status !== 409) throw err; }
+          }
         }
+        if (done && readRaw(OWNER_KEY) === uid) writeBase(uid, merged);
       }
-
-      if (!cloudBundle || localChanged || reason === "push" || reason === "manual") {
-        await supaFetch("/rest/v1/user_progress", {
-          method: "POST",
-          headers: {
-            ...authHeaders,
-            "Prefer": "resolution=merge-duplicates,return=minimal"
-          },
-          body: {
-            user_id: sess.user.id,
-            data: merged,
-            updated_at: new Date().toISOString()
-          },
-          keepalive: Boolean(opts.keepalive)
-        });
-      }
+      if (!done) throw new Error("Gerade speichert ein anderes Gerät. Bitte gleich noch einmal versuchen.");
 
       const nowStr = new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
       writeJsonLS(META_SYNC_KEY, { lastSyncAt: Date.now(), lastSyncLabel: nowStr });
@@ -339,7 +510,7 @@
       statusMsg = `Synchronisiert um ${nowStr} Uhr`;
       updateTriggerUI();
       if (modalOpen) renderModalBody();
-      return { ok: true, remoteChanged };
+      return { ok: true, remoteChanged: changedHere };
     } catch (err) {
       syncStatus = "error";
       statusMsg = err && err.message ? err.message : "Synchronisation fehlgeschlagen.";
@@ -457,8 +628,7 @@
     }
 
     if (sess && sess.user && sess.user.email) {
-      const chapters = collectLocalBundle().chapters;
-      const chCount = Object.keys(chapters).length;
+      const chCount = storageKeys(/^netzwerk_interactive_kap\d+_v\d+$/).length;
       body.innerHTML = `
         ${statusBanner}
         <div class="cloud-account-card">
@@ -475,13 +645,15 @@
           <button type="button" class="btn-primary" id="cloudSyncNowBtn">${ico("sync", 14)} Jetzt synchronisieren</button>
           <button type="button" class="btn-secondary" id="cloudLogoutBtn">${ico("logout", 14)} Abmelden</button>
         </div>
+        <p class="cloud-hint">Nach dem Abmelden ist Ihr Lernstand nur noch im Konto und nicht mehr auf diesem Gerät.</p>
         ${renderConfigSectionHtml(cfg)}`;
 
       body.querySelector("#cloudSyncNowBtn").addEventListener("click", () => {
         statusMsg = "";
         syncNow("manual");
       });
-      body.querySelector("#cloudLogoutBtn").addEventListener("click", () => {
+      body.querySelector("#cloudLogoutBtn").addEventListener("click", (e) => {
+        e.currentTarget.disabled = true;
         signOut();
       });
     } else {
@@ -580,6 +752,32 @@
     }
   }
 
+  // Progress without an account is on this device: does it belong to the person who signs in?
+  let guestAnswer = null;
+  function askGuest() {
+    if (!modalOpen) return Promise.resolve(true);
+    const body = ensureModalEl().querySelector("#cloudModalBody");
+    body.innerHTML = `
+      <div class="cloud-account-card" style="display:block;">
+        <strong>Auf diesem Gerät gibt es schon einen Lernstand ohne Konto.</strong>
+        <p style="margin:6px 0 0;">Ist das Ihr Lernstand?</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;">
+        <button type="button" class="btn-primary" data-guest="1">Ja, in mein Konto übernehmen</button>
+        <button type="button" class="btn-secondary" data-guest="">Nein, nicht übernehmen</button>
+      </div>
+      <p class="cloud-hint">Bei „Nein“ bleibt er auf diesem Gerät und ist nach dem Abmelden wieder da.</p>`;
+    return new Promise((resolve, reject) => {
+      guestAnswer = { reject: () => { guestAnswer = null; reject(new Error("Anmeldung abgebrochen.")); } };
+      body.querySelectorAll("[data-guest]").forEach(b => b.addEventListener("click", () => {
+        guestAnswer = null;
+        b.disabled = true;
+        resolve(Boolean(b.dataset.guest));
+      }));
+      body.querySelector("[data-guest]").focus();
+    });
+  }
+
   function openModal() {
     modalOpen = true;
     const el = ensureModalEl();
@@ -589,6 +787,7 @@
 
   function closeModal() {
     modalOpen = false;
+    guestAnswer?.reject();
     const el = document.getElementById("cloudAuthModal");
     if (el) el.classList.remove("open");
   }
@@ -612,6 +811,14 @@
           syncNow("resume");
         }
       });
+      // Another tab (or a page the browser kept in memory) must not save its old state over the new one.
+      let tabTimer = null;
+      window.addEventListener("storage", (e) => {
+        if (e.key !== null && !SYNC_RE.test(e.key)) return;
+        clearTimeout(tabTimer);
+        tabTimer = setTimeout(() => remoteApplied(), 80);
+      });
+      window.addEventListener("pageshow", (e) => { if (e.persisted) remoteApplied(); });
       window.addEventListener("focus", () => {
         if (getSession()) syncNow("focus");
       });
@@ -634,6 +841,7 @@
     getConfig,
     getSession,
     ensureFreshSession,
-    mergeBundles
+    mergeBundles,
+    fingerprints
   };
 })();

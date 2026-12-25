@@ -5,6 +5,8 @@
    Progress: localStorage "netzwerk_v2_fc_kap<n>" (synced by cloud_sync.js).
 
    Karteikarten.mount(el, { chapter, data, speak, goToTask }) draws the section into el.
+   Karteikarten.session(el, { chapters: [{ nr, data }], newFrom, limit, ... }) runs one session with the due
+   cards of several chapters (Heute.html). Every card keeps the schedule of its own chapter.
    Karteikarten.summary(chapter, data) → { due, total, learned } for the tab label.
    Browsing ("durchblättern") never changes the schedule. Arabic only via the AR button.
    ============================================================================ */
@@ -59,9 +61,9 @@
     S.settings = { newPerDay: 15, goal: 20, ...(S.settings || {}) };
     return S;
   }
-  function save() {
-    C.S._updatedAt = Date.now();
-    try { localStorage.setItem(C.key, JSON.stringify(C.S)); } catch { /* ignore */ }
+  function save(ctx = C) {
+    ctx.S._updatedAt = Date.now();
+    try { localStorage.setItem(ctx.key, JSON.stringify(ctx.S)); } catch { /* ignore */ }
     if (window.NetzwerkCloud && typeof window.NetzwerkCloud.notifyLocalSave === "function") window.NetzwerkCloud.notifyLocalSave();
     if (C.opts && C.opts.onChange) C.opts.onChange();
   }
@@ -76,10 +78,13 @@
       return o;
     });
     const key = `netzwerk_v2_fc_kap${nr}`;
-    return { nr, key, cards, voc, deck, unitLabel: data.config?.unitLabel, tasks: data.referenceTasks || data.tasksById || {}, S: loadState(key), opts: {} };
+    const ctx = { nr, key, cards, voc, deck, unitLabel: data.config?.unitLabel, tasks: data.referenceTasks || data.tasksById || {}, S: loadState(key), opts: {} };
+    cards.forEach(c => { c.ctx = ctx; });
+    return ctx;
   }
-  const today = () => (C.S.days[dayKey()] = C.S.days[dayKey()] || { done: 0, fresh: 0 });
-  const stateOf = c => C.S.cards[c.id] || null;
+  const today = (ctx = C) => (ctx.S.days[dayKey()] = ctx.S.days[dayKey()] || { done: 0, fresh: 0 });
+  const doneToday = () => C.multi ? C.multi.reduce((n, x) => n + today(x).done, 0) : today().done;
+  const stateOf = c => c.ctx.S.cards[c.id] || null;
   const inDeck = c => C.S.deck === "ALL" || c.kind === C.S.deck;
   const newPerDay = () => C.S.settings.newPerDay;
   const goal = () => C.S.settings.goal;
@@ -111,16 +116,16 @@
     st.q = "review"; st.ivl = g === 4 ? 4 : 1; st.due = now + st.ivl * DAY; return st;
   }
 
-  function taskId(t) {
+  function taskId(t, ctx = C) {
     if (!t) return "";
-    if (C.tasks[t]) return t;
+    if (ctx.tasks[t]) return t;
     const m = /^(\S+)\s+(ÜB|KB)$/i.exec(String(t).trim());
     const id = m ? `${m[2].toUpperCase() === "ÜB" ? "ub" : "kb"}_${m[1]}` : `kb_${t}`;
-    return C.tasks[id] ? id : "";
+    return ctx.tasks[id] ? id : "";
   }
-  function taskBadge(t) {
-    const id = taskId(t);
-    if (id && C.tasks[id].badge) return String(C.tasks[id].badge).split("·")[0].trim();
+  function taskBadge(t, ctx = C) {
+    const id = taskId(t, ctx);
+    if (id && ctx.tasks[id].badge) return String(ctx.tasks[id].badge).split("·")[0].trim();
     const m = /^(\S+)\s+(ÜB|KB)$/i.exec(String(t || "").trim());
     if (m) return `${m[2].toUpperCase()} ${m[1]}`;
     const k = /^(kb|ub)_(.+)$/.exec(t || "");
@@ -236,6 +241,11 @@
     renderStudy();
   }
   function showBrowse() { Q.cur = { c: Q.list[Q.i], flipped: false, verdict: null, showAr: false }; renderStudy(); }
+  function quit() {
+    Q = null;
+    if (C.multi) { view = "done"; return C.opts.onQuit?.(); }
+    renderHome();
+  }
   function browseGo(d) {
     const j = Q.i + d;
     if (j < 0) return;
@@ -300,10 +310,10 @@
         ${!c.f && extraForms(c.de) ? `<div class="kk-plural">${esc(extraForms(c.de))}</div>` : ""}`;
     }
     const covers = (c.covers || []).map(id => {
-      const w = { ...(C.voc[id] || {}), ...((C.deck.wordInfo || {})[id] || {}) }, nn = nounParts(w.de);
+      const w = { ...(c.ctx.voc[id] || {}), ...((c.ctx.deck.wordInfo || {})[id] || {}) }, nn = nounParts(w.de);
       return `<li>${nn ? `<b class="c-${nn.art}">${nn.art} ${esc(nn.noun)}</b> <span style="color:#64748b">${esc(pluralText(nn.noun, nn.pl))}</span>` : `<b>${esc(head(w.de))}</b>`}${w.f ? ` · ${esc(w.f)}` : ""}${w.c ? ` · <span style="color:#9a3412">${esc(w.c)}</span>` : ""}</li>`;
     }).join("");
-    const tid = taskId(c.task);
+    const tid = taskId(c.task, c.ctx), book = C.multi ? `Kapitel ${c.ctx.nr} · ` : "";
     return `<div class="kk-band ${band}">${esc(bandTxt)}${c.ar ? `<button type="button" class="kk-ar-btn" data-kk="ar" aria-pressed="${cur.showAr}">${cur.showAr ? "AR ausblenden" : "AR"}</button>` : ""}</div>
       ${cur.verdict ? `<div class="kk-verdict ${cur.verdict.ok ? "ok" : "no"}">${cur.verdict.ok ? "✓ Richtig!" : "✗ " + esc(cur.verdict.msg)}</div>` : ""}
       ${main}
@@ -313,16 +323,15 @@
       ${c.rel ? `<div class="kk-rel">↔ ${esc(c.rel)}</div>` : ""}
       ${cur.showAr && c.ar ? `<div class="kk-ar-text" dir="rtl" lang="ar">${esc(c.ar)}</div>` : ""}
       <div class="kk-foot">${c.task ? (tid && C.opts.goToTask
-        ? `<button type="button" class="kk-book" data-kk-goto="${esc(tid)}">📖 Im Buch: ${esc(taskBadge(c.task))} ›</button>`
-        : `<span class="kk-book">📖 Im Buch: ${esc(taskBadge(c.task))}</span>`) : ""}</div>`;
+        ? `<button type="button" class="kk-book" data-kk-goto="${esc(tid)}">📖 Im Buch: ${book}${esc(taskBadge(c.task, c.ctx))} ›</button>`
+        : `<span class="kk-book">📖 Im Buch: ${book}${esc(taskBadge(c.task, c.ctx))}</span>`) : ""}</div>`;
   }
 
   function headHtml() {
     if (Q.browse) return `<div class="kk-shead"><button type="button" class="kk-x" data-kk="quit" title="Beenden" aria-label="Beenden">✕</button>
       <div class="kk-prog"><i style="width:${Math.round(100 * (Q.i + 1) / Q.list.length)}%"></i></div><div class="kk-counts"><span class="n">${Q.i + 1} / ${Q.list.length}</span></div></div>`;
-    const st = id => C.S.cards[id];
-    const n = Q.queue.filter(c => !st(c.id)).length, r = Q.queue.filter(c => st(c.id) && st(c.id).q === "review").length, l = Q.later.length;
-    const cs = st(Q.cur.c.id), kind = !cs ? "n" : cs.q === "review" ? "r" : "l";
+    const n = Q.queue.filter(c => !stateOf(c)).length, r = Q.queue.filter(c => stateOf(c)?.q === "review").length, l = Q.later.length;
+    const cs = stateOf(Q.cur.c), kind = !cs ? "n" : cs.q === "review" ? "r" : "l";
     const left = Q.queue.length + Q.later.length + 1;
     return `<div class="kk-shead"><button type="button" class="kk-x" data-kk="quit" title="Beenden" aria-label="Beenden">✕</button>
       <div class="kk-prog"><i style="width:${Math.round(100 * Q.answered / Math.max(1, Q.answered + left))}%"></i></div>
@@ -334,7 +343,7 @@
       <button type="button" class="kk-arrow" data-kk-nav="1" aria-label="Weiter">›</button></div>
       <div class="kk-keys">Pfeiltasten ← → · Durchblättern ändert deinen Lernplan nicht.</div>`;
     if (!Q.cur.flipped) return `<button type="button" class="kk-show" data-kk="flip">Antwort zeigen<kbd>Leertaste</kbd></button>`;
-    const st = C.S.cards[Q.cur.c.id] || null, now = Date.now(), sug = Q.cur.verdict ? (Q.cur.verdict.ok ? 3 : 1) : 0;
+    const st = stateOf(Q.cur.c), now = Date.now(), sug = Q.cur.verdict ? (Q.cur.verdict.ok ? 3 : 1) : 0;
     return `<div class="kk-grades">${[[1, "again", "Nochmal"], [2, "hard", "Schwer"], [3, "good", "Gut"], [4, "easy", "Leicht"]].map(([g, cls, t]) =>
       `<button type="button" class="kk-g ${cls} ${sug === g ? "suggest" : ""}" data-kk-grade="${g}">${t}<small>${fmt(schedule(st, g).due - now)}</small></button>`).join("")}</div>
       <div class="kk-keys">Tasten 1 – 4 · Die Zeit zeigt, wann die Karte wiederkommt.</div>`;
@@ -376,23 +385,25 @@
   }
   function grade(g) {
     if (!Q || !Q.cur || !Q.cur.flipped || Q.browse) return;
-    const c = Q.cur.c, prev = C.S.cards[c.id], st = schedule(prev, g);
-    C.S.cards[c.id] = st;
-    const d = today(); d.done++; if (!prev) d.fresh++;
+    const c = Q.cur.c, prev = stateOf(c), st = schedule(prev, g);
+    c.ctx.S.cards[c.id] = st;
+    const d = today(c.ctx); d.done++; if (!prev) d.fresh++;
     Q.answered++;
     if (g >= 3) { Q.right++; Q.combo++; } else Q.combo = 0;
     if (st.q === "learn") Q.later.push({ c, due: st.due });
-    save();
+    save(c.ctx);
     if (g >= 3 && Q.answered % 5 === 0) toast(PRAISE[Math.floor(Math.random() * PRAISE.length)]);
-    if (d.done === goal()) toast("🎯 Tagesziel geschafft!");
+    if (doneToday() === goal()) toast("🎯 Tagesziel geschafft!");
     next();
   }
   function finish() {
     const mins = Math.max(1, Math.round((Date.now() - Q.t0) / MIN));
     const pct = Q.answered ? Math.round(100 * Q.right / Q.answered) : 0;
-    const tomorrow = C.cards.filter(c => { const s = C.S.cards[c.id]; return s && s.due <= endOfDay() + DAY; }).length;
-    lastDone = { n: Q.answered, pct, mins, tomorrow };
-    Q = null; renderDone(); confetti();
+    const tomorrow = C.cards.filter(c => { const s = stateOf(c); return s && s.due <= endOfDay() + DAY; }).length;
+    lastDone = { n: Q.answered, pct, mins, tomorrow, rest: Q.rest || 0 };
+    Q = null; confetti();
+    if (C.multi) { view = "done"; return C.opts.onEnd?.(lastDone); }
+    renderDone();
   }
   function renderDone() {
     view = "done";
@@ -423,12 +434,12 @@
     if (d.kkGrade) return grade(+d.kkGrade);
     if (d.kkNav) return browseGo(+d.kkNav);
     if (d.kkSay !== undefined) return speak(d.kkSay);
-    if (d.kkGoto) { if (C.opts.goToTask) C.opts.goToTask(d.kkGoto); return; }
+    if (d.kkGoto) { if (C.opts.goToTask) C.opts.goToTask(d.kkGoto, Q?.cur?.c.ctx.nr); return; }
     switch (d.kk) {
       case "start": return startSession();
       case "browse": return startBrowse();
       case "settings": return openSettings();
-      case "quit": case "home": if ("speechSynthesis" in window) speechSynthesis.cancel(); Q = null; return renderHome();
+      case "quit": case "home": if ("speechSynthesis" in window) speechSynthesis.cancel(); return quit();
       case "flip": return Q.browse && Q.cur.flipped ? unflip() : flip();
       case "ar": Q.cur.showAr = !Q.cur.showAr; return refreshBack();
     }
@@ -452,21 +463,45 @@
     if ((e.key === " " || e.key === "Enter") && !Q.cur.flipped) { stop(); if (!noun) flip(); }
     else if (Q.cur.flipped && /^[1-4]$/.test(e.key)) { stop(); grade(+e.key); }
     else if (!Q.cur.flipped && noun && /^[1-3]$/.test(e.key)) { stop(); pickArt(["der", "die", "das"][+e.key - 1]); }
-    else if (e.key === "Escape") { stop(); Q = null; renderHome(); }
+    else if (e.key === "Escape") { stop(); quit(); }
   }
   let keyBound = false;
 
   // ---------- API ----------
+  function bind(target) {
+    if (el && el !== target) el.removeEventListener("click", onClick);
+    el = target;
+    el.addEventListener("click", onClick);
+    if (!keyBound) { document.addEventListener("keydown", onKey, true); keyBound = true; }
+  }
+  // Due cards of all given chapters (the longest overdue first), new ones only from "newFrom".
+  function session(target, opts = {}) {
+    const ctxs = (opts.chapters || []).map(x => buildCtx(x.nr, x.data || {})).filter(Boolean);
+    if (!ctxs.length) return 0;
+    const main = ctxs.find(x => x.nr === opts.newFrom) || ctxs[0];
+    C = { ...main, nr: "ALL", multi: ctxs, main, S: main.S, cards: ctxs.flatMap(x => x.cards), opts };
+    bind(target);
+    const eod = endOfDay(), now = Date.now(), limit = opts.limit || Infinity;
+    const learn = C.cards.filter(c => stateOf(c)?.q === "learn");
+    const due = C.cards.filter(c => stateOf(c)?.q === "review" && stateOf(c).due <= eod).sort((a, b) => stateOf(a).due - stateOf(b).due);
+    const fresh = main.nr === opts.newFrom ? main.cards.filter(c => !stateOf(c)).slice(0, Math.max(0, main.S.settings.newPerDay - today(main).fresh)) : [];
+    const all = learn.length + due.length + fresh.length;
+    const later = learn.slice(0, limit), room = limit - later.length;
+    const a = due.slice(0, room), b = fresh.slice(0, Math.max(0, room - a.length)), queue = [];
+    while (a.length || b.length) { if (a.length) queue.push(a.shift()); if (b.length) queue.push(b.shift()); if (a.length) queue.push(a.shift()); }
+    const n = later.length + queue.length;
+    if (!n) return 0;
+    Q = { queue, later: later.map(c => ({ c, due: stateOf(c).due || now })), cur: null, answered: 0, right: 0, combo: 0, t0: now, rest: all - n };
+    next();
+    return n;
+  }
   function mount(target, opts = {}) {
     const nr = opts.chapter;
     if (!C || C.nr !== nr) { C = buildCtx(nr, opts.data || {}); Q = null; view = "home"; }
     if (!C) { target.innerHTML = `<div class="kk"><div class="kk-empty">Für dieses Kapitel gibt es noch keine Karteikarten.</div></div>`; return; }
     if (!Q) C.S = loadState(C.key);   // pick up cloud changes between visits
     C.opts = opts;
-    if (el && el !== target) el.removeEventListener("click", onClick);
-    el = target;
-    el.addEventListener("click", onClick);
-    if (!keyBound) { document.addEventListener("keydown", onKey, true); keyBound = true; }
+    bind(target);
     if (Q && Q.cur) renderStudy(); else if (view === "done" && lastDone) renderDone(); else renderHome();
   }
   function summary(nr, data) {
@@ -480,5 +515,13 @@
   }
   const has = nr => Boolean((window.FLASHCARDS || {})["kap" + nr]);
 
-  window.Karteikarten = { mount, summary, has };
+  // Cards learned on another device arrived: a running session goes on with the new state.
+  window.addEventListener("nw-remote-applied", () => {
+    if (!C) return;
+    (C.multi || [C]).forEach(x => { x.S = loadState(x.key); });
+    if (C.multi) C.S = C.main.S;
+    if (!C.multi && !Q && view === "home" && el && el.isConnected && el.offsetParent !== null) renderHome();
+  });
+
+  window.Karteikarten = { mount, session, summary, has };
 })();

@@ -1,0 +1,75 @@
+/* Heute: steps of the daily plan (start page, Heute.html) and the tour bar in the chapters. */
+.nt-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.nt-steps button {
+  width: 100%; min-height: 56px; display: flex; align-items: center; gap: 14px; padding: 8px 14px; border-radius: 12px;
+  border: 1px solid var(--nt-line, #dfe5ea); background: var(--nt-step, #fff); color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.nt-steps button:not(:disabled):hover { border-color: #F26522; }
+.nt-steps button:disabled { cursor: default; opacity: 1; }
+.nt-dot {
+  width: 32px; height: 32px; flex: none; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px;
+  border: 2px solid var(--nt-dot, #b9c6cf);
+}
+.nt-steps .is-now .nt-dot { background: #F26522; border-color: #F26522; color: #fff; }
+.nt-steps .is-done .nt-dot { background: #15803d; border-color: #15803d; color: #fff; }
+.nt-step-txt { min-width: 0; display: flex; flex-direction: column; line-height: 1.35; }
+.nt-step-txt strong { font-size: 15px; }
+.nt-step-txt > span { font-size: 13.5px; opacity: .85; }
+.nt-steps .is-done .nt-step-txt strong { text-decoration: line-through; text-decoration-thickness: 1px; opacity: .8; }
+/* on the coloured card of the start page */
+.hero .nt-steps { --nt-step: rgba(255, 255, 255, .09); --nt-line: rgba(255, 255, 255, .2); --nt-dot: rgba(255, 255, 255, .55); }
+
+/* ---------- Heute.html ---------- */
+.nt-page { margin: 0; min-height: 100vh; background: #F3F5F7; color: #1a202c; font: 16px/1.5 "Segoe UI Variable", "Segoe UI", system-ui, Roboto, Arial, sans-serif; }
+.nt-page *, .nt-bar, .nt-bar * { box-sizing: border-box; }
+.nt-top { display: flex; align-items: center; gap: 12px; padding: 8px 16px; padding-top: calc(8px + env(safe-area-inset-top)); background: #fff; border-bottom: 1px solid #e1e5ea; }
+.nt-home { color: #005F7F; font-weight: 700; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.nt-top strong { margin-left: auto; font-size: 15px; }
+.nt-stage { max-width: 680px; margin: 0 auto; padding: 24px 16px 48px; }
+.nt-wait { text-align: center; padding: 60px 0; opacity: .75; }
+.nt-card { background: #fff; border: 1px solid #e1e5ea; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px; }
+.nt-card h1 { margin: 0; font-size: 26px; line-height: 1.2; }
+.nt-card p { margin: 0; opacity: .85; }
+.nt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 4px; }
+.nt-cta { min-height: 50px; padding: 0 24px; border: 0; border-radius: 12px; background: #C2410C; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.nt-cta:hover { background: #9a3412; }
+.nt-plain { min-height: 44px; display: inline-flex; align-items: center; padding: 0 4px; border: 0; background: none; color: #005F7F; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; align-self: flex-start; }
+.nt-actions .nt-plain { align-self: center; }
+.nt-page :focus-visible, .nt-bar :focus-visible { outline: 2px solid #F26522; outline-offset: 2px; }
+html[data-theme="dark"] .nt-page { background: #12161b; color: #eef2f6; }
+html[data-theme="dark"] .nt-top, html[data-theme="dark"] .nt-card { background: #1b2129; border-color: #2f3844; }
+html[data-theme="dark"] .nt-card { --nt-step: #242b35; --nt-line: #3a4553; --nt-dot: #5c6b7d; }
+html[data-theme="dark"] :is(.nt-home, .nt-plain) { color: #7cc7e2; }
+
+/* ---------- Tour bar in the chapter ---------- */
+.nt-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 89; height: 58px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 6px 12px;
+  background: #063b4e; color: #fff; font: 14px/1.3 "Segoe UI", system-ui, Roboto, Arial, sans-serif; box-shadow: 0 -4px 16px rgba(0, 30, 45, .22);
+}
+.nt-bar button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; min-height: 44px; border-radius: 10px; }
+.nt-main { flex: 0 1 460px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 0 10px; text-align: left; }
+.nt-main:hover { background: rgba(255, 255, 255, .1) !important; }
+.nt-kicker { font-size: 12px; font-weight: 700; color: #bfe0ec; }
+.nt-task { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nt-bar .nt-next { flex: none; padding: 0 16px; font-weight: 700; border: 1px solid rgba(255, 255, 255, .45); white-space: nowrap; }
+.nt-bar .nt-next.is-ready { background: #C2410C; border-color: #C2410C; }
+.nt-bar .nt-x { flex: none; width: 44px; font-size: 15px; }
+.nt-bar .nt-x:hover { background: rgba(255, 255, 255, .14); }
+body.has-tour .al-app { height: calc(100vh - 58px); height: calc(100dvh - 58px); }
+body.has-tour .al-ex-modal { bottom: 58px; }
+body.has-tour .al-resume-card { display: none; }
+@media (min-width: 1000px) { body.has-tour .tn-drawer { bottom: 58px; } }
+/* notes open as a sheet from below: they need the room */
+@media (max-width: 999px), (orientation: portrait) and (max-width: 1100px) { body.tn-drawer-open .nt-bar { display: none; } }
+@media (max-width: 600px) {
+  .nt-bar { bottom: 58px; }   /* above the bottom navigation */
+  body.has-tour:not(.tn-drawer-open) .al-app { height: calc(100vh - 116px); height: calc(100dvh - 116px); }
+  body.has-tour:not(.tn-drawer-open) .al-ex-modal { bottom: 116px; }
+  body.has-tour .al-fab-stack { bottom: 128px; }
+  .nt-card { padding: 20px 16px; }
+  .nt-card .nt-cta { width: 100%; }
+  .nt-bar { padding: 6px 4px; gap: 2px; }
+  .nt-main { flex: 1; }
+  .nt-bar .nt-next { padding: 0 12px; }
+}
+@media print { .nt-bar { display: none; } }
