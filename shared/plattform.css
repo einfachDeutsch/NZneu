@@ -17,3 +17,15 @@
 .k1-fx .pf-play,.k1-fx .pf-song {position:absolute;z-index:6;top:6.6%;left:42%;display:flex;gap:6px}
 .k1-fx .pf-play,.pf-song a {padding:4px 9px;font-size:13px}
 .k1-fx .pf-song {left:48%;top:6.6%}
+.pf-net {position:relative;width:min(100%,620px);aspect-ratio:998/865;margin:12px auto;overflow:hidden;border-radius:10px}
+.pf-net img {position:absolute;left:0;bottom:-7.7%;width:100%;height:auto}
+.pf-net .pf-go {position:absolute;width:7%;aspect-ratio:1;padding:0;border-radius:50%;transform:translate(-50%,-50%);background:transparent;border:3px solid #0b3f8a;box-shadow:0 0 0 3px #ffd44d}
+.pf-net .pf-go:hover {background:#ffd44d99}
+.pf-net .pf-pawn {position:absolute;transform:translate(-50%,-50%);background:#17464b;color:white;border-radius:10px;padding:2px 7px;font-size:13px;pointer-events:none}
+.pf-game .pf-pick,.pf-game .pf-task {width:100%;justify-content:flex-start}
+.pf-task p {width:100%;margin:0;font-size:17px;padding:12px 14px;border-radius:10px;background:#fff7dd}
+.pf-game button:disabled {background:#dfe5e4;color:#66777a;cursor:not-allowed}
+.k1-fx .pf-play-KB_37 {left:17%}
+.pf-game-coin .pf-route {margin:14px 0}
+.k1-fx .pf-play-KB_72 {left:50%}
+.k1-fx .pf-play-KB_73 {left:27%}

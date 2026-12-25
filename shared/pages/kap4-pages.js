@@ -315,13 +315,17 @@
 
     // The task as a cut-out of its book page (exercise window, Lesemodus): same fields, bigger.
     // withFields=false: the printed excerpt only (for the phone card's "Buchausschnitt"), readable size, scrolls sideways.
+    // FX.more: a task that goes on another book page shows that part below its first cut-out.
     function cutoutHtml(tid, withFields = true) {
-      const reg = (FX.regions || {})[tid];
+      const first = (FX.regions || {})[tid];
+      return cutoutPart(tid, withFields, first) + (first ? ((FX.more || {})[tid] || []).map(r => cutoutPart(tid, withFields, r)).join("") : "");
+    }
+    function cutoutPart(tid, withFields, reg) {
       if (!reg) return "";
       const key = reg[0];
       const own = (FX.fields[key] || []).filter(f => f[0] === tid);
       const printed = withFields ? own.filter(f => !inPad(key, f)) : [];
-      const y0 = Math.max(0, Math.min(reg[1], ...printed.map(f => f[4] - 8)));
+      const y0 = Math.max(0, Math.min((reg === FX.regions[tid] ? (FX.context || {})[tid] : null) ?? reg[1], ...printed.map(f => f[4] - 8)));
       const y1 = Math.max(reg[2], ...printed.map(f => f[4] + f[6] + 8));
       // Keep the writing area below the printed prompt, clear of any inline fields.
       const p = withFields && own.some(f => inPad(key, f)) ? PADS[tid] : null;

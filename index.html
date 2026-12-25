@@ -533,7 +533,7 @@
   (function () {
     "use strict";
     // Chapters already on the Digital Edition (v2 engine)
-    const V2_CHAPTERS = [1, 2, 3, 4, 5, 6, 7, 12];
+    const V2_CHAPTERS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
     const v2Href = (nr) => `Kapitel%20${nr}%20v2.html`;
     const chapters = [
       { nr: 1, title: "Und was machst du?", tasksN: 73, wordsN: 82, href: v2Href(1), isNew: true },
@@ -543,10 +543,10 @@
       { nr: 5, title: "Leben in der Stadt", tasksN: 71, wordsN: 147, href: v2Href(5) },
       { nr: 6, title: "Arbeitswelten", tasksN: 74, wordsN: 158, href: v2Href(6) },
       { nr: 7, title: "Ganz schön mobil", tasksN: 78, wordsN: 137, href: v2Href(7) },
-      { nr: 8, title: "Gelernt ist gelernt!", tasksN: 66, wordsN: 117, href: "Kapitel%208.html" },
-      { nr: 9, title: "Sportlich, sportlich!", tasksN: 68, wordsN: 95, href: "Kapitel%209.html" },
-      { nr: 10, title: "Zusammen leben", tasksN: 83, wordsN: 128, href: "Kapitel%2010.html" },
-      { nr: 11, title: "Wie die Zeit vergeht!", tasksN: 61, wordsN: 83, href: "Kapitel%2011.html" },
+      { nr: 8, title: "Gelernt ist gelernt!", tasksN: 66, wordsN: 172, href: v2Href(8) },
+      { nr: 9, title: "Sportlich, sportlich!", tasksN: 68, wordsN: 123, href: v2Href(9) },
+      { nr: 10, title: "Zusammen leben", tasksN: 83, wordsN: 128, href: v2Href(10) },
+      { nr: 11, title: "Wie die Zeit vergeht!", tasksN: 76, wordsN: 89, href: v2Href(11) },
       { nr: 12, title: "Gute Unterhaltung!", tasksN: 79, wordsN: 140, href: v2Href(12) }
     ].map(ch => ({ ...ch, storageKey: `netzwerk_interactive_kap${ch.nr}_v1`, classicHref: `Kapitel%20${ch.nr}.html` }));
 
@@ -603,7 +603,7 @@
       // Which chapter to resume
       let lastNr = 0;
       try { lastNr = Number(localStorage.getItem("netzwerk_last_chapter")) || 0; } catch {}
-      const lastPlatform = [101, 102].includes(lastNr) ? platformInfo(lastNr - 100) : null;
+      const lastPlatform = [101, 102, 103, 104].includes(lastNr) ? platformInfo(lastNr - 100) : null;
       const anyTouched = chapters.some(ch => stats[ch.nr].touched);
       if (!chapters.some(ch => ch.nr === lastNr)) {
         const firstOpen = chapters.find(ch => stats[ch.nr].touched && stats[ch.nr].pct < 100);
@@ -682,7 +682,7 @@
     function platformInfo(nr) {
       return {
         storageKey: "netzwerk_interactive_kap" + (100 + nr) + "_v1",
-        tasksN: nr === 1 ? 20 : 23,
+        tasksN: { 1: 20, 2: 23, 3: 17, 4: 22 }[nr],
         title: "Plattform " + nr + " · Kapitel " + (nr * 3 - 2) + "–" + nr * 3,
         href: "Plattform%20" + nr + ".html"
       };
@@ -712,7 +712,7 @@
             <span class="kap-bar ${p >= 100 ? "done" : ""}" title="${stats[c.nr].solved} richtig · ${stats[c.nr].wrong} falsch"><span style="width:${p}%"></span><span class="bad" style="width:${stats[c.nr].wrongPct}%"></span></span>
           </span>
           <span class="kap-pct">${p}%${stats[c.nr].wrong ? `<small class="kap-bad">✗${stats[c.nr].wrong}</small>` : ""}</span>
-        </a>` + ([3, 6].includes(c.nr) ? platformRow(c.nr) : "");
+        </a>` + ([3, 6, 9, 12].includes(c.nr) ? platformRow(c.nr) : "");
       }).join("");
     }
 
