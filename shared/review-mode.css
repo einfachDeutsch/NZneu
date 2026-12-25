@@ -151,3 +151,4 @@ html[data-theme="dark"] .rv-opt.is-wrong { background: #3b1414; color: #fecaca; 
 .rv-result.is-pass .rv-score { color: var(--success); }
 .rv-result.is-fail .rv-score { color: var(--al-orange); }
 .rv-wrong p { margin: 6px 0; font-size: 14.5px; }
+.rv-word.is-target { outline: 3px solid var(--al-orange); outline-offset: 2px; }

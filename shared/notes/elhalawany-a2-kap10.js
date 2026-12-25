@@ -43,7 +43,7 @@ window.TEACHER_NOTES.kap10 = {
    "title": "Bild A – Bauernhof in den Bergen",
    "lines": [
     "Bildbeschreibung: Auf dem Bild sieht man einen Bauernhof in den Bergen. Der Hof liegt sehr hoch und ist weit weg vom Dorf. Rundherum gibt es Natur, Wiesen und Tiere. Es ist sehr ruhig.",
-    "Texterklärung: Der Bauernhof heißt Kraxner und liegt in Lahnenberg. Er ist 1.438 Meter hoch und 6 Kilometer vom Dorf entfernt. Auf dem Hof leben viele Kühe und andere Tiere. Es gibt vier Ferienwohnungen, und der nächste Nachbar ist 800 Meter entfernt.",
+    "Texterklärung: Der Bauernhof heißt Kraxner und liegt in Lahnenberg. Er liegt auf 1.438 Meter Höhe und ist 6 Kilometer vom Dorf entfernt. Auf dem Hof leben viele Kühe und andere Tiere. Es gibt vier Ferienwohnungen, und der nächste Nachbar ist 800 Meter entfernt.",
     "→ Das Leben dort ist ruhig, aber sehr abgeschieden."
    ]
   },

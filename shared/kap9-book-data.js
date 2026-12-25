@@ -4546,7 +4546,9 @@
   "de": "sich bewegen",
   "speak": "sich bewegen",
   "en": "to exercise / move",
-  "ex": "Im Beruf sitze ich viel, deshalb muss ich mich am Wochenende bewegen."
+  "ex": "Im Beruf sitze ich viel, deshalb muss ich mich am Wochenende bewegen.",
+  "ar": "يتحرك ، يمارس نشاطًا بدنيًا",
+  "arSource": "Eigene Übersetzung"
  },
  {
   "id": "kajak",
@@ -4699,7 +4701,9 @@
   "de": "Yoga machen",
   "speak": "Yoga machen",
   "en": "to do yoga",
-  "ex": "Alina geht zweimal pro Woche vor der Arbeit zum Yoga."
+  "ex": "Alina macht zweimal pro Woche vor der Arbeit Yoga.",
+  "ar": "يمارس اليوجا",
+  "arSource": "Eigene Übersetzung"
  },
  {
   "id": "kletterer",
@@ -4852,7 +4856,9 @@
   "de": "der Helm, -e",
   "speak": "der Helm, die Helme",
   "en": "helmet",
-  "ex": "Kein Klettern ohne Helm!"
+  "ex": "Kein Klettern ohne Helm!",
+  "ar": "خوذة",
+  "arSource": "Eigene Übersetzung"
  },
  {
   "id": "matte",
@@ -5181,7 +5187,9 @@
   "de": "Was denkst du, sollen wir ...?",
   "speak": "Was denkst du, sollen wir ...?",
   "en": "What do you think, should we ...?",
-  "ex": "Was denkst du, sollen wir am Sonntag ins Kino gehen?"
+  "ex": "Was denkst du, sollen wir am Sonntag ins Kino gehen?",
+  "ar": "ما رأيك ، هل ...؟ (لتقديم اقتراح)",
+  "arSource": "Eigene Übersetzung"
  },
  {
   "id": "wir_koennten",
@@ -5191,7 +5199,9 @@
   "de": "Wir könnten ...",
   "speak": "Wir könnten ...",
   "en": "We could ...",
-  "ex": "Wir könnten am Wochenende einen Ausflug machen."
+  "ex": "Wir könnten am Wochenende einen Ausflug machen.",
+  "ar": "يمكننا أن ... ، ممكن أن ... (لتقديم اقتراح)",
+  "arSource": "Eigene Übersetzung"
  },
  {
   "id": "einverstanden",
@@ -5245,7 +5255,7 @@
   "de": "die Einwohnerin, -nen",
   "speak": "die Einwohnerin, die Einwohnerinnen",
   "en": "inhabitant / resident (female)",
-  "ex": "Viele Einwohnerinnen des Ortes arbeiten im Tourismus.",
+  "ex": "Viele Einwohnerinnen arbeiten im Tourismus.",
   "ar": "الساكنة (السُكَّانٌ)"
  },
  {
@@ -5707,7 +5717,7 @@
   "de": "die Sendung, -en",
   "speak": "die Sendung, die Sendungen",
   "en": "broadcast / show / program",
-  "ex": "Hören Sie die Sendung im Radio über Sport!",
+  "ex": "Im Radio kommt heute eine Sendung über Sport.",
   "ar": "البث ، البرنامج"
  },
  {

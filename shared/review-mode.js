@@ -491,11 +491,20 @@
       const m = b.getAttribute("data-study-mode");
       if (m !== rv.mode) setMode(m);
     }));
-    const qs = (host.initialParams ? host.initialParams() : new URLSearchParams(location.search)).get("modus");
+    const params = host.initialParams ? host.initialParams() : new URLSearchParams(location.search);
+    const qs = params.get("modus");
+    // ?modus=wiederholen&bereich=wortschatz&wort=<id> (links from the home page)
+    const section = params.get("bereich"), wordId = params.get("wort");
+    if (qs === "wiederholen" && RENDER[section]) {
+      rv.section = section;
+      if (wordId) { rv.thema = "ALL"; rv.filter = "ALL"; rv.cover = "none"; }
+    }
     if (qs === "wiederholen") rv.mode = "review";
     else if (qs === "lernen") rv.mode = "study";
     if (rv.mode === "review") setMode("review");
     else syncSwitch();
+    const row = rv.mode === "review" && wordId && [...root.querySelectorAll("[data-rv-word]")].find(b => b.getAttribute("data-rv-word") === wordId)?.parentElement;
+    if (row) { row.classList.add("is-target"); requestAnimationFrame(() => row.scrollIntoView({ block: "center" })); }
   }
 
   window.StudyModes = { init, setMode, render, getMode: () => rv?.mode };

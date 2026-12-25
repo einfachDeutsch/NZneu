@@ -26,10 +26,15 @@
     // classic: ja / nein in every row; printed: only the right topics are ticked
     def("kb_15a", a => map(a, (k, v) => (v === "ja" ? [k, "x"] : null)),
       a => { const t = map(a, k => [k, 1]); if (!Object.keys(t).length) return undefined; const o = {}; for (let i = 0; i < 7; i++) o[i] = t[i] ? "ja" : "nein"; return o; });
-    // classic: one choice for each sentence; printed: accent, pause, accent
-    const A9 = [["Uni", "Uni", "abends", "Sie studiert an der UNI | und arbeitet ABends in einem Café."], ["verirrt", "verirrt", "Weg", "Vera hat sich in Fribourg verIRRT | und musste nach dem WEG fragen."], ["Schule", "Schule", "nicht", "Vera hat in der SCHUle | NICHT so gut Französisch gesprochen."]];
-    def("kb_9b", a => { const o = {}; map(a, (k, v) => { if (A9[k] && v === A9[k][3]) [0, 1, 2].forEach(j => { o[k * 3 + j] = A9[k][j]; }); return null; }); return o; },
-      a => { const o = {}; A9.forEach((r, k) => { if ([0, 1, 2].every(j => obj(a)[k * 3 + j] === r[j])) o[k] = r[3]; }); return some(o); });
+    // classic: right or wrong pause in one choice; printed: accent, pause, accent. The right choice stands for the whole solution.
+    const A9 = [
+      [["Uni", "Uni", "abends"], "Sie studiert an der UNI | und arbeitet abends in einem CaFÉ.", "studiert", "Sie studiert | an der Uni und arbeitet abends in einem Café."],
+      [["verirrt", "verirrt", "Weg"], "Vera hat sich in FRIbourg verirrt | und musste nach dem WEG fragen.", "sich", "Vera hat sich | in Fribourg verirrt und musste nach dem Weg fragen."],
+      [["Schule", "Schule", "nicht"], "Vera hat in der SCHUle | nicht so gut FranZÖsisch gesprochen.", "nicht", "Vera hat in der Schule nicht | so gut Französisch gesprochen."]];
+    def("kb_9b", a => { const o = {}; map(a, (k, v) => { const r = A9[k]; if (r && v === r[1]) r[0].forEach((w, j) => { o[k * 3 + j] = w; }); else if (r && v === r[3]) o[k * 3 + 1] = r[2]; return null; }); return o; },
+      a => { const o = {}; A9.forEach((r, k) => { const v = j => obj(a)[k * 3 + j]; if (r[0].every((w, j) => v(j) === w)) o[k] = r[1]; else if (v(1) === r[2]) o[k] = r[3]; }); return some(o); });
+    // classic: the pauses; printed: the accents (the pauses are printed), so there is nothing to carry over
+    def("ub_9b", () => ({}), () => undefined);
     // classic: six statements; printed: fourteen places in the text
     const G2 = [[0, 1, 2], [3, 4], [5, 8], [6, 7], [9, 12, 13], [10, 11]];
     def("ub_2a", a => { const o = {}; map(a, (k, v) => { (G2[k] || []).forEach(i => { o[i] = v; }); return null; }); return o; },

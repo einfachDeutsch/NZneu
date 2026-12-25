@@ -780,7 +780,7 @@ window.FLASHCARDS.kap11 = {
    "id": "w_v72",
    "vocab": "v72",
    "task": "kb_11b",
-   "p": "In die leeren Stellen etwas schreiben oder in ein Glas Wasser geben.",
+   "p": "Das macht man mit einer leeren Flasche und Wasser. Und mit Lücken im Text.",
    "i": "📝✅",
    "de": "füllen"
   },

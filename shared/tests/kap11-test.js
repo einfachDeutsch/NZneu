@@ -226,7 +226,7 @@ window.CHAPTER_TESTS.kap11 = {
    "task": "kb_9a",
    "q": "Ich bin krank und kann nicht mitkommen. – ___",
    "opts": [
-    "Oh je, du Arme!",
+    "Oh je, du Arme/r!",
     "Klar, gern.",
     "Einverstanden?"
    ],

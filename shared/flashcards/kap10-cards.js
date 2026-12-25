@@ -80,7 +80,7 @@ window.FLASHCARDS.kap10 = {
    "id": "w_ausserhalb",
    "vocab": "ausserhalb",
    "task": "kb_6b",
-   "p": "Nicht in der Stadt: zehn Kilometer ___ von Fribourg.",
+   "p": "Nicht in der Stadt: „Die Wohnung liegt ___ Fribourg.“",
    "i": "📍❌🏙",
    "de": "außerhalb von"
   },
@@ -779,7 +779,7 @@ window.FLASHCARDS.kap10 = {
    "id": "w_baer",
    "vocab": "baer",
    "task": "kb_11a",
-   "p": "Ein sehr großes, starkes Tier. Er mag Honig.",
+   "p": "Ein sehr großes, starkes Tier. Es mag Honig.",
    "i": "🌳💪",
    "de": "der Bär, -en"
   },

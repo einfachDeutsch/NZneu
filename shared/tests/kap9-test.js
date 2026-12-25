@@ -20,7 +20,7 @@ window.CHAPTER_TESTS.kap9 = {
   {
    "id": "k9_1",
    "task": "kb_5b",
-   "q": "Alle spielen schlecht, ___ haben sie verloren.",
+   "q": "Alle haben schlecht gespielt, ___ haben sie verloren.",
    "opts": [
     "deshalb",
     "trotzdem",
@@ -252,7 +252,7 @@ window.CHAPTER_TESTS.kap9 = {
    "opts": [
     "schießen",
     "gewinnen",
-    "machen lassen"
+    "teilnehmen"
    ],
    "exp": "Beim Fußball schießt man ein Tor.",
    "cat": "Wortschatz"
@@ -272,7 +272,7 @@ window.CHAPTER_TESTS.kap9 = {
   {
    "id": "k9_22",
    "task": "kb_1a",
-   "q": "Was braucht man zum Yoga?",
+   "q": "Was braucht man für Yoga?",
    "opts": [
     "eine Matte",
     "ein Paddel",
@@ -344,7 +344,7 @@ window.CHAPTER_TESTS.kap9 = {
   {
    "id": "k9_28",
    "task": "kb_7a_7b",
-   "q": "Welche zwei Wörter üben erst r und dann l?",
+   "q": "In welchem Paar hat das erste Wort ein r und das zweite ein l?",
    "opts": [
     "berühmt und langweilig",
     "Helm und Fußball",

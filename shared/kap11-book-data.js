@@ -4730,7 +4730,7 @@
   "de": "ein|richten",
   "speak": "einrichten",
   "en": "to furnish",
-  "ex": "Das Zimmer schön einrichten.",
+  "ex": "Wir möchten das Zimmer schön einrichten.",
   "ar": "يؤثث ، يجهز ، يفرش السكن"
  },
  {
@@ -4992,7 +4992,9 @@
   "type": "verb",
   "de": "vor|bereiten (sich) (auf + A.)",
   "en": "to prepare (for)",
-  "ex": "Milan bereitet sich auf eine Prüfung vor."
+  "ex": "Milan bereitet sich auf eine Prüfung vor.",
+  "ar": "يستعد لـ ، يحضّر نفسه لـ",
+  "arSource": "Eigene Übersetzung"
  },
  {
   "id": "sich_kuemmern",

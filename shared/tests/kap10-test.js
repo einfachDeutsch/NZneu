@@ -152,13 +152,13 @@ window.CHAPTER_TESTS.kap10 = {
   {
    "id": "k10_12",
    "task": "kb_10c",
-   "q": "Wie heißt der Artikel? ___ Kätzchen",
+   "q": "Wie heißt der Artikel im Singular? ___ Kätzchen",
    "opts": [
     "das",
     "die",
     "der"
    ],
-   "exp": "Wörter mit -chen sind immer neutrum.",
+   "exp": "Wörter mit -chen haben im Singular immer den Artikel „das“.",
    "cat": "Grammatik"
   },
   {

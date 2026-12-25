@@ -5227,7 +5227,9 @@
   "de": "das Sommerfest, -e",
   "speak": "das Sommerfest, die Sommerfeste",
   "en": "summer party / festival",
-  "ex": "Am 18.7. machen die Nachbarn ein Sommerfest."
+  "ex": "Am 18.7. machen die Nachbarn ein Sommerfest.",
+  "ar": "حفلة صيفية ، مهرجان صيفي",
+  "arSource": "Eigene Übersetzung"
  },
  {
   "id": "kursfest",

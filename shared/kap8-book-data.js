@@ -4742,7 +4742,7 @@
   "de": "der Kursleiter, -",
   "speak": "der Kursleiter, die Kursleiter",
   "en": "course instructor (male)",
-  "ex": "Unsere Kursleiterin hilft uns, wenn wir nicht weiterwissen.",
+  "ex": "Unser Kursleiter hilft uns, wenn wir nicht weiterwissen.",
   "ar": "مشرف على الدورة ، مُدير الدورة الدراسية ، مدير الكورس"
  },
  {
@@ -5501,7 +5501,9 @@
   "de": "der Dolmetscher, -",
   "speak": "der Dolmetscher, die Dolmetscher",
   "en": "interpreter (male)",
-  "ex": "Ohne Dolmetscher funktioniert die Kommunikation oft nicht."
+  "ex": "Ohne Dolmetscher funktioniert die Kommunikation oft nicht.",
+  "ar": "مترجم فوري ، مترجم شفوي",
+  "arSource": "Eigene Übersetzung"
  },
  {
   "id": "uebersetzen",
@@ -5940,7 +5942,7 @@
   "de": "der Inhalt, -e",
   "speak": "der Inhalt, die Inhalte",
   "en": "content",
-  "ex": "Wählen Sie für Ihren Vortrag einen interessanten Inhalt.",
+  "ex": "Der Inhalt von dem Vortrag war sehr interessant.",
   "ar": "المحتوى"
  },
  {
@@ -5962,7 +5964,9 @@
   "de": "der Schluss, \"-e",
   "speak": "der Schluss, die Schlüsse",
   "en": "conclusion / end",
-  "ex": "Am Schluss fassen Sie kurz zusammen und bedanken sich."
+  "ex": "Am Schluss fassen Sie kurz zusammen und bedanken sich.",
+  "ar": "الخاتمة ، النهاية",
+  "arSource": "Eigene Übersetzung"
  },
  {
   "id": "fluessig",
@@ -6269,7 +6273,7 @@
   "de": "der Katalog, -e",
   "speak": "der Katalog, die Kataloge",
   "en": "catalog",
-  "ex": "Die Übersetzerin bearbeitet oft Kataloge für Firmen.",
+  "ex": "Die Übersetzerin übersetzt oft Kataloge für Firmen.",
   "ar": "كَتَالُوج"
  },
  {
@@ -6302,7 +6306,7 @@
   "de": "die Figur, -en",
   "speak": "die Figur, die Figuren",
   "en": "character / figure",
-  "ex": "Beim Filmübersetzen überlegt sie, wie eine Figur spricht.",
+  "ex": "Beim Übersetzen von Filmen überlegt sie, wie eine Figur spricht.",
   "ar": "شخصية ؛ شكل ؛ قوام"
  },
  {

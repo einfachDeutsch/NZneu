@@ -33,6 +33,12 @@ window.PlatformGame = data => {
     const kind = g.nodes[game.pos[t]][0];
     return game.card == null ? null : (kind === "g" ? g.dialogs : g.tasks)[game.card];
   };
+  // Example answers, written for this site (the publisher's answer sheet is not part of the sources).
+  const solution = () => {
+    const t = game.turn;
+    if (coin) return (game.side[t] ? g.solB : g.solA)?.[game.pos[t] - 1];
+    return game.card != null && g.nodes[game.pos[t]][0] !== "g" ? g.solTasks?.[game.card] : "";
+  };
   function boardHtml() {
     if (coin) return '<div class="pf-route">' + Array.from({ length: goal + 1 }, (_, i) => '<span class="' + (game.pos.includes(i) ? "occupied" : "") + '">' + (i === 0 ? "Start" : i === goal ? "Ziel" : i) + (g.luck.includes(i) ? " ☘" : "") + game.pos.map((p, j) => p === i ? "<b> T" + (j + 1) + "</b>" : "").join("") + "</span>").join("") + "</div>";
     const can = game.open || game.pos.includes(goal) ? [] : targets(game.pos[game.turn]);
@@ -51,15 +57,15 @@ window.PlatformGame = data => {
       const kind = g.nodes[game.pos[t]][0], list = kind === "g" ? g.dialogs : g.tasks;
       return '<div class="pf-pick"><strong>' + (kind === "g" ? "Wählen Sie einen Dialog" : "Wählen Sie eine Aufgabe") + "</strong>" + list.map((_, i) => button("card" + i, i + 1, game.used[kind].includes(i))).join("") + "</div>";
     }
-    return '<div class="pf-task"><p>' + esc(task()) + "</p>" + button("yes", "Richtig") + button("no", "Falsch") + "</div>";
+    return '<div class="pf-task"><p>' + esc(task()) + "</p>" + (solution() ? '<details class="pf-sol"><summary>Lösung zeigen</summary><p>' + esc(solution()) + "</p><small>Unser Beispiel, nicht vom Verlag. Andere richtige Antworten sind möglich.</small></details>" : "") + button("yes", "Richtig") + button("no", "Falsch") + "</div>";
   }
   function show() {
     try { localStorage.setItem(storage, JSON.stringify(game)); } catch {}
-    const open = dialog.querySelector("details")?.open;
+    const open = dialog.querySelector("details.pf-rules")?.open;
     dialog.innerHTML = "<header><strong>Wiederholungsspiel</strong>" + button("close", "Schließen") + "</header>" +
       '<div class="pf-scores">' + names.map((n, j) => '<span class="' + (j === game.turn ? "active" : "") + '">' + n + (coin ? " · Seite " + "AB"[game.side[j]] : "") + "</span>").join("") + (coin && !game.moved ? button("swap", "Seiten tauschen") : "") + "</div>" +
       '<p aria-live="polite">' + esc(game.message) + "</p>" + '<div class="pf-actions">' + actionsHtml() + "</div>" + boardHtml() +
-      "<details " + (open ? "open" : "") + "><summary>Aufgaben und Spielregeln</summary><p>" + (coin ?
+      '<details class="pf-rules" ' + (open ? "open" : "") + "><summary>Aufgaben und Spielregeln</summary><p>" + (coin ?
         "Kopf: ein Feld vor. Zahl: zwei Felder vor. Richtig: Bleiben Sie auf dem Feld. Falsch: ein Feld zurück. Glücksfeld ☘: Richtig – zwei Felder vor, falsch – Sie bleiben stehen." :
         "Gehen Sie ein oder zwei Felder weiter, in alle Richtungen. Grünes Feld: ein Dialog. Rotes Feld: eine Aufgabe. Jede Aufgabe kommt nur einmal. Richtig: Bleiben Sie stehen. Falsch: ein Feld zurück.") +
       " Das andere Team prüft die Antwort. Wer ist zuerst im Ziel?</p>" + '<div class="pf-images">' + g.pages.map(p => '<img src="' + board(p) + '" alt="Kursbuch Seite ' + p + '">').join("") + "</div></details>" + button("reset", "Neues Spiel");
@@ -120,6 +126,16 @@ window.PlatformGame = data => {
 (() => {
   "use strict";
   const data = window.BOOK_CHAPTER_DATA;
+  // Plattform 4: the two poems are read from the text of page 76, so the transcript is the poem itself.
+  for (const [id, x0, x1] of [["kb_2_58", 100, 130], ["kb_2_59", 290, 320]]) {
+    const track = data.config.nr === 104 && data.audioTracks[id];
+    if (!track) continue;
+    const note = track.transcript;
+    Object.defineProperty(track, "transcript", { enumerable: true, get() {
+      const rows = (window.KAP104_PAGE_TEXT?.["76"] || []).filter(r => r[0] > x0 && r[0] < x1 && r[1] > 140 && r[1] < 430).sort((a, b) => a[1] - b[1]);
+      return rows.length ? rows.map(r => ({ sp: "", txt: r[6] })) : note;
+    } });
+  }
   if (data.game) return window.PlatformGame(data);
   const first = data.config.nr === 101;
   const start = first ? 36 : 72;

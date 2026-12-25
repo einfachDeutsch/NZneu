@@ -432,7 +432,7 @@ window.FLASHCARDS.kap8 = {
    "id": "w_uebersetzen",
    "vocab": "uebersetzen",
    "task": "kb_7a",
-   "p": "Einen Text in einer anderen Sprache schreiben.",
+   "p": "Einen Text in eine andere Sprache übertragen.",
    "i": "📄🔁",
    "de": "übersetzen"
   },
@@ -1325,7 +1325,7 @@ window.FLASHCARDS.kap8 = {
    "id": "w_stummfilm",
    "vocab": "stummfilm",
    "task": "kb_7a",
-   "p": "Im Kino spricht hier niemand ein Wort.",
+   "p": "In diesem Film spricht niemand. Man hört nur Musik.",
    "i": "🎬⛔",
    "de": "der Stummfilm, -e"
   },

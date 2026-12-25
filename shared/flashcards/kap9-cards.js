@@ -71,7 +71,7 @@ window.FLASHCARDS.kap9 = {
    "id": "w_volleyball_spielen",
    "vocab": "volleyball_spielen",
    "task": "kb_1a",
-   "p": "Sechs gegen sechs: Der Ball fliegt mit den Händen über ein Netz.",
+   "p": "Sechs gegen sechs: Man spielt den Ball mit den Händen über ein Netz.",
    "i": "⚽✋",
    "de": "Volleyball spielen",
    "img": "assets/kap9_v2/fc/volleyball_spielen.webp"

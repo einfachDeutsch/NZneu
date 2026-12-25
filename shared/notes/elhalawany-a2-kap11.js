@@ -51,7 +51,7 @@ window.TEACHER_NOTES.kap11 = {
     "Träume / irreale Situationen zu beschreiben",
     "Höfliche Bitten zu formulieren",
     "Vorschläge zu machen",
-    "Ratschläge zu machen",
+    "Ratschläge zu geben",
     "→ Oft geht es um Dinge, die nicht real oder nicht sicher sind."
    ]
   },
@@ -434,7 +434,7 @@ window.TEACHER_NOTES.kap11 = {
       "sich ärgern",
       "über / wegen",
       "formeller Stil",
-      "Wegen der Verspätung"
+      "Er ärgert sich wegen der Verspätung."
      ]
     ]
    }

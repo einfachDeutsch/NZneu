@@ -567,6 +567,11 @@
       if (V2_CHAPTERS.includes(nr)) return `${v2Href(nr)}?task=${encodeURIComponent(taskId)}`;
       return `Kapitel%20${nr}.html#task-${encodeURIComponent(taskId)}`;
     }
+    // Words and grammar open the matching part of "Wiederholen".
+    function reviewHref(nr, section, wordId) {
+      if (!V2_CHAPTERS.includes(nr)) return `Kapitel%20${nr}.html#view=${section === "grammatik" ? "kk" : "vocab"}`;
+      return `${v2Href(nr)}?modus=wiederholen&bereich=${section}${wordId ? `&wort=${encodeURIComponent(wordId)}` : ""}`;
+    }
     function chapterStats(ch) {
       const st = readJson(ch.storageKey);
       const checked = st.checked || {};
@@ -577,9 +582,12 @@
       const homework = Object.keys(st.homework || {}).filter(k => st.homework[k]);
       const now = Date.now();
       const due = Object.values(st.srs || {}).filter(e => e && e.due && e.due <= now).length;
+      // Karteikarten of the Digital Edition (shared/karteikarten.js): in the learning phase or due today
+      const eod = new Date().setHours(23, 59, 59, 999);
+      const cards = Object.values(readJson(`netzwerk_v2_fc_kap${ch.nr}`).cards || {}).filter(c => c && (c.q === "learn" || c.due <= eod)).length;
       const pct = ch.tasksN ? Math.min(100, Math.round((solved / ch.tasksN) * 100)) : 0;
       const wrongPct = ch.tasksN ? Math.min(100 - pct, Math.round((errors.length / ch.tasksN) * 100)) : 0;
-      return { solved, errors, wrong: errors.length, wrongPct, words, flagged, homework, due, pct, touched: solved > 0 || errors.length > 0 || words > 0 };
+      return { solved, errors, wrong: errors.length, wrongPct, words, flagged, homework, due, cards, pct, touched: solved > 0 || errors.length > 0 || words > 0 };
     }
 
     const ICONS = {
@@ -659,13 +667,15 @@
       }).join("");
       $("progMeta").innerHTML = `<span class="pm-ok">✓ ${fmt(totSolved)} richtig</span> · <span class="pm-bad">✗ ${fmt(totWrong)} falsch</span> · ${fmt(Math.max(0, totTasks - totSolved - totWrong))} offen (von ${fmt(totTasks)} Übungen)<br>${fmt(totWords)} / ${fmt(totWordsAll)} Wörter · ${done} von 12 Kapiteln fertig`;
 
-      // Vocabulary tile: due words of the current chapter, else learned/total
-      const dueAll = chapters.reduce((a, c) => a + stats[c.nr].due, 0);
+      // Vocabulary tile: due cards (the last chapter first), else due words of the old trainer, else learned/total
       const vocabCh = lastNr;
-      $("vocabTile").href = `Kapitel%20${vocabCh}.html#view=vocab`;
-      if (dueAll > 0) {
-        $("vocabNum").textContent = dueAll;
-        $("vocabSub").textContent = "heute zur Wiederholung fällig";
+      const inOrder = [vocabCh, ...chapters.map(c => c.nr)];
+      const cardsCh = inOrder.find(nr => stats[nr].cards > 0);
+      const oldCh = inOrder.find(nr => stats[nr].due > 0);
+      $("vocabTile").href = cardsCh ? reviewHref(cardsCh, "karten") : oldCh ? `Kapitel%20${oldCh}.html#view=vocab` : reviewHref(vocabCh, "wortschatz");
+      if (cardsCh || oldCh) {
+        $("vocabNum").textContent = cardsCh ? stats[cardsCh].cards : stats[oldCh].due;
+        $("vocabSub").textContent = `${cardsCh ? "Karteikarten" : "Wörter"} heute fällig · Kapitel ${cardsCh || oldCh}`;
       } else {
         $("vocabNum").textContent = stats[vocabCh].words;
         $("vocabSub").textContent = `von ${chapters.find(c => c.nr === vocabCh).wordsN} Wörtern in Kapitel ${vocabCh} gelernt`;
@@ -777,12 +787,12 @@
         }
         if (cat === "ALL" || cat === "GRAMMAR") {
           for (const g of (c.grammar || [])) {
-            if (normQ(`${g.title} ${g.sub}`).includes(q)) hits.push({ kind: "Grammatik", href: `Kapitel%20${c.nr}.html#view=kk`, main: g.title, sub: `Kapitel ${c.nr} · ${g.sub}` });
+            if (normQ(`${g.title} ${g.sub}`).includes(q)) hits.push({ kind: "Grammatik", href: reviewHref(c.nr, "grammatik"), main: g.title, sub: `Kapitel ${c.nr} · ${g.sub}` });
           }
         }
         if (cat === "ALL" || cat === "VOCAB") {
           for (const w of (c.vocab || [])) {
-            if (normQ(`${w.de} ${w.en}`).includes(q)) hits.push({ kind: "Wort", href: `Kapitel%20${c.nr}.html#view=vocab`, main: `${w.de} — ${w.en}`, sub: `Kapitel ${c.nr}` });
+            if (normQ(`${w.de} ${w.en}`).includes(q)) hits.push({ kind: "Wort", href: reviewHref(c.nr, "wortschatz", w.id), main: `${w.de} — ${w.en}`, sub: `Kapitel ${c.nr}` });
           }
         }
       }

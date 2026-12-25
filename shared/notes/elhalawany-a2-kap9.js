@@ -453,7 +453,7 @@ window.TEACHER_NOTES.kap9 = {
    "kind": "examples",
    "title": "Text B – Nur Fliegen ist schöner",
    "lines": [
-    "Zusammenfassung: In Hoch-Ybrig in der Schweiz kann man mit einem Flying Fox fast wie fliegen. Man fährt zuerst mit der Seilbahn zur Bergstation und dann sehr schnell ins Tal hinunter. Die Strecke ist 2,3 Kilometer lang und dauert nur etwas mehr als zwei Minuten. Der Blick auf die Alpen ist sehr schön. Hoch-Ybrig liegt zentral und ist gut erreichbar. Im Sommer ist es ideal zum Wandern, im Winter zum Skifahren.",
+    "Zusammenfassung: In Hoch-Ybrig in der Schweiz kann man mit einem Flying Fox fast fliegen. Man fährt zuerst mit der Seilbahn zur Bergstation und dann sehr schnell ins Tal hinunter. Die Strecke ist 2,3 Kilometer lang und dauert nur etwas mehr als zwei Minuten. Der Blick auf die Alpen ist sehr schön. Hoch-Ybrig liegt zentral und ist gut erreichbar. Im Sommer ist es ideal zum Wandern, im Winter zum Skifahren.",
     "Fragen: Was ist ein Flying Fox? · Wie lange ist die Strecke? · Was kann man im Sommer und im Winter dort machen? · Wie kommt man nach Hoch-Ybrig?"
    ]
   },
