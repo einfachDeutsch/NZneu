@@ -210,3 +210,24 @@ main .kk-startbar { bottom: calc(60px + env(safe-area-inset-bottom)); }
 .cloud-setup-inner { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
 .cloud-hint, .cloud-unconfigured-note { font-size: 12.5px; color: var(--text-muted); margin: 0; line-height: 1.45; }
 .cloud-unconfigured-note { padding: 10px 12px; border-radius: 10px; border: 1px dashed var(--border-strong); background: var(--surface-alt); margin-bottom: 10px; }
+
+/* Ring on Heute: number and text on short lines, well inside the circle */
+.kk-ring-lbl { align-content: center; justify-items: center; gap: 1px; }
+.kk-ring-lbl b { font-size: 25px; font-variant-numeric: tabular-nums; margin-bottom: 2px; }
+.kk-ring-lbl span { font-size: 11.5px; line-height: 1.15; opacity: .95; white-space: nowrap; }
+
+/* Answers per day */
+.ka-hist { margin-top: 10px; padding: 14px; background: #fff; border: 1px solid #eef2f6; border-radius: 18px; }
+.ka-hh { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ka-hh span { display: flex; background: #f1f5f9; border-radius: 10px; padding: 3px; }
+.kk .ka-hh button { padding: 6px 11px; border-radius: 8px; font-size: 13px; font-weight: 700; color: var(--text-muted); } .kk .ka-hh button.on { background: #fff; color: #0f4c5c; box-shadow: var(--shadow-sm); }
+.ka-hbars { display: flex; gap: 6px; margin-top: 12px; } .ka-hbars.is-month { gap: 2px; }
+.kk .ka-hb { flex: 1 1 0; min-width: 0; padding: 4px 0 3px; border-radius: 10px; text-align: center; } .kk .ka-hb.on { background: #ecfeff; }
+.ka-hb b { display: block; height: 18px; font-size: 12.5px; line-height: 18px; } .ka-hb small { display: block; height: 16px; font-size: 11.5px; line-height: 16px; color: var(--text-muted); white-space: nowrap; }
+.is-month .ka-hb small { font-size: 10px; display: flex; justify-content: center; }
+.ka-hc { display: flex; align-items: flex-end; justify-content: center; height: 84px; border-bottom: 1.5px solid var(--border); }
+.ka-hf { display: flex; flex-direction: column; gap: 1px; width: 62%; max-width: 26px; border-radius: 5px 5px 0 0; overflow: hidden; } .ka-hf i { flex: 1 1 0; min-height: 0; }
+.ka-hf .r { background: #10b981; } .ka-hf .a { background: #f59e0b; } .ka-hf .w { background: #e11d48; } .ka-hf .o { background: #94a3b8; }
+.ka-hd { margin-top: 12px; } .ka-hd p { margin: 0; font-size: 14.5px; } .ka-hd small, .ka-hs { display: block; margin-top: 8px; font-size: 12.5px; color: var(--text-muted); }
+.ka-hn { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; } .ka-hn div { padding: 8px 4px; border-radius: 12px; background: #f8fafc; text-align: center; }
+.ka-hn b { display: block; font-size: 20px; line-height: 1.2; } .ka-hn span { font-size: 12px; color: var(--text-muted); } .ka-hn .r { color: #047857; } .ka-hn .a { color: #b45309; } .ka-hn .w { color: #be123c; }

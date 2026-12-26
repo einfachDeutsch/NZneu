@@ -171,7 +171,10 @@
       const d = (l.reps || 0) - (c.reps || 0) || (l.due || 0) - (c.due || 0);
       return d >= 0 ? "l" : "c";
     }
-    if (/_v2_fc_/.test(key) && area === "days") return { val: { done: Math.max(l.done || 0, c.done || 0), fresh: Math.max(l.fresh || 0, c.fresh || 0) } };
+    if (/_v2_fc_/.test(key) && area === "days") {   // the fuller day wins as a whole, so right + almost + wrong always fit to done
+      const rank = d => [d.done || 0, (d.right || 0) + (d.almost || 0) + (d.wrong || 0), d.right || 0, d.almost || 0], a = rank(l), b = rank(c), i = a.findIndex((x, k) => x !== b[k]);
+      return { val: { ...(i >= 0 && b[i] > a[i] ? c : l), fresh: Math.max(l.fresh || 0, c.fresh || 0) } };
+    }
     return newer;
   }
 

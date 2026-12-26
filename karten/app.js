@@ -56,6 +56,33 @@
     }
     return r;
   }
+  // Cards finished today: known, so the next date is "today + interval". A card that is repeated in the same session counts once.
+  const finishedToday = (P, nrs) => itemsOf(nrs).filter(({ nr, c }) => { const s = P[nr].cards[c.id]; return s?.q === "review" && dayKey(s.due - s.ivl * DAY) === dayKey(); }).length;
+  // ---------- history: answers per day; right / almost / wrong are counted since December 2026, older days only have the number ----------
+  let histDays = 7, histPick = 0;   // histPick: days ago
+  function dayStat(P, ago) {
+    const t = new Date(); t.setHours(12, 0, 0, 0); t.setDate(t.getDate() - ago);
+    const r = { ago, date: t, done: 0, fresh: 0, right: 0, almost: 0, wrong: 0 }, k = dayKey(t);
+    for (const d of DECKS) { const x = P[d.nr].days[k]; if (x) for (const f of ["done", "fresh", "right", "almost", "wrong"]) r[f] += x[f] || 0; }
+    r.open = Math.max(0, r.done - r.right - r.almost - r.wrong);
+    return r;
+  }
+  function historyHtml(P) {
+    const list = Array.from({ length: histDays }, (_, i) => dayStat(P, histDays - 1 - i)), max = Math.max(1, ...list.map(d => d.done));
+    const cur = list.find(d => d.ago === histPick) || list[list.length - 1], rated = cur.right + cur.almost + cur.wrong;
+    const seg = (n, cls) => n ? `<i class="${cls}" style="flex-grow:${n}"></i>` : "";
+    const bar = d => `<button type="button" class="ka-hb ${d === cur ? "on" : ""}" data-hday="${d.ago}" aria-pressed="${d === cur}" aria-label="${showDate(d.date)}: ${d.done} Antworten">
+      ${histDays === 7 ? `<b>${d.done || ""}</b>` : ""}<span class="ka-hc"><span class="ka-hf" style="height:${d.done ? Math.max(5, 100 * d.done / max) : 0}%">${seg(d.open, "o")}${seg(d.wrong, "w")}${seg(d.almost, "a")}${seg(d.right, "r")}</span></span>
+      <small>${histDays === 7 ? showDate(d.date, { weekday: "short" }).slice(0, 2) : (d.ago % 7 ? "" : d.date.getDate() + ".")}</small></button>`;
+    const cell = (n, t, cls) => `<div><b class="${cls}">${n}</b><span>${t}</span></div>`;
+    const sum = list.reduce((n, d) => n + d.done, 0), active = list.filter(d => d.done).length;
+    return `<div class="ka-hist"><div class="ka-hh"><b>Deine Antworten</b><span>${[7, 30].map(n => `<button type="button" class="${histDays === n ? "on" : ""}" data-hist="${n}" aria-pressed="${histDays === n}">${n} Tage</button>`).join("")}</span></div>
+      <div class="ka-hbars ${histDays === 7 ? "" : "is-month"}">${list.map(bar).join("")}</div>
+      <div class="ka-hd"><p><b>${cur.ago === 0 ? "Heute" : cur.ago === 1 ? "Gestern" : showDate(cur.date)}</b> · ${cur.done === 1 ? "1 Antwort" : cur.done + " Antworten"}${rated ? ` · ${Math.round(100 * cur.right / rated)} % gewusst` : ""}</p>
+        ${rated ? `<div class="ka-hn">${cell(cur.right, "Gewusst", "r")}${cell(cur.almost, "Fast", "a")}${cell(cur.wrong, "Nicht gewusst", "w")}</div>` : ""}
+        ${cur.open ? `<small>${rated ? `${cur.open} Antworten davon ohne Ergebnis (vor dem Update).` : "Für diesen Tag ist nur die Zahl gespeichert."}</small>` : ""}</div>
+      <small class="ka-hs">${histDays} Tage: ${sum} Antworten an ${active === 1 ? "1 Lerntag" : active + " Lerntagen"}</small></div>`;
+  }
   // ---------- study plan ----------
   // { nrs, start, end, days: [weekdays], time }, saved inside the progress of "Meine Wörter" as a list with one entry:
   // so it travels with the account like the progress itself. Days are recalculated every day, a missed day is spread over the rest.
@@ -164,7 +191,7 @@
     const byPlace = l => [...l].sort((a, b) => (place.get(keyOf(a)) ?? 1e9) - (place.get(keyOf(b)) ?? 1e9));
     const back = () => { studying = false; running = null; document.body.classList.remove("is-study"); render(); };
     const n = window.Karteikarten.session(view.firstChild, {
-      chapters: nrs.map(nr => ({ nr, data: engineData(byNr[nr]) })), filter: c => keys.has(c.ctx.nr + ":" + c.id), pickNew: old?.order ? l => byPlace(l).slice(0, freshLeft(allProgress())) : pickNew, goal: A.goal,
+      chapters: nrs.map(nr => ({ nr, data: engineData(byNr[nr]) })), filter: c => keys.has(c.ctx.nr + ":" + c.id), pickNew: old?.order ? l => byPlace(l).slice(0, freshLeft(allProgress())) : pickNew, goal: activePlan(allProgress()) ? Infinity : A.goal,
       browse: opts.browse, startAt: old ? c => keyOf(c) === old.card : opts.startAt, shuffle: A.shuffle && !opts.startAt,
       order: old?.order && byPlace, stats: old?.stats,
       onCard: (c, q) => {
@@ -189,19 +216,23 @@
     const P = allProgress(), nrs = selected(), c = count(P, nrs, A.kind), fresh = Math.min(c.fresh, freshLeft(P)), total = fresh + c.learn + c.due;
     const doneOn = t => DECKS.reduce((n, d) => n + (P[d.nr].days[dayKey(t)]?.done || 0), 0);
     const today = doneOn(Date.now()), h = new Date().getHours();
+    // With a plan the ring shows the cards of today (new + repeat), without one the Tagesziel from the settings.
+    const all = count(P, nrs, "ALL"), ringDone = activePlan(P) ? finishedToday(P, nrs) : today;
+    const ringGoal = activePlan(P) ? ringDone + Math.min(all.fresh, freshLeft(P)) + all.learn + all.due : A.goal, part = ringGoal ? Math.min(1, ringDone / ringGoal) : 1;
     let streak = 0; for (let t = today ? Date.now() : Date.now() - DAY; doneOn(t); t -= DAY) streak++;
     const WD = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
     view.innerHTML = `<div class="kk kk-home">
       <div class="kk-hero"><div><div class="kk-greet">${h < 11 ? "Guten Morgen! ☀️" : h < 18 ? "Hallo! Schön, dass du da bist." : "Guten Abend! 🌙"}</div>
         <div class="kk-big">${total ? `${total} ${total === 1 ? "Karte" : "Karten"}` : "Alles erledigt!"}</div>
-        <div class="kk-hint">${total ? `ca. ${Math.max(1, Math.round(total * .25))} Minuten` : "Komm morgen wieder. 🧠"}</div></div>
-        <div class="kk-ring"><svg viewBox="0 0 112 112" width="112" height="112"><circle cx="56" cy="56" r="48" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="11"/><circle cx="56" cy="56" r="48" fill="none" stroke="#fde68a" stroke-width="11" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="${301.6 * (1 - Math.min(1, today / A.goal))}"/></svg>
-        <div class="kk-ring-lbl"><b>${today}</b><span>von ${A.goal} heute</span></div></div></div>
+        <div class="kk-hint">${total ? total < 6 ? "ca. 1 Minute" : `ca. ${Math.round(total * .25)} Minuten` : "Komm morgen wieder. 🧠"}</div></div>
+        <div class="kk-ring" role="img" aria-label="Heute ${ringDone} von ${ringGoal} Karten"><svg viewBox="0 0 112 112" width="112" height="112"><circle cx="56" cy="56" r="48" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="11"/><circle cx="56" cy="56" r="48" fill="none" stroke="#fde68a" stroke-width="11" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="${301.6 * (1 - part)}"/></svg>
+        <div class="kk-ring-lbl">${ringGoal ? `<b>${ringDone}</b><span>von ${ringGoal}</span><span>heute</span>` : "<b>✓</b><span>heute frei</span>"}</div></div></div>
       <button type="button" class="ka-sel" data-tab="auswahl"><span><small>Du lernst</small><b>${esc(selName(nrs))}</b></span><em>Ändern</em></button>
       ${planCard(P)}
       <div class="kk-stats"><div class="kk-stat is-new"><b>${fresh}</b><span>Neu</span></div><div class="kk-stat is-learn"><b>${c.learn}</b><span>Im Lernen</span></div><div class="kk-stat is-due"><b>${c.due}</b><span>Wiederholen</span></div></div>
       <div class="kk-streak">${ico(streak ? "🔥" : "🌱", "fc-ico")}<div><b>${streak === 1 ? "1 Tag" : streak + " Tage"}</b><div class="kk-sub">Lernserie</div></div>
         <div class="kk-days">${[6, 5, 4, 3, 2, 1, 0].map(k => { const t = Date.now() - k * DAY; return `<span class="kk-d ${doneOn(t) ? "on" : ""} ${k ? "" : "today"}">${WD[new Date(t).getDay()]}</span>`; }).join("")}</div></div>
+      ${historyHtml(P)}
       <div class="kk-h3">Reihenfolge der Karten</div>
       <div class="ka-quick">${[["", "Wie im Buch"], ["1", "Gemischt"]].map(([v, t]) => `<button type="button" class="kk-chip ${A.shuffle === !!v ? "on" : ""}" data-shuffle="${v}" aria-pressed="${A.shuffle === !!v}">${t}</button>`).join("")}</div>
       <div class="kk-h3">Was möchtest du üben?</div>
@@ -382,7 +413,7 @@
     sh.className = "kk-layer kk-sheet";
     sh.innerHTML = `<div class="kk-sheet-in" role="dialog" aria-label="Einstellungen"><h3>Einstellungen</h3>
       <div class="kk-set"><b>Neue Karten pro Tag</b>${planned ? `<span class="kk-sub">Dein Lernplan bestimmt die Zahl: heute ${planned.days[0].fresh}.</span>` : `<span class="kk-sub">Zusammen für alle Kapitel, die du ausgewählt hast.</span><div class="kk-chips">${chips("newPerDay", [5, 10, 15, 20, 30, 50, ALL])}</div>`}</div>
-      <div class="kk-set"><b>Tagesziel</b><div class="kk-chips">${chips("goal", [10, 20, 30, 50, 100])}</div></div>
+      <div class="kk-set"><b>Tagesziel</b>${planned ? `<span class="kk-sub">Kommt auch aus deinem Lernplan: neue Karten und Wiederholungen von heute.</span>` : `<div class="kk-chips">${chips("goal", [10, 20, 30, 50, 100])}</div>`}</div>
       ${installed ? "" : `<div class="kk-set"><b>Als App installieren</b>${installEvt ? `<div class="kk-chips"><button type="button" class="kk-chip" data-install="1">Jetzt installieren</button></div>` : `<span class="kk-sub">iPhone: Teilen → „Zum Home-Bildschirm“. Android: Menü ⋮ → „App installieren“.</span>`}</div>`}
       <button type="button" class="kk-go">Fertig</button></div>`;
   }
@@ -401,6 +432,7 @@
     const d = b.dataset;
     if (b.id === "gear") return settings();
     if (d.shuffle !== undefined) { A.shuffle = !!d.shuffle; keep(); const y = scrollY; render(); return scrollTo(0, y); }
+    if (d.hist || d.hday) { if (d.hist) { histDays = +d.hist; histPick = 0; } else histPick = +d.hday; const y = scrollY; render(); return scrollTo(0, y); }
     if (planClick(d)) return;
     if (d.tab) { if (tab === "plan") draft = null; tab = d.tab; render(); return scrollTo(0, 0); }
     if (d.kind) { A.kind = d.kind; keep(); return render(); }

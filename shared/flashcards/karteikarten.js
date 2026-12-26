@@ -395,7 +395,7 @@
     if (!Q || !Q.cur || !Q.cur.flipped || Q.browse) return;
     const c = Q.cur.c, prev = stateOf(c), st = schedule(prev, g);
     c.ctx.S.cards[c.id] = st;
-    const d = today(c.ctx); d.done++; if (!prev) d.fresh++;
+    const d = today(c.ctx); d.done++; if (!prev) d.fresh++; const how = ["wrong", "almost", "right"][g - 1]; d[how] = (d[how] || 0) + 1;
     Q.answered++;
     if (g >= 3) { Q.right++; Q.combo++; } else Q.combo = 0;
     if (st.q === "learn") Q.later.push({ c, due: st.due });
